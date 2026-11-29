@@ -1,0 +1,16 @@
+{
+  "run_id": "daily-20261129T030429-0500",
+  "failed_workflow": "Full catalog integrity audit",
+  "failed_run_id": 46244552434,
+  "failed_commit": "14b9835b502a58dd912eab9152df019b7cb5a221",
+  "cause": "The integrity audit required a broad_disease_families value for two active basket protocols even though their public evidence does not establish eligibility for every solid-tumor diagnosis.",
+  "decision": "Retain the exact generic label Other solid tumor and record broad_disease_mapping_decision=exact_generic_label_only. Do not add a solid_tumor family mapping.",
+  "safety_reason": "A solid_tumor family mapping caused both protocols to leak into diagnosis-specific matcher results, including mast cell tumor, without protocol-level evidence.",
+  "validation_required": [
+    "full_catalog_audit",
+    "matcher_logic",
+    "source_derived_selection",
+    "matcher_selection",
+    "production_sync"
+  ]
+}

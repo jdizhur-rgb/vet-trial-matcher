@@ -117,9 +117,10 @@ def main():
     print('ACTIVE_INCOMPLETE',len(incomplete))
     for rid,miss in incomplete: print('INCOMPLETE',rid,','.join(miss))
 
-    # Broad/basket protocols need an explicit disease-family mapping. An
-    # individually screened, species-scoped list of exact eligible diagnoses
-    # already maps those choices without implying a whole disease family.
+    # Broad/basket protocols need either an evidence-backed disease-family
+    # mapping or an explicit conservative decision to match only the exact
+    # generic cancer label.  The latter keeps a current protocol visible
+    # without implying eligibility for every diagnosis in a broad family.
     generic_cancers={
       'Other solid tumor','Solid tumor','Other cancer','Other sarcoma',
       'Advanced unresectable tumor'
@@ -130,6 +131,7 @@ def main():
         if (cancers & generic_cancers and
                 'Cancer — any type' not in cancers and
                 not r.get('broad_disease_families') and
+                r.get('broad_disease_mapping_decision') != 'exact_generic_label_only' and
                 not (r.get('cancers_by_species') and r.get('owner_prescreen_required'))):
             broad_unmapped.append(r['id'])
     print('ACTIVE_BROAD_PROTOCOLS_WITHOUT_FAMILY_MAPPING',len(broad_unmapped))
