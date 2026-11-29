@@ -1,0 +1,93 @@
+{
+  "run_id": "daily-20261129T030429-0500",
+  "checked_at": "2026-11-29T03:56:42-05:00",
+  "status": "PASS",
+  "published_commit": "d2a7a7c0b860dd70b0868b8a7510c42adc7bbe87",
+  "remote_main_readback": "PASS",
+  "production_url": "https://vettrialfinder.com/matcher/",
+  "catalog_url": "https://vettrialfinder.com/matcher/trials.json",
+  "catalog_http_status": 200,
+  "catalog_bytes": 425082,
+  "catalog_sha256": "7556ad0512f4134e5f6714d2b15a25e5d5f874219626f116224f735267ab93b4",
+  "generated_catalog_sha256": "7556ad0512f4134e5f6714d2b15a25e5d5f874219626f116224f735267ab93b4",
+  "catalog_byte_identical_to_generated": true,
+  "live_public_records": 162,
+  "live_unique_ids": 162,
+  "live_treatment_records": 159,
+  "live_other_treatment_access_records": 3,
+  "live_raw_country_records": {
+    "USA": 112,
+    "Japan": 16
+  },
+  "live_matcher_any_cancer_dog_results": {
+    "USA": 102,
+    "Japan": 14
+  },
+  "new_id_readback": {
+    "au-uq-enzistat-solid-tumors-2026": true,
+    "usa-vos-vct24005857-nasal-ect": true,
+    "usa-vos-vct24005858-bone-ect": true,
+    "usa-vos-vct26005963-osa-ect-cementoplasty": true,
+    "usa-vos-vct25005915-pd1-get": true,
+    "usa-vos-vct18004609-ect-il12": true
+  },
+  "exact_only_mapping_readback": {
+    "usa-vos-vct25005915-pd1-get": "exact_generic_label_only",
+    "usa-vos-vct18004609-ect-il12": "exact_generic_label_only"
+  },
+  "matcher_http_status": 200,
+  "matcher_bytes": 62254,
+  "matcher_sha256": "f0a287abe826341ae0e14f9a1a1abac6b0fbf7d791de479d20713328a56b2d17",
+  "matcher_form_present": true,
+  "workflow_runs": [
+    {
+      "id": 46244790116,
+      "name": "Semantic dedupe catalog",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790116"
+    },
+    {
+      "id": 46244790126,
+      "name": "Trial catalog validation",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790126"
+    },
+    {
+      "id": 46244790193,
+      "name": "Check copied evidence keys",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790193"
+    },
+    {
+      "id": 46244790115,
+      "name": "Full catalog integrity audit",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790115"
+    },
+    {
+      "id": 46244790144,
+      "name": "Validate active trial links",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790144"
+    },
+    {
+      "id": 46244790135,
+      "name": "Build and deploy static site",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/jdizhur-rgb/vet-trial-matcher/actions/runs/46244790135"
+    }
+  ],
+  "initial_failed_workflow": {
+    "commit": "14b9835b502a58dd912eab9152df019b7cb5a221",
+    "run_id": 46244552434,
+    "cause": "broad basket protocols required a family mapping",
+    "resolution": "exact_generic_label_only invariant; no unsupported solid_tumor expansion",
+    "evidence": "research/audit-runs/daily-20261129T030429-0500/ci-followup.json"
+  }
+}
