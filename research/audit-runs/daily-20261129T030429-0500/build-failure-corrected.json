@@ -1,0 +1,6 @@
+{
+  "failed_check": "node scripts/test_matcher_logic.js",
+  "failure": "Two newly added broad VOS protocols leaked into the mast-cell regression through an unsupported solid_tumor family mapping.",
+  "fix": "Removed broad_disease_families from VCT25005915 and VCT18004609. They remain current protocol records but do not auto-match a specific tumor diagnosis without published disease-level support.",
+  "retest": "PASS: MATCHER_LOGIC_OK trials=162 mct=4; full static build and production sync passed locally."
+}
