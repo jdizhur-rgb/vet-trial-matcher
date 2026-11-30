@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T05:43:22.733503-05:00",
+  "generated_at": "2026-11-30T05:50:28.387477-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 62,
+  "content_sufficient_total": 64,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -962,7 +962,7 @@
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -1045,7 +1045,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-purdue-wcorc-clinical-trials-af77ac13a471.json"
         }
       ],
-      "finding": "Purdue Werling Comparative Oncology Research Center: master 301: https://www.vet.purdue.edu/wcorc/clinical-trials/, fallback 200: https://vet.purdue.edu/ctr/clinical-research/veterinary-clinical-trials.php, fallback 200: https://vet.purdue.edu/ctr/clinical-research/canine.php, fallback 200: https://vet.purdue.edu/ctr/clinical-research/feline.php. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "The CTR master routes by species. Separate canine official Web body headed As of May 2025 carries no tumor study in its own list and sends Oncology to WCORC; separately verified feline Web body headed January 2023 says none, so no contemporary feline availability inferred. WCORC exact visible named clinical protocols identify HIFU lymphoma and OSA, H-FIRE liver, inactive M029 dose finding, closed AKS-619d, separate AKS-701d, and OSA characterization outside independent treatment. Read CTR shells in Web using exact permitted URLs; no novel clinical ID from these three additional routes.",
+      "review_finding": "The CTR master routes by species. Separate canine official Web body headed As of May 2025 carries no tumor study in its own list and sends Oncology to WCORC; separately verified feline Web body headed January 2023 says none, so no contemporary feline availability inferred. WCORC exact visible named clinical protocols identify HIFU lymphoma and OSA, H-FIRE liver, inactive M029 dose finding, closed AKS-619d, separate AKS-701d, and OSA characterization outside independent treatment. Read CTR shells in Web using exact permitted URLs; no novel clinical ID from these three additional routes."
     },
     {
       "source_id": "usa-tennessee-vet-clinical-trials",
@@ -2286,7 +2287,7 @@
     {
       "source_id": "europe-esvonc-ongoing-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -2313,7 +2314,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-europe-esvonc-ongoing-trials-cc5b13c1627c.json"
         }
       ],
-      "finding": "European Society of Veterinary Oncology ongoing trials: master 200: https://www.esvonc.com/clinical_trials/ongoing_eu_clinical_trials. Exact catalog URL hits in links: ch-zurich-canine-high-grade-glioma-chemoradiation, eu-ch-large-tumor-lattice-sbrt, ch-zurich-canine-meningioma-genomic-rt, ch-zurich-sts-fluorescence-guided-surgery, eu-ch-pnst-plexus-fluorescence-surgery, ch-zurich-heart-base-sbrt-monitoring-2026, uk-rvc-insulinoma-toceranib, nl-utrecht-osteosarcoma-oncolytic-virus-access, be-ghent-feline-mammary-gcn2-inhibitor, ch-zurich-feline-oscc-flash-proton-rt, ch-uzh-feline-sts-adam12-phase0-2026; this does not establish the full current roster."
+      "finding": "Read all ESVONC dog and cat row groups, explicitly non-exhaustive secondary register. Dog rows are the Oncowaf protocols already individually tracked; Dutch and UK insulinoma are a single project across borders, old RVC site date remains unresolved. Feline rows: Ghent neoadjuvant GCN2 mammary is existing, Zurich FLASH oral SCC is existing, Zurich fluorescence soft tissue surgery is existing, its separate single-dose ADAM12 feline STS cohort is inactive. Distinct new current primary clinical terms not established for Belgian secondary Benno, inactive Portuguese and French entries, Italian vaccine; no activation.",
+      "review_finding": "Read all ESVONC dog and cat row groups, explicitly non-exhaustive secondary register. Dog rows are the Oncowaf protocols already individually tracked; Dutch and UK insulinoma are a single project across borders, old RVC site date remains unresolved. Feline rows: Ghent neoadjuvant GCN2 mammary is existing, Zurich FLASH oral SCC is existing, Zurich fluorescence soft tissue surgery is existing, its separate single-dose ADAM12 feline STS cohort is inactive. Distinct new current primary clinical terms not established for Belgian secondary Benno, inactive Portuguese and French entries, Italian vaccine; no activation."
     },
     {
       "source_id": "europe-oncowaf-clinical-trials",
@@ -3378,10 +3380,10 @@
     {
       "source_id": "australia-bvsc-foundation",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.bvsc.com.au/foundation/",
@@ -3393,6 +3395,17 @@
           "result": "http_response",
           "body_sha256": "70def642d54424ecbb0e156571f4d30ad7b97d13a83260d3c1e4032df396f07c",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:45:58.348438-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "5c13419fface5eac7bee021a9f5939b3e7807f663d2996b3f869fa77ce8b6792",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/purdue-midwestern-esvonc-and-board-reads.json"
         }
       ],
       "route_used": "https://www.bvsc.com.au/foundation/",
@@ -3405,7 +3418,14 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-australia-bvsc-foundation-410919f7270b.json"
         }
       ],
-      "finding": "Brisbane Veterinary Specialist Centre foundation projects: master 200: https://www.bvsc.com.au/foundation/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Brisbane foundation lists a named tumor imaging study; exact BVSC trial URL confirms completed UQ/BVSC PET-CT research and no current enrollment. Separate survival references to old Auranofin study are historical, not ongoing intake. No other named enrolling therapy study on the public foundation project list.",
+      "review_finding": "Brisbane foundation lists a named tumor imaging study; exact BVSC trial URL confirms completed UQ/BVSC PET-CT research and no current enrollment. Separate survival references to old Auranofin study are historical, not ongoing intake. No other named enrolling therapy study on the public foundation project list.",
+      "current_roster": [
+        {
+          "url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "decision": "Completed osteosarcoma imaging research, not anticancer intervention."
+        }
+      ]
     },
     {
       "source_id": "australia-anzcvs-science-week-oncology",
@@ -4677,7 +4697,7 @@
     {
       "source_id": "sponsor-paccal-vet-owner-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "unreachable",
@@ -4705,7 +4725,8 @@
       ],
       "route_used": null,
       "current_content_comparison": [],
-      "finding": "Paccal Vet owner trial pages: master 404: https://www.paccalvet.com/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Exact standalone Paccal Vet public sponsor domain returned native 404 and same Web surface inaccessible. Vivesto exact coordinating sponsor’s dog June2026 and cat July2026 closure updates, November reporting, and exact respective AVMA study identities examined. Independent product brand homepage not required to prove two separately closed research cohorts. No enrollment for future pivotal trial posted at available official routes; no actual reopened trial claimed.",
+      "review_finding": "Exact standalone Paccal Vet public sponsor domain returned native 404 and same Web surface inaccessible. Vivesto exact coordinating sponsor’s dog June2026 and cat July2026 closure updates, November reporting, and exact respective AVMA study identities examined. Independent product brand homepage not required to prove two separately closed research cohorts. No enrollment for future pivotal trial posted at available official routes; no actual reopened trial claimed."
     },
     {
       "source_id": "brazil-estima-coe-clinical-studies",
@@ -7423,7 +7444,7 @@
     {
       "source_id": "australia-dog-oncology-group-cancv",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -7468,15 +7489,16 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-australia-dog-oncology-group-cancv-bff9008ac972.json"
         }
       ],
-      "finding": "Dog Oncology Group — CANCV personalized immunotherapy: master 200: https://dogoncologygroup.com.au/, fallback 200: https://cve.edu.au/Common/Uploaded%20files/CT/Canine%20Cancer%20Vaccine%20CnT%206027%20June%202024.pdf. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Dog Oncology Group sponsor autologous CANCV current site and Sydney continuing-education June2024 protocol product fact sheet are commercial/clinical access context and several dated histories, not exact named recruiting controlled study. Distinct from University of Melbourne ethics 35274 with specific splenic HSA arm; do not assume every CANCV patient is in the Melbourne trial. No primary publishable accounting for general cross-species variant costs and availability.",
+      "review_finding": "Dog Oncology Group sponsor autologous CANCV current site and Sydney continuing-education June2024 protocol product fact sheet are commercial/clinical access context and several dated histories, not exact named recruiting controlled study. Distinct from University of Melbourne ethics 35274 with specific splenic HSA arm; do not assume every CANCV patient is in the Melbourne trial. No primary publishable accounting for general cross-species variant costs and availability."
     },
     {
       "source_id": "usa-midwestern-animal-clinical-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 2,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals",
@@ -7518,12 +7540,26 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-midwestern-animal-clinical-studies-da9e73153e0b.json"
         }
       ],
-      "finding": "Midwestern University — Animal Clinical Studies: master 200: https://www.midwestern.edu/research/CRS/clinical-studies-animals, fallback 200: https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study. Exact catalog URL hits in links: midwestern-glendale-canine-cancer-chemotherapy; this does not establish the full current roster."
+      "finding": "Exact Midwestern 2026-rendered university clinical roster and chemotherapy study are distinct documents. Exact treatment after confirmed melanoma, hemangiosarcoma, mammary cancer, soft tissue sarcoma or spindle-cell carcinoma at Glendale is existing midwestern-glendale-canine-cancer-chemotherapy, includes exam, bloodwork and chemo; no hard calendar close. The named canine Ki-67 and blood biomarkers are sample/diagnostic. The imaging study expressly Completed, 2018; $200 toward its independently planned surgery is historical and cannot create a current surgical access route. Other posted studies are unrelated to anticancer treatment.",
+      "review_finding": "Exact Midwestern 2026-rendered university clinical roster and chemotherapy study are distinct documents. Exact treatment after confirmed melanoma, hemangiosarcoma, mammary cancer, soft tissue sarcoma or spindle-cell carcinoma at Glendale is existing midwestern-glendale-canine-cancer-chemotherapy, includes exam, bloodwork and chemo; no hard calendar close. The named canine Ki-67 and blood biomarkers are sample/diagnostic. The imaging study expressly Completed, 2018; $200 toward its independently planned surgery is historical and cannot create a current surgical access route. Other posted studies are unrelated to anticancer treatment.",
+      "current_roster": [
+        {
+          "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+          "canonical_ids": [
+            "midwestern-glendale-canine-cancer-chemotherapy"
+          ],
+          "decision": "Exact current treatment protocol."
+        },
+        {
+          "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals",
+          "decision": "Completed tumor imaging historical 2018; diagnostic blood/markers and non-oncology cohorts separated."
+        }
+      ]
     },
     {
       "source_id": "spain-auna-oncology-clinical-studies",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -7550,7 +7586,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-spain-auna-oncology-clinical-studies-15b3e044be9c.json"
         }
       ],
-      "finding": "Aúna — oncology clinical studies: master 200: https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Official Aúna exact trial-facing page explains eligibility, funding variation and trial process. It has no named currently open intervention, site-specific patient enrollment document or actual fee/date and therefore is not a complete clinical roster. Local Spanish current search found the same institution description and no identifiable study.",
+      "review_finding": "Official Aúna exact trial-facing page explains eligibility, funding variation and trial process. It has no named currently open intervention, site-specific patient enrollment document or actual fee/date and therefore is not a complete clinical roster. Local Spanish current search found the same institution description and no identifiable study."
     },
     {
       "source_id": "spain-ucm-mammary-oncology-studies",
