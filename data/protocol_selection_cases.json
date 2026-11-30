@@ -6017,8 +6017,8 @@
     },
     {
       "trial_id": "leah-bcell-cart-2026",
-      "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
-      "reviewed_at": "2026-11-07T03:13:01.720177-05:00",
+      "source_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
+      "reviewed_at": "2026-11-30T10:14:33.387Z",
       "criteria": "Current Missouri LEAH xCAR-T primary explicitly evaluates lymphodepleting chemotherapy plus CAR-T. Conditioning chemotherapy is mandatory;Missouri-specific weight and prednisone rules must not become universal site criteria. Minnesota current primary is open and enrolling, >=10 kg/no Boxers/substage A, with site-specific screening; preserve all existing shared selection cases.",
       "cases": [
         {
@@ -6081,11 +6081,58 @@
           },
           "expected": "exclude",
           "retained_from_reviewed_at": "2026-10-16T03:05:22.392970-04:00"
+        },
+        {
+          "name": "St. Paul institutional B-cell canine candidate remains eligible for prescreening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Feline B-cell lymphoma cannot enter the Minnesota canine CAR-T protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnosis does not block preliminary listing; pathology still required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology"
+          ]
         }
       ],
-      "selection_sha256": "5e225489b22f266e691fbcf1583d23c8f410770d9cdbd1ae07d3a1daa0d96f9b",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261107T025833-0500"
+      "selection_sha256": "33a4d53ee63faedc9a6f6268855f1f1ec08a485cca7f7307e1be9c8d7b1026f1",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261130T030513-0500",
+      "review_notes": "Current institutional primary explicitly supplies Minnesota site, eligibility and intake; location in St. Paul, matched to same canonical LEAH record. Ohio clinic-specific terms still not confirmed.",
+      "primary_evidence_ref": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json",
+      "previous_independent_evidence": {
+        "reviewed_at": "2026-11-07T03:13:01.720177-05:00",
+        "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+        "selection_sha256": "5e225489b22f266e691fbcf1583d23c8f410770d9cdbd1ae07d3a1daa0d96f9b",
+        "primary_evidence_review_run": "daily-20261107T025833-0500"
+      }
     },
     {
       "trial_id": "ca-ovc-oral-melanoma-palladia",

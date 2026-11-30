@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T05:07:20.969488-05:00",
+  "generated_at": "2026-11-30T05:17:23.676107-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 45,
+  "content_sufficient_total": 54,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -1360,10 +1360,10 @@
     {
       "source_id": "usa-florida-feline-oncology-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
@@ -1375,6 +1375,17 @@
           "result": "http_response",
           "body_sha256": "5ae1706b4b6c3017467f07fe9b5d6d1db4f8da6e7bab6359432348289294459b",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:10:07.784308-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "6f04e0c53e7a1c1824e31e6cee935a86a39696a927253eee96478da3fb0e444a",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
@@ -1387,7 +1398,17 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-florida-feline-oncology-trials-451e33aae6b3.json"
         }
       ],
-      "finding": "University of Florida feline oncology clinical trials: master 200: https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/. Exact catalog URL hits in links: uf-feline-oscc; this does not establish the full current roster."
+      "finding": "UF oncology roster has one tumor-directed feline clinical trial and one non-oncologic interstitial cystitis trial. Exact existing feline OSCC study retains limited enrollment, histopathologic SCC with UF staging/oncology exam, treatment-naïve tumor sampling for vaccine creation, and excludes locally advanced or metastatic cases at investigator discretion. Vaccine and study-only procedures covered; owner pays standard therapy and initial eligibility expenses. No published date cutoff.",
+      "review_finding": "UF oncology roster has one tumor-directed feline clinical trial and one non-oncologic interstitial cystitis trial. Exact existing feline OSCC study retains limited enrollment, histopathologic SCC with UF staging/oncology exam, treatment-naïve tumor sampling for vaccine creation, and excludes locally advanced or metastatic cases at investigator discretion. Vaccine and study-only procedures covered; owner pays standard therapy and initial eligibility expenses. No published date cutoff.",
+      "current_roster": [
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "canonical_ids": [
+            "uf-feline-oscc"
+          ],
+          "decision": "UF oncology roster has one tumor-directed feline clinical trial and one non-oncologic interstitial cystitis trial. Exact existing feline OSCC study retains limited enrollment, histopathologic SCC with UF staging/oncology exam, treatment-naïve tumor sampling for vaccine creation, and excludes locally advanced or metastatic cases at investigator discretion. Vaccine and study-only procedures covered; owner pays standard therapy and initial eligibility expenses. No published date cutoff."
+        }
+      ]
     },
     {
       "source_id": "usa-georgia-clinical-trials",
@@ -1649,10 +1670,10 @@
     {
       "source_id": "usa-bluepearl-science-clinical-studies",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
-      "master_result": "unreachable",
+      "master_result": "partial",
       "attempted_urls": [
         {
           "url": "https://bluepearlvet.com/current-clinical-studies/",
@@ -1672,11 +1693,23 @@
           "result": "public_protocol_read",
           "opened": true,
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/network-bluepearl-protocol.json"
+        },
+        {
+          "url": "https://pcvma.org/request-for-help/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:13:43.690133-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "ad0c62a315dcf066b54f77ddf7376ce9ee3e4cc70914b707078e81dde52d3e7a",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
-      "route_used": null,
+      "route_used": "https://pcvma.org/request-for-help/",
       "current_content_comparison": [],
-      "finding": "Master returned HTTP 403. Separately permitted Paccal Vet splenic-HSA protocol page lists criteria and historical Kirkland/Tacoma contacts, with vague duration “until 2026”; this does not establish current intake or a full current BluePearl trial roster. Existing inactive status unchanged."
+      "finding": "BluePearl currently configured exact study listing returned 403. Local Pinellas official PDF-free association page native 200 labels an old undated \"Blue Pearl\" Tampa mammary trial with stage III–V female dogs and fully funded pivotal intervention that it calls conditionally approved. FDA Paccal indication and historical withdrawal make this a lead, not enough to identify exact old drug/protocol or establish current recruiting, and no official current exact BluePearl primary intake found. Owner-facing BluePearl Paccal current limits checked separately.",
+      "review_finding": "BluePearl currently configured exact study listing returned 403. Local Pinellas official PDF-free association page native 200 labels an old undated \"Blue Pearl\" Tampa mammary trial with stage III–V female dogs and fully funded pivotal intervention that it calls conditionally approved. FDA Paccal indication and historical withdrawal make this a lead, not enough to identify exact old drug/protocol or establish current recruiting, and no official current exact BluePearl primary intake found. Owner-facing BluePearl Paccal current limits checked separately."
     },
     {
       "source_id": "usa-virginia-tech-current-studies",
@@ -2038,10 +2071,10 @@
     {
       "source_id": "usa-anivive-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.anivive.com/trials",
@@ -2093,6 +2126,17 @@
           "result": "see_saved_web_response",
           "opened": false,
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/web-fallback/batch-01.json"
+        },
+        {
+          "url": "https://www.vet.cornell.edu/research/awards/202206/selective-inhibition-nuclear-export-sine-and-canine-osteosarcoma",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:13:43.133755-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "51c1a4a39a96f772b96bb8c9c0bbdd9ccec0bf5d21d29c743e720805facb71be",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://www.anivive.com/trials",
@@ -2105,7 +2149,16 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-anivive-trials-b9718a537154.json"
         }
       ],
-      "finding": "Anivive Lifesciences: master 200: https://www.anivive.com/trials, fallback 525: https://anivivelifesciences.com/trials, fallback 525: https://anivivelifesciences.com/treatments. Exact catalog URL hits in links: anivive-sine-osa-carboplatin; this does not establish the full current roster."
+      "finding": "Anivive trial overview current shows one oncology listing, Cornell SINE verdinexor/Laverdia plus carboplatin after appendicular OSA amputation, with old generic Recruiting marker. Exact AVMA 436117 / VCT24005828 remains Completed; Cornell named official project confirms identity distinct from verdinexor alone for brain tumors. Exact Anitrial restriction not retried; existing closed canonical unchanged.",
+      "review_finding": "Anivive trial overview current shows one oncology listing, Cornell SINE verdinexor/Laverdia plus carboplatin after appendicular OSA amputation, with old generic Recruiting marker. Exact AVMA 436117 / VCT24005828 remains Completed; Cornell named official project confirms identity distinct from verdinexor alone for brain tumors. Exact Anitrial restriction not retried; existing closed canonical unchanged.",
+      "current_roster": [
+        {
+          "canonical_ids": [
+            "anivive-sine-osa-carboplatin"
+          ],
+          "status": "Closed in exact current AVMA"
+        }
+      ]
     },
     {
       "source_id": "canada-ovc-active-oncology-trials",
@@ -2759,10 +2812,10 @@
     {
       "source_id": "usa-sage-veterinary-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 3,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.sagecenters.com/clinical-trials",
@@ -2774,6 +2827,61 @@
           "result": "http_response",
           "body_sha256": "cec101bd83c21320f7a758b9ba97f4bfcc5d64a5d2f87d543029351752b17abc",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://petcureoncology.com/clinicaltrials/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:10:08.765349-05:00",
+          "status": 301,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:13:42.175374-05:00",
+          "status": 301,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "87a9323ac85ce28867d5d7ce590c8f29b8d1a999961fca71bb33adef48683691",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/feline-lymphoma-research",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:13:42.061538-05:00",
+          "status": 301,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "87a9323ac85ce28867d5d7ce590c8f29b8d1a999961fca71bb33adef48683691",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/canine-mast-cell-tumor-research",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:14:52.034275-05:00",
+          "status": 0,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": null,
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/immunoprofile-feline-lymphoma",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:14:52.036852-05:00",
+          "status": 0,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": null,
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://www.sagecenters.com/clinical-trials",
@@ -2786,15 +2894,30 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-sage-veterinary-clinical-trials-80348303c9bc.json"
         }
       ],
-      "finding": "SAGE Veterinary Centers Clinical Trials: master 200: https://www.sagecenters.com/clinical-trials. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "SAGE official list four entries reconciled: PetCure OSA and lung trials both link the same redirect to current PetCure national zero trials. ImpriMed MCT is diagnostic tissue/blood collection and explicitly on hold since January 2026, while feline lymphoma redirects to a diagnostic Immunoprofile service page. No current unique treatment from these four listings; no inference about SAGE enrollment in separately sponsored studies.",
+      "review_finding": "SAGE official list four entries reconciled: PetCure OSA and lung trials both link the same redirect to current PetCure national zero trials. ImpriMed MCT is diagnostic tissue/blood collection and explicitly on hold since January 2026, while feline lymphoma redirects to a diagnostic Immunoprofile service page. No current unique treatment from these four listings; no inference about SAGE enrollment in separately sponsored studies.",
+      "current_roster": [
+        {
+          "url": "https://petcureoncology.com/clinical-trials/",
+          "decision": "Two historic entries, current linked sponsor says no currently recruiting trial."
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/canine-mast-cell-tumor-research",
+          "decision": "On hold and sample/assay diagnostic, no treatment."
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/immunoprofile-feline-lymphoma",
+          "decision": "Diagnostic service rather than treatment protocol."
+        }
+      ]
     },
     {
       "source_id": "usa-petcure-oncology-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 0,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://petcureoncology.com/clinical-trials/",
@@ -2818,12 +2941,14 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-petcure-oncology-clinical-trials-a10c7a381d24.json"
         }
       ],
-      "finding": "PetCure Oncology Clinical Trials: master 200: https://petcureoncology.com/clinical-trials/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Current official PetCure trial page states that the national network has no active studies currently recruiting. This does not exclude ordinary radiation care or research run independently by a hospital.",
+      "review_finding": "Current official PetCure trial page states that the national network has no active studies currently recruiting. This does not exclude ordinary radiation care or research run independently by a hospital.",
+      "current_roster": []
     },
     {
       "source_id": "usa-amcny-current-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -2838,6 +2963,17 @@
           "result": "http_response",
           "body_sha256": "567d7dd6f627daaec41025b1d7a50b66d5e082087632688bacbd6f7862ff7bf8",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:10:12.135615-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "c22c35d456001d05e16832deb052c48991be47186bf520c75ae1c86fdd1ee247",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://www.amcny.org/current-clinical-trials/",
@@ -2850,7 +2986,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-amcny-current-clinical-trials-7675d13a3ca5.json"
         }
       ],
-      "finding": "Schwarzman Animal Medical Center Clinical Trials: master 200: https://www.amcny.org/current-clinical-trials/. Exact catalog URL hits in links: amc-neobladder-lower-urinary-tract-tumors; this does not establish the full current roster."
+      "finding": "Current AMC roster names one relevant canine urinary tumor surgery study; exact title and intervention match inactive amc-neobladder-lower-urinary-tract-tumors. Source body last modified Oct28 2025, biopsy-confirmed bladder/urethral TCC, manual implant drainage and Chick Weisse listed; open invitation wording persists from at least 2018 but no current dated intake or cost statement. Do not activate from old long-running index alone.",
+      "review_finding": "Current AMC roster names one relevant canine urinary tumor surgery study; exact title and intervention match inactive amc-neobladder-lower-urinary-tract-tumors. Source body last modified Oct28 2025, biopsy-confirmed bladder/urethral TCC, manual implant drainage and Chick Weisse listed; open invitation wording persists from at least 2018 but no current dated intake or cost statement. Do not activate from old long-running index alone."
     },
     {
       "source_id": "usa-penn-comparative-immunotherapy-trials",
@@ -3248,7 +3385,7 @@
     {
       "source_id": "usa-barc-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -3275,8 +3412,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-barc-clinical-trials-938f73fff3e5.json"
         }
       ],
-      "finding": "Current BARC full clinical trial page individually read: recruiting gold nanoparticle photothermal therapy and superficial SCC intratumoral carboplatin match existing IDs. Dog and cat Paccal recruitment closed (CASTR independently agrees); B-cell cohort closed, not merged into another current lymphoma study. TLR 7/8/9 still explicitly coming soon despite September 2026 estimate. Fecal-transplant vs placebo studies GI tolerance alongside standard Palladia, no separate verified cancer treatment benefit or owner Palladia costs. Gilvetmab addition to EGFR/chemo HSA explicitly closed; comparison arm status/identity requires a separate enrollment protocol.",
-      "review_finding": "Current BARC full clinical trial page individually read: recruiting gold nanoparticle photothermal therapy and superficial SCC intratumoral carboplatin match existing IDs. Dog and cat Paccal recruitment closed (CASTR independently agrees); B-cell cohort closed, not merged into another current lymphoma study. TLR 7/8/9 still explicitly coming soon despite September 2026 estimate. Fecal-transplant vs placebo studies GI tolerance alongside standard Palladia, no separate verified cancer treatment benefit or owner Palladia costs. Gilvetmab addition to EGFR/chemo HSA explicitly closed; comparison arm status/identity requires a separate enrollment protocol."
+      "finding": "Current BARC master all named public listings: existing open Gold and SCC plus already mapped EGFR; three separate closed Paccal dog/feline and unidentified B-cell trial and Gilvetmab HSA. Comparator EGFR+carboplatin planned without precise enrolling cohort, TLR7/8/9 still Coming Soon despite target, FMT alongside regular Palladia is aimed at GI effects and no funded anticancer coverage shown. No additional exact owner treatment cohort verified; sponsor and location searches not conflated.",
+      "review_finding": "Current BARC master all named public listings: existing open Gold and SCC plus already mapped EGFR; three separate closed Paccal dog/feline and unidentified B-cell trial and Gilvetmab HSA. Comparator EGFR+carboplatin planned without precise enrolling cohort, TLR7/8/9 still Coming Soon despite target, FMT alongside regular Palladia is aimed at GI effects and no funded anticancer coverage shown. No additional exact owner treatment cohort verified; sponsor and location searches not conflated."
     },
     {
       "source_id": "sponsor-vivesto-paccal-status",
@@ -5072,10 +5209,10 @@
     {
       "source_id": "usa-florida-neurology-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/",
@@ -5087,6 +5224,17 @@
           "result": "http_response",
           "body_sha256": "0b5c31c2f1c4c0107f8194aeb5bba71fbc0d129d5a42c9998aa6da6da9c7d302",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T03:11:10.640624-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "c571365744a1a43a3e61e78a3fee98bbf31db97346af8a99f69a348fe9ab2fb7",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/",
@@ -5099,12 +5247,22 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-florida-neurology-clinical-trials-997c87be9551.json"
         }
       ],
-      "finding": "University of Florida Neurology Clinical Trials: master 200: https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "UF current neurology roster explicitly calls the exact Boxer glioma vaccine Recruiting both in heading and linked primary; historic narrative also uses past tense, which is not a new dated closure. Same MRI-suspected untreated Boxer glioma with biopsy and vaccine at Gainesville, study procedures partly funded at specified terms. Other linked NaV1.7 inhibitor is for nonneoplastic neurologic disease.",
+      "review_finding": "UF current neurology roster explicitly calls the exact Boxer glioma vaccine Recruiting both in heading and linked primary; historic narrative also uses past tense, which is not a new dated closure. Same MRI-suspected untreated Boxer glioma with biopsy and vaccine at Gainesville, study procedures partly funded at specified terms. Other linked NaV1.7 inhibitor is for nonneoplastic neurologic disease.",
+      "current_roster": [
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
+          "canonical_ids": [
+            "uf-boxer-glioma-autogenic-vaccine"
+          ],
+          "decision": "UF current neurology roster explicitly calls the exact Boxer glioma vaccine Recruiting both in heading and linked primary; historic narrative also uses past tense, which is not a new dated closure. Same MRI-suspected untreated Boxer glioma with biopsy and vaccine at Gainesville, study procedures partly funded at specified terms. Other linked NaV1.7 inhibitor is for nonneoplastic neurologic disease."
+        }
+      ]
     },
     {
       "source_id": "sponsor-leah-labs-clinical-trial",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -5152,6 +5310,28 @@
           "result": "http_response",
           "body_sha256": "b38f1e0c6e1bcab6230e373a987f1d3164413e4a15b183dcae6ccdbb10ea16d9",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:10:07.298674-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "9d09a205ba5e7ef7c050da0d532155137f20658b2476d68169f4b641113daebe",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
+        },
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/about/contact-us",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:13:42.412594-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "9610ae4edaebd3e62ea81fa324299ec6e03b25579ba74b7ba52bed6b99073e09",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://leahlabs.com/",
@@ -5185,7 +5365,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sponsor-leah-labs-clinical-trial-65c993c23b04.json"
         }
       ],
-      "finding": "LEAH Labs — funded canine B-cell lymphoma CAR-T clinical trial: master 200: https://leahlabs.com/, fallback 200: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell, fallback 200: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/, fallback 200: https://vmc.vet.osu.edu/clinical-trials-office/current-trials. Exact catalog URL hits in links: umn-lyra3, mizzou-feline-highgrade-lymphoma-wart, mizzou-pulmonary-carcinoma-gilvetmab, mizzou-vinorelbine-insulinoma, mizzou-cotc027-hypomethylating, leah-bcell-cart-2026, mizzou-bcell-btk-bi705564, mizzou-epitheliotropic-laverdia, mizzou-chemo-parasite, mizzou-thyroid-nis, mizzou-osa-carboplatin-timing, osu-sts-immune-infiltrate, osu-mct-ai-node, osu-sts-microscopic-extension, osu-oral-melanoma, osu-hepatic-adrenal-thromboembolism, osu-feline-margin-oct, osu-sts-mic-nk, osu-osa-ai-sbrt; this does not establish the full current roster."
+      "finding": "Exact University of Minnesota protocol currently open for the same xenogeneic CD20+ canine B-cell program already in sponsor record leah-bcell-cart-2026; earlier umn-car-t-bcell-lymphoma has same exact study URL and historical On hold, remains inactive as confirmed duplicate. Site medical center and clinical research contacts 1365 Gortner Ave St. Paul, not Minneapolis; confirmed current funding includes screening, $2,000 downstream UMN-only cancer care credit and up to $4,000 local complications. Missouri current exact institutional protocol and known costs remain; Ohio named by sponsor but current Columbus trial roster did not corroborate detailed local intake/terms. No expansion or automatic third-site closure.",
+      "review_finding": "Exact University of Minnesota protocol currently open for the same xenogeneic CD20+ canine B-cell program already in sponsor record leah-bcell-cart-2026; earlier umn-car-t-bcell-lymphoma has same exact study URL and historical On hold, remains inactive as confirmed duplicate. Site medical center and clinical research contacts 1365 Gortner Ave St. Paul, not Minneapolis; confirmed current funding includes screening, $2,000 downstream UMN-only cancer care credit and up to $4,000 local complications. Missouri current exact institutional protocol and known costs remain; Ohio named by sponsor but current Columbus trial roster did not corroborate detailed local intake/terms. No expansion or automatic third-site closure."
     },
     {
       "source_id": "usa-oklahoma-state-clinical-trials",
@@ -6136,10 +6317,10 @@
     {
       "source_id": "usa-metropolitan-vet-current-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 4,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.metropolitanvet.com/current-clinical-trials",
@@ -6162,6 +6343,17 @@
           "result": "exact_restriction_preserved",
           "body_sha256": null,
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://www.metropolitanvet.com/current-clinical-trials",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:10:08.433897-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "1200a7bc11fea9b25d7d88136b9eb92ad3355a159faf2aec48b125951db369da",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/public-networks-current-candidates.json"
         }
       ],
       "route_used": "https://www.metropolitanvet.com/current-clinical-trials",
@@ -6174,15 +6366,40 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-metropolitan-vet-current-trials-f4b1eee8b7af.json"
         }
       ],
-      "finding": "Metropolitan Veterinary Hospital current clinical trials: master 200: https://www.metropolitanvet.com/current-clinical-trials, fallback skipped_exact_restriction: https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Current Metropolitan registrar four named oncology rows: Volition feline LSA detection in Akron/Cleveland and IDEXX samples not treatment; localized SOLID relapse pilot for previously enrolled CHOP cases and ePUSH HSA Akron with $1,000 surgery support and fully funded Phase2 for qualifying cases. Exact cohorts already represented; source is local, not network roster completeness or funding proof at other sites.",
+      "review_finding": "Current Metropolitan registrar four named oncology rows: Volition feline LSA detection in Akron/Cleveland and IDEXX samples not treatment; localized SOLID relapse pilot for previously enrolled CHOP cases and ePUSH HSA Akron with $1,000 surgery support and fully funded Phase2 for qualifying cases. Exact cohorts already represented; source is local, not network roster completeness or funding proof at other sites.",
+      "current_roster": [
+        {
+          "name": "Volition Feline LSA",
+          "decision": "Diagnostic study; no treatment"
+        },
+        {
+          "name": "IDEXX oncologic samples",
+          "decision": "Diagnostic collection"
+        },
+        {
+          "name": "SOLID Relapse",
+          "canonical_ids": [
+            "ethos-solid-relapse"
+          ],
+          "decision": "Already known Akron/Cleveland local scope; funding not in the published terms."
+        },
+        {
+          "name": "PUSH",
+          "canonical_ids": [
+            "ethos-epush-hsa"
+          ],
+          "decision": "Already mapped Akron phase treatment; do not generalize sites."
+        }
+      ]
     },
     {
       "source_id": "sponsor-elias-clinical-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 2,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://eliasanimalhealth.com/clinical-studies/",
@@ -6235,7 +6452,18 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sponsor-elias-clinical-studies-a7f03a015be1.json"
         }
       ],
-      "finding": "ELIAS Animal Health clinical studies: master 200: https://eliasanimalhealth.com/clinical-studies/, fallback 200: https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/, fallback skipped_exact_restriction: https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/. Exact catalog URL hits in links: elias-eci-chemo-osa, elias-eci-novel-adjuvant-osa; this does not establish the full current roster."
+      "finding": "Sponsor ELIAS roster explicitly closes both named canine OSA studies. Direct permitted Missouri ECIP-OSA-01 combined immunotherapy and novel adjuvant also explicitly closed; ECI-plus-chemotherapy detailed route remains restricted but sponsor roster directly names its closed enrollment. Regulated commercial treatment-access is separate. No public treatment-trial activation or removal.",
+      "review_finding": "Sponsor ELIAS roster explicitly closes both named canine OSA studies. Direct permitted Missouri ECIP-OSA-01 combined immunotherapy and novel adjuvant also explicitly closed; ECI-plus-chemotherapy detailed route remains restricted but sponsor roster directly names its closed enrollment. Regulated commercial treatment-access is separate. No public treatment-trial activation or removal.",
+      "current_roster": [
+        {
+          "name": "ECI combined with chemotherapy",
+          "decision": "Enrollment closed explicitly named in sponsor index."
+        },
+        {
+          "name": "ECIP-OSA-01 combined with novel adjuvant and surgery",
+          "decision": "Closed on current sponsor index and exact protocol."
+        }
+      ]
     },
     {
       "source_id": "fr-armonia-current-clinical-studies",
@@ -6314,10 +6542,10 @@
     {
       "source_id": "usa-red-bank-veterinary-hospital-clinical-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 0,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.redbankvet.com/clinical-studies",
@@ -6341,7 +6569,9 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-red-bank-veterinary-hospital-clinical-studies-719e3a6513bb.json"
         }
       ],
-      "finding": "Red Bank Veterinary Hospital Tinton Falls — Clinical Studies: master 200: https://www.redbankvet.com/clinical-studies. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Current Red Bank site body includes five pages/rows of cardiology research (CHF, pulmonic stenosis, patent ductus arteriosus, mitral disease, and purpose statements). Neoplasia appears as an exclusion, no oncology therapeutic trial on this list.",
+      "review_finding": "Current Red Bank site body includes five pages/rows of cardiology research (CHF, pulmonic stenosis, patent ductus arteriosus, mitral disease, and purpose statements). Neoplasia appears as an exclusion, no oncology therapeutic trial on this list.",
+      "current_roster": []
     },
     {
       "source_id": "foundation-mibagents-canine-trials",
@@ -7110,7 +7340,7 @@
     {
       "source_id": "sponsor-therajan-egfr-her2-trial",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -7209,7 +7439,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sponsor-therajan-egfr-her2-trial-1a4c28c53b1a.json"
         }
       ],
-      "finding": "TheraJan — EGFR/HER2 peptide vaccine study: master 200: https://therajan.com/joomla/, fallback 200: https://therajan.com/joomla/index.php/for-pet-owners.html, fallback 200: https://therajan.com/joomla/index.php/for-veterinarians.html, fallback 200: https://therajan.com/joomla/index.php/faqs.html, fallback 200: https://therajan.com/joomla/index.php/find-a-clinic.html. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Native Therajan 12 USDA-approved administering locations are not 12 actively enrolling sites. Current BARC corroborates actual open EGFR in Edmonds. Older external paper shows Manassas as approved, current MedVet trial list does not confirm new local intake and sponsor supplies no dated protocol scope for the separate HSA comparator. Preserve existing site flags; do not activate Manassas/Richmond/Chicago or other uncertain site.",
+      "review_finding": "Native Therajan 12 USDA-approved administering locations are not 12 actively enrolling sites. Current BARC corroborates actual open EGFR in Edmonds. Older external paper shows Manassas as approved, current MedVet trial list does not confirm new local intake and sponsor supplies no dated protocol scope for the separate HSA comparator. Preserve existing site flags; do not activate Manassas/Richmond/Chicago or other uncertain site."
     },
     {
       "source_id": "japan-vmdp-clinical-development",
@@ -7713,10 +7944,10 @@
     {
       "source_id": "usa-familiar-therapeutics-pipeline",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://familiartx.com/",
@@ -7812,7 +8043,17 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-familiar-therapeutics-pipeline-c834aefcf5dd.json"
         }
       ],
-      "finding": "Familiar Therapeutics pipeline and FAM-010 study: master 200: https://familiartx.com/, fallback 200: https://familiartx.com/pipeline, fallback 200: https://familiartx.com/studies/fam-010, fallback 200: https://familiartx.com/for-vets, fallback 200: https://familiartx.com/news/familiar-launches. Exact catalog URL hits in links: illinois-fam010-splenic-hemangiosarcoma; this does not establish the full current roster."
+      "finding": "Familiar sponsor home, pipeline, professional intake and exact FAM-010 currently identify one enrolling owner cohort, only Illinois Urbana, dogs after splenectomy for splenic HSA, first dose within 21 days, no previous chemo/radiation/experimental agents, paid protocol care/follow-up. No calendar intake end or named second active cohort; early programs do not count as treatment intake.",
+      "review_finding": "Familiar sponsor home, pipeline, professional intake and exact FAM-010 currently identify one enrolling owner cohort, only Illinois Urbana, dogs after splenectomy for splenic HSA, first dose within 21 days, no previous chemo/radiation/experimental agents, paid protocol care/follow-up. No calendar intake end or named second active cohort; early programs do not count as treatment intake.",
+      "current_roster": [
+        {
+          "url": "https://familiartx.com/studies/fam-010",
+          "canonical_ids": [
+            "illinois-fam010-splenic-hemangiosarcoma"
+          ],
+          "decision": "Familiar sponsor home, pipeline, professional intake and exact FAM-010 currently identify one enrolling owner cohort, only Illinois Urbana, dogs after splenectomy for splenic HSA, first dose within 21 days, no previous chemo/radiation/experimental agents, paid protocol care/follow-up. No calendar intake end or named second active cohort; early programs do not count as treatment intake."
+        }
+      ]
     },
     {
       "source_id": "sponsor-cimcure-clinical-news",
