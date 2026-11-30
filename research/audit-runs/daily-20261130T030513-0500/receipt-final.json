@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T04:13:13.574079-05:00",
+  "generated_at": "2026-11-30T04:26:35.065027-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 27,
+  "content_sufficient_total": 30,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -1591,10 +1591,10 @@
     {
       "source_id": "usa-castr-alliance-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://castr-wa.com/",
@@ -1606,6 +1606,50 @@
           "result": "http_response",
           "body_sha256": "749a972e1dc7cd58da476915129e074f84526096da0c5543851e6b149df8c8dc",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://castr-wa.com/?p=2021",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:04.302843-05:00",
+          "body_sha256": "3bfacf46e3f2a58e3bdd39072399320e5fe27ba312f389d9820ff9d9f35b5ac3",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        },
+        {
+          "url": "https://castr-wa.com/?p=2005",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:04.406868-05:00",
+          "body_sha256": "18bce0abe342b560361a20a06fe4f3d0172d94505418f9ebd6b4c6d5bb0361bc",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        },
+        {
+          "url": "https://castr-wa.com/?p=1724",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:04.316334-05:00",
+          "body_sha256": "e19ef6ff723c34a511df1dabcfeac159762e5d1480e879a62e43d21583e1bf91",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        },
+        {
+          "url": "https://castr-wa.com/?p=1738",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:04.463435-05:00",
+          "body_sha256": "abe7830357b0c22f49018ca8f8d0c127048e0431b6d14f180e318624848f9a0e",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
         }
       ],
       "route_used": "https://castr-wa.com/",
@@ -1618,7 +1662,26 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-castr-alliance-studies-57ff032f95cd.json"
         }
       ],
-      "finding": "CASTR Alliance: master 200: https://castr-wa.com/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "CAS TR gallery lists one ongoing treatment study and three completed-enrollment studies. Four exact linked posts reread. Current local T-cell-engager protocol 534230 matches wsu-sts-local-immunotherapy and the already retired Bend duplicate. The named VRCCO site is current; the exact WSU site and owner costs remain separate questions. Scheduled and enrollment-complete statuses not conflated.",
+      "review_finding": "CAS TR gallery lists one ongoing treatment study and three completed-enrollment studies. Four exact linked posts reread. Current local T-cell-engager protocol 534230 matches wsu-sts-local-immunotherapy and the already retired Bend duplicate. The named VRCCO site is current; the exact WSU site and owner costs remain separate questions. Scheduled and enrollment-complete statuses not conflated.",
+      "current_roster": [
+        {
+          "study": "534230",
+          "decision": "existing current VRCCO cohort"
+        },
+        {
+          "study": "VCT25005865",
+          "decision": "enrollment complete cats"
+        },
+        {
+          "study": "VCT24005788",
+          "decision": "enrollment complete canine HSA"
+        },
+        {
+          "study": "VCT20005179",
+          "decision": "complete canine OSA"
+        }
+      ]
     },
     {
       "source_id": "usa-anivive-trials",
@@ -2601,7 +2664,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-barc-clinical-trials-938f73fff3e5.json"
         }
       ],
-      "finding": "Bridge Animal Referral Center clinical trials: master 200: https://www.barcseattle.com/clinical-trials-index. Exact catalog URL hits in links: barc-scc-intratumoral-carboplatin-2026, barc-gold-nanoparticle-photothermal-2026, barc-tlr789-cat-coming-soon; this does not establish the full current roster."
+      "finding": "Current BARC full clinical trial page individually read: recruiting gold nanoparticle photothermal therapy and superficial SCC intratumoral carboplatin match existing IDs. Dog and cat Paccal recruitment closed (CASTR independently agrees); B-cell cohort closed, not merged into another current lymphoma study. TLR 7/8/9 still explicitly coming soon despite September 2026 estimate. Fecal-transplant vs placebo studies GI tolerance alongside standard Palladia, no separate verified cancer treatment benefit or owner Palladia costs. Gilvetmab addition to EGFR/chemo HSA explicitly closed; comparison arm status/identity requires a separate enrollment protocol.",
+      "review_finding": "Current BARC full clinical trial page individually read: recruiting gold nanoparticle photothermal therapy and superficial SCC intratumoral carboplatin match existing IDs. Dog and cat Paccal recruitment closed (CASTR independently agrees); B-cell cohort closed, not merged into another current lymphoma study. TLR 7/8/9 still explicitly coming soon despite September 2026 estimate. Fecal-transplant vs placebo studies GI tolerance alongside standard Palladia, no separate verified cancer treatment benefit or owner Palladia costs. Gilvetmab addition to EGFR/chemo HSA explicitly closed; comparison arm status/identity requires a separate enrollment protocol."
     },
     {
       "source_id": "sponsor-vivesto-paccal-status",
@@ -3361,10 +3425,10 @@
     {
       "source_id": "canada-saskatchewan-wcvm-research-requests",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 0,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
@@ -3376,6 +3440,28 @@
           "result": "http_response",
           "body_sha256": "946069515784c4ac1aa4d9889a71ea674cd495652447d74cc44ab7cd9646067b",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:07.381526-05:00",
+          "body_sha256": "695f4f91602279ad3c84d7978d333d50b6ff09092e1bbfce94587d1a7c0f445d",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        },
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "opened": true,
+          "result": "http_response",
+          "status": 200,
+          "completed_at": "2026-11-30T04:22:07.367479-05:00",
+          "body_sha256": "8809dfd664f0396cda105894894d334638053fb4fabee98065aa8eb263c0b9db",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
         }
       ],
       "route_used": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
@@ -3388,7 +3474,18 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-canada-saskatchewan-wcvm-research-requests-b6077e34add7.json"
         }
       ],
-      "finding": "Western College of Veterinary Medicine research participant requests: master 200: https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Reviewed the WCVM veterinarian notice listing and both exact oncology links. Spreading cancer (May 20 2024) is cancer characterization/PET-CT and necropsy, no therapy offered; radiation planning and oral melanoma staging comparison are imaging research. Remaining listing items are FIP, feline urethral obstruction and import-related recruitment outside oncology.",
+      "review_finding": "Reviewed the WCVM veterinarian notice listing and both exact oncology links. Spreading cancer (May 20 2024) is cancer characterization/PET-CT and necropsy, no therapy offered; radiation planning and oral melanoma staging comparison are imaging research. Remaining listing items are FIP, feline urethral obstruction and import-related recruitment outside oncology.",
+      "current_roster": [
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+          "decision": "no therapeutic clinical intervention identified"
+        },
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+          "decision": "no therapeutic clinical intervention identified"
+        }
+      ]
     },
     {
       "source_id": "usa-veterinary-cancer-care-clinical-trials",
@@ -3855,7 +3952,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sponsor-evvivax-clinical-trials-22357207c061.json"
         }
       ],
-      "finding": "EVVIVAX cancer vaccine clinical trials: master 200: https://www.evvivax.com/clinical-trials.html. Exact catalog URL hits in links: eu-it-evvivax-televax-pisa-contactable, eu-it-evvivax-erbevax-feline-mammary-pisa-contactable, eu-it-evvivax-erbevax-tcc-pisa-contactable, evvivax-vos-televax-cat, eu-it-evvivax-erbevax-osa-pisa-contactable; this does not establish the full current roster."
+      "finding": "Current sponsor page lists four legacy identifiers: 000080 Tel-eVax broad species, 000081 Erb-eVax dog OSA, 000082 cat mammary, 000085 dog UCC. Current named Pisa intake, site roster, eligibility and benefits unresolved. The investigator paper from 2018 reports a completed canine lymphoma cohort and is not evidence these four protocols currently recruit.",
+      "review_finding": "Current sponsor page lists four legacy identifiers: 000080 Tel-eVax broad species, 000081 Erb-eVax dog OSA, 000082 cat mammary, 000085 dog UCC. Current named Pisa intake, site roster, eligibility and benefits unresolved. The investigator paper from 2018 reports a completed canine lymphoma cohort and is not evidence these four protocols currently recruit."
     },
     {
       "source_id": "sponsor-curelab-veterinary-research",
@@ -5575,10 +5673,10 @@
     {
       "source_id": "sponsor-aurelius-biotherapies-pilot",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "unreachable",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://aureliusbio.com/",
@@ -5599,11 +5697,28 @@
           "result": "see_saved_web_response",
           "opened": false,
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/web-fallback/batch-04.json"
+        },
+        {
+          "url": "https://aureliusbio.com/",
+          "route": "master_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T04:25:41.622115-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
         }
       ],
       "route_used": null,
       "current_content_comparison": [],
-      "finding": "Aurelius Biotherapeutics — funded canine B-cell lymphoma pilot: master 406: https://aureliusbio.com/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Official source was native 406; exact same sponsor URL rendered by Web. One recruiting Aurelius/Lytix B-cell pilot shown at Bellingham with untreated stage III–Va, consent and visits, full funding and Theresa Westfall contact. General ACT intake service is separate. No second protocol or exact new deadline. Undated current recruitment block; current reading is not new dated clinical publication.",
+      "review_finding": "Official source was native 406; exact same sponsor URL rendered by Web. One recruiting Aurelius/Lytix B-cell pilot shown at Bellingham with untreated stage III–Va, consent and visits, full funding and Theresa Westfall contact. General ACT intake service is separate. No second protocol or exact new deadline. Undated current recruitment block; current reading is not new dated clinical publication.",
+      "current_roster": [
+        {
+          "id": "aurelius-lytix-bcell-lymphoma",
+          "decision": "current official pilot recruitment language; page itself undated"
+        }
+      ]
     },
     {
       "source_id": "new-zealand-kode-veterinary-sciences-trials",
@@ -8106,7 +8221,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-hungary-lisanext-canine-vaccine-study-1e248e7cf15a.json"
         }
       ],
-      "finding": "Lisanext / University of Veterinary Medicine Budapest — canine vaccine study: master 200: https://lisanext.hu/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Sponsor form describes first 20 free, with Budapest sites. University dated October 16 2023 identifies program launched in 2022. No current date, seats or costs for later pets; retain existing internal watchlist, no activation.",
+      "review_finding": "Sponsor form describes first 20 free, with Budapest sites. University dated October 16 2023 identifies program launched in 2022. No current date, seats or costs for later pets; retain existing internal watchlist, no activation."
     },
     {
       "source_id": "avammune-resources",
