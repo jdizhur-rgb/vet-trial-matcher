@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T03:27:50.623693-05:00",
+  "generated_at": "2026-11-30T03:42:05.998399-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 8,
+  "content_sufficient_total": 17,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -524,10 +524,10 @@
     {
       "source_id": "usa-missouri-oncology-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 6,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
@@ -551,15 +551,54 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-missouri-oncology-clinical-trials-37821df5885a.json"
         }
       ],
-      "finding": "University of Missouri Veterinary Health Center Oncology: master 200: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/. Exact catalog URL hits in links: mizzou-feline-highgrade-lymphoma-wart, mizzou-pulmonary-carcinoma-gilvetmab, mizzou-vinorelbine-insulinoma, mizzou-cotc027-hypomethylating, leah-bcell-cart-2026, mizzou-bcell-btk-bi705564, mizzou-epitheliotropic-laverdia, mizzou-chemo-parasite, mizzou-thyroid-nis, mizzou-osa-carboplatin-timing; this does not establish the full current roster."
+      "finding": "University of Missouri Veterinary Health Center Oncology: master 200: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/. Exact catalog URL hits in links: mizzou-feline-highgrade-lymphoma-wart, mizzou-pulmonary-carcinoma-gilvetmab, mizzou-vinorelbine-insulinoma, mizzou-cotc027-hypomethylating, leah-bcell-cart-2026, mizzou-bcell-btk-bi705564, mizzou-epitheliotropic-laverdia, mizzou-chemo-parasite, mizzou-thyroid-nis, mizzou-osa-carboplatin-timing; this does not establish the full current roster.",
+      "review_finding": "Six named blocks individually assessed on current Missouri roster. Exact completed AVMA COTC033 and coordinating CSU completion prevail over the live Missouri callout under standing policy. No fresh closure or protocol addition.",
+      "current_roster": [
+        {
+          "canonical_id": "mizzou-bcell-btk-bi705564",
+          "protocol": "BI705564: untreated canine B-cell lymphoma, stage II–IV, with funded study diagnostics, monitoring and study drug",
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "csu-cotc033-vaccine-immunity",
+          "protocol": "COTC033 vaccine peptide library, 15–60 kg, solid tumors 2–8 cm",
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/cotc033-repurposing-vaccine-immunity-to-treat-cancers-validation-in-canine-patients/",
+          "decision": "site_invitation_conflicts_with_exact_completed_registry_keep_hidden"
+        },
+        {
+          "canonical_id": "mizzou-feline-highgrade-lymphoma-wart",
+          "protocol": "Feline high-grade GI lymphoma: whole abdomen radiation + COP/Dox",
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "mizzou-pulmonary-carcinoma-gilvetmab",
+          "protocol": "Gilvetmab for canine primary lung carcinoma",
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "leah-bcell-cart-2026",
+          "protocol": "LEAH xenogeneic CD20 CAR-T, open at Missouri; Ohio not independently established by this source",
+          "url": "https://leahlabs.com/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "mizzou-thyroid-nis",
+          "protocol": "Thyroid sodium iodide symporter staining; diagnostic and ancillary support",
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "decision": "not_a_treatment_trial"
+        }
+      ]
     },
     {
       "source_id": "usa-nc-state-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 8,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://cvm.ncsu.edu/research/clinical-trials/",
@@ -601,7 +640,58 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-nc-state-clinical-trials-7abdaa709c04.json"
         }
       ],
-      "finding": "NC State College of Veterinary Medicine: master 200: https://cvm.ncsu.edu/research/clinical-trials/, fallback 200: https://cvm.ncsu.edu/research/clinical-trials/oncology/. Exact catalog URL hits in links: ncsu-canine-osa-rt-surgery, ncsu-feline-cancer-legacy-tissue, ncsu-canine-sts-xcsgel, ncsu-feline-oral-pivot-c, ncsu-canine-ucc-il12, ncsu-liver-inspire, ncsu-mammary-inspire; this does not establish the full current roster."
+      "finding": "NC State College of Veterinary Medicine: master 200: https://cvm.ncsu.edu/research/clinical-trials/, fallback 200: https://cvm.ncsu.edu/research/clinical-trials/oncology/. Exact catalog URL hits in links: ncsu-canine-osa-rt-surgery, ncsu-feline-cancer-legacy-tissue, ncsu-canine-sts-xcsgel, ncsu-feline-oral-pivot-c, ncsu-canine-ucc-il12, ncsu-liver-inspire, ncsu-mammary-inspire; this does not establish the full current roster.",
+      "review_finding": "The general page routes by specialty and the exact oncology page has the named set above. Reconciled two different INSPIRE trials, three other treatment identities and non-treatment/out-of-species items; direct restricted protocols remain subject to restrictions, separate from roster.",
+      "current_roster": [
+        {
+          "canonical_id": "ncsu-canine-sts-xcsgel",
+          "protocol": "XCSgel/radiation/surgery canine STS",
+          "url": "https://cvm.ncsu.edu/clinical-trial/now-recruiting-dogs-with-soft-tissue-sarcoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ncsu-feline-oral-pivot-c",
+          "protocol": "PIVOT-C feline oral tumors",
+          "url": "https://cvm.ncsu.edu/clinical-trial/pivot-c-pilot-intratumoral-vaccine-therapy-for-oral-tumors-in-cats/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ncsu-canine-ucc-il12",
+          "protocol": "Invasive canine bladder cancer: exact enrollment 2026-09-30 passed",
+          "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+          "decision": "keep_hidden"
+        },
+        {
+          "canonical_id": "ncsu-liver-inspire",
+          "protocol": "INSPIRE therapy for canine liver tumors",
+          "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ncsu-mammary-inspire",
+          "protocol": "INSPIRE therapy for canine mammary carcinoma",
+          "url": "https://cvm.ncsu.edu/clinical-trial/inspire-therapy-for-canine-mammary-carcinoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ncsu-feline-cancer-legacy-tissue",
+          "protocol": "Legacy canine/feline tumor tissue donation",
+          "url": "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+          "decision": "non_treatment"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Feline chronic gingivostomatitis radiotherapy",
+          "url": "https://cvm.ncsu.edu/research/clinical-trials/",
+          "decision": "non_oncology"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Two equine melanoma and eyelid SCC trials",
+          "url": "https://cvm.ncsu.edu/research/clinical-trials/",
+          "decision": "out_of_scope_species"
+        }
+      ]
     },
     {
       "source_id": "usa-ohio-state-current-trials",
@@ -633,7 +723,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-ohio-state-current-trials-65c993c23b04.json"
         }
       ],
-      "finding": "Ohio State Veterinary Medical Center Clinical Trials Office: master 200: https://vmc.vet.osu.edu/clinical-trials-office/current-trials. Exact catalog URL hits in links: osu-sts-immune-infiltrate, osu-mct-ai-node, osu-sts-microscopic-extension, osu-oral-melanoma, osu-hepatic-adrenal-thromboembolism, osu-feline-margin-oct, osu-sts-mic-nk, osu-osa-ai-sbrt; this does not establish the full current roster."
+      "finding": "Ohio State Veterinary Medical Center Clinical Trials Office: master 200: https://vmc.vet.osu.edu/clinical-trials-office/current-trials. Exact catalog URL hits in links: osu-sts-immune-infiltrate, osu-mct-ai-node, osu-sts-microscopic-extension, osu-oral-melanoma, osu-hepatic-adrenal-thromboembolism, osu-feline-margin-oct, osu-sts-mic-nk, osu-osa-ai-sbrt; this does not establish the full current roster.",
+      "review_finding": "All eight visible oncology roster rows classified by actual study burden. Two canonical interventional studies in this group. OSU roster does not independently confirm the sponsor-listed LEAH site. The separate current PDF and additional studies outside oncology section have not been reconciled."
     },
     {
       "source_id": "usa-oregon-state-oncology-trials",
@@ -971,10 +1062,10 @@
     {
       "source_id": "usa-florida-oncology-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 8,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
@@ -998,7 +1089,58 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-florida-oncology-trials-59716054132e.json"
         }
       ],
-      "finding": "University of Florida canine oncology clinical trials: master 200: https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/. Exact catalog URL hits in links: uf-mct, uf-hs-trametinib; this does not establish the full current roster."
+      "finding": "University of Florida canine oncology clinical trials: master 200: https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/. Exact catalog URL hits in links: uf-mct, uf-hs-trametinib; this does not establish the full current roster.",
+      "review_finding": "Read medical, surgical and radiation groups. Five exact current interventional treatment IDs, two ancillary study scopes and one closed cementoplasty study on this source. Feline and neurology sources remain independent.",
+      "current_roster": [
+        {
+          "canonical_id": "uf-mct",
+          "protocol": "Acquired toceranib resistance molecular sampling",
+          "url": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+          "decision": "non_treatment_already_excluded"
+        },
+        {
+          "canonical_id": "uf-osa-vaccine",
+          "protocol": "Vaccine plus chemotherapy after amputation for canine appendicular osteosarcoma",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "uf-osa-mrna",
+          "protocol": "RNA-nanoparticle vaccine plus anti-PD-1 for canine appendicular osteosarcoma",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "uf-hsa-vaccine",
+          "protocol": "Vaccine study for dogs with splenic hemangiosarcoma",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "uf-melanoma",
+          "protocol": "Vaccine study for dogs with melanoma",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "uf-hs-trametinib",
+          "protocol": "Phase II trametinib for dogs with histiocytic sarcoma",
+          "url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Perioperative pain phenotype study",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
+          "decision": "non_treatment"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Biocera-Vet cementoplasty complication/pain study",
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
+          "decision": "closed_ancillary"
+        }
+      ]
     },
     {
       "source_id": "usa-florida-feline-oncology-trials",
@@ -1134,10 +1276,10 @@
     {
       "source_id": "usa-virginia-tech-current-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 6,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies.html",
@@ -1161,7 +1303,46 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-virginia-tech-current-studies-d46df1a7e6c5.json"
         }
       ],
-      "finding": "Virginia-Maryland College of Veterinary Medicine: master 200: https://research.vetmed.vt.edu/clinical-trials/current-studies.html. Exact catalog URL hits in links: vt-liver-laseit-pdt, vt-thyroid-histotripsy, vt-brain-verteporfin-pdt, vt-osa-histotripsy-control, vt-osa-histotripsy, vt-osa-standard, vt-canine-glioma-ced; this does not establish the full current roster."
+      "finding": "Virginia-Maryland College of Veterinary Medicine: master 200: https://research.vetmed.vt.edu/clinical-trials/current-studies.html. Exact catalog URL hits in links: vt-liver-laseit-pdt, vt-thyroid-histotripsy, vt-brain-verteporfin-pdt, vt-osa-histotripsy-control, vt-osa-histotripsy, vt-osa-standard, vt-canine-glioma-ced; this does not establish the full current roster.",
+      "review_finding": "Refreshed the actual oncology entries including liver PDT, thyroid histotripsy, verteporfin PDT, OSA histotripsy, the noninterventional standard-care control and exact glioma CED. The master does not explicitly tag CED as Recruiting; its exact protocol and AVMA date/status remain separate. No funding interpretation of inconsistent $3,000/$2,000 footnote.",
+      "current_roster": [
+        {
+          "canonical_id": "vt-liver-laseit-pdt",
+          "protocol": "LASEIT photodynamic therapy before surgery for canine liver tumors",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "vt-thyroid-histotripsy",
+          "protocol": "Histotripsy for canine thyroid tumors",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-thyroid-tumors.html",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "vt-brain-verteporfin-pdt",
+          "protocol": "Verteporfin photodynamic therapy for canine brain tumors",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/new-therapy-for-canine-brain-tumors.html",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "vt-osa-histotripsy",
+          "protocol": "Histotripsy treatment for canine osteosarcoma",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "vt-osa-histotripsy-control",
+          "protocol": "Standard amputation/chemotherapy follow-up control",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+          "decision": "control_no_new_treatment"
+        },
+        {
+          "canonical_id": "vt-canine-glioma-ced",
+          "protocol": "CED for glioma; University of Virginia Tech individual protocol and exact AVMA route both seen",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/molecular-combinatorial-therapy.html",
+          "decision": "existing_exact_identity"
+        }
+      ]
     },
     {
       "source_id": "usa-wisconsin-oncology-studies",
@@ -1461,10 +1642,10 @@
     {
       "source_id": "canada-ovc-active-oncology-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 5,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://ovcclinicaltrials.uoguelph.ca/",
@@ -1525,7 +1706,39 @@
         }
       ],
       "finding": "Ontario Veterinary College Clinical Trials: master 200: https://ovcclinicaltrials.uoguelph.ca/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/. Exact catalog URL hits in links: ca-ovc-osa-hifu, ca-ovc-oral-melanoma-palladia; this does not establish the full current roster.",
-      "review_finding": "Read current dog and cat oncology sections separately. Recognized two canine treatment entries, one distinct feline Porphysomes cohort and canine Porphysomes hold. Blood recurrence, photogrammetry, biobank, T-cell prognosis and thyroid staining are not experimental treatment. Compare the separate HIFU/Palladia pages and linked Canadian institute/current program before final reconciliation."
+      "review_finding": "The home page, dog and cat oncology rosters were read independently. Exact dog HIFU and Palladia protocols read in addition to feline oncology/AVMA evidence. Funding and visits match the current canonical records. Canine Porphysome is on hold, feline is independent.",
+      "current_roster": [
+        {
+          "canonical_id": "ca-ovc-osa-hifu",
+          "protocol": "Distal-radius canine osteosarcoma HIFU; requires Toronto SickKids procedure and Guelph visits",
+          "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ca-ovc-oral-melanoma-palladia",
+          "protocol": "Biopsy-confirmed measurable canine oral melanoma without prior chemo; prior melanoma vaccine permitted; staging and drug funded",
+          "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "ca-ovc-feline-oscc-porphysome-pdt",
+          "protocol": "Feline oral SCC Porphysome stays a distinct open OVC cohort",
+          "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Canine oral tumor Porphysome PDT",
+          "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+          "decision": "canine_cohort_on_hold"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Molecular blood recurrence, oral photogrammetry, tissue banking, T-cell prognosis, thyroid immunostaining",
+          "url": "https://ovcclinicaltrials.uoguelph.ca/",
+          "decision": "non_treatment"
+        }
+      ]
     },
     {
       "source_id": "europe-esvonc-ongoing-trials",
@@ -2481,10 +2694,10 @@
     {
       "source_id": "china-dongjun-oncology-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 3,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
@@ -2508,7 +2721,28 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-china-dongjun-oncology-trials-3a5e2986c85d.json"
         }
       ],
-      "finding": "Zhongnong Dongjun Laboratory oncology recruitment: master 200: https://www.caudjlab.com/newdetail.aspx?id=73. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Zhongnong Dongjun Laboratory oncology recruitment: master 200: https://www.caudjlab.com/newdetail.aspx?id=73. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "Original source dated August 18 2026 names all three current poster arms, own terms and shared free medication/monitoring. Same page has unrelated news dated today. All three mapped; current open slots, treating roster and exact osteosarcoma subgroup remain unreported by the poster.",
+      "current_roster": [
+        {
+          "canonical_id": "china-dongjun-mct-new-drug-2026",
+          "protocol": "Arm 1: recurrent or unresected canine mast-cell tumor",
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "china-dongjun-osa-new-drug-2026",
+          "protocol": "Arm 2: canine osteosarcoma; wording does not settle how no amputation and pulmonary spread are combined",
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": "china-dongjun-oral-scc-new-drug-2026",
+          "protocol": "Arm 3: canine oral SCC",
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "decision": "existing_exact_identity"
+        }
+      ]
     },
     {
       "source_id": "china-petcura-mrna-iit",
@@ -2791,7 +3025,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-japan-yamaguchi-vmc-clinical-trials-4d6d5d823971.json"
         }
       ],
-      "finding": "Yamaguchi University Veterinary Medical Center clinical trials: master 200: https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html, fallback 200: https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Yamaguchi University Veterinary Medical Center clinical trials: master 200: https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html, fallback 200: https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "Current Japanese university text and investigator/lab sources distinguish broad anti-PD-1 invitation from dated narrow corporate registration and published prior case series. Exact local broad funding, eligibility and current cohort ID missing; not added and not merged."
     },
     {
       "source_id": "japan-veterinary-cancer-society-clinical-trials",
@@ -3030,10 +3265,10 @@
     {
       "source_id": "usa-veterinary-cancer-care-clinical-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 3,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://vetcancercare.com/clinical-trials/",
@@ -3057,7 +3292,28 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-veterinary-cancer-care-clinical-trials-85b896eeea4f.json"
         }
       ],
-      "finding": "Veterinary Cancer Care clinical trials: master 200: https://vetcancercare.com/clinical-trials/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Veterinary Cancer Care clinical trials: master 200: https://vetcancercare.com/clinical-trials/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "Santa Fe clinic current trials section says no trials currently enrolling; three items are presented under past trials. Continued in-clinic prescription of Canalevia is not oncology recruitment.",
+      "current_roster": [
+        {
+          "canonical_id": null,
+          "protocol": "Immunocidin administration in cats and dogs",
+          "url": "https://vetcancercare.com/clinical-trials/",
+          "decision": "historic"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Immunocidin with chemotherapy in dogs with lymphoma or OSA",
+          "url": "https://vetcancercare.com/clinical-trials/",
+          "decision": "historic"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Canalevia clinic prescription",
+          "url": "https://vetcancercare.com/clinical-trials/",
+          "decision": "not_clinical_trial"
+        }
+      ]
     },
     {
       "source_id": "japan-jvcog-current-clinical-trials",
@@ -3121,10 +3377,10 @@
     {
       "source_id": "japan-nvlu-vmc-clinical-research",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 2,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
@@ -3148,7 +3404,22 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-japan-nvlu-vmc-clinical-research-ec695371484b.json"
         }
       ],
-      "finding": "Nippon Veterinary and Life Science University Veterinary Medical Center: master 200: https://www.nvlu.ac.jp/amedical/clinical-research/index.html. Exact catalog URL hits in links: jp-nvlu-survivin-peptide-vaccine-2026; this does not establish the full current roster."
+      "finding": "Nippon Veterinary and Life Science University Veterinary Medical Center: master 200: https://www.nvlu.ac.jp/amedical/clinical-research/index.html. Exact catalog URL hits in links: jp-nvlu-survivin-peptide-vaccine-2026; this does not establish the full current roster.",
+      "review_finding": "Read seven current-index sections. Two oncology identities including historical canine BCNU; other projects concern cardiomyopathy, MUO, dry eye, inflammatory bowel disease and epilepsy. Survivin date presently restated on index and exact linked PDF has no additional deadline or cost schedule.",
+      "current_roster": [
+        {
+          "canonical_id": "jp-nvlu-survivin-peptide-vaccine-2026",
+          "protocol": "Canine survivin: current clinical roster gives 2027-03-31, linked protocol and PDF describe same intervention",
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+          "decision": "existing_exact_identity"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Canine BCNU brain placement glioma: published period ended 2026-03-31 with no extension on this roster",
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
+          "decision": "published_period_ended_no_new_record"
+        }
+      ]
     },
     {
       "source_id": "sponsor-paccal-vet-owner-trials",
@@ -3684,10 +3955,10 @@
     {
       "source_id": "korea-seoul-vmth-clinical-recruitment",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 2,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://vmth.snu.ac.kr/clinical/recruitment.do",
@@ -3711,7 +3982,22 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-korea-seoul-vmth-clinical-recruitment-b6ef3f61cfb7.json"
         }
       ],
-      "finding": "Seoul National University VMTH clinical-trial recruitment: master 200: https://vmth.snu.ac.kr/clinical/recruitment.do. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Seoul National University VMTH clinical-trial recruitment: master 200: https://vmth.snu.ac.kr/clinical/recruitment.do. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "Exact department owner-study notice gives end date 2024-12-13 with no extension published there. Separate linked tab is a canine epilepsy study, not an oncology protocol. No current therapeutic oncology opportunity on these pages.",
+      "current_roster": [
+        {
+          "canonical_id": null,
+          "protocol": "Radiation protocol-development study at Seoul VMTH; 2023-06-14–2024-12-13",
+          "url": "https://vmth.snu.ac.kr/clinical/recruitment.do",
+          "decision": "published_period_ended_no_current_intake"
+        },
+        {
+          "canonical_id": null,
+          "protocol": "Epilepsy Jadacure",
+          "url": "https://vmth.snu.ac.kr/clinical/recruitment2.do",
+          "decision": "non_oncology"
+        }
+      ]
     },
     {
       "source_id": "sponsor-aci-biosciences-open-studies",
@@ -4535,7 +4821,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-germany-lmu-small-animal-research-c35b94d70c4d.json"
         }
       ],
-      "finding": "LMU Munich small-animal clinical research: master 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/, fallback 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/, fallback 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "LMU Munich small-animal clinical research: master 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/, fallback 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/, fallback 200: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "Official German and English indexes and both named returned pages reviewed. Inconsistent Palladia thyroid link served essentially the nerve-block page; thyroid-function assessment is not itself a new therapy. Continue to preserve exact mismatch instead of inferring no local research."
     },
     {
       "source_id": "germany-dvg-veterinary-clinical-studies",
@@ -5422,7 +5709,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sweden-slu-oxc101-canine-oncology-f5ba7e025f0b.json"
         }
       ],
-      "finding": "SLU — Silver Bullet 2.0 / OXC-101 canine oncology project: master 200: https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund, fallback 200: https://www.slu.se/profilsidor/r/henrik-ronnberg/, fallback 200: https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "SLU — Silver Bullet 2.0 / OXC-101 canine oncology project: master 200: https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund, fallback 200: https://www.slu.se/profilsidor/r/henrik-ronnberg/, fallback 200: https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "review_finding": "SLU project / staff routes and FAPESP linked grant compared. The grant funds training at SLU in Uppsala, not a Brazilian OXC-101 enrollment site. Distinct completed early pilot and follow-on proposal; open intake and site-specific eligibility were not located."
     },
     {
       "source_id": "australia-dog-oncology-group-cancv",
