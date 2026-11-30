@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T03:42:05.998399-05:00",
+  "ended_at": "2026-11-30T03:55:58.063001-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -573,20 +573,38 @@
     },
     {
       "source_id": "registry-uk-vcsr",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "UK Veterinary Clinical Studies Registry: master 200: https://www.veterinarystudiesregistry.co.uk/studies. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T03:55:58.063001-05:00",
+      "finding": "All four actual public Browse studies entries read: equine allergy not yet recruiting; three expressly AI-generated samples (equine ulcers, feline CKD, canine lymphoma). No real dog/cat treatment enrollment.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/segment-registry-sponsor-copenhagen.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "All four actual public Browse studies entries read: equine allergy not yet recruiting; three expressly AI-generated samples (equine ulcers, feline CKD, canine lymphoma). No real dog/cat treatment enrollment.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "id": "UK-VCSR-2026-00013",
+          "decision": "equine allergy outside oncology"
+        },
+        {
+          "id": "UK-VCSR-2026-00006",
+          "decision": "AI sample, not a trial"
+        },
+        {
+          "id": "UK-VCSR-2026-00003",
+          "decision": "AI sample, not a trial"
+        },
+        {
+          "id": "UK-VCSR-2026-00001",
+          "decision": "AI sample, not a canine lymphoma treatment opportunity"
+        }
+      ],
+      "catalog_comparison": "All four actual public Browse studies entries read: equine allergy not yet recruiting; three expressly AI-generated samples (equine ulcers, feline CKD, canine lymphoma). No real dog/cat treatment enrollment.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for registry-uk-vcsr; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.veterinarystudiesregistry.co.uk/studies"
@@ -961,15 +979,14 @@
     },
     {
       "source_id": "usa-ohio-state-current-trials",
-      "reviewed_at": "2026-11-30T03:36:07.773538-05:00",
-      "finding": "All eight visible oncology roster rows classified by actual study burden. Two canonical interventional studies in this group. OSU roster does not independently confirm the sponsor-listed LEAH site. The separate current PDF and additional studies outside oncology section have not been reconciled.",
+      "reviewed_at": "2026-11-30T03:50:03.668609-05:00",
+      "finding": "All eight visible oncology roster rows classified by actual study burden. Two canonical interventional studies in this group. OSU roster does not independently confirm the sponsor-listed LEAH site. The separate current PDF and additional studies outside oncology section have not been reconciled. Direct July 2026 referral roster PDF also read now; contains the same eight named cancer studies and does not establish local LEAH owner intake. AI-guided implant covers fixation and a credit but standard SBRT/carboplatin are not study-paid; keep standing classification for owner decision.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
-        "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json"
+        "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-native-documents.json"
       ],
-      "remaining_available_steps": [
-        "Read the separately linked Current Enrolling Clinical Trial List with exact restriction checks; cross-check the missing LEAH site and any additional actual treatment."
-      ],
+      "remaining_available_steps": [],
       "completion_basis": null,
       "current_official_content": true,
       "roster_complete": false,
@@ -3102,16 +3119,16 @@
     },
     {
       "source_id": "sponsor-benno-therapeutics-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Benno Therapeutics comparative oncology research: master 200: https://www.bennotx.com/research/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T03:54:21.249209-05:00",
+      "finding": "Sponsor English/Dutch research pages distinguish prior bladder/HSA cohorts and an ongoing canine OSA study from a separate Flanders 2027 launch. Medisch Centrum clinic 2023 owner/vet protocol confirms NL program, but still no active current owner intake, schedule or charges. Both actionable leads kept on internal watchlist.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json",
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json",
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for sponsor-benno-therapeutics-research; assess visible changes and protocol pages individually."
-      ],
+      "remaining_available_steps": [],
       "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
       "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
@@ -3163,20 +3180,31 @@
     },
     {
       "source_id": "sponsor-aci-biosciences-open-studies",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "ACI Biosciences open clinical studies: master 200: https://www.acibiosciences.com/open-studies, fallback 200: https://www.acibiosciences.com/oral-melanoma. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T03:55:58.063001-05:00",
+      "finding": "Read the current sponsor roster and the exact oral-melanoma announcement. Sponsor marked the fully funded placebo-controlled oral melanoma cohort closed. The remaining roster is insulin, CKD sampling, inflammatory enteropathy, epilepsy and non-cancer postoperative pain. No current oncology entry to add.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/segment-registry-sponsor-copenhagen.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Read the current sponsor roster and the exact oral-melanoma announcement. Sponsor marked the fully funded placebo-controlled oral melanoma cohort closed. The remaining roster is insulin, CKD sampling, inflammatory enteropathy, epilepsy and non-cancer postoperative pain. No current oncology entry to add.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "title": "Stage III canine oral melanoma placebo-controlled trial",
+          "url": "https://www.acibiosciences.com/oral-melanoma",
+          "decision": "closed on sponsor master and primary listing"
+        },
+        {
+          "title": "Canine diabetes, CKD cohort, chronic enteropathy, epilepsy, TPLO postoperative pain",
+          "decision": "outside anticancer trials"
+        }
+      ],
+      "catalog_comparison": "Read the current sponsor roster and the exact oral-melanoma announcement. Sponsor marked the fully funded placebo-controlled oral melanoma cohort closed. The remaining roster is insulin, CKD sampling, inflammatory enteropathy, epilepsy and non-cancer postoperative pain. No current oncology entry to add.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for sponsor-aci-biosciences-open-studies; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.acibiosciences.com/open-studies",
@@ -4511,20 +4539,43 @@
     },
     {
       "source_id": "denmark-copenhagen-veterinary-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "University of Copenhagen companion-animal research projects: master 200: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/, fallback 200: https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/. Exact catalog URL hits in links: dk-copenhagen-flash-superficial-tumors; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T03:55:58.063001-05:00",
+      "finding": "Exact patient roster and current project sections separately read. Copenhagen/Lund FLASH is the one matching treatment study. Other listed oncology projects are sample collection, ex vivo work or diagnostic/observational research. The project period ends in 2027 but no exact day is specified.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/segment-registry-sponsor-copenhagen.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Exact patient roster and current project sections separately read. Copenhagen/Lund FLASH is the one matching treatment study. Other listed oncology projects are sample collection, ex vivo work or diagnostic/observational research. The project period ends in 2027 but no exact day is specified.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "id": "dk-copenhagen-flash-superficial-tumors",
+          "decision": "actual exact current treatment roster match",
+          "url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/"
+        },
+        {
+          "title": "Post-mortem tumor donation, histiocytoma regression, histiocytic disorders",
+          "decision": "non-treatment observational/tissue studies"
+        },
+        {
+          "title": "Hydroxyapatite chemotherapy in osteosarcoma tissue",
+          "decision": "ex vivo after euthanasia, dated project ended December 2025"
+        },
+        {
+          "title": "Mammary tumor mutations, brain tumor genetics, BASP staining",
+          "decision": "non-treatment molecular and diagnostic studies"
+        },
+        {
+          "title": "Dementia in dogs, feline hypertrophic cardiomyopathy and feline diabetes",
+          "decision": "non-oncology"
+        }
+      ],
+      "catalog_comparison": "Exact patient roster and current project sections separately read. Copenhagen/Lund FLASH is the one matching treatment study. Other listed oncology projects are sample collection, ex vivo work or diagnostic/observational research. The project period ends in 2027 but no exact day is specified.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for denmark-copenhagen-veterinary-research; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
@@ -5159,29 +5210,41 @@
       "issue_id": "full_protocol:barc-gold-nanoparticle-photothermal-2026",
       "trial_id": "barc-gold-nanoparticle-photothermal-2026",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-11-30T03:50:03.668609-05:00",
+      "state": "BLOCKED",
       "question": "Current BARC Edmonds oncology master enrolls selected superficial tumors with its listed dog/cat cohorts, but has no funding terms; alternate old gold protocol gives dog MCT <1.25cm and cat SCC ≤$1,400, incompatible with the new >2 cm dog MCT. Do not transfer historical cost or narrow cohorts.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Gold nanoparticle photothermal treatment for selected superficial tumors: 200 https://www.barcseattle.com/clinical-trials-index (7917 visible chars) Today's retrieval does not establish resolution of: Current BARC Edmonds oncology master enrolls selected superficial tumors with its listed dog/cat cohorts, but has no funding terms; alternate old gold protocol gives dog MCT <1.25cm and cat SCC ≤$1,400, incompatible with the new >2 cm dog MCT. Do not transfer historical cost or narrow cohorts.",
+      "next_action": "Wait for current cohort-specific funding terms; do not transfer other or historical trial prices.",
+      "finding": "Gold master explicitly invites current superficial tumors in six named categories and does not state cost. The funding paragraphs on the same page belong to other studies; no current matching gold cost schedule surfaced under exact clinic search.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-targeted-search.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-targeted-search.json"
+      ]
     },
     {
       "issue_id": "full_protocol:wisc-lymphoma-half-body-rt-chop",
       "trial_id": "wisc-lymphoma-half-body-rt-chop",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-11-30T03:50:03.668609-05:00",
+      "state": "BLOCKED",
       "question": "Current UW oncology master has exact saved access restriction; permitted exact separate September 2026 HDR-HBRT reference sheet reached no content in native and Web targets today. No new exact clinical material for CHOP week 9, induction response or funding; old details remain visibly historical.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Half-body radiotherapy plus CHOP for canine multicentric lymphoma: skipped_exact_restriction https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/ (0 visible chars); 301 https://uwveterinarycare.wisc.edu/wp-content/uploads/2026/09/HDR-HBRT_Reference-Sheet.docx (0 visible chars) Today's retrieval does not establish resolution of: Current UW oncology master has exact saved access restriction; permitted exact separate September 2026 HDR-HBRT reference sheet reached no content in native and Web targets today. No new exact clinical material for CHOP week 9, induction response or funding; old details remain visibly historical.",
+      "next_action": "Do not retry exact denied locations; wait for a distinct official recruitment notice.",
+      "finding": "Saved exact oncology page restriction retained. The formerly descriptive DOCX returns a normal redirect, and its individually permitted new university location independently returned HTTP403 on this date. Web returned no study content. No new eligibility or funding claim.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-native-documents.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-exact-documents.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-native-documents.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-exact-documents.json"
+      ]
     },
     {
       "issue_id": "full_protocol:utsw-hsa-temozolomide-propranolol",
@@ -5304,13 +5367,14 @@
       "issue_id": "full_protocol:utsw-vroc-compassionate-advanced-unresectable",
       "trial_id": "utsw-vroc-compassionate-advanced-unresectable",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-11-30T03:50:03.668609-05:00",
+      "state": "OWNER_DECISION",
       "question": "VROC roster title names dogs and cats, but current exact study 5 brochure objective is dogs; >2.5 kg, advanced inoperable/recurrent, life expectancy >3 weeks, owner-paid with possible subsidy. Master general age >6 months is confirmed. Active cat cohort or cat-specific eligibility is not established.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Compassionate-Use Protocol for Advanced Non-Resectable Tumors: 200 https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%205.pdf (1 visible chars) Today's retrieval does not establish resolution of: VROC roster title names dogs and cats, but current exact study 5 brochure objective is dogs; >2.5 kg, advanced inoperable/recurrent, life expectancy >3 weeks, owner-paid with possible subsidy. Master general age >6 months is confirmed. Active cat cohort or cat-specific eligibility is not established.",
+      "next_action": "Retain current conservative scope; resolve cat access only if the clinical team posts a matching current cat protocol.",
+      "finding": "Actual official scanned Study 5 brochure read in Web: dog population listed for locally advanced general eligibility; separate treatment-access program cannot establish a cat cohort without cat-specific study evidence.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-exact-documents.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -6031,15 +6095,21 @@
       "issue_id": "full_protocol:leah-bcell-cart-2026",
       "trial_id": "leah-bcell-cart-2026",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-11-30T03:50:03.668609-05:00",
+      "state": "BLOCKED",
       "question": "Two academic protocols confirm Missouri/Minnesota as open with different clinical/payment details. Sponsor lists Ohio but separate current OSU public trials route does not say local intake, criteria or owner coverage for this exact xenogeneic CAR-T.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Fully funded CAR-T cell therapy trial for canine B-cell lymphoma: 200 https://leahlabs.com/ (5330 visible chars); 200 https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/ (15800 visible chars) Today's retrieval does not establish resolution of: Two academic protocols confirm Missouri/Minnesota as open with different clinical/payment details. Sponsor lists Ohio but separate current OSU public trials route does not say local intake, criteria or owner coverage for this exact xenogeneic CAR-T.",
+      "next_action": "Recheck with Ohio State releasing an exact study notice or explicit site-level opening.",
+      "finding": "Direct recruiting rosters for Missouri and Minnesota document current B-cell cohorts. Ohio current HTML and linked July PDF both lack the exact LEAH intake; May sponsor statement is not local active availability proof.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-native-documents.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-targeted-search.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-issue-native-documents.json"
+      ]
     },
     {
       "issue_id": "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
@@ -7301,6 +7371,436 @@
         "research/audit-runs/daily-20261130T030513-0500/purdue-vaccine-crosscheck.json"
       ],
       "pass": "current_undated"
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "hond kat nieuwe kanker behandeling klinische studie werving eigenaren Utrecht dierenziekenhuis tumor 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "hond kat kanker klinische studie rekrutering eigenaar diergeneeskunde Gent behandeling tumor 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Portugal",
+      "language": "pt",
+      "query": "recrutamento cães gatos estudo clínico cancro tratamento oncológico hospital veterinário Portugal 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Switzerland",
+      "language": "de",
+      "query": "Hund Katze Tumor Krebs klinische Studie Besitzer Studienteilnahme Tierspital Zürich Bern Onkologie 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Norway",
+      "language": "no",
+      "query": "hund katt kreft svulst klinisk studie rekruttering dyresykehuset NMBU kreftbehandling 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Finland",
+      "language": "fi",
+      "query": "koira kissa syöpä kasvain kliininen tutkimus rekrytointi hoito eläinsairaala omistajille 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Denmark",
+      "language": "da",
+      "query": "hund kat kræft tumor klinisk forsøg deltagelse kræftbehandling Universitetshospitalet familiedyr 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Poland",
+      "language": "pl",
+      "query": "pies kot nowotwór badanie kliniczne rekrutacja leczenie onkologiczne weterynaria nabór listopad 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Austria",
+      "language": "de",
+      "query": "Hund Katze Krebs Tumor klinische Studie Patienten gesucht Vetmeduni Wien Onkologie Behandlung nach:2026-11-23",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "hond kat kanker werving klinische studie proef behandeling eigenaar universiteit na 23 november 2026",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Portugal",
+      "language": "pt",
+      "query": "cães gatos neoplasia recrutamento estudo clínico tratamento hospital veterinário Portugal after:2026-11-23",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "fr",
+      "query": "recrutement chiens chats oncologie étude clinique vétérinaire traitement cancer Belgique Gand Liège after:2026-11-23",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "UGent Stephanie Scheemaeker hond schildklierkanker klinische studie werving behandeling radioactief jodium 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "site:ugent.be Stephanie Scheemaeker honden schildklierkanker gezocht studie radiojood 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "en",
+      "query": "Stephanie Scheemaeker Optimisation canine thyroid cancer clinical study recruitment Ghent dogs date",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "\"honden met schildklierkanker gezocht\" Gent studies schema 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "site:linkedin.com/posts/ veterinary oncology dogs cats clinical trial recruiting enrolling treatment cancer after:2026-11-22",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "site:theperseusfoundation.com CRUSH clinical trial recruiting pets dogs cats cancer treatment after:2026-11-22",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "The Perseus Foundation CRUSH current canine feline cancer clinical trials enrolling November 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "country": "Canada",
+      "language": "en",
+      "query": "site:linkedin.com/posts/ Canadian veterinary oncology dog cat cancer clinical trial recruitment OVC WCVM after:2026-11-22",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "UK",
+      "country": "United Kingdom",
+      "language": "en",
+      "query": "site:linkedin.com/posts/ UK veterinary oncology canine feline cancer recruiting clinical trial university after:2026-11-22",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "country": "Australia",
+      "language": "en",
+      "query": "site:linkedin.com/posts/ Australia veterinary oncology dogs cat cancer trial recruiting pet owners after:2026-11-22",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "France",
+      "language": "fr",
+      "query": "site:linkedin.com/posts/ essai clinique vétérinaire cancer chien chat recrutement traitement après novembre 2026",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "query": "site:linkedin.com/posts/ 犬 猫 がん 臨床試験 症例 募集 2026年11月",
+      "pass": "recent_seven_days",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "France",
+      "language": "fr",
+      "query": "SeineVet OCRvet essai oncologie anticorps monoclonal humain chien cancer liste recrutement 2026 résultats",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "France",
+      "language": "fr",
+      "query": "site:ocrvet.com Seinevet anticorps monoclonal tumeur chien cancer vétérinaire essai 2026 recrutement",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "country": "Australia",
+      "language": "en",
+      "query": "Southpaws canine osteosarcoma microbeam radiation therapy dog clinical trial current recruiting 2026 animal Melbourne synchrotron",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "CASTR official Yusuke Suita canine trial recruiting bispecific intratumoral solid tumours veterinary 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "Benno Therapeutics honden blaaskanker vaccin lopende klinische studie eigenaar rekrutering Utrecht 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "\"BTX001\" osteosarcoma dogs enrolling clinical trial Benno amputation Utrecht patient osteosarcoom deelname",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "en",
+      "query": "\"iBOOST\" osteosarcoma dogs amputation Benno clinical study eligibility veterinarian Netherlands Belgium ONCOWAF",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "site:bennotx.com osteosarcoma clinical trial honden deelname hond BTX001",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "en",
+      "query": "\"BTX001\" hemangiosarcoma veterinarian recruiting osteosarcoma patient trials Benno Gelderland November 2026 clinical trial",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"Dogs with Oral Melanoma\" \"ACI Biosciences\" study oral melanoma placebo enrollment trial vaccine protocol number completed",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "osteosarcoom vaccin \"Maarschalkerweerd\" hond Benno amputatie studie Medisch Centrum voor Dieren deelname",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "site:mcvoordieren.nl osteosarcoom vaccin klinische studie hulp hond amputation Benno CimCure",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "en",
+      "query": "\"Benno Therapeutics\" \"Ghent University\" proof of concept urothelial carcinoma dogs trial recruiting protocol Flanders 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "Benno Therapeutics UGent hond blaaskanker osteosarcoom hemangiosarcoom melanoom klinische studie deelname 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "site:ugent.be Benno BTX001 honden osteosarcoom klinische studie vaccin eigenaar 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "en",
+      "query": "Benno Therapeutics Ghent veterinary clinic networks across Flanders first patient early 2027 funding round Benno official news",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "en",
+      "query": "site:bennotx.com \"2027\" Ghent study dog vaccine proof of concept veterinary",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "site:ugent.be Benno Therapeutics financiering klinische validatie honden tumor veterinair Gent proef 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "en",
+      "query": "Benno Therapeutics iBOOST osteosarcoma dog Medisch Centrum voor Dieren vaccine trial website 2026 Bonita",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ]
     }
   ],
   "discovered_urls": [
@@ -7472,7 +7972,25 @@
     "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
     "https://mizutakuvet.com/pd-1trial/",
     "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
-    "https://www.vivesto.com/en/wp-content/uploads/sites/2/2026/06/press-release-vivesto-completes-recruitment-in-paccal-vet-study-in-cats-and-determines-maximum-toler-260701.pdf"
+    "https://www.vivesto.com/en/wp-content/uploads/sites/2/2026/06/press-release-vivesto-completes-recruitment-in-paccal-vet-study-in-cats-and-determines-maximum-toler-260701.pdf",
+    "https://www.schildklierziekten-khd.be/schildklierkanker-bij-honden",
+    "https://dierenartsenwereld.be/fr/nieuws/honden_met_schildklierkanker_gezocht/",
+    "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
+    "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+    "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+    "https://www.uu.nl/nieuws/onderzoek-biedt-aanknopingspunten-voor-nieuwe-kankerbehandelingen-bij-honden",
+    "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/",
+    "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
+    "https://www.linkedin.com/posts/bennotx_veterinaryoncology-animalhealth-biotech-activity-7503075580775448576-OUN7",
+    "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-pagina-voor-huisdiereigenaren/",
+    "https://www.bennotx.com/research/",
+    "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-een-vaccin-voor-de-behandeling-van-kanker/",
+    "https://www.acibiosciences.com/oral-melanoma",
+    "https://www.ansto.gov.au/media/9692",
+    "https://www.theperseusfoundation.com/clinical-trials",
+    "https://www.veterinarystudiesregistry.co.uk/studies"
   ],
   "leads": [
     {
@@ -7962,9 +8480,7 @@
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-02.json",
         "research/audit-runs/daily-20261130T030513-0500/current-purdue-uk-cornell.json"
       ],
-      "unperformed_steps": [
-        "Check listing/search beyond rotating sample cards for live patient protocols."
-      ],
+      "unperformed_steps": [],
       "protocol_links_examined": [
         {
           "id": "UK-VCSR-2026-00001",
@@ -10370,6 +10886,261 @@
       "reason": "Sponsor July 1 2026 publication reports recruitment finished for feline solid tumors. No reopening shown; distinct from the closed dog splenic HSA protocol, which has a separate sponsor result.",
       "unperformed_steps": [],
       "primary_url": "https://www.vivesto.com/en/wp-content/uploads/sites/2/2026/06/press-release-vivesto-completes-recruitment-in-paccal-vet-study-in-cats-and-determines-maximum-toler-260701.pdf"
+    },
+    {
+      "url": "https://www.schildklierziekten-khd.be/schildklierkanker-bij-honden",
+      "title": "Ghent Scheemaeker canine thyroid cancer",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Original investigators say their study finished; ordinary referrals do not reopen trial enrollment. Secondary calls refer to the same researcher and exact completed program.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.schildklierziekten-khd.be/schildklierkanker-bij-honden"
+    },
+    {
+      "url": "https://dierenartsenwereld.be/fr/nieuws/honden_met_schildklierkanker_gezocht/",
+      "title": "Ghent secondary thyroid recruitment notice",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/discovery-ghent-thyroid.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Same Scheemaeker/Daminet/Peremans Ghent study as the primary team now reports completed.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.schildklierziekten-khd.be/schildklierkanker-bij-honden"
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
+      "title": "Ghent feline mammary GCN2-IN-6",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same Ghent GCN2-IN-6 perioperative feline mammary trial already present; drug provided, do not infer free surgery.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
+      "canonical_ids": [
+        "be-ghent-feline-mammary-gcn2-inhibitor"
+      ],
+      "identity_comparison": "Exact same Ghent GCN2-IN-6 perioperative feline mammary trial already present; drug provided, do not infer free surgery."
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+      "title": "Ghent canine head-neck fluorophore",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Current owner protocol says same standard surgery as outside the study; experimental dye is an imaging adjunct. Does not establish a new anticancer regimen or constitute same exact identity as the separate fluorescence lifetime project.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+      "title": "Copenhagen canine FLASH",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current patient table points to Copenhagen/Lund FLASH for skin, subcutis and oral tumors, the exact same published team, cohort, intervention and treatment program. No third site inferred from collaborators.",
+      "unperformed_steps": [],
+      "primary_url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+      "canonical_ids": [
+        "dk-copenhagen-flash-superficial-tumors"
+      ],
+      "identity_comparison": "Current patient table points to Copenhagen/Lund FLASH for skin, subcutis and oral tumors, the exact same published team, cohort, intervention and treatment program. No third site inferred from collaborators."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "title": "Zurich feline oral SCC FLASH proton RT",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-nested-date-and-source-reads.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact Zurich FLASH vs conventional proton therapy of feline oral SCC. Current primary compare finds no new team, species or intervention.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "canonical_ids": [
+        "ch-zurich-feline-oscc-flash-proton-rt"
+      ],
+      "identity_comparison": "Exact Zurich FLASH vs conventional proton therapy of feline oral SCC. Current primary compare finds no new team, species or intervention."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+      "title": "Zurich soft tissue sarcoma PET-CT",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "German-language search returned a diagnostic PET-CT staging study, not a new tumor treatment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.uu.nl/nieuws/onderzoek-biedt-aanknopingspunten-voor-nieuwe-kankerbehandelingen-bij-honden",
+      "title": "Utrecht tumor mechanism research news",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-exact-protocols.json",
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "October 19 report describes doctoral work and possible future applications, without current clinical trial recruitment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/",
+      "title": "UC Davis FAP CAR-T trial site VCCT-26-017",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/davis-site-deadline-attempts.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "StudyPages record matches existing UC Davis site within the canonical FAP CAR-T sarcoma trial; exact published 2027-05-31 date is site specific.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/",
+      "canonical_ids": [
+        "tufts-sts-fap-car-t"
+      ],
+      "identity_comparison": "StudyPages record matches existing UC Davis site within the canonical FAP CAR-T sarcoma trial; exact published 2027-05-31 date is site specific."
+    },
+    {
+      "url": "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
+      "title": "UC Davis prostate sampling study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/davis-site-deadline-attempts.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Public observations with study period ended in 2019, no study-delivered anticancer treatment or reopening documented.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.linkedin.com/posts/bennotx_veterinaryoncology-animalhealth-biotech-activity-7503075580775448576-OUN7",
+      "title": "Planned Benno therapeutic vaccine proof-of-concept for four canine cancers in Flanders",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Sponsor announces planned proof-of-concept and expects first patient in early 2027; no open owner-facing enrollment route verified. Separate from historical Netherlands anti-vimentin OSA/HSA programs and Ghent feline SCC study; manufacturer or target similarity alone is not an exact duplicate.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.linkedin.com/posts/bennotx_veterinaryoncology-animalhealth-biotech-activity-7503075580775448576-OUN7",
+      "missing_primary_reason": "Trial ID, sites, current eligibility, costs, and confirmed owner intake.",
+      "watchlist_id": "be-flanders-benno-canine-vaccine-poc-planned-2027",
+      "recheck_after": "2027-01-04"
+    },
+    {
+      "url": "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-pagina-voor-huisdiereigenaren/",
+      "title": "Anti-vimentin vaccine study for canine osteosarcoma at Medisch Centrum voor Dieren",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Protocol described by clinic and sponsor; active owner enrollment and study costs not confirmed. Canine OSA versus existing Dutch urothelial and HSA study cohorts; not the separate Flanders proof-of-concept plan.",
+      "unperformed_steps": [],
+      "primary_url": "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-pagina-voor-huisdiereigenaren/",
+      "missing_primary_reason": "Fresh official recruiting announcement or protocol number, current investigator acceptance, named sites and applicable owner charges.",
+      "watchlist_id": "nl-amsterdam-mcd-anti-vimentin-osa-watch",
+      "recheck_after": null
+    },
+    {
+      "url": "https://www.bennotx.com/research/",
+      "title": "Benno sponsor R&D current page",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Sponsor says OSA after amputation research is ongoing; the statement contains no owner screening or current primary site confirmation.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.bennotx.com/research/",
+      "missing_primary_reason": "Clinic archived 2023 pages do not establish current site enrollment.",
+      "watchlist_id": "nl-amsterdam-mcd-anti-vimentin-osa-watch"
+    },
+    {
+      "url": "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-een-vaccin-voor-de-behandeling-van-kanker/",
+      "title": "MCD referring protocol for Canine OSA anti-vimentin",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Exact clinic protocol complements the 2023 owner page but no fresh enrollment cutoff, current site capacity or price was posted.",
+      "unperformed_steps": [],
+      "primary_url": "https://mcvoordieren.nl/kennisbank/nieuwe-behandeling-bij-osteosarcomen-een-vaccin-voor-de-behandeling-van-kanker/",
+      "missing_primary_reason": "Current dated site-level intake not published.",
+      "watchlist_id": "nl-amsterdam-mcd-anti-vimentin-osa-watch"
+    },
+    {
+      "url": "https://www.acibiosciences.com/oral-melanoma",
+      "title": "ACI placebo-controlled oral melanoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Primary sponsor current listing and exact separate description say enrollment closed. The page dates the posting to 2023 and update to April 2026; no candidate activation.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.acibiosciences.com/oral-melanoma"
+    },
+    {
+      "url": "https://www.ansto.gov.au/media/9692",
+      "title": "ANSTO microbeam canine sarcoma results",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/world-linkedin-perseus-followup.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Reports treated groups, separate four dogs with osteosarcoma and 11 with STS. The exact Australian Peninsula distal-limb STS enrollment page is not evidence the separate OSA cohort is open. Current OSA intake unknown.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.ansto.gov.au/media/9692",
+      "missing_primary_reason": "Published results only; no current Southpaws OSA owner intake found."
+    },
+    {
+      "url": "https://www.theperseusfoundation.com/clinical-trials",
+      "title": "Perseus Foundation secondary sources",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      ],
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Actual page describes an app planned in 2020 and historical general university links; reconciled available primary evidence through each institution and no new patient study was named in this reading.",
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        {
+          "role": "secondary discovery index only",
+          "results": [
+            "AVMA current gallery separately reconciled",
+            "Cornell two active primary IDs recorded",
+            "Purdue current primary differentiated closed and active cohorts",
+            "UF current oncology roster considered"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.veterinarystudiesregistry.co.uk/studies",
+      "title": "UK-VCSR complete public listing",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      ],
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Official Browse studies page contains four rows. Three are synthetic samples; the non-sample is equine allergy, not oncology. No real therapeutic dog/cat cancer trial on this listing today.",
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        {
+          "id": "UK-VCSR-2026-00013",
+          "decision": "equine allergy"
+        },
+        {
+          "id": "UK-VCSR-2026-00006",
+          "decision": "AI sample"
+        },
+        {
+          "id": "UK-VCSR-2026-00003",
+          "decision": "AI sample"
+        },
+        {
+          "id": "UK-VCSR-2026-00001",
+          "decision": "AI sample"
+        }
+      ]
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",

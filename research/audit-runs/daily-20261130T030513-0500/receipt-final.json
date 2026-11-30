@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T03:42:05.998399-05:00",
+  "generated_at": "2026-11-30T03:55:58.063001-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 17,
+  "content_sufficient_total": 20,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -113,10 +113,10 @@
     {
       "source_id": "registry-uk-vcsr",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 0,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.veterinarystudiesregistry.co.uk/studies",
@@ -140,7 +140,26 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-registry-uk-vcsr-3845730f79a7.json"
         }
       ],
-      "finding": "UK Veterinary Clinical Studies Registry: master 200: https://www.veterinarystudiesregistry.co.uk/studies. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "UK Veterinary Clinical Studies Registry: master 200: https://www.veterinarystudiesregistry.co.uk/studies. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "current_roster": [
+        {
+          "id": "UK-VCSR-2026-00013",
+          "decision": "equine allergy outside oncology"
+        },
+        {
+          "id": "UK-VCSR-2026-00006",
+          "decision": "AI sample, not a trial"
+        },
+        {
+          "id": "UK-VCSR-2026-00003",
+          "decision": "AI sample, not a trial"
+        },
+        {
+          "id": "UK-VCSR-2026-00001",
+          "decision": "AI sample, not a canine lymphoma treatment opportunity"
+        }
+      ],
+      "review_finding": "All four actual public Browse studies entries read: equine allergy not yet recruiting; three expressly AI-generated samples (equine ulcers, feline CKD, canine lymphoma). No real dog/cat treatment enrollment."
     },
     {
       "source_id": "directory-veterinary-cancer-society",
@@ -4002,10 +4021,10 @@
     {
       "source_id": "sponsor-aci-biosciences-open-studies",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 0,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.acibiosciences.com/open-studies",
@@ -4047,7 +4066,19 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-sponsor-aci-biosciences-open-studies-26a523ff9b12.json"
         }
       ],
-      "finding": "ACI Biosciences open clinical studies: master 200: https://www.acibiosciences.com/open-studies, fallback 200: https://www.acibiosciences.com/oral-melanoma. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "ACI Biosciences open clinical studies: master 200: https://www.acibiosciences.com/open-studies, fallback 200: https://www.acibiosciences.com/oral-melanoma. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "current_roster": [
+        {
+          "title": "Stage III canine oral melanoma placebo-controlled trial",
+          "url": "https://www.acibiosciences.com/oral-melanoma",
+          "decision": "closed on sponsor master and primary listing"
+        },
+        {
+          "title": "Canine diabetes, CKD cohort, chronic enteropathy, epilepsy, TPLO postoperative pain",
+          "decision": "outside anticancer trials"
+        }
+      ],
+      "review_finding": "Read the current sponsor roster and the exact oral-melanoma announcement. Sponsor marked the fully funded placebo-controlled oral melanoma cohort closed. The remaining roster is insulin, CKD sampling, inflammatory enteropathy, epilepsy and non-cancer postoperative pain. No current oncology entry to add."
     },
     {
       "source_id": "usa-cornell-cool-clinical-trials",
@@ -6701,10 +6732,10 @@
     {
       "source_id": "denmark-copenhagen-veterinary-research",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
@@ -6746,7 +6777,31 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-denmark-copenhagen-veterinary-research-dce66c3e04f8.json"
         }
       ],
-      "finding": "University of Copenhagen companion-animal research projects: master 200: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/, fallback 200: https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/. Exact catalog URL hits in links: dk-copenhagen-flash-superficial-tumors; this does not establish the full current roster."
+      "finding": "University of Copenhagen companion-animal research projects: master 200: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/, fallback 200: https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/. Exact catalog URL hits in links: dk-copenhagen-flash-superficial-tumors; this does not establish the full current roster.",
+      "current_roster": [
+        {
+          "id": "dk-copenhagen-flash-superficial-tumors",
+          "decision": "actual exact current treatment roster match",
+          "url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/"
+        },
+        {
+          "title": "Post-mortem tumor donation, histiocytoma regression, histiocytic disorders",
+          "decision": "non-treatment observational/tissue studies"
+        },
+        {
+          "title": "Hydroxyapatite chemotherapy in osteosarcoma tissue",
+          "decision": "ex vivo after euthanasia, dated project ended December 2025"
+        },
+        {
+          "title": "Mammary tumor mutations, brain tumor genetics, BASP staining",
+          "decision": "non-treatment molecular and diagnostic studies"
+        },
+        {
+          "title": "Dementia in dogs, feline hypertrophic cardiomyopathy and feline diabetes",
+          "decision": "non-oncology"
+        }
+      ],
+      "review_finding": "Exact patient roster and current project sections separately read. Copenhagen/Lund FLASH is the one matching treatment study. Other listed oncology projects are sample collection, ex vivo work or diagnostic/observational research. The project period ends in 2027 but no exact day is specified."
     },
     {
       "source_id": "korea-vaxcell-animal-oncology-platform",
