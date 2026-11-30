@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T05:57:32.272841-05:00",
+  "ended_at": "2026-11-30T06:00:01.222008-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -16604,10 +16604,12 @@
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",
   "stop": {
-    "reason": null,
-    "detail": "Unsealed checkpoint: accessible semantic and clinical reconciliation still remains. This is not a claim that the run reached its deadline or that all available work was completed.",
+    "reason": "time_limit",
+    "deadline": "2026-11-30T06:00:00-05:00",
+    "detail": "The actual scheduled 06:00 America/New_York boundary was reached. Specific permitted source/issue/lead reconciliation remains as listed in execution-validation.json, the gap review and per-lead decisions. No permission or clinical question was closed due to elapsed time.",
     "evidence_refs": [
-      "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+      "research/audit-runs/daily-20261130T030513-0500/time-boundary.json",
+      "research/audit-runs/daily-20261130T030513-0500/gap-review.json"
     ]
   }
 }
