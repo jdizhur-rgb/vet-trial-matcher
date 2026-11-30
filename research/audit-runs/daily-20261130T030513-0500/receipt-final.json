@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T05:55:16.777079-05:00",
+  "generated_at": "2026-11-30T05:57:32.272841-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 64,
+  "content_sufficient_total": 65,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -562,10 +562,10 @@
     {
       "source_id": "usa-michigan-state-oncology-trials",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "unreachable",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 4,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
@@ -586,6 +586,66 @@
           "result": "see_saved_web_response",
           "opened": false,
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/web-fallback/batch-00.json"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
+          "route": "same_url_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T05:56:46-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json",
+          "web_ref": "turn525179648view0",
+          "timestamp_scope": "observed batch completion"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+          "route": "same_url_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T05:56:46-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json",
+          "web_ref": "turn639064165view0",
+          "timestamp_scope": "observed batch completion"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+          "route": "same_url_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T05:56:46-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json",
+          "web_ref": "turn307958952view0",
+          "timestamp_scope": "observed batch completion"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+          "route": "same_url_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T05:56:46-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json",
+          "web_ref": "turn752486242view0",
+          "timestamp_scope": "observed batch completion"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs",
+          "route": "same_url_web_fallback",
+          "method": "web_open",
+          "opened": true,
+          "result": "readable_primary_content",
+          "status": null,
+          "completed_at": "2026-11-30T05:56:46-05:00",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json",
+          "web_ref": "turn457192451view0",
+          "timestamp_scope": "observed batch completion"
         }
       ],
       "route_used": null,
@@ -598,7 +658,38 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-michigan-state-oncology-trials-90217dfa43a8.json"
         }
       ],
-      "finding": "Michigan State University Veterinary Medical Center Oncology: master 200: https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
+      "review_finding": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
+      "current_roster": [
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+          "canonical_ids": [
+            "msu-tcell-lymphoma"
+          ],
+          "decision": "Canine chemotherapy comparison with molecular analysis for treatment-naive T-cell lymphoma; partially funded, lab confirmation and part of owner costs not included. Exact current MSU oncology contact."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+          "canonical_ids": [
+            "msu-mct-steroids"
+          ],
+          "decision": "Canine confirmed mast cell tumor, neoadjuvant steroid response measured before surgery, organ function and anesthesia eligibility, partial coverage and owner pays initial prescreen/other surgery."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+          "canonical_ids": [
+            "msu-feline-mammary-met"
+          ],
+          "decision": "Exact metastatic feline mammary treatment cohort, study investigational therapy and associated imaging covered, unrelated procedures excluded."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs",
+          "canonical_ids": [
+            "msu-sting-cmp002-solid-tumors"
+          ],
+          "decision": "Exact funded early dose and safety project; not represented as an active owner-facing treatment option, per existing policy; do not duplicate general historical STING alias."
+        }
+      ]
     },
     {
       "source_id": "usa-minnesota-current-clinical-trials",

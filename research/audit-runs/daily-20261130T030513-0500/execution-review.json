@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T05:55:16.777079-05:00",
+  "ended_at": "2026-11-30T05:57:32.272841-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -811,20 +811,50 @@
     },
     {
       "source_id": "usa-michigan-state-oncology-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Michigan State University Veterinary Medical Center Oncology: master 200: https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:57:32.044856-05:00",
+      "finding": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
       ],
-      "remaining_available_steps": [
-        "Read and classify saved Web fallbacks on usa-michigan-state-oncology-trials; separate transport failure from missing roster."
+      "remaining_available_steps": [],
+      "completion_basis": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+          "canonical_ids": [
+            "msu-tcell-lymphoma"
+          ],
+          "decision": "Canine chemotherapy comparison with molecular analysis for treatment-naive T-cell lymphoma; partially funded, lab confirmation and part of owner costs not included. Exact current MSU oncology contact."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+          "canonical_ids": [
+            "msu-mct-steroids"
+          ],
+          "decision": "Canine confirmed mast cell tumor, neoadjuvant steroid response measured before surgery, organ function and anesthesia eligibility, partial coverage and owner pays initial prescreen/other surgery."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+          "canonical_ids": [
+            "msu-feline-mammary-met"
+          ],
+          "decision": "Exact metastatic feline mammary treatment cohort, study investigational therapy and associated imaging covered, unrelated procedures excluded."
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs",
+          "canonical_ids": [
+            "msu-sting-cmp002-solid-tumors"
+          ],
+          "decision": "Exact funded early dose and safety project; not represented as an active owner-facing treatment option, per existing policy; do not duplicate general historical STING alias."
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2"
@@ -11251,7 +11281,11 @@
     "https://colombialicita.com/licitacion/309699572",
     "https://hvms.gr/erotimatologio-i-antimetopisi-tis-ga/",
     "https://skhb.ipb.ac.id/rshp/",
-    "https://mro.massey.ac.nz/server/api/core/bitstreams/e7139081-614d-46e3-a63f-aeab98bc9851/content"
+    "https://mro.massey.ac.nz/server/api/core/bitstreams/e7139081-614d-46e3-a63f-aeab98bc9851/content",
+    "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+    "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+    "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+    "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs"
   ],
   "leads": [
     {
@@ -13011,14 +13045,19 @@
     {
       "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
       "title": "Oncology Clinical Trials | College of Veterinary Medicine at MSU",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Search returned Oncology Clinical Trials | College of Veterinary Medicine at MSU. Exact treatment protocol, current intake and catalog identity not yet adjudicated.",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Exact native MSU oncology master and four official protocol URLs returned unreadable shells; same allowed URLs through Web returned entire pertinent protocol sections today. All 4 names and interventions individually reconciled to exact canonical records; three existing accessible treatment studies and one already excluded dose-finding study. Independently catalogued histiocytic sarcoma and iris imaging are from broader hospital routes and do not represent missing entries from this scoped oncology master. No new record or date.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/world-search/batch-11.json"
+        "research/audit-runs/daily-20261130T030513-0500/world-search/batch-11.json",
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
       ],
-      "unperformed_steps": [
-        "Triage this result and reconcile any actual trial it describes."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+        "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+        "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+        "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs"
       ]
     },
     {
@@ -16501,6 +16540,66 @@
       "reason": "Repository clinical case paper, two-year old individual report, no new patient enrollment.",
       "unperformed_steps": [],
       "scope": "Search result classification only; not a current protocol or visit to a care directory."
+    },
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+      "title": "CHOP versus LOPP for naïve canine T-cell lymphoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Canine chemotherapy comparison with molecular analysis for treatment-naive T-cell lymphoma; partially funded, lab confirmation and part of owner costs not included. Exact current MSU oncology contact.",
+      "unperformed_steps": [],
+      "primary_url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/chop-lopp",
+      "canonical_ids": [
+        "msu-tcell-lymphoma"
+      ],
+      "identity_comparison": "Canine chemotherapy comparison with molecular analysis for treatment-naive T-cell lymphoma; partially funded, lab confirmation and part of owner costs not included. Exact current MSU oncology contact."
+    },
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+      "title": "Neoadjuvant corticosteroid response study for canine mast cell tumors",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Canine confirmed mast cell tumor, neoadjuvant steroid response measured before surgery, organ function and anesthesia eligibility, partial coverage and owner pays initial prescreen/other surgery.",
+      "unperformed_steps": [],
+      "primary_url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+      "canonical_ids": [
+        "msu-mct-steroids"
+      ],
+      "identity_comparison": "Canine confirmed mast cell tumor, neoadjuvant steroid response measured before surgery, organ function and anesthesia eligibility, partial coverage and owner pays initial prescreen/other surgery."
+    },
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+      "title": "Novel anticancer therapy for metastatic feline mammary carcinoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact metastatic feline mammary treatment cohort, study investigational therapy and associated imaging covered, unrelated procedures excluded.",
+      "unperformed_steps": [],
+      "primary_url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/treatment-of-feline-mammary-carcinoma",
+      "canonical_ids": [
+        "msu-feline-mammary-met"
+      ],
+      "identity_comparison": "Exact metastatic feline mammary treatment cohort, study investigational therapy and associated imaging covered, unrelated procedures excluded."
+    },
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs",
+      "title": "Dose escalation study for a novel STING agonist in tumor-bearing dogs",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/msu-exact-web-clinical-scope.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact funded early dose and safety project; not represented as an active owner-facing treatment option, per existing policy; do not duplicate general historical STING alias.",
+      "unperformed_steps": [],
+      "primary_url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs",
+      "canonical_ids": [
+        "msu-sting-cmp002-solid-tumors"
+      ],
+      "identity_comparison": "Exact funded early dose and safety project; not represented as an active owner-facing treatment option, per existing policy; do not duplicate general historical STING alias."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",
