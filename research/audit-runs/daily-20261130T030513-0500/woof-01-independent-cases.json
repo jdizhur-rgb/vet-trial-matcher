@@ -1,0 +1,90 @@
+{
+  "id": "eu-fr-oral-intratumoral-immunotherapy",
+  "checked_at": "2026-11-30T09:29:23.395Z",
+  "source": "https://www.findimmune.com/woof-01",
+  "verdict": "PASS",
+  "cases": [
+    {
+      "name": "WOOF-01: 5.1 kg is above the exact published minimum",
+      "patient": {
+        "species": "Dog",
+        "country": "France",
+        "cancer": "Oral melanoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "weight_known": true,
+        "weight_lb": 11.243575371179999
+      },
+      "expected": "review",
+      "cases": [
+        {
+          "shown": true,
+          "confidence": "Possible match",
+          "unanswered": []
+        },
+        {
+          "shown": true,
+          "confidence": "Possible match",
+          "unanswered": []
+        }
+      ]
+    },
+    {
+      "name": "WOOF-01: exactly 5 kg does not satisfy >5 kg",
+      "patient": {
+        "species": "Dog",
+        "country": "France",
+        "cancer": "Oral melanoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "weight_known": true,
+        "weight_lb": 11.023113109
+      },
+      "expected": "exclude",
+      "cases": [
+        {
+          "shown": false,
+          "confidence": null,
+          "unanswered": []
+        },
+        {
+          "shown": false,
+          "confidence": null,
+          "unanswered": []
+        }
+      ]
+    },
+    {
+      "name": "WOOF-01: unknown weight is not a rejection",
+      "patient": {
+        "species": "Dog",
+        "country": "France",
+        "cancer": "Oral melanoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "weight_known": false,
+        "weight_lb": null
+      },
+      "expected": "screen",
+      "cases": [
+        {
+          "shown": true,
+          "confidence": "Possible match",
+          "unanswered": [
+            "weight strictly above 5 kg"
+          ]
+        },
+        {
+          "shown": true,
+          "confidence": "Possible match",
+          "unanswered": [
+            "weight strictly above 5 kg"
+          ]
+        }
+      ]
+    }
+  ]
+}
