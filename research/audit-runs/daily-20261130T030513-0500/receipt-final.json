@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T04:43:33.939265-05:00",
+  "generated_at": "2026-11-30T04:49:20.867314-05:00",
   "source_total": 170,
   "attempted_total": 146,
-  "content_sufficient_total": 36,
+  "content_sufficient_total": 38,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -3243,26 +3243,29 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-china-dongjun-oncology-trials-3a5e2986c85d.json"
         }
       ],
-      "finding": "Zhongnong Dongjun Laboratory oncology recruitment: master 200: https://www.caudjlab.com/newdetail.aspx?id=73. Exact catalog URL hits in links: none; this does not establish the full current roster.",
-      "review_finding": "Original source dated August 18 2026 names all three current poster arms, own terms and shared free medication/monitoring. Same page has unrelated news dated today. All three mapped; current open slots, treating roster and exact osteosarcoma subgroup remain unreported by the poster.",
+      "finding": "Native official exact Aug18 recruitment announcement, still publicly available, names three limited dog arms. MCT recurrent/not removed; osteosarcoma phrase 未截肢/肺部转移 leaves relationship of criteria unspecified; oral SCC separate third arm. Histology, age 1 or above, owner follow-up, drug and specified checks free, existing contact 徐老师. Site-specific capacity, all baseline fees and actual closing date not published; single exact intake notice cannot establish separate hospital roster.",
+      "review_finding": "Native official exact Aug18 recruitment announcement, still publicly available, names three limited dog arms. MCT recurrent/not removed; osteosarcoma phrase 未截肢/肺部转移 leaves relationship of criteria unspecified; oral SCC separate third arm. Histology, age 1 or above, owner follow-up, drug and specified checks free, existing contact 徐老师. Site-specific capacity, all baseline fees and actual closing date not published; single exact intake notice cannot establish separate hospital roster.",
       "current_roster": [
         {
-          "canonical_id": "china-dongjun-mct-new-drug-2026",
-          "protocol": "Arm 1: recurrent or unresected canine mast-cell tumor",
           "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
-          "decision": "existing_exact_identity"
+          "canonical_ids": [
+            "china-dongjun-mct-new-drug-2026"
+          ],
+          "decision": "Group 1 canine recurrent/unexcised MCT"
         },
         {
-          "canonical_id": "china-dongjun-osa-new-drug-2026",
-          "protocol": "Arm 2: canine osteosarcoma; wording does not settle how no amputation and pulmonary spread are combined",
           "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
-          "decision": "existing_exact_identity"
+          "canonical_ids": [
+            "china-dongjun-osa-new-drug-2026"
+          ],
+          "decision": "Group 2 canine OSA, nonamputation and lung metastasis stated with slash, no automated AND/OR reinterpretation"
         },
         {
-          "canonical_id": "china-dongjun-oral-scc-new-drug-2026",
-          "protocol": "Arm 3: canine oral SCC",
           "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
-          "decision": "existing_exact_identity"
+          "canonical_ids": [
+            "china-dongjun-oral-scc-new-drug-2026"
+          ],
+          "decision": "Group 3 canine oral SCC"
         }
       ]
     },
@@ -7876,15 +7879,16 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-tw-protectvac-pt001-recruitment-8fc101495f13.json"
         }
       ],
-      "finding": "Protect Animal Health — PT001 field-trial recruitment: master 200: https://www.protectvac.com/news-18.html. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Sponsor exact 26 Oct 2025 PT001 trial is oral malignant melanoma stage II/III, age 1+, no prior radiation/current steroid immunosuppression, eight named clinics across Taipei/Taichung/Kaohsiung. Current exact reachability does not confirm each clinic still has a place, financial terms or deadline. Company disclosure dated Sept13 2026 reports Hungarian field-trial authorization (event Sept11); no public site or enrollment found. Do not transfer Taiwan sites/criteria/funding or activate Hungary from regulatory permission.",
+      "review_finding": "Sponsor exact 26 Oct 2025 PT001 trial is oral malignant melanoma stage II/III, age 1+, no prior radiation/current steroid immunosuppression, eight named clinics across Taipei/Taichung/Kaohsiung. Current exact reachability does not confirm each clinic still has a place, financial terms or deadline. Company disclosure dated Sept13 2026 reports Hungarian field-trial authorization (event Sept11); no public site or enrollment found. Do not transfer Taiwan sites/criteria/funding or activate Hungary from regulatory permission."
     },
     {
       "source_id": "tw-evergreen-ntu-il15-recruitment",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
@@ -7896,6 +7900,17 @@
           "result": "http_response",
           "body_sha256": "78ee7a5359127760d68873ef2545f787d8ee26736cfa6d490bad5ec236ab95c6",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdrpHuNl4gP17l0YvneLOB089c7cYKkRPown4jupLswzSFgwQ/viewform",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T04:45:21.733392-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "d534b9cb187742cd335ab83ef1916bc05f70465d096a56b2c3586510909457b0",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/east-asia-and-peninsula-primary.json"
         }
       ],
       "route_used": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
@@ -7908,7 +7923,18 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-tw-evergreen-ntu-il15-recruitment-77e93ed331d7.json"
         }
       ],
-      "finding": "Evergreen Animal Hospital / NTU — canine IL-15 recruitment: master 200: https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Matched Taipei Evergreen IL-15 protocol, dated 2025-09-03, and the exact hospital-linked owner intake form still displaying Submit. Dogs with cytology/histology-confirmed melanoma or OSA and pulmonary metastasis >1 cm, without tumor symptoms threatening life or current steroids/immunosuppressants; weekly visits, drug no cost, tests/supportive care owner paid, same Taipei main hospital and coordinator line. No end date; nothing was submitted.",
+      "review_finding": "Matched Taipei Evergreen IL-15 protocol, dated 2025-09-03, and the exact hospital-linked owner intake form still displaying Submit. Dogs with cytology/histology-confirmed melanoma or OSA and pulmonary metastasis >1 cm, without tumor symptoms threatening life or current steroids/immunosuppressants; weekly visits, drug no cost, tests/supportive care owner paid, same Taipei main hospital and coordinator line. No end date; nothing was submitted.",
+      "current_roster": [
+        {
+          "url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
+          "canonical_ids": [
+            "taiwan-evergreen-il15-melanoma-osa"
+          ],
+          "status": "exact owner form still available",
+          "decision": "Matched Taipei Evergreen IL-15 protocol, dated 2025-09-03, and the exact hospital-linked owner intake form still displaying Submit. Dogs with cytology/histology-confirmed melanoma or OSA and pulmonary metastasis >1 cm, without tumor symptoms threatening life or current steroids/immunosuppressants; weekly visits, drug no cost, tests/supportive care owner paid, same Taipei main hospital and coordinator line. No end date; nothing was submitted."
+        }
+      ]
     },
     {
       "source_id": "usa-case-bi705564-clinical-study",
@@ -7971,6 +7997,17 @@
           "result": "http_response",
           "body_sha256": "6dee74c0fb1fef3f00c51670f9ddb19544cf06c19acc46502654efc0c7952a9b",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fundraising/abgeschlossene-spendenprojekte/lymphomforschung-fuer-katzen",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T04:45:22.846349-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "d33b571b6b24c798b2a8f0b904471866d9659cec31891b9229482c2273cf956c",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/east-asia-and-peninsula-primary.json"
         }
       ],
       "route_used": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
@@ -7990,7 +8027,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-at-vetmeduni-feline-lymphoma-study-e8b51bbbbeef.json"
         }
       ],
-      "finding": "Vetmeduni Vienna — feline alimentary lymphoma clinical invitation: master 200: https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf, fallback 200: https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Vienna 2016 named invitation and 2020 coverage are historical now. Current Vetmeduni page says diagnostics research completed/fundraising completed, not a current intake notice. It is not proof of explicit closure of every therapeutic project. No exact new clinical opportunity shown in permitted sources.",
+      "review_finding": "Vienna 2016 named invitation and 2020 coverage are historical now. Current Vetmeduni page says diagnostics research completed/fundraising completed, not a current intake notice. It is not proof of explicit closure of every therapeutic project. No exact new clinical opportunity shown in permitted sources."
     },
     {
       "source_id": "es-hifasvet-oncology-research",
@@ -8137,7 +8175,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-no-immuvera-nebumet-development-5f8d8c59966d.json"
         }
       ],
-      "finding": "Immuvera Therapeutics — Nebumet clinical development: master 200: https://www.immuvera.com/our-solution, fallback 200: https://www.immuvera.com/news, fallback 200: https://www.immuvera.com/news/immuvera-therapeutics-and-omica-biomed-strengthen-collaboration-in-veterinary-oncology, fallback 200: https://www.immuvera.com/news/successful-capital-raise-paves-the-way-for-pet-cancer-treatment. Exact catalog URL hits in links: eu-it-immuvera-nebumet-registration-contactable, eu-ge-immuvera-nebumet-registration-contactable, eu-sp-immuvera-nebumet-registration-contactable, eu-po-immuvera-nebumet-registration-contactable; this does not establish the full current roster."
+      "finding": "Current sponsor homepage describes Nebumet proof-of-concept in dogs with advanced oral melanoma, asks veterinarians to contact the project, and also describes it as entering development. No exact recruiting country/site, published clinical eligibility, or financial terms. Distinguish from the four inactive European registration candidates for lung disease; do not deduplicate an oral melanoma cohort by sponsor/product alone.",
+      "review_finding": "Current sponsor homepage describes Nebumet proof-of-concept in dogs with advanced oral melanoma, asks veterinarians to contact the project, and also describes it as entering development. No exact recruiting country/site, published clinical eligibility, or financial terms. Distinguish from the four inactive European registration candidates for lung disease; do not deduplicate an oral melanoma cohort by sponsor/product alone."
     },
     {
       "source_id": "pl-sggw-nanooncology-research",
@@ -8514,7 +8553,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-spain-instituto-voc-clinical-trials-0e67f8ea2560.json"
         }
       ],
-      "finding": "Instituto VOC open clinical trials: master 200: https://www.institutovoc.com/seccion/ensayos-clinicos/abiertos/, fallback 200: https://www.institutovoc.com/estudio-con-palladia-y-aine-en-carcinomas-inflamatorios-de-mama/, fallback 200: https://www.institutovoc.com/estudio-internacional-para-el-tratamiento-de-mastocitomas-con-terapias-dirigidas-masitinib/, fallback 200: https://www.institutovoc.com/estudio-clinico-en-tumores-mamarios-felinos-con-terapias-dirigidas-palladia/, fallback 200: https://www.institutovoc.com/estudio-clinico-fase-ii-sobre-la-administracion-de-trocoxil-mevacoxib-en-pacientes-con-neoplasias-malignas/, fallback 200: https://www.institutovoc.com/estudio-sobre-la-analgesia-multimodal-en-pacientes-con-tumores-oseos/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Current site category Abiertos includes five individual postings. Canine inflammatory mammary combination is title-only; AB07008 masitinib has an older phase III handout, while a published 2008 related masitinib regimen does not prove this exact code closed; feline post-surgical mammary Palladia and mevacoxib COX2 phase II have dated-cohort uncertainty and no confirmed fresh intake. Fifth is bone tumor analgesia, not anti-cancer treatment. No current date, new cohort or costs established from these visible cards.",
+      "review_finding": "Current site category Abiertos includes five individual postings. Canine inflammatory mammary combination is title-only; AB07008 masitinib has an older phase III handout, while a published 2008 related masitinib regimen does not prove this exact code closed; feline post-surgical mammary Palladia and mevacoxib COX2 phase II have dated-cohort uncertainty and no confirmed fresh intake. Fifth is bone tumor analgesia, not anti-cancer treatment. No current date, new cohort or costs established from these visible cards."
     },
     {
       "source_id": "france-envt-companion-clinical-research",
@@ -8808,15 +8848,16 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-singapore-nus-msc-5fc-chemoimmunotherapy-ad1ab9e3de22.json"
         }
       ],
-      "finding": "NUS engineered MSC/5-flucytosine canine cancer study report: master 200: https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "NUS July 8 2024 public release reports previously treated dogs/cats in translational research; named researcher profile and local sponsor searches did not expose current pet protocol or intake. Newspaper and case success not enrollment. Native retrieval incomplete; exact permitted Web showed original publication date and summary.",
+      "review_finding": "NUS July 8 2024 public release reports previously treated dogs/cats in translational research; named researcher profile and local sponsor searches did not expose current pet protocol or intake. Newspaper and case success not enrollment. Native retrieval incomplete; exact permitted Web showed original publication date and summary."
     },
     {
       "source_id": "au-arthur-house-synchrotron-sts",
       "opened_this_run": true,
-      "processing_complete": false,
-      "content_sufficient": false,
-      "protocols_seen": null,
-      "master_result": "partial",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "protocols_seen": 1,
+      "master_result": "success",
       "attempted_urls": [
         {
           "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
@@ -8839,6 +8880,17 @@
           "result": "http_response",
           "body_sha256": "2690b17202466316809d9b9661ecc05db7ca71be19528abd3dbd32b139cac6ab",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://www.drarthurhouse.com.au/clinical-trials",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T04:45:21.047572-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "8ef43e3e4aee5f75ed8b4536e045e589220f242d65e5175e558526bbb5c871cb",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/east-asia-and-peninsula-primary.json"
         }
       ],
       "route_used": "https://www.drarthurhouse.com.au/saving-dogs-legs",
@@ -8858,7 +8910,17 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-au-arthur-house-synchrotron-sts-fae68880997a.json"
         }
       ],
-      "finding": "Dr Arthur House / Peninsula Vet clinical trial for distal limb soft tissue sarcoma: master 200: https://www.drarthurhouse.com.au/saving-dogs-legs, fallback 200: https://penvetreferral.com.au/saving-limbs-changing-lives/. Exact catalog URL hits in links: none; this does not establish the full current roster."
+      "finding": "Exact investigator and clinic confirm distal limb canine STS below elbow/stifle before surgery, no known systemic or metastatic disease, suitable for general anesthesia. Current investigator roster contains one oncology protocol and two non-oncology pilots; named protocol says one place. Paired native documents and current compatible roster establish same Mornington treatment. No cost schedule/cutoff published. Structured anesthesia prescreen corrected; no status or other clinical date mistakenly refreshed.",
+      "review_finding": "Exact investigator and clinic confirm distal limb canine STS below elbow/stifle before surgery, no known systemic or metastatic disease, suitable for general anesthesia. Current investigator roster contains one oncology protocol and two non-oncology pilots; named protocol says one place. Paired native documents and current compatible roster establish same Mornington treatment. No cost schedule/cutoff published. Structured anesthesia prescreen corrected; no status or other clinical date mistakenly refreshed.",
+      "current_roster": [
+        {
+          "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
+          "canonical_ids": [
+            "au-peninsula-distal-sts-synchrotron"
+          ],
+          "status": "current investigator page says one place; verify on intake"
+        }
+      ]
     }
   ]
 }

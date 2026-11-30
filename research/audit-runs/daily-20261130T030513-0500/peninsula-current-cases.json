@@ -1,0 +1,92 @@
+{
+  "id": "au-peninsula-distal-sts-synchrotron",
+  "at": "2026-11-30T09:45:38.618Z",
+  "sourceRead": "2026-11-30T03:10:16.815777-05:00",
+  "evidence": "research/audit-runs/daily-20261130T030513-0500/east-asia-and-peninsula-primary.json",
+  "verdict": "PASS",
+  "findings": [
+    {
+      "name": "Peninsula pilot: potential fitting candidate is retained for team review",
+      "patient": {
+        "species": "Dog",
+        "country": "Australia",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "surgery": "No"
+      },
+      "expected": "review",
+      "result": [
+        {
+          "shown": true,
+          "unanswered": [
+            "required anesthesia candidate"
+          ]
+        },
+        {
+          "shown": true,
+          "unanswered": [
+            "required anesthesia candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Peninsula pilot: known metastatic STS is excluded",
+      "patient": {
+        "species": "Dog",
+        "country": "Australia",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "Confirmed metastases",
+        "surgery": "No"
+      },
+      "expected": "exclude",
+      "result": [
+        {
+          "shown": false,
+          "unanswered": []
+        },
+        {
+          "shown": false,
+          "unanswered": []
+        }
+      ]
+    },
+    {
+      "name": "Peninsula pilot: unknown staging and anesthesia fitness are visible prescreen questions",
+      "patient": {
+        "species": "Dog",
+        "country": "Australia",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "I don't know",
+        "surgery": "No"
+      },
+      "expected": "screen",
+      "unknown_contains": [
+        "staging",
+        "anesthesia candidate"
+      ],
+      "result": [
+        {
+          "shown": true,
+          "unanswered": [
+            "required anesthesia candidate",
+            "whether staging confirms no metastasis"
+          ]
+        },
+        {
+          "shown": true,
+          "unanswered": [
+            "required anesthesia candidate",
+            "whether staging confirms no metastasis"
+          ]
+        }
+      ]
+    }
+  ]
+}
