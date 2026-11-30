@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T04:58:58.930863-05:00",
+  "ended_at": "2026-11-30T05:07:20.969488-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -1885,29 +1885,109 @@
     },
     {
       "source_id": "switzerland-zurich-clinical-studies",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "University of Zurich Veterinary Hospital oncology studies: master 200: https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/, fallback 200: https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/. Exact catalog URL hits in links: ch-zurich-canine-meningioma-genomic-rt, eu-ch-large-tumor-lattice-sbrt, ch-zurich-feline-oscc-flash-proton-rt, ch-zurich-canine-high-grade-glioma-chemoradiation, ch-zurich-heart-base-sbrt-monitoring-2026, ch-zurich-oral-vinorelbine-phase1-2026, ch-uzh-feline-sts-adam12-phase0-2026, eu-ch-pnst-plexus-fluorescence-surgery, ch-zurich-sts-fluorescence-guided-surgery; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Zurich referral main oncology list, broader official roster (26 linked projects) and current machine-readable oncology inquiry table checked. Nine exact clinical or early-phase identities (seven catalogue treatment opportunities plus the two already inactive Phase 0/Phase I records) read individually along with diagnostic PET-CT and hormone-only monitoring. Fees/deadline gaps remain per protocol. No unmatched recruiting oncology study on these institutional rosters.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for switzerland-zurich-clinical-studies; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Zurich referral main oncology list, broader official roster (26 linked projects) and current machine-readable oncology inquiry table checked. Nine exact clinical or early-phase identities (seven catalogue treatment opportunities plus the two already inactive Phase 0/Phase I records) read individually along with diagnostic PET-CT and hormone-only monitoring. Fees/deadline gaps remain per protocol. No unmatched recruiting oncology study on these institutional rosters.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical_ids": [
+            "ch-zurich-heart-base-sbrt-monitoring-2026"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+          "decision": "Same high precision radiation for dogs with heart-base tumors plus prospective cardiac monitoring; RT study enrollment; do not confuse with hormonal assays study.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "eu-ch-large-tumor-lattice-sbrt"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+          "decision": "Same Zurich large inoperable canine tumors comparing lattice and SBRT; direct protocol says dogs despite apparently broader portal metadata. No new feline participation or fee itemization.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "ch-zurich-canine-meningioma-genomic-rt"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+          "decision": "Same canine meningioma genomic and radiation protocol, radiation with adjunct biopsy/imaging eligibility assessment, 10 sessions; current full-depth fee sheet not established.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "eu-ch-pnst-plexus-fluorescence-surgery"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+          "decision": "Same Zurich dogs with nerve sheath tumors/plexus, fluorescence surgical work-up with opted surgery, distinct from STS general fluorescence protocol.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "ch-zurich-feline-oscc-flash-proton-rt"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+          "decision": "Same feline oral SCC randomized FLASH/conventional proton radiation, split local care and Paul Scherrer Institute; report does not assume date/funding from grant.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "ch-zurich-canine-high-grade-glioma-chemoradiation"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "decision": "Same MRI/biopsy high-grade dog glioma chemotherapy plus radiation versus radiation placebo, supported chemo/biopsy and reduced-price RT.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "ch-zurich-sts-fluorescence-guided-surgery"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+          "decision": "Same Zurich fluorescence-guided STS surgery in dog/cat; clinical operation part of protocol, distinct from plexus surgery and ADAM12 injection trial.",
+          "matchable": true
+        },
+        {
+          "canonical_ids": [
+            "ch-uzh-feline-sts-adam12-phase0-2026"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+          "decision": "ZH226/2024 exact Phase 0 investigational vaccine for pathology-proven feline STS when surgery/radiation impossible, primary safety plus optional separate observation, inactive per prior owner-benefit rule.",
+          "matchable": false
+        },
+        {
+          "canonical_ids": [
+            "ch-zurich-oral-vinorelbine-phase1-2026"
+          ],
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+          "decision": "One oral vinorelbine dose/day 7 safety and tolerability, not ongoing course; inactivity remains. Exact >5kg threshold and unspecified foundation funding recorded; no activation.",
+          "matchable": false
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+          "decision": "Study pays assays for dogs receiving RT for pituitary/adrenal tumors; no RT funded or provided as intervention on that protocol."
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+          "decision": "PET-CT diagnostic staging and tracer evaluation in several canine sarcoma groups, no tumor-directed trial therapy."
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Zurich referral main oncology list, broader official roster (26 linked projects) and current machine-readable oncology inquiry table checked. Nine exact clinical or early-phase identities (seven catalogue treatment opportunities plus the two already inactive Phase 0/Phase I records) read individually along with diagnostic PET-CT and hormone-only monitoring. Fees/deadline gaps remain per protocol. No unmatched recruiting oncology study on these institutional rosters.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
         "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/"
       ],
-      "unexamined_changed_body_urls": [
-        "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
-        "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "italy-milan-veterinary-studies",
@@ -2096,29 +2176,36 @@
     },
     {
       "source_id": "australia-uq-school-veterinary-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "University of Queensland School of Veterinary Science clinical trials: master 200: https://veterinary-science.uq.edu.au/community/clinical-trials, fallback 200: https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy. Exact catalog URL hits in links: au-uq-appendicular-osteosarcoma-vaccine, au-uq-enzistat-solid-tumors-2026; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for australia-uq-school-veterinary-clinical-trials; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://uqvets.com.au/about/clinical-research-trials",
+          "canonical_ids": [
+            "au-uq-appendicular-osteosarcoma-vaccine"
+          ],
+          "decision": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate."
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://veterinary-science.uq.edu.au/community/clinical-trials",
         "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy"
       ],
-      "unexamined_changed_body_urls": [
-        "https://veterinary-science.uq.edu.au/community/clinical-trials",
-        "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "australia-uq-vets-clinical-research-trials",
@@ -2556,20 +2643,29 @@
     },
     {
       "source_id": "spain-puchol-reachglio",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Hospital Veterinario Puchol oncology clinical trials: master 200: https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/. Exact catalog URL hits in links: spain-puchol-reachglio-2026; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/",
+          "canonical_ids": [
+            "spain-puchol-reachglio-2026"
+          ],
+          "decision": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes."
+        }
+      ],
+      "catalog_comparison": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for spain-puchol-reachglio; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/"
@@ -2669,29 +2765,35 @@
     },
     {
       "source_id": "japan-kamogawa-oncology-news",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Kamogawa Animal Medical Center oncology notices: master 200: https://www.kamogawa-ac.jp/category/%E7%97%85%E6%B0%97%E3%82%84%E4%BA%88%E9%98%B2/%E8%85%AB%E7%98%8D%EF%BC%88%E3%82%AC%E3%83%B3%EF%BC%89/, fallback 200: https://www.kamogawa-ac.jp/2026/09/30/24722/. Exact catalog URL hits in links: jp-multicenter-oral-melanoma-anti-pd1-2026; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
+          "canonical_ids": [
+            "jp-multicenter-oral-melanoma-anti-pd1-2026"
+          ],
+          "decision": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged."
+        }
+      ],
+      "catalog_comparison": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for japan-kamogawa-oncology-news; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.kamogawa-ac.jp/category/%E7%97%85%E6%B0%97%E3%82%84%E4%BA%88%E9%98%B2/%E8%85%AB%E7%98%8D%EF%BC%88%E3%82%AC%E3%83%B3%EF%BC%89/",
         "https://www.kamogawa-ac.jp/2026/09/30/24722/"
       ],
-      "unexamined_changed_body_urls": [
-        "https://www.kamogawa-ac.jp/category/%E7%97%85%E6%B0%97%E3%82%84%E4%BA%88%E9%98%B2/%E8%85%AB%E7%98%8D%EF%BC%88%E3%82%AC%E3%83%B3%EF%BC%89/",
-        "https://www.kamogawa-ac.jp/2026/09/30/24722/"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "japan-yamaguchi-vmc-clinical-trials",
@@ -2833,14 +2935,15 @@
     },
     {
       "source_id": "canada-saskatchewan-wcvm-research-requests",
-      "reviewed_at": "2026-11-30T04:25:41.622115-05:00",
-      "finding": "Reviewed the WCVM veterinarian notice listing and both exact oncology links. Spreading cancer (May 20 2024) is cancer characterization/PET-CT and necropsy, no therapy offered; radiation planning and oral melanoma staging comparison are imaging research. Remaining listing items are FIP, feline urethral obstruction and import-related recruitment outside oncology.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Western College Vet Med current veterinary research list checked and all named oncology studies opened. May2024 metastatic cancer canine project is PET-CT sequencing and optional necropsy with free diagnostics, no anticancer therapy. Nasal comparison offers planning CT/contrast but requires already chosen RT. Oral melanoma PET-CT/MRI study lists a nonspecific $500 invoice credit; no exact proof money can be used for active antitumor treatment, and no treatment protocol or refreshed cutoff published.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
-        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "remaining_available_steps": [],
-      "completion_basis": "Reviewed the WCVM veterinarian notice listing and both exact oncology links. Spreading cancer (May 20 2024) is cancer characterization/PET-CT and necropsy, no therapy offered; radiation planning and oral melanoma staging comparison are imaging research. Remaining listing items are FIP, feline urethral obstruction and import-related recruitment outside oncology.",
+      "completion_basis": "Read all three oncology protocols, isolated owner-paid established RT from funded planning scans and no therapeutic intervention in metastatic staging. No antitumor claim or funding expanded; funding ambiguity in the oral melanoma subset remains specifically unpublished.",
       "current_official_content": true,
       "roster_complete": true,
       "protocols": [
@@ -3077,15 +3180,14 @@
     },
     {
       "source_id": "france-alfort-innovative-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Ecole nationale veterinaire Alfort innovative clinical trials: master 200: https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/les-traitements-innovants. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "EnvA official current trial-facing page: colorectal work collects stool and biopsy for diagnosis (no intervention); exact CarboPop CANC_2019_2 ended June 2022, a pharmacokinetic project; exact TG6002 CANC_2019_1 lists no ending or new verified intake and is the still-unresolved historical treatment study. Patient invitation language on a historic combined page is insufficient to refresh current availability.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for france-alfort-innovative-clinical-trials; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
+      "remaining_available_steps": [],
+      "completion_basis": "Distinguished colorectal diagnostic collection, past CarboPop June2022 and exact antiviral therapy research CANC_2019_1 with unstated end; no unproved status closure.",
       "current_official_content": false,
       "roster_complete": false,
       "protocols": [],
@@ -3101,20 +3203,31 @@
     },
     {
       "source_id": "france-oniris-biokera-osa-trial",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Oniris canine appendicular osteosarcoma clinical trial: master 200: https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien/. Exact catalog URL hits in links: fr-oniris-osa-biocera-vet-cement; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for france-oniris-biokera-osa-trial; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien",
+          "canonical_ids": [
+            "fr-oniris-osa-biocera-vet-cement"
+          ],
+          "matchable": false,
+          "decision": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved."
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien/"
@@ -4535,15 +4648,14 @@
     },
     {
       "source_id": "australia-thekids-sarcoma-gel-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "The Kids Research Institute — canine sarcoma gel research: master 200: https://www.thekids.org.au/our-research/impact/2023/collaboration/perth-dogs-helping-to-fight-cancer/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "The Kids 2023 Perth dogs with sarcoma article and current exact investigator project page identify postoperative gel research and the veterinary collaborator. Neither names an upcoming or presently accessible canine treatment cohort or intake/terms. No equivalence to Murdoch Coming Soon. Recheck when a fresh primary owner intake or protocol registration is published.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for australia-thekids-sarcoma-gel-research; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
+      "remaining_available_steps": [],
+      "completion_basis": "Compared original dog treatment context with later institute development notice, ruled out current dating or explicit referral terms and kept distinct from Murdoch candidate.",
       "current_official_content": false,
       "roster_complete": false,
       "protocols": [],
@@ -4683,15 +4795,14 @@
     },
     {
       "source_id": "au-aacf-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Australian Animal Cancer Foundation research: master 200: https://animalcancer.com.au/our-work/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Foundation Our Work overview reviewed; OSA ACCO outcomes and feline OSCC radiation items are past studies/research support, HSA proteomics and sample projects are not antitumor treatment, no names of recruiting cohorts or usable intake. Official grants/publications describe past activity and do not evidence current trial roster.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for au-aacf-research; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
+      "remaining_available_steps": [],
+      "completion_basis": "Read reported bone cancer outcomes, feline OSCC radiation and UQ HSA research; found no published current patient intake for any named project on this source.",
       "current_official_content": false,
       "roster_complete": false,
       "protocols": [],
@@ -4921,15 +5032,14 @@
     },
     {
       "source_id": "south-africa-saaca-research-foundation",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "SA-Animal Cancer Association research and funding discovery: master 200: https://www.saaca.org.za/, fallback 200: https://www.saaca.org.za/our-partners/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T05:07:20.479841-05:00",
+      "finding": "Southern Africa Animal Cancer Association public main/partners pages show mission/fundraising and academic partnership. UP veterinary collaboration material is from 2021, with no named currently enrolling anticancer-treatment cohort. No service discovery substituted.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for south-africa-saaca-research-foundation; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
+      "remaining_available_steps": [],
+      "completion_basis": "Named current project treatment requests separated from the fundraising roster and academic partnership; neither had an identifiable owner enrollment pathway.",
       "current_official_content": false,
       "roster_complete": false,
       "protocols": [],
@@ -9452,6 +9562,286 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ]
+    },
+    {
+      "region": "Canada",
+      "pass": "recent_seven_days",
+      "country": "Canada",
+      "language": "fr",
+      "query": "appel à participation étude clinique animal hôpital universitaire recrutement cancer chiens chats Québec Saint-Hyacinthe Montréal radiothérapie novembre",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "pass": "recent_seven_days",
+      "country": "Canada",
+      "language": "en",
+      "query": "Canada recruiting veterinary clinical trials pet cancer dogs Cats Animal Cancer Centre Guelph OVC WCVM Montreal clinical research treatment new November 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "South Asia",
+      "pass": "recent_seven_days",
+      "country": "India",
+      "language": "hi",
+      "query": "पालतू कुत्ता कैंसर क्लिनिकल परीक्षण कुत्ते बिल्ली पशु चिकित्सा ट्यूमर भर्ती इलाज 2026 आईवीआरआई टानुवास",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "recent_seven_days",
+      "country": "Australia",
+      "language": "en",
+      "query": "Australian Veterinary oncology cat dog funded clinical trial cancer participants November 2026 study Sydney Brisbane Melbourne Perth recruit surgery chemotherapy",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "pass": "recent_seven_days",
+      "country": "Argentina",
+      "language": "es",
+      "query": "Argentina convocatoria pacientes perros gatos oncología clínica ensayo terapéutico cáncer perros facultad veterinaria noviembre 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "pass": "recent_seven_days",
+      "country": "Brazil",
+      "language": "pt",
+      "query": "novembro 2026 recrutamento ensaio veterinário estudo câncer canino e felino bolsa oncologia tratamento animais pacientes participação",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "recent_seven_days",
+      "country": "Germany",
+      "language": "de",
+      "query": "Tierklinik klinische Studie November 2026 Hund Krebs Tumor Therapie Teilnahme Hund Katze Studie eröffnet Vetmed Deutschland",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "pass": "recent_seven_days",
+      "country": "Japan",
+      "language": "ja",
+      "query": "2026年11月 犬 猫 腫瘍 がん 治験 臨床試験 募集 動物病院 大学 募集開始 患者 治療",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "sub-Saharan Africa",
+      "pass": "recent_seven_days",
+      "country": "South Africa",
+      "language": "en",
+      "query": "South Africa November 2026 veterinary clinical dog cancer study recruiting treatment University Pretoria pet dog novel cancer patient enrollment",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Middle East",
+      "pass": "recent_seven_days",
+      "country": "Israel",
+      "language": "he",
+      "query": "נובמבר 2026 ניסוי כלב חתול סרטן גיוס מחקר אוניברסיטה עברית רפואת כלבים טיפול אונקולוגיה",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "pass": "current_undated",
+      "country": "USA",
+      "language": "en",
+      "query": "site:ccr.cancer.gov \"clinical trial\" dogs canine oncology 2026 2027 COTC recruiting companion pets treatment cancer currently",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "pass": "current_undated",
+      "country": "USA",
+      "language": "en",
+      "query": "site:clinicaltrials.gov dog companion canine feline veterinary cancer chemo study recruiting COTC October November 2026 pet dog site veterinary",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "pass": "current_undated",
+      "country": "Canada",
+      "language": "en",
+      "query": "site:ovc.uoguelph.ca dog cat cancer recruitment clinical trials chemotherapy oncology new study 2026 2027 Guelph B comparison",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "pass": "current_undated",
+      "country": "Canada",
+      "language": "en",
+      "query": "site:usask.ca dogs cats recruited veterinary clinical trial cancer therapy study Western College Saskatchewan 2026 2027 treatment",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "pass": "current_undated",
+      "country": "Canada",
+      "language": "fr",
+      "query": "site:chuv.umontreal.ca recherche clinique recrutement chien chat tumeur traitement clinique cancer projet clinique 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "pass": "current_undated",
+      "country": "Argentina",
+      "language": "es",
+      "query": "site:unlp.edu.ar perros gatos tumores cáncer tratamiento ensayo clínico pacientes veterinaria reclutamiento",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "pass": "current_undated",
+      "country": "Mexico",
+      "language": "es",
+      "query": "site:unam.mx estudio tratamiento perros cáncer nanotecnología animales hospital oncología veterinaria ensayo reclutamiento",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "South Asia",
+      "pass": "current_undated",
+      "country": "India",
+      "language": "hi",
+      "query": "कुत्ते स्तन ट्यूमर क्लिनिकल ट्रायल IVRI कुत्ता रोगी कैंसर नई चिकित्सा भर्ती अध्ययन 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "UK",
+      "pass": "current_undated",
+      "country": "United Kingdom",
+      "language": "en",
+      "query": "canine cancer veterinary trial tumour dogs clinical trial rural research PET lymphoma oral melanoma recruitment UK 2026 2027 site:ac.uk",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "current_undated",
+      "country": "France",
+      "language": "fr",
+      "query": "Oniris TheraVet BIOCERA VET cement osteosarcome étude étude prospective Gauthier Maitre recrutement calendrier 2026 2027 protocol",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "current_undated",
+      "country": "France",
+      "language": "fr",
+      "query": "\"BIOCERA-VET\" \"osteosarcoma\" Oniris TheraVet enrolement published final study study termination dogs Nantes 2026 results",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "current_undated",
+      "country": "Spain",
+      "language": "es",
+      "query": "ReachGlio SNGR TNF Hospital Veterinario Puchol perros reclutamiento 2026 2027 AEMPS autorización financiado ensayo fecha",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "Australia",
+      "language": "en",
+      "query": "site:thekids.org.au canine sarcoma gel dog veterinary 2025 2026 recruitment Murdoch The Kids Australian Perth local trial",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "Australia",
+      "language": "en",
+      "query": "The Kids Research institute Perth canine sarcoma gel dogs dogs cancer 2023 study results gel Perth Murdoch recruiting 2026 2027",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "Australia",
+      "language": "en",
+      "query": "Australia CANCV Dog Oncology Group November 2026 trial dog enrollment owners current study CANCV cancer clinical trial Australia",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "sub-Saharan Africa",
+      "pass": "current_undated",
+      "country": "South Africa",
+      "language": "en",
+      "query": "\"SAACA\" \"clinical trial\" dogs cats veterinary treatment South Africa cancer study enrolment Pretoria solid tumors research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "current_undated",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "site:diergeneeskunde.nl/onderzoek feochromocytoom Studie hond behandeling rekrutering 2026 bijnier",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "pass": "current_undated",
+      "country": "Italy",
+      "language": "it",
+      "query": "\"Riccardo Finotello\" \"Valentina Rinaldi\" \"melanoma\" vaccino orale aperto studio arruolamento cani 2026 Pisa UK",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ]
     }
   ],
   "discovered_urls": [
@@ -9725,7 +10115,21 @@
     "https://www.tierspital.uzh.ch/forschungsprojekte/orale-chemotherapie-hunde-mit-tumor/",
     "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
     "https://www.akcchf.org/grant-directory/03400-a/",
-    "https://hcvma.org/members/trials/current-research-studies-amp-clinical-trials-at-the-gi-lab-2025"
+    "https://hcvma.org/members/trials/current-research-studies-amp-clinical-trials-at-the-gi-lab-2025",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+    "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+    "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien",
+    "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+    "https://www.thekids.org.au/projects/local-immunotherapy-for-sarcoma/",
+    "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+    "https://chuv.umontreal.ca/le-chuv/hopital-des-animaux-de-compagnie/recherche-et-essais-cliniques-hopital-des-animaux-de-compagnie/",
+    "https://ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf"
   ],
   "leads": [
     {
@@ -10139,14 +10543,15 @@
     {
       "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
       "title": "Radiation oncology trials - Veterinary Medical Centre - Western College of Veterinary Medicine | University of Saskatchewan",
-      "disposition": "NOT_TREATMENT",
-      "reason": "Both named studies compare imaging/staging methods, not therapeutic oncology interventions.",
-      "missing_primary_reason": "Primary study route is not established from this result alone.",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Western College Vet Med current veterinary research list checked and all named oncology studies opened. May2024 metastatic cancer canine project is PET-CT sequencing and optional necropsy with free diagnostics, no anticancer therapy. Nasal comparison offers planning CT/contrast but requires already chosen RT. Oral melanoma PET-CT/MRI study lists a nonspecific $500 invoice credit; no exact proof money can be used for active antitumor treatment, and no treatment protocol or refreshed cutoff published.",
+      "missing_primary_reason": "No public allowance terms to establish funded antitumor treatment; no alternative exact treatment cohort.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-01.json",
         "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
         "research/audit-runs/daily-20261130T030513-0500/additional-official-reads.json",
-        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "unperformed_steps": []
     },
@@ -10457,17 +10862,18 @@
       "url": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/",
       "title": "ReachGlio: ensayo clínico para perros con glioma cerebral",
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Puchol REACH-GLIO glioma protocol evaluates SNGR-TNF with temozolomide; same study site and same treatment as catalog.",
+      "reason": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-04.json",
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "unperformed_steps": [],
       "canonical_ids": [
         "spain-puchol-reachglio-2026"
       ],
-      "identity_comparison": "Puchol REACH-GLIO glioma protocol evaluates SNGR-TNF with temozolomide; same study site and same treatment as catalog.",
+      "identity_comparison": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
       "primary_url": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/"
     },
     {
@@ -10705,15 +11111,19 @@
     {
       "url": "https://uqvets.com.au/about/clinical-research-trials",
       "title": "Clinical research trials - UQ VETS - University of Queensland",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Search returned Clinical research trials - UQ VETS - University of Queensland. Exact treatment protocol, current intake and catalog identity not yet adjudicated.",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/world-search/batch-07.json"
+        "research/audit-runs/daily-20261130T030513-0500/world-search/batch-07.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
-      "unperformed_steps": [
-        "Triage this result and reconcile any actual trial it describes."
-      ]
+      "unperformed_steps": [],
+      "primary_url": "https://uqvets.com.au/about/clinical-research-trials",
+      "canonical_ids": [
+        "au-uq-appendicular-osteosarcoma-vaccine"
+      ],
+      "identity_comparison": "UQ VETS current roster explicitly names one oncology trial (postoperative experimental vaccine in canine appendicular OSA) and one unrelated labrador/retriever weight study. Univ. veterinary school and native clinical roster therefore match canonical dog osteosarcoma site. Direct survey HTML returned public survey shell, not verifiable enabled form; no applicant data sent. No date cutoff shown in material; Enzistat remains inactive and separate."
     },
     {
       "url": "https://www.gamgee.io/trial/",
@@ -12481,26 +12891,28 @@
       "title": "Canine corporate anti-PD-1 oral melanoma trial, Japan",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-india-malaysia-sweden.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-india-malaysia-sweden.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Kamogawa, Yamaguchi University and JSAMC, corporate oral melanoma cohort of anti-canine PD-1. Does not resolve broad undated Yamaguchi notice.",
+      "reason": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged.",
       "unperformed_steps": [],
       "primary_url": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
       "canonical_ids": [
         "jp-multicenter-oral-melanoma-anti-pd1-2026"
       ],
-      "identity_comparison": "Kamogawa, Yamaguchi University and JSAMC, corporate oral melanoma cohort of anti-canine PD-1. Does not resolve broad undated Yamaguchi notice."
+      "identity_comparison": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged."
     },
     {
       "url": "https://bv.fapesp.br/pt/auxilios/122136/desenvolvimento-de-um-teste-funcional-de-sensibilidade-a-farmacos-para-o-tratamento-do-linfoma-canin/",
       "title": "Brazilian FAPESP functional drug sensitivity grant",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
-        "research/audit-runs/daily-20261130T030513-0500/world-frontier-12-local-language-queries.json"
+        "research/audit-runs/daily-20261130T030513-0500/world-frontier-12-local-language-queries.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "NOT_TREATMENT",
-      "reason": "Develops a test for personalised canine lymphoma drug selection; no owner trial enrollment or treatment program stated.",
+      "reason": "FAPESP record 122136 describes Phase 1 development of an ex vivo drug susceptibility assay, not drug assignment or treatment enrollment. Distinct from separately watched São Paulo 22/09378‑5 program.",
       "unperformed_steps": []
     },
     {
@@ -12720,25 +13132,27 @@
       "title": "Zurich feline oral SCC FLASH proton RT",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
-        "research/audit-runs/daily-20261130T030513-0500/current-nested-date-and-source-reads.json"
+        "research/audit-runs/daily-20261130T030513-0500/current-nested-date-and-source-reads.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Exact Zurich FLASH vs conventional proton therapy of feline oral SCC. Current primary compare finds no new team, species or intervention.",
+      "reason": "Same feline oral SCC randomized FLASH/conventional proton radiation, split local care and Paul Scherrer Institute; report does not assume date/funding from grant.",
       "unperformed_steps": [],
       "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
       "canonical_ids": [
         "ch-zurich-feline-oscc-flash-proton-rt"
       ],
-      "identity_comparison": "Exact Zurich FLASH vs conventional proton therapy of feline oral SCC. Current primary compare finds no new team, species or intervention."
+      "identity_comparison": "Same feline oral SCC randomized FLASH/conventional proton radiation, split local care and Paul Scherrer Institute; report does not assume date/funding from grant."
     },
     {
       "url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
       "title": "Zurich soft tissue sarcoma PET-CT",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json"
+        "research/audit-runs/daily-20261130T030513-0500/world-europe-12-country-language-queries.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "NOT_TREATMENT",
-      "reason": "German-language search returned a diagnostic PET-CT staging study, not a new tumor treatment.",
+      "reason": "PET-CT diagnostic staging and tracer evaluation in several canine sarcoma groups, no tumor-directed trial therapy.",
       "unperformed_steps": []
     },
     {
@@ -13280,10 +13694,11 @@
       "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
       "title": "WCVM wcvm-spread",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json"
+        "research/audit-runs/daily-20261130T030513-0500/frontier-latin-mena-castr.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "NOT_TREATMENT",
-      "reason": "PET-CT and tumor characterization; exact May 2024 PC study does not offer cancer treatment.",
+      "reason": "Western College Vet Med current veterinary research list checked and all named oncology studies opened. May2024 metastatic cancer canine project is PET-CT sequencing and optional necropsy with free diagnostics, no anticancer therapy. Nasal comparison offers planning CT/contrast but requires already chosen RT. Oral melanoma PET-CT/MRI study lists a nonspecific $500 invoice credit; no exact proof money can be used for active antitumor treatment, and no treatment protocol or refreshed cutoff published.",
       "unperformed_steps": []
     },
     {
@@ -13947,16 +14362,17 @@
       "url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
       "title": "Zurich oral vinorelbine safety/dose study",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount.",
+      "reason": "One oral vinorelbine dose/day 7 safety and tolerability, not ongoing course; inactivity remains. Exact >5kg threshold and unspecified foundation funding recorded; no activation.",
       "unperformed_steps": [],
       "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
       "canonical_ids": [
         "ch-zurich-oral-vinorelbine-phase1-2026"
       ],
-      "identity_comparison": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount."
+      "identity_comparison": "One oral vinorelbine dose/day 7 safety and tolerability, not ongoing course; inactivity remains. Exact >5kg threshold and unspecified foundation funding recorded; no activation."
     },
     {
       "url": "https://www.tierspital.uzh.ch/forschungsprojekte/orale-chemotherapie-hunde-mit-tumor/",
@@ -13977,10 +14393,11 @@
       "url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
       "title": "Zurich endocrine monitoring during radiation",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json",
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
       ],
       "disposition": "NOT_TREATMENT",
-      "reason": "Official Zurich 3 Nov 2026 hormonal-monitoring study of dogs already treated by pituitary/adrenal RT. Pays assays, does not fund/assign tumor-directed RT; no candidate on treatment-only site.",
+      "reason": "Study pays assays for dogs receiving RT for pituitary/adrenal tumors; no RT funded or provided as intervention on that protocol.",
       "unperformed_steps": []
     },
     {
@@ -14004,6 +14421,202 @@
       "reason": "Current permitted professional association page explicitly identifies historical 2025 resectable mast-cell acid suppressants study and Dr Emily Gould; no current amendments, amount or new slot confirmation. Exact current GI lab page is under saved access restriction and was not opened. Do not conflate surgical pre-treatment effect protocol with ordinary symptom support.",
       "unperformed_steps": [],
       "missing_primary_reason": "2025 secondary protocol corroboration only; no current exact public owner enrollment update."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+      "title": "Stereotactic radiotherapy with cardiac monitoring for canine heart-base tumors",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same high precision radiation for dogs with heart-base tumors plus prospective cardiac monitoring; RT study enrollment; do not confuse with hormonal assays study.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+      "canonical_ids": [
+        "ch-zurich-heart-base-sbrt-monitoring-2026"
+      ],
+      "identity_comparison": "Same high precision radiation for dogs with heart-base tumors plus prospective cardiac monitoring; RT study enrollment; do not confuse with hormonal assays study."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "title": "Lattice or SBRT radiotherapy for large inoperable canine tumors",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same Zurich large inoperable canine tumors comparing lattice and SBRT; direct protocol says dogs despite apparently broader portal metadata. No new feline participation or fee itemization.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "canonical_ids": [
+        "eu-ch-large-tumor-lattice-sbrt"
+      ],
+      "identity_comparison": "Same Zurich large inoperable canine tumors comparing lattice and SBRT; direct protocol says dogs despite apparently broader portal metadata. No new feline participation or fee itemization."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "title": "Radiotherapy response study for canine meningioma with tumor sampling",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same canine meningioma genomic and radiation protocol, radiation with adjunct biopsy/imaging eligibility assessment, 10 sessions; current full-depth fee sheet not established.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "canonical_ids": [
+        "ch-zurich-canine-meningioma-genomic-rt"
+      ],
+      "identity_comparison": "Same canine meningioma genomic and radiation protocol, radiation with adjunct biopsy/imaging eligibility assessment, 10 sessions; current full-depth fee sheet not established."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+      "title": "Fluorescence-guided surgery for canine peripheral nerve sheath / plexus tumors",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same Zurich dogs with nerve sheath tumors/plexus, fluorescence surgical work-up with opted surgery, distinct from STS general fluorescence protocol.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+      "canonical_ids": [
+        "eu-ch-pnst-plexus-fluorescence-surgery"
+      ],
+      "identity_comparison": "Same Zurich dogs with nerve sheath tumors/plexus, fluorescence surgical work-up with opted surgery, distinct from STS general fluorescence protocol."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "title": "Chemoradiation for canine high-grade glioma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same MRI/biopsy high-grade dog glioma chemotherapy plus radiation versus radiation placebo, supported chemo/biopsy and reduced-price RT.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "canonical_ids": [
+        "ch-zurich-canine-high-grade-glioma-chemoradiation"
+      ],
+      "identity_comparison": "Same MRI/biopsy high-grade dog glioma chemotherapy plus radiation versus radiation placebo, supported chemo/biopsy and reduced-price RT."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "title": "Fluorescence-guided surgery for soft tissue sarcoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same Zurich fluorescence-guided STS surgery in dog/cat; clinical operation part of protocol, distinct from plexus surgery and ADAM12 injection trial.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "canonical_ids": [
+        "ch-zurich-sts-fluorescence-guided-surgery"
+      ],
+      "identity_comparison": "Same Zurich fluorescence-guided STS surgery in dog/cat; clinical operation part of protocol, distinct from plexus surgery and ADAM12 injection trial."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+      "title": "ADAM-12 vaccine safety study for cats with soft tissue sarcoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "ZH226/2024 exact Phase 0 investigational vaccine for pathology-proven feline STS when surgery/radiation impossible, primary safety plus optional separate observation, inactive per prior owner-benefit rule.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+      "canonical_ids": [
+        "ch-uzh-feline-sts-adam12-phase0-2026"
+      ],
+      "identity_comparison": "ZH226/2024 exact Phase 0 investigational vaccine for pathology-proven feline STS when surgery/radiation impossible, primary safety plus optional separate observation, inactive per prior owner-benefit rule."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+      "title": "Zurich animal-hospital studies",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Zurich referral main oncology list, broader official roster (26 linked projects) and current machine-readable oncology inquiry table checked. Nine exact clinical or early-phase identities (seven catalogue treatment opportunities plus the two already inactive Phase 0/Phase I records) read individually along with diagnostic PET-CT and hormone-only monitoring. Fees/deadline gaps remain per protocol. No unmatched recruiting oncology study on these institutional rosters.",
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/"
+      ]
+    },
+    {
+      "url": "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien",
+      "title": "Oniris BIOCERA-VET exact cohort",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved.",
+      "unperformed_steps": [],
+      "primary_url": "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien",
+      "canonical_ids": [
+        "fr-oniris-osa-biocera-vet-cement"
+      ],
+      "identity_comparison": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved."
+    },
+    {
+      "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+      "title": "Saskatchewan canine metastasis imaging research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Western College Vet Med current veterinary research list checked and all named oncology studies opened. May2024 metastatic cancer canine project is PET-CT sequencing and optional necropsy with free diagnostics, no anticancer therapy. Nasal comparison offers planning CT/contrast but requires already chosen RT. Oral melanoma PET-CT/MRI study lists a nonspecific $500 invoice credit; no exact proof money can be used for active antitumor treatment, and no treatment protocol or refreshed cutoff published.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.thekids.org.au/projects/local-immunotherapy-for-sarcoma/",
+      "title": "Perth postoperative sarcoma research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "The Kids 2023 Perth dogs with sarcoma article and current exact investigator project page identify postoperative gel research and the veterinary collaborator. Neither names an upcoming or presently accessible canine treatment cohort or intake/terms. No equivalence to Murdoch Coming Soon. Recheck when a fresh primary owner intake or protocol registration is published.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "No current exact veterinary recruiting protocol or treatment site intake."
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+      "title": "Utrecht canine adrenal pheochromocytoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Current Utrecht study uses tissue from indicated standard surgery to test future therapies ex vivo; does not assign or fund antitumor treatment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://chuv.umontreal.ca/le-chuv/hopital-des-animaux-de-compagnie/recherche-et-essais-cliniques-hopital-des-animaux-de-compagnie/",
+      "title": "Université de Montréal companion animal research roster",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Official French trial-facing page is a research description without posted current trial roster, specific cohort, or intake links; no countrywide inference.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "Protocol level primary details unpublished on listed page."
+    },
+    {
+      "url": "https://ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+      "title": "ICAR-IVRI canine mammary research staffing",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/current-structured-world-followup.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Official recruitment notice is for temporary scientific jobs on a named research project, dated for Oct1 2026; no dogs are being recruited on this source and no therapeutic enrollment dates/site criteria are stated.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "No current owner-facing veterinary trial source."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",
