@@ -1,0 +1,568 @@
+{
+  "at": "2026-11-30T09:34:44.825Z",
+  "verdict": "PASS",
+  "scope": "Independent source-derived case expectations tested in both catalogs; no equivalence to full medical screening.",
+  "protocols": [
+    {
+      "id": "auburn-palbociclib-solid-cancers",
+      "basis": "Auburn current trial and exact flyer include canine histiocytic sarcoma with measurable progressive disease; false species excluded.",
+      "cases": [
+        {
+          "n": "positive",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Histiocytic sarcoma",
+            "progressive": "Yes"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "whether disease is progressive"
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "whether disease is progressive"
+              ]
+            }
+          ]
+        },
+        {
+          "n": "negative",
+          "input": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Histiocytic sarcoma",
+            "progressive": "Yes"
+          },
+          "expected": false,
+          "results": [
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            },
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            }
+          ]
+        },
+        {
+          "n": "unknown",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "metastasis": "I don't know",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": false,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Histiocytic sarcoma",
+            "progressive": "Yes"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "whether measurable disease is present",
+                "whether disease is progressive"
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "whether measurable disease is present",
+                "whether disease is progressive"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ill-osa-z007-current",
+      "basis": "Current Illinois PDF explicitly requires lung metastases and palpable/measurable nodules; no known metastases excluded.",
+      "cases": [
+        {
+          "n": "positive",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases",
+            "localized": "No",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required measurable lung metastases",
+                "required chemo washout days: 21",
+                "required radiation washout days: 7",
+                "Osteosarcoma from any primary site with lung nodules at least 5 mm on CT. The study team must confirm radiation washout of at least one week and chemotherapy/immunotherapy washout of at least three weeks, controlled primary-tumor pain if not amputated, general health and expected survival of at least nine weeks. Pleural effusion, hypoxia or respiratory distress exclude enrollment; concurrent immunosuppressive drugs are prohibited."
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required measurable lung metastases",
+                "required chemo washout days: 21",
+                "required radiation washout days: 7",
+                "Osteosarcoma from any primary site with lung nodules at least 5 mm on CT. The study team must confirm radiation washout of at least one week and chemotherapy/immunotherapy washout of at least three weeks, controlled primary-tumor pain if not amputated, general health and expected survival of at least nine weeks. Pleural effusion, hypoxia or respiratory distress exclude enrollment; concurrent immunosuppressive drugs are prohibited."
+              ]
+            }
+          ]
+        },
+        {
+          "n": "negative",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "No",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": false,
+          "results": [
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            },
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            }
+          ]
+        },
+        {
+          "n": "unknown",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "metastasis": "I don't know",
+            "localized": "No",
+            "age_known": true,
+            "age": 6,
+            "weight_known": false,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required measurable lung metastases",
+                "required chemo washout days: 21",
+                "required radiation washout days: 7",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether metastasis is confirmed",
+                "Osteosarcoma from any primary site with lung nodules at least 5 mm on CT. The study team must confirm radiation washout of at least one week and chemotherapy/immunotherapy washout of at least three weeks, controlled primary-tumor pain if not amputated, general health and expected survival of at least nine weeks. Pleural effusion, hypoxia or respiratory distress exclude enrollment; concurrent immunosuppressive drugs are prohibited."
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required measurable lung metastases",
+                "required chemo washout days: 21",
+                "required radiation washout days: 7",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether metastasis is confirmed",
+                "Osteosarcoma from any primary site with lung nodules at least 5 mm on CT. The study team must confirm radiation washout of at least one week and chemotherapy/immunotherapy washout of at least three weeks, controlled primary-tumor pain if not amputated, general health and expected survival of at least nine weeks. Pleural effusion, hypoxia or respiratory distress exclude enrollment; concurrent immunosuppressive drugs are prohibited."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "illinois-oral-melanoma-il12-il15",
+      "basis": "Current exact Illinois PDF requires malignant oral melanoma and at least 8kg.",
+      "cases": [
+        {
+          "n": "positive",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Oral melanoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required minimum tumor size (cm): 1",
+                "required maximum tumor size (cm): 5",
+                "required study radiation has not yet been confirmed"
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required minimum tumor size (cm): 1",
+                "required maximum tumor size (cm): 5",
+                "required study radiation has not yet been confirmed"
+              ]
+            }
+          ]
+        },
+        {
+          "n": "negative",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 17.41651871222,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Oral melanoma"
+          },
+          "expected": false,
+          "results": [
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            },
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            }
+          ]
+        },
+        {
+          "n": "unknown",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "metastasis": "I don't know",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": false,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Oral melanoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required minimum tumor size (cm): 1",
+                "required maximum tumor size (cm): 5",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "required study radiation has not yet been confirmed",
+                "whether measurable disease is present",
+                "minimum weight of 17.6 lb"
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required minimum tumor size (cm): 1",
+                "required maximum tumor size (cm): 5",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "required study radiation has not yet been confirmed",
+                "whether measurable disease is present",
+                "minimum weight of 17.6 lb"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "illinois-osa-sbrt-dc-homing-hydrogel",
+      "basis": "Current Illinois exact PDF requires localized appendicular OSA and excludes metastatic disease.",
+      "cases": [
+        {
+          "n": "positive",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required anesthesia candidate",
+                "required steroid washout days: 14",
+                "required study radiation has not yet been confirmed",
+                "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required anesthesia candidate",
+                "required steroid washout days: 14",
+                "required study radiation has not yet been confirmed",
+                "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+              ]
+            }
+          ]
+        },
+        {
+          "n": "negative",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": false,
+          "results": [
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            },
+            {
+              "shown": false,
+              "confidence": null,
+              "unknown": []
+            }
+          ]
+        },
+        {
+          "n": "unknown",
+          "input": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "metastasis": "I don't know",
+            "localized": "Yes",
+            "age_known": true,
+            "age": 6,
+            "weight_known": false,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "surgery": "No",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "osa_location": "Appendicular — limb bone",
+            "standard_therapy_unavailable": "Yes",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": true,
+          "results": [
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required anesthesia candidate",
+                "required steroid washout days: 14",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "required study radiation has not yet been confirmed",
+                "whether staging confirms no metastasis",
+                "minimum weight of 11.0 lb",
+                "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+              ]
+            },
+            {
+              "shown": true,
+              "confidence": "Possible match",
+              "unknown": [
+                "required anesthesia candidate",
+                "required steroid washout days: 14",
+                "pathology/cytology confirmation of the diagnosis",
+                "whether an active treatment target is present",
+                "required study radiation has not yet been confirmed",
+                "whether staging confirms no metastasis",
+                "minimum weight of 11.0 lb",
+                "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
