@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - 'data/trials_base.json'
+      - 'data/source_access_restrictions.json'
       - 'scripts/validate_trial_links.py'
+      - 'scripts/test_validate_trial_links.py'
       - '.github/workflows/validate-trial-links.yml'
   workflow_dispatch:
   schedule:
@@ -19,5 +21,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Verify exact access restrictions
+        run: python scripts/test_validate_trial_links.py
       - name: Check direct study and registry links
         run: python scripts/validate_trial_links.py

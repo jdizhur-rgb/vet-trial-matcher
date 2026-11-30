@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T03:55:58.063001-05:00",
+  "ended_at": "2026-11-30T04:16:37.235323-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -1211,16 +1211,17 @@
     },
     {
       "source_id": "usa-uc-davis-vcct",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "UC Davis Veterinary Center for Clinical Trials: master 403: https://clinicaltrials.vetmed.ucdavis.edu/, fallback 403: https://clinicaltrials.vetmed.ucdavis.edu/clinical-trial-articles-news, fallback 200: https://studypages.com/ucdavisvet/studies/, fallback 200: https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
+      "finding": "Official UC Davis StudyPages gallery returned 36 of 38 stated items. Current protocol 353022/IACUC 24515 is existing CARE with January 4 2028 study end, 539845/IACUC 21290 Arm 1 and 24645 is already represented by ucd-liver-tae-tace (TAE primary, no separate guaranteed TAE coverage/cutoff), 741880/IACUC 23798 does skin biomarker sampling only. Gallery also labels 578213 Recruiting; old exact date and existing conflict are not overwritten. Full UC Davis roster not confirmed.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
       ],
       "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-uc-davis-vcct; assess visible changes and protocol pages individually."
+        "Read the remaining permitted oncology links and account for the two missing gallery rows; establish why the old dated urological studies still show recruitment."
       ],
       "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
       "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
@@ -1835,20 +1836,35 @@
     },
     {
       "source_id": "usa-kansas-state-vhc-oncology",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Kansas State Veterinary Health Center Oncology Service: master 200: https://www.ksvhc.org/services/specialty-services/oncology/, fallback 200: https://www.ksvhc.org/services/clinical-trials/, fallback 200: https://www.ksvhc.org/services/clinical-trials/current-trials/index.html. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Current institutional July 14, 2026 index lists two oncology studies. Opened each exact protocol: pain/activity measurement during ordinary RT and probiotic supportive study during chemotherapy, no anti-tumor study intervention. MT0321 direct 2025 protocol is not listed; FDA designation terminated at sponsor request September 5, 2025. Neither proves exact recruitment closure; no current primary enrollment confirmed.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-kansas-state-vhc-oncology; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Current institutional July 14, 2026 index lists two oncology studies. Opened each exact protocol: pain/activity measurement during ordinary RT and probiotic supportive study during chemotherapy, no anti-tumor study intervention. MT0321 direct 2025 protocol is not listed; FDA designation terminated at sponsor request September 5, 2025. Neither proves exact recruitment closure; no current primary enrollment confirmed.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/pain-activity-monitoring-dogs.html",
+          "decision": "observational pain assessment"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/probiotic-prevention-of-gi-hyperpermeability.html",
+          "decision": "supportive only"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/nasal-adenocarcinoma-radiation-therapy.html",
+          "decision": "older page not on current roster"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Current institutional July 14, 2026 index lists two oncology studies. Opened each exact protocol: pain/activity measurement during ordinary RT and probiotic supportive study during chemotherapy, no anti-tumor study intervention. MT0321 direct 2025 protocol is not listed; FDA designation terminated at sponsor request September 5, 2025. Neither proves exact recruitment closure; no current primary enrollment confirmed.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.ksvhc.org/services/specialty-services/oncology/",
@@ -2013,20 +2029,26 @@
     },
     {
       "source_id": "australia-gamgee-cancer-vaccine-trial",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Gamgee Australian canine cancer vaccine trial: master 200: https://www.gamgee.io/trial/. Exact catalog URL hits in links: au-gamgee-personalized-mrna-vaccine; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Named sponsor exact enrollment page is for mast-cell cancer in dogs in Australia. General marketing welcomes enquiries from other cancer owners, but no exact osteosarcoma enrollment terms posted; no other cohort expanded. Locations and price/inclusion details are sent during screening; preserve earlier clinical date. No cutoff.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Named sponsor exact enrollment page is for mast-cell cancer in dogs in Australia. General marketing welcomes enquiries from other cancer owners, but no exact osteosarcoma enrollment terms posted; no other cohort expanded. Locations and price/inclusion details are sent during screening; preserve earlier clinical date. No cutoff.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical": "au-gamgee-personalized-mrna-vaccine",
+          "scope": "mast cell cancer only"
+        }
+      ],
+      "catalog_comparison": "Named sponsor exact enrollment page is for mast-cell cancer in dogs in Australia. General marketing welcomes enquiries from other cancer owners, but no exact osteosarcoma enrollment terms posted; no other cohort expanded. Locations and price/inclusion details are sent during screening; preserve earlier clinical date. No cutoff.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for australia-gamgee-cancer-vaccine-trial; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.gamgee.io/trial/"
@@ -2059,16 +2081,15 @@
     },
     {
       "source_id": "australia-sash-clinical-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "SASH clinical research: master 200: https://sashvets.com/services/sash-research/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
+      "finding": "Current SASH Clinical Research lists a two-medication study for aggressive mast-cell tumors with no drug names, dated recruitment or named protocol link. SASH clinical-research archive shows no linked journal item or active protocol. SASH clinicians published a retrospective 2021 analysis of a similar cohort (PMC8591577); absent an exact link or drug names, it cannot identify the current summary as the same study or prove current intake. No new matcher record.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for australia-sash-clinical-research; assess visible changes and protocol pages individually."
-      ],
+      "remaining_available_steps": [],
       "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
       "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
@@ -2309,27 +2330,34 @@
     },
     {
       "source_id": "usa-tamu-hayburn-oncology-studies",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Texas A&M Oncology — Regina Hayburn StudyPages: master 200: https://studypages.com/investigator/1cff202c91db48f6acceb2c14cff5418/. Exact catalog URL hits in links: tamu-feline-small-cell-gi-lymphoma-wart; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
+      "finding": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-wart-exact-358215.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-tamu-hayburn-oncology-studies; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "study_id": "358215",
+          "canonical_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+          "current_status": "recruiting"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://studypages.com/investigator/1cff202c91db48f6acceb2c14cff5418/"
       ],
-      "unexamined_changed_body_urls": [
-        "https://studypages.com/investigator/1cff202c91db48f6acceb2c14cff5418/"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "china-dongjun-oncology-trials",
@@ -2779,42 +2807,58 @@
     },
     {
       "source_id": "japan-nvlu-vmc-clinical-research",
-      "reviewed_at": "2026-11-30T03:36:07.773538-05:00",
-      "finding": "Read seven current-index sections. Two oncology identities including historical canine BCNU; other projects concern cardiomyopathy, MUO, dry eye, inflammatory bowel disease and epilepsy. Survivin date presently restated on index and exact linked PDF has no additional deadline or cost schedule.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Seven named current or planned listings, including exact survivin therapeutic project 05 and exact BCNU 03. NVLU publishes survivin study end March 31 2027 and no current explicit reopening for BCNU after March 31 2026. Neither extends the other; no new recruitment.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
         "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
-        "research/audit-runs/daily-20261130T030513-0500/tokyo-investigator-evidence.json"
+        "research/audit-runs/daily-20261130T030513-0500/tokyo-investigator-evidence.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
       "remaining_available_steps": [],
-      "completion_basis": "Read seven current-index sections. Two oncology identities including historical canine BCNU; other projects concern cardiomyopathy, MUO, dry eye, inflammatory bowel disease and epilepsy. Survivin date presently restated on index and exact linked PDF has no additional deadline or cost schedule.",
+      "completion_basis": "Seven named current or planned listings, including exact survivin therapeutic project 05 and exact BCNU 03. NVLU publishes survivin study end March 31 2027 and no current explicit reopening for BCNU after March 31 2026. Neither extends the other; no new recruitment.",
       "current_official_content": true,
       "roster_complete": true,
       "protocols": [
         {
-          "canonical_id": "jp-nvlu-survivin-peptide-vaccine-2026",
-          "protocol": "Canine survivin: current clinical roster gives 2027-03-31, linked protocol and PDF describe same intervention",
-          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
-          "decision": "existing_exact_identity"
+          "study": "2",
+          "decision": "non-oncology"
         },
         {
-          "canonical_id": null,
-          "protocol": "Canine BCNU brain placement glioma: published period ended 2026-03-31 with no extension on this roster",
-          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
-          "decision": "published_period_ended_no_new_record"
+          "study": "3",
+          "decision": "BCNU past published study end"
+        },
+        {
+          "study": "4",
+          "decision": "non-oncology"
+        },
+        {
+          "study": "5",
+          "decision": "survivin existing therapeutic protocol"
+        },
+        {
+          "study": "6",
+          "decision": "non-oncology"
+        },
+        {
+          "study": "7",
+          "decision": "non-oncology"
+        },
+        {
+          "study": "8",
+          "decision": "non-oncology"
         }
       ],
-      "catalog_comparison": "Individual listed identities, scope and disposition are recorded in the source block; no inference from a common domain.",
+      "catalog_comparison": "Seven named current or planned listings, including exact survivin therapeutic project 05 and exact BCNU 03. NVLU publishes survivin study end March 31 2027 and no current explicit reopening for BCNU after March 31 2026. Neither extends the other; no new recruitment.",
       "roster_evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.nvlu.ac.jp/amedical/clinical-research/index.html"
       ],
-      "unexamined_changed_body_urls": [
-        "https://www.nvlu.ac.jp/amedical/clinical-research/index.html"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "sponsor-paccal-vet-owner-trials",
@@ -3006,16 +3050,15 @@
     },
     {
       "source_id": "india-the-cancer-vet-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "The Cancer Vet clinical trials: master 200: https://thecancer.vet/clinical-trials/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Official India trial page reviewed throughout: generic discussion of clinical trials and provider contacts, with no named therapeutic protocol, intervention, disease-specific cohort, eligibility or site allocation. Existing targeted local search did not identify a specific linked trial. Treat as discovery source rather than verified treatment roster.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for india-the-cancer-vet-clinical-trials; assess visible changes and protocol pages individually."
-      ],
+      "remaining_available_steps": [],
       "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
       "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
@@ -3406,29 +3449,103 @@
     },
     {
       "source_id": "usa-mars-veterinary-health-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Mars Veterinary Health Clinical Trials Gallery: master 200: https://studypages.com/marsveterinaryclinicaltrials/home/, fallback 403: https://bluepearlvet.com/current-clinical-studies/, fallback 200: https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
+      "finding": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-wart-exact-358215.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-mars-veterinary-health-clinical-trials; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://studypages.com/s/canine-pancreatitis-recovery-diet-study-491980/",
+          "name": "Canine Pancreatitis Recovery Diet Study",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/the-mars-petcare-biobank-619308/",
+          "name": "The Mars Petcare Biobank",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/tracking-better-health-outcomes-for-pets-with-ear-infections-463801/",
+          "name": "Tracking Better Health Outcomes for Pets with Ear Infections",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/therapeutic-trial-for-cats-with-gingivostomatitis-627298/",
+          "name": "Therapeutic Trial for Cats with Gingivostomatitis",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/feline-osteoarthritis-study-400039/",
+          "name": "Feline Osteoarthritis Study",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/minutes-count-improving-rattlesnake-bite-diagnosis-for-dogs-982576/",
+          "name": "Minutes Count: Improving Rattlesnake Bite Diagnosis for Dogs",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/feline-therapeutic-weight-loss-study-582469/",
+          "name": "Feline Therapeutic Weight Loss Study",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/non-invasive-diagnostic-study-for-cats-with-chronic-gut-issues-820634/",
+          "name": "Non-Invasive Diagnostic Study for Cats with Chronic Gut Issues",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/canine-skin-health-study-648807/",
+          "name": "Canine Skin Health Study",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/a-new-approach-to-joint-care-canine-osteoarthritis-vaccine-trial-361588/",
+          "name": "A New Approach to Joint Care: Canine Osteoarthritis Vaccine Trial",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/improving-detection-of-heart-disease-in-pets-a-study-on-new-diagnostic-tools-917721/",
+          "name": "Improving Detection of Heart Disease in Pets: A Study on New Diagnostic Tools",
+          "status": "Active - Recruiting",
+          "decision": "not canine/feline cancer treatment in current description and tags"
+        },
+        {
+          "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+          "name": "Advancing Non-Invasive Care for Dogs with Lymphoma",
+          "status": "Active - Recruiting",
+          "decision": "treatment, exact existing 140763"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://studypages.com/marsveterinaryclinicaltrials/home/",
         "https://bluepearlvet.com/current-clinical-studies/",
         "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500"
       ],
-      "unexamined_changed_body_urls": [
-        "https://studypages.com/marsveterinaryclinicaltrials/home/"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "uk-valirx-animal-health",
@@ -3485,20 +3602,47 @@
     },
     {
       "source_id": "japan-nihon-anmec-clinical-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Nihon University Animal Medical Center clinical research: master 200: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427, fallback 200: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502, fallback 200: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526, fallback 200: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035, fallback 200: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145. Exact catalog URL hits in links: jp-nihon-proteasome-inhibitor-b-cell-tumors, jp-nihon-mutation-positive-lung-cancer, jp-nihon-head-neck-alternating-magnetic-field, jp-nihon-canine-glioma-il12; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Complete numbered five-item recruiting roster; four exact therapeutic oncology protocols and one exact dementia study outside scope. Individually read each current nested document; no new primary identity or date change inferred.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for japan-nihon-anmec-clinical-research; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Complete numbered five-item recruiting roster; four exact therapeutic oncology protocols and one exact dementia study outside scope. Individually read each current nested document; no new primary identity or date change inferred.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "protocol": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+          "canonical": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
+          "current_comparison": "Dogs/cats with B-cell lymphoid neoplasia, confirmed at Nihon, clinically stable and able to attend. No treatment-plan changes the preceding week. Proteasome inhibitor; tumor symposium citations do not identify a new cohort or guarantee individual coverage. Oncology Dr. Tani. No cutoff stated."
+        },
+        {
+          "protocol": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+          "canonical": "jp-nihon-mutation-positive-lung-cancer",
+          "current_comparison": "Dogs >=4 kg with suspected lung cancer, confirmed target mutation at Nihon, surgery inappropriate or declined; excludes disease-free postoperative and reserves health assessment. Oral targeted drug; charges not published; oncology Dr. Tani."
+        },
+        {
+          "protocol": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+          "canonical": "jp-nihon-head-neck-alternating-magnetic-field",
+          "current_comparison": "Explicit recruitment for small/medium dogs with malignant head, oral or neck tumors; treatment and protocol exams covered, no participation stipend. Radiology Dr. Tomohiro Nakayama. No cutoff stated; 2021–2028 is the funding project, not patient enrollment cutoff."
+        },
+        {
+          "protocol": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
+          "canonical": "jp-nihon-canine-glioma-il12",
+          "current_comparison": "Dogs with MRI/histopathology-defined initial or recurrent glioma; other poor-prognosis disease excluded. Published single-site contact is neurology Dr. Kitagawa. Enquire about charges; no cutoff published."
+        },
+        {
+          "protocol": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5196",
+          "status": "non-oncology"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Complete numbered five-item recruiting roster; four exact therapeutic oncology protocols and one exact dementia study outside scope. Individually read each current nested document; no new primary identity or date change inferred.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427",
@@ -3507,13 +3651,7 @@
         "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
         "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145"
       ],
-      "unexamined_changed_body_urls": [
-        "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427",
-        "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
-        "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
-        "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
-        "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "germany-lmu-small-animal-research",
@@ -4291,15 +4429,16 @@
     },
     {
       "source_id": "jp-jasmine-oncology-studies",
-      "reviewed_at": "2026-11-30T03:27:50.623693-05:00",
-      "finding": "Two current listed entries separately read. The nasal RT entry contains implementing institutions but no exact regimen, new intake date or local eligibility; historical MT3 2021 and later research outputs do not prove identity/current intake. JVCOG diffuse large B-cell lymphoma explicitly paused; trial design and registry ID not disclosed.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Official referral page lists canine nasal adenocarcinoma RT (Azabu and Nihon) and explicitly pauses canine DLBCL (JVCOG/Tokyo). Look-alike MT3 sponsor notice dates to 2021 and names both universities among four sites; Japan authorized canine stage 3/4 nasal adenocarcinoma radiosensitizer in 2023. No same-protocol ID on JASMINE, current confirmed enrollment, or cost proof. US MT0321 is a separate national program; Gifu is feline oral SCC.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
         "research/audit-runs/daily-20261130T030513-0500/segment-tokyo-italy-canada.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
       "remaining_available_steps": [
-        "Find a current Azabu/Nihon protocol or official registry ID for the nasal case; preserve paused JVCOG and avoid collapsing distinct studies."
+        "Check current Azabu sponsor-specific listings for a protocol ID distinct from 2021 MT3."
       ],
       "completion_basis": null,
       "current_official_content": true,
@@ -4941,20 +5080,26 @@
     },
     {
       "source_id": "japan-tottori-vmc-clinical-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Tottori University Veterinary Medical Center clinical research: master 200: https://vth-tottori-u.jp/clinical-research/3571/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical": "jp-tottori-pdt",
+          "scope": "exact protocol 3571 only"
+        }
+      ],
+      "catalog_comparison": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for japan-tottori-vmc-clinical-research; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://vth-tottori-u.jp/clinical-research/3571/"
@@ -4963,27 +5108,38 @@
     },
     {
       "source_id": "japan-vsec-clinical-research",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "VSEC Animal Medical Center clinical research: master 200: https://vsec.jp/hospital/clinical-research/. Exact catalog URL hits in links: jp-vsec-ucc-mogamulizumab-radiation; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:12:43.317605-05:00",
+      "finding": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical": "jp-vsec-ucc-mogamulizumab-radiation"
+        },
+        {
+          "study": "canine chronic enteropathy",
+          "scope": "non-oncology"
+        },
+        {
+          "study": "feline CKD nutritional trial",
+          "scope": "non-oncology"
+        }
+      ],
+      "catalog_comparison": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for japan-vsec-clinical-research; assess visible changes and protocol pages individually."
-      ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
       "change_reviews": [],
       "current_route_urls": [
         "https://vsec.jp/hospital/clinical-research/"
       ],
-      "unexamined_changed_body_urls": [
-        "https://vsec.jp/hospital/clinical-research/"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "spain-instituto-voc-clinical-trials",
@@ -5550,13 +5706,14 @@
       "issue_id": "full_protocol:wisc-ptcl-90y-nm600-rpt",
       "trial_id": "wisc-ptcl-90y-nm600-rpt",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
+      "reviewed_at": "2026-11-30T04:16:37.235323-05:00",
       "state": "OPEN_AVAILABLE",
-      "question": "Does the current Wisconsin 90Y-NM600 peripheral-T-cell-lymphoma cohort accept new dogs, with what complete eligibility, treatment schedule and owner-cost coverage?",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "90Y-NM600 targeted radiopharmaceutical therapy for canine peripheral T-cell lymphoma: skipped_exact_restriction https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/ (0 visible chars); 200 https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery (133 visible chars) Today's retrieval does not establish resolution of: Does the current Wisconsin 90Y-NM600 peripheral-T-cell-lymphoma cohort accept new dogs, with what complete eligibility, treatment schedule and owner-cost coverage?",
+      "question": "Any current named protocol consent with itemized screening costs and complication limit independent of the restricted master page?",
+      "next_action": "Seek an exact current public patient-consent copy elsewhere; do not retry the saved UW oncology master URL.",
+      "finding": "New current primary reachable exact AVMA VCT26005953 shows Recruiting, matches UW Madison, PTCL inclusion/exclusion, coordinator, and April 24 2028. Confirmed usable patient URL. AVMA names UW Foundation but does not itemize all owner costs.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/active-trial-link-repair.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -6115,14 +6272,15 @@
       "issue_id": "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
       "trial_id": "nz-kvs-kv9-solid-tumor-pilot",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
       "state": "OPEN_AVAILABLE",
-      "question": "Exact current pilot has referral, <5cm and broad specified solid cancers; covered study treatment and monitoring vs separately paid initial diagnosis. Sponsor FAQ has no fixed cutoff and no named eight-center current opening status; native current route does not establish individual capacity.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Current KVS primary repeats <5 cm and study-paid treatment and monitoring; initial diagnosis owner-paid. Sponsor refers to referral form for full eligibility; no inference about all species/sites or restoration after a past exclusion.",
+      "question": "Which of the eight previous sites currently accept dogs versus cats, and what are the current feline histology and site restrictions?",
+      "next_action": "Use only named sponsor/partner recruiting notices; the blocked monitoring-visits URL must not be retried.",
+      "finding": "Current referral, pilot, and FAQ confirm current Kv9 intake and coverage, dogs and cats in FAQ; dog-focused histologies and full feline criteria differ in scope. Sponsor referrals do not independently prove current allocation for all eight previously documented locations. The exact monitoring-visits restriction was preserved; no current dates or site additions inferred.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-primary.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-primary.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -6159,6 +6317,20 @@
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
       ],
       "full_protocol_review_complete": false
+    },
+    {
+      "issue_id": "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
+      "kind": "full_protocol",
+      "trial_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-11-30T04:07:23.824233-05:00",
+      "finding": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-wart-exact-358215.json"
+      ],
+      "question": "Does a current signed eligibility document still specify seven days without chemo or corticosteroids, beyond asking when past use stopped?",
+      "next_action": "Look for a currently dated exact amendment or recruitment eligibility form tied to 358215; keep the earlier eligibility evidence date and do not change comparator values from omission."
     }
   ],
   "discovery_queries": [
@@ -7801,6 +7973,106 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/benno-belgium-netherlands-evidence.json"
       ]
+    },
+    {
+      "region": "USA",
+      "pass": "current_undated",
+      "country": "USA",
+      "language": "en",
+      "query": "Texas A&M Clinical Trials small cell gastrointestinal lymphoma seven steroids radiation Hayburn College Station Lisa Even",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "pass": "current_undated",
+      "country": "USA",
+      "language": "en",
+      "query": "EveryCat Hayburn small cell radiation Texas A&M grant feline gastrointestinal lymphoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "Australia",
+      "language": "en",
+      "query": "Australia recruiting canine cancer veterinary clinical trials SASH 2026 mast cell enrol North Ryde Sydney",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "Australia",
+      "language": "en",
+      "query": "Small Animal Specialist Hospital canine mast cell tumour vinblastine lomustine toceranib trial publication Australia",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "pass": "current_undated",
+      "country": "New Zealand",
+      "language": "en",
+      "query": "New Zealand veterinary clinical trial cancer dog solid tumour treatment enrol Kv9 clinical trial veterinary oncology",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "query": "日本 犬 猫 がん 腫瘍 治験 臨床試験 患者 募集 2026 11月 動物病院 免疫療法 大学 新規",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "query": "犬の鼻腔内腺癌 放射線治療 麻布大学 日本大学 臨床研究 治験 募集 JASMINE",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "query": "犬の個別化がん免疫療法 塚田 募集 2026 ワクチン 日本獣医生命科学大学 2027 対象",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "query": "株式会社MT3 イヌ 鼻腔腫瘍 放射線増感剤 治験 成果 2026 動物用 承認 中止",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "pass": "current_undated"
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "MT0321 dogs nasal clinical trial current open recruiting KSU AVMA trial 2026 study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "pass": "current_undated"
     }
   ],
   "discovered_urls": [
@@ -7990,7 +8262,30 @@
     "https://www.acibiosciences.com/oral-melanoma",
     "https://www.ansto.gov.au/media/9692",
     "https://www.theperseusfoundation.com/clinical-trials",
-    "https://www.veterinarystudiesregistry.co.uk/studies"
+    "https://www.veterinarystudiesregistry.co.uk/studies",
+    "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+    "https://vetmed.tamu.edu/news/pet-talk/feline-gi-lymphoma/",
+    "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+    "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+    "https://studypages.com/s/using-a-new-technique-to-shrink-liver-tumors-in-dogs-539845/",
+    "https://studypages.com/s/characterizing-gene-expression-in-canine-cutaneous-lymphoma-741880/",
+    "https://sashvets.com/services/sash-research/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8591577/",
+    "https://sashvets.com/resource-category/clinical-research/",
+    "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+    "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+    "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+    "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
+    "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5196",
+    "https://www.maff.go.jp/nval/hourei_tuuti/pdf/R50915_jimu.pdf",
+    "https://www.fda.gov/animal-veterinary/minor-useminor-species/designations-list",
+    "https://www.ksvhc.org/services/clinical-trials/current-trials/nasal-adenocarcinoma-radiation-therapy.html",
+    "https://www.ksvhc.org/services/clinical-trials/current-trials/pain-activity-monitoring-dogs.html",
+    "https://www.ksvhc.org/services/clinical-trials/current-trials/probiotic-prevention-of-gi-hyperpermeability.html",
+    "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+    "https://www.nvlu.ac.jp/amedical/clinical-research/03.html",
+    "https://vth-tottori-u.jp/clinical-research/3571/",
+    "https://vsec.jp/hospital/clinical-research/"
   ],
   "leads": [
     {
@@ -8982,20 +9277,21 @@
       "url": "https://www.gamgee.io/trial/",
       "title": "Register Interest in Our Dog Cancer Trial | Gamgee",
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Gamgee exact canine personalized mRNA recruitment route for mast cell cancer; submitted diagnosis, staged patient and veterinary prescreen. No automatic widening to osteosarcoma.",
+      "reason": "Named sponsor exact enrollment page is for mast-cell cancer in dogs in Australia. General marketing welcomes enquiries from other cancer owners, but no exact osteosarcoma enrollment terms posted; no other cohort expanded. Locations and price/inclusion details are sent during screening; preserve earlier clinical date. No cutoff.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-07.json",
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-10.json",
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-13.json",
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-16.json",
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
       "unperformed_steps": [],
       "canonical_ids": [
         "au-gamgee-personalized-mrna-vaccine"
       ],
-      "identity_comparison": "Gamgee exact canine personalized mRNA recruitment route for mast cell cancer; submitted diagnosis, staged patient and veterinary prescreen. No automatic widening to osteosarcoma.",
+      "identity_comparison": "Named sponsor exact enrollment page is for mast-cell cancer in dogs in Australia. General marketing welcomes enquiries from other cancer owners, but no exact osteosarcoma enrollment terms posted; no other cohort expanded. Locations and price/inclusion details are sent during screening; preserve earlier clinical date. No cutoff.",
       "primary_url": "https://www.gamgee.io/trial/"
     },
     {
@@ -9278,16 +9574,15 @@
       "url": "https://jasmine-vet.co.jp/ref/study/",
       "title": "臨床研究について | JASMINEどうぶつ総合医療センター",
       "disposition": "PENDING_EVIDENCE",
-      "reason": "Two current listed entries separately read. The nasal RT entry contains implementing institutions but no exact regimen, new intake date or local eligibility; historical MT3 2021 and later research outputs do not prove identity/current intake. JVCOG diffuse large B-cell lymphoma explicitly paused; trial design and registry ID not disclosed.",
-      "missing_primary_reason": "Current performing site protocol not identified after three Japanese exact searches, and separate known 2021 program not confirmed as the same.",
+      "reason": "Official referral page lists canine nasal adenocarcinoma RT (Azabu and Nihon) and explicitly pauses canine DLBCL (JVCOG/Tokyo). Look-alike MT3 sponsor notice dates to 2021 and names both universities among four sites; Japan authorized canine stage 3/4 nasal adenocarcinoma radiosensitizer in 2023. No same-protocol ID on JASMINE, current confirmed enrollment, or cost proof. US MT0321 is a separate national program; Gifu is feline oral SCC.",
+      "missing_primary_reason": "No exact current trial ID, dated enrollment or payment schedule; lymphoma referral explicitly paused.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-08.json",
         "research/audit-runs/daily-20261130T030513-0500/segment-tokyo-italy-canada.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
-      "unperformed_steps": [
-        "Reconcile any separately published current Azabu/Nihon exact protocol against the old MT3 protocol if accessible."
-      ],
+      "unperformed_steps": [],
       "primary_url": "https://jasmine-vet.co.jp/ref/study/"
     },
     {
@@ -10329,14 +10624,15 @@
       "url": "https://www.kodevet9.com/clinical-trial",
       "title": "Pilot Study | Kv9",
       "disposition": "VERIFIED_EXISTING",
-      "reason": "Sponsor Kv9 pilot with same intratumoral therapy, naturally occurring solid tumors, KVS referral and named study network.",
+      "reason": "Current referral, pilot, and FAQ confirm current Kv9 intake and coverage, dogs and cats in FAQ; dog-focused histologies and full feline criteria differ in scope. Sponsor referrals do not independently prove current allocation for all eight previously documented locations. The exact monitoring-visits restriction was preserved; no current dates or site additions inferred.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/deep-3.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-primary.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-primary.json",
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
       ],
       "unperformed_steps": [],
-      "identity_comparison": "Sponsor Kv9 pilot with same intratumoral therapy, naturally occurring solid tumors, KVS referral and named study network.",
+      "identity_comparison": "Current referral, pilot, and FAQ confirm current Kv9 intake and coverage, dogs and cats in FAQ; dog-focused histologies and full feline criteria differ in scope. Sponsor referrals do not independently prove current allocation for all eight previously documented locations. The exact monitoring-visits restriction was preserved; no current dates or site additions inferred.",
       "canonical_ids": [
         "nz-kvs-kv9-solid-tumor-pilot"
       ],
@@ -10623,12 +10919,14 @@
       "title": "MT3 2021 canine nasal adenocarcinoma",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/segment-tokyo-italy-canada.json",
-        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json"
+        "research/audit-runs/daily-20261130T030513-0500/discovery-japan-canada-followup.json",
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
       ],
       "disposition": "PENDING_EVIDENCE",
-      "reason": "The 2021 sponsor study names the same Azabu and Nihon universities and diagnosis, plus Gifu/Osaka and a radiosensitizer. JASMINE lacks intervention detail and date, so exact identity and current intake unresolved.",
+      "reason": "2021 dated notice and 2023 Japan authorization do not establish current trial; no exact bridge to JASMINE or current intake. Distinct species/diagnosis from canonical feline Gifu.",
       "unperformed_steps": [],
-      "primary_url": "https://www.mt3.co.jp/guide_chiken/"
+      "primary_url": "https://www.mt3.co.jp/guide_chiken/",
+      "missing_primary_reason": "Current recruiting cohort or dated closure not published for this exact page."
     },
     {
       "url": "https://cvm.ncsu.edu/research/clinical-trials/",
@@ -11141,6 +11439,304 @@
           "decision": "AI sample"
         }
       ]
+    },
+    {
+      "url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+      "title": "Texas A&M whole-abdomen radiation 358215",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+      "canonical_ids": [
+        "tamu-feline-small-cell-gi-lymphoma-wart"
+      ],
+      "identity_comparison": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates."
+    },
+    {
+      "url": "https://vetmed.tamu.edu/news/pet-talk/feline-gi-lymphoma/",
+      "title": "TAMU historical radiation article",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "DUPLICATE",
+      "reason": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+      "canonical_ids": [
+        "tamu-feline-small-cell-gi-lymphoma-wart"
+      ],
+      "identity_comparison": "Current one-row investigator Studies roster contains only recruiting StudyPages 358215. Read exact protocol plus owner screening, current College Station contact and compensation. Native Texas A&M Dec 11 2025 article directly links the same 358215 and names EveryCat as funder. Records are the same treatment project; use tamu-feline-small-cell-gi-lymphoma-wart and retain inactive alias tamu-feline-gi-lymphoma-rt for provenance. Current form does not state the historical seven-day washout threshold; keep clinical dates."
+    },
+    {
+      "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+      "title": "Mars/VCA Dallas HIFU and doxorubicin lymphoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+      "canonical_ids": [
+        "mvh-hifu-doxorubicin-lymphoma"
+      ],
+      "identity_comparison": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage."
+    },
+    {
+      "url": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+      "title": "UC Davis CARE canine glioma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same StudyPages 353022 and IACUC 24515; BAQ-13 + radiotherapy for canine MRI-suspected glioma at Davis. Study end Jan 4, 2028 unchanged.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+      "canonical_ids": [
+        "ucd-care-canine-glioma"
+      ],
+      "identity_comparison": "Same StudyPages 353022 and IACUC 24515; BAQ-13 + radiotherapy for canine MRI-suspected glioma at Davis. Study end Jan 4, 2028 unchanged."
+    },
+    {
+      "url": "https://studypages.com/s/using-a-new-technique-to-shrink-liver-tumors-in-dogs-539845/",
+      "title": "UC Davis canine liver TAE",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact registry URL 539845 for existing UC Davis TAE/TACE record; this page describes only TAE IACUC 21290/24645, not TACE coverage.",
+      "unperformed_steps": [],
+      "primary_url": "https://studypages.com/s/using-a-new-technique-to-shrink-liver-tumors-in-dogs-539845/",
+      "canonical_ids": [
+        "ucd-liver-tae-tace"
+      ],
+      "identity_comparison": "Exact registry URL 539845 for existing UC Davis TAE/TACE record; this page describes only TAE IACUC 21290/24645, not TACE coverage."
+    },
+    {
+      "url": "https://studypages.com/s/characterizing-gene-expression-in-canine-cutaneous-lymphoma-741880/",
+      "title": "UC Davis canine cutaneous T-cell lymphoma biomarker sampling",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "IACUC 23798 samples skin/lesion material; laboratory characterization and study stipend are not tumor treatment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://sashvets.com/services/sash-research/",
+      "title": "SASH aggressive canine mast cell tumour combination signal",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Current SASH Clinical Research lists a two-medication study for aggressive mast-cell tumors with no drug names, dated recruitment or named protocol link. SASH clinical-research archive shows no linked journal item or active protocol. SASH clinicians published a retrospective 2021 analysis of a similar cohort (PMC8591577); absent an exact link or drug names, it cannot identify the current summary as the same study or prove current intake. No new matcher record.",
+      "unperformed_steps": [],
+      "primary_url": "https://sashvets.com/services/sash-research/",
+      "missing_primary_reason": "No named recruiting cohort, trial identifier, owner screening or current site list published."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8591577/",
+      "title": "SASH 2021 retrospective two-drug mast-cell study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Retrospective analysis of previously treated patients; no current prospective enrollment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://sashvets.com/resource-category/clinical-research/",
+      "title": "SASH clinical-research archive",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/tamu-mars-davis-kv9-sash-reconciliation.json"
+      ],
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Checked current official archive article listing: no clinical protocol article in returned content; generic care links excluded.",
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "No protocol links in archive listing after examining its main contents; compared named mast-cell summary in the separate clinical research page."
+      ]
+    },
+    {
+      "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+      "title": "ANMEC clinical protocol 4502",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Dogs/cats with B-cell lymphoid neoplasia, confirmed at Nihon, clinically stable and able to attend. No treatment-plan changes the preceding week. Proteasome inhibitor; tumor symposium citations do not identify a new cohort or guarantee individual coverage. Oncology Dr. Tani. No cutoff stated.",
+      "unperformed_steps": [],
+      "primary_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+      "canonical_ids": [
+        "jp-nihon-proteasome-inhibitor-b-cell-tumors"
+      ],
+      "identity_comparison": "Dogs/cats with B-cell lymphoid neoplasia, confirmed at Nihon, clinically stable and able to attend. No treatment-plan changes the preceding week. Proteasome inhibitor; tumor symposium citations do not identify a new cohort or guarantee individual coverage. Oncology Dr. Tani. No cutoff stated."
+    },
+    {
+      "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+      "title": "ANMEC clinical protocol 4526",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Dogs >=4 kg with suspected lung cancer, confirmed target mutation at Nihon, surgery inappropriate or declined; excludes disease-free postoperative and reserves health assessment. Oral targeted drug; charges not published; oncology Dr. Tani.",
+      "unperformed_steps": [],
+      "primary_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+      "canonical_ids": [
+        "jp-nihon-mutation-positive-lung-cancer"
+      ],
+      "identity_comparison": "Dogs >=4 kg with suspected lung cancer, confirmed target mutation at Nihon, surgery inappropriate or declined; excludes disease-free postoperative and reserves health assessment. Oral targeted drug; charges not published; oncology Dr. Tani."
+    },
+    {
+      "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+      "title": "ANMEC clinical protocol 4035",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Explicit recruitment for small/medium dogs with malignant head, oral or neck tumors; treatment and protocol exams covered, no participation stipend. Radiology Dr. Tomohiro Nakayama. No cutoff stated; 2021–2028 is the funding project, not patient enrollment cutoff.",
+      "unperformed_steps": [],
+      "primary_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+      "canonical_ids": [
+        "jp-nihon-head-neck-alternating-magnetic-field"
+      ],
+      "identity_comparison": "Explicit recruitment for small/medium dogs with malignant head, oral or neck tumors; treatment and protocol exams covered, no participation stipend. Radiology Dr. Tomohiro Nakayama. No cutoff stated; 2021–2028 is the funding project, not patient enrollment cutoff."
+    },
+    {
+      "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
+      "title": "ANMEC clinical protocol 5145",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Dogs with MRI/histopathology-defined initial or recurrent glioma; other poor-prognosis disease excluded. Published single-site contact is neurology Dr. Kitagawa. Enquire about charges; no cutoff published.",
+      "unperformed_steps": [],
+      "primary_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
+      "canonical_ids": [
+        "jp-nihon-canine-glioma-il12"
+      ],
+      "identity_comparison": "Dogs with MRI/histopathology-defined initial or recurrent glioma; other poor-prognosis disease excluded. Published single-site contact is neurology Dr. Kitagawa. Enquire about charges; no cutoff published."
+    },
+    {
+      "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5196",
+      "title": "Nihon canine cognitive dysfunction",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Exact study is for canine cognitive decline, not cancer.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.maff.go.jp/nval/hourei_tuuti/pdf/R50915_jimu.pdf",
+      "title": "Japan 2023 animal-drug marketing authorization",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Government authorization statement for canine nasal adenocarcinoma is regulatory, not an invitation to an open research cohort.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.fda.gov/animal-veterinary/minor-useminor-species/designations-list",
+      "title": "US FDA MT0321 designation withdrawn",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Regulatory designation ended 2025-09-05 at sponsor request; this is not a clinical-trial closeout.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/nasal-adenocarcinoma-radiation-therapy.html",
+      "title": "Kansas State MT0321 nasal adenocarcinoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Current institutional July 14, 2026 index lists two oncology studies. Opened each exact protocol: pain/activity measurement during ordinary RT and probiotic supportive study during chemotherapy, no anti-tumor study intervention. MT0321 direct 2025 protocol is not listed; FDA designation terminated at sponsor request September 5, 2025. Neither proves exact recruitment closure; no current primary enrollment confirmed.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.ksvhc.org/services/clinical-trials/current-trials/nasal-adenocarcinoma-radiation-therapy.html",
+      "missing_primary_reason": "September 2025 exact protocol remains online, but absent from current trial index. Current intake and multicentre roster unverified."
+    },
+    {
+      "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/pain-activity-monitoring-dogs.html",
+      "title": "ksu-pain",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Radiotherapy pain and activity monitoring; no assigned investigational tumor treatment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/probiotic-prevention-of-gi-hyperpermeability.html",
+      "title": "ksu-probiotic",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Supportive GI prevention during chemotherapy, not a new tumor treatment.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+      "title": "NVLU survivin peptide vaccine",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current same institution, Dr. Tsukada, same survivin protocol 05 with March 31 2027 study end.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+      "canonical_ids": [
+        "jp-nvlu-survivin-peptide-vaccine-2026"
+      ],
+      "identity_comparison": "Current same institution, Dr. Tsukada, same survivin protocol 05 with March 31 2027 study end."
+    },
+    {
+      "url": "https://www.nvlu.ac.jp/amedical/clinical-research/03.html",
+      "title": "NVLU BCNU implant in glioma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Official exact project page and its institutional index place study end on March 31 2026; no extension in current agency or hospital material. Not the distinct Nihon IL12 or UC Davis CARE cohorts.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.nvlu.ac.jp/amedical/clinical-research/03.html"
+    },
+    {
+      "url": "https://vth-tottori-u.jp/clinical-research/3571/",
+      "title": "Tottori photodynamic therapy",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm.",
+      "unperformed_steps": [],
+      "primary_url": "https://vth-tottori-u.jp/clinical-research/3571/",
+      "canonical_ids": [
+        "jp-tottori-pdt"
+      ],
+      "identity_comparison": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm."
+    },
+    {
+      "url": "https://vsec.jp/hospital/clinical-research/",
+      "title": "VSEC UCC combination arm",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/japan-australia-kansas-exact-rosters.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change.",
+      "unperformed_steps": [],
+      "primary_url": "https://vsec.jp/hospital/clinical-research/",
+      "canonical_ids": [
+        "jp-vsec-ucc-mogamulizumab-radiation"
+      ],
+      "identity_comparison": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",

@@ -5,7 +5,8 @@ Checks both the direct study URL (`url`) and the optional Veterinary Clinical
 Trials Registry URL (`registry_url`). Hard-dead links (malformed, 404, 410)
 fail the check. Bot-blocked/rate-limited/transient responses are reported as
 uncertain so they can be reviewed without creating false dead-link failures.
-This validator intentionally uses the same active-treatment semantics as the Finder.
+Routes already recorded as no-retry are not requested. This validator uses
+the same active-treatment semantics as the Finder.
 """
 from __future__ import annotations
 
@@ -35,8 +36,50 @@ def load_effective() -> list[dict]:
     return current_public(rows)
 
 
-def check_url(url: str) -> tuple[str, str]:
-    parsed = urllib.parse.urlparse(url)
+def exact_route(url: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(url.strip())
+    except ValueError:
+        return url.strip()
+    return urllib.parse.urlunsplit(
+        (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, "")
+    )
+
+
+def restricted_routes(data: object) -> frozenset[str]:
+    if isinstance(data, dict):
+        own = (
+            {exact_route(data["url"])}
+            if data.get("do_not_retry") is True and isinstance(data.get("url"), str)
+            else set()
+        )
+        return frozenset(own).union(*(restricted_routes(value) for value in data.values()))
+    if isinstance(data, list):
+        return frozenset().union(*(restricted_routes(value) for value in data))
+    return frozenset()
+
+
+class RestrictedRoute(Exception):
+    pass
+
+
+class RestrictionAwareRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, restricted: frozenset[str]):
+        self.restricted = restricted
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if exact_route(newurl) in self.restricted:
+            raise RestrictedRoute(f"redirect target withheld by exact no-retry rule: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def check_url(url: str, restricted: frozenset[str]) -> tuple[str, str]:
+    if exact_route(url) in restricted:
+        return "restricted", "no request: exact route marked do_not_retry"
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        return "dead", "malformed URL"
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         return "dead", "malformed URL"
 
@@ -49,12 +92,15 @@ def check_url(url: str) -> tuple[str, str]:
         method="GET",
     )
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        opener = urllib.request.build_opener(RestrictionAwareRedirect(restricted))
+        with opener.open(req, timeout=TIMEOUT) as resp:
             status = getattr(resp, "status", 200) or 200
             final_url = resp.geturl()
             if 200 <= status < 400:
                 return "ok", f"HTTP {status} -> {final_url}"
             return "uncertain", f"HTTP {status}"
+    except RestrictedRoute as exc:
+        return "restricted", str(exc)
     except urllib.error.HTTPError as exc:
         if exc.code in {404, 410}:
             return "dead", f"HTTP {exc.code}"
@@ -71,6 +117,9 @@ def check_url(url: str) -> tuple[str, str]:
 
 def main() -> int:
     rows = load_effective()
+    restrictions = restricted_routes(
+        json.loads((DATA / "source_access_restrictions.json").read_text(encoding="utf-8"))
+    )
     targets: list[tuple[str, str, str]] = []
     missing_direct = []
 
@@ -92,7 +141,7 @@ def main() -> int:
     # Network latency must not make this audit take one timeout per link.
     # A bounded pool keeps the run fast without flooding source sites.
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        results = executor.map(lambda target: check_url(target[2]), targets)
+        results = executor.map(lambda target: check_url(target[2], restrictions), targets)
         checks = [
             (state, rid, field, url, detail)
             for (rid, field, url), (state, detail) in zip(targets, results)
@@ -100,12 +149,14 @@ def main() -> int:
 
     dead = [x for x in checks if x[0] == "dead"]
     uncertain = [x for x in checks if x[0] == "uncertain"]
+    restricted = [x for x in checks if x[0] == "restricted"]
     ok = [x for x in checks if x[0] == "ok"]
 
     print(f"ACTIVE_RECORDS {len(rows)}")
     print(f"LINKS_OK {len(ok)}")
     print(f"LINKS_UNCERTAIN {len(uncertain)}")
     print(f"LINKS_DEAD {len(dead)}")
+    print(f"LINKS_RESTRICTED_NOT_REQUESTED {len(restricted)}")
     print(f"ACTIVE_RECORDS_WITHOUT_ANY_LINK {len(missing_direct)}")
 
     for state, rid, field, url, detail in checks:
