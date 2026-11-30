@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "ended_at": "2026-11-30T04:49:20.867314-05:00",
+  "ended_at": "2026-11-30T04:58:58.930863-05:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -1090,14 +1090,17 @@
     },
     {
       "source_id": "usa-penn-vet-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "University of Pennsylvania School of Veterinary Medicine: master skipped_exact_restriction: https://www.vet.upenn.edu/clinical-trials/, fallback skipped_exact_restriction: https://www.vet.upenn.edu/clinical-trial/, fallback skipped_exact_restriction: https://www.vet.upenn.edu/veterinary_specialty/oncology/, fallback skipped_exact_restriction: https://www.vet.upenn.edu/ryan-hospital/clinical-trials/, fallback 403: https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "finding": "Permitted Penn Recruiting archive shows five cancer-treatment headlines (plus other studies), supports current glioma VCT26005993 by exact separate AVMA. Unopened direct paths retain their exact automatic restrictions. Archive scope cannot confirm full university roster, primary clinical details or all currently open cohorts.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "remaining_available_steps": [],
+      "remaining_available_steps": [
+        "Confirm remaining exact cohorts with permitted current registry pages, then account for archive scope versus university roster."
+      ],
       "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
       "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
@@ -3398,27 +3401,35 @@
     },
     {
       "source_id": "usa-cornell-cool-clinical-trials",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Cornell Comparative Oral Oncology Laboratory (COOL) — Clinical Trials: master 200: https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "finding": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-cornell-cool-clinical-trials; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical_ids": [
+            "cornell-oscc-trametinib"
+          ],
+          "url": "https://www.vet.cornell.edu/hospitals/clinical-trials/new-drug-oral-squamous-cell-carcinoma-dogs",
+          "current_status": "Open; hospital vs prescreen criteria distinction"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials"
       ],
-      "unexamined_changed_body_urls": [
-        "https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "usa-florida-neurology-clinical-trials",
@@ -3789,16 +3800,15 @@
     },
     {
       "source_id": "germany-lmu-small-animal-research",
-      "reviewed_at": "2026-11-30T03:36:07.773538-05:00",
-      "finding": "Official German and English indexes and both named returned pages reviewed. Inconsistent Palladia thyroid link served essentially the nerve-block page; thyroid-function assessment is not itself a new therapy. Continue to preserve exact mismatch instead of inferring no local research.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "finding": "Same current exact LMU German oncology card link with Palladia/thyroid title contains full identical narrative about local peripheral nerves blocks from the separate OSA pain pilot, not a verifiable Palladia protocol. OSA pilot is analgesia only, not tumor-directed care. Searches of exact thyroid title did not surface dated accepted criteria, owner costs or study drug-access confirmation. No title-to-treatment inference.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
         "research/audit-runs/daily-20261130T030513-0500/segment-world-protocols.json",
-        "research/audit-runs/daily-20261130T030513-0500/additional-official-reads.json"
+        "research/audit-runs/daily-20261130T030513-0500/additional-official-reads.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "remaining_available_steps": [
-        "Find the matching original thyroid-function protocol publication before claiming that link is reconciled."
-      ],
+      "remaining_available_steps": [],
       "completion_basis": null,
       "current_official_content": true,
       "roster_complete": false,
@@ -5057,27 +5067,35 @@
     },
     {
       "source_id": "usa-case-bi705564-clinical-study",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "finding": "Colorado Animal Specialty & Emergency — BI705564 clinical study: master 200: https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial. Exact catalog URL hits in links: none; this does not establish the full current roster.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "finding": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "remaining_available_steps": [
-        "Reconcile actual list sections and linked oncology candidates for usa-case-bi705564-clinical-study; assess visible changes and protocol pages individually."
+      "remaining_available_steps": [],
+      "completion_basis": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "canonical_ids": [
+            "mizzou-bcell-btk-bi705564"
+          ],
+          "url": "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
+          "current_status": "Currently enrolling, two detail conflicts preserved"
+        }
       ],
-      "completion_basis": "Not sealed as complete.",
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Exact URL overlaps only, not semantic proof; all candidates still require content reconciliation.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
       "change_reviews": [],
       "current_route_urls": [
         "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial"
       ],
-      "unexamined_changed_body_urls": [
-        "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial"
-      ]
+      "unexamined_changed_body_urls": []
     },
     {
       "source_id": "at-vetmeduni-feline-lymphoma-study",
@@ -5616,15 +5634,19 @@
       "issue_id": "full_protocol:penn-glioma-flash-gilvetmab-2026",
       "trial_id": "penn-glioma-flash-gilvetmab-2026",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Independent exact AVMA VCT26005993 in Ryan Veterinary Hospital confirms MRI/pathology, 3-week systemic chemo/immunotherapy washout, no prior Gilvetmab and December 23 2030 end. The Penn individual URL is under exact stored hold; AVMA public record does not describe the sponsor/owner cost split published previously by Penn.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "FLASH proton radiation with or without gilvetmab for canine glioma: skipped_exact_restriction https://www.vet.upenn.edu/clinical-trial/flash-based-radioimmunotherapy-in-canine-glioma/ (0 visible chars); 200 https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/ (81 visible chars); 200 https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery (81 visible chars) Today's retrieval does not establish resolution of: Independent exact AVMA VCT26005993 in Ryan Veterinary Hospital confirms MRI/pathology, 3-week systemic chemo/immunotherapy washout, no prior Gilvetmab and December 23 2030 end. The Penn individual URL is under exact stored hold; AVMA public record does not describe the sponsor/owner cost split published previously by Penn.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "Is a current cost schedule/clinical consent for VCT26005993 publicly available beyond the registry?",
+      "next_action": "Keep prior funding details/date; do not request the exact restricted Penn enrollment article.",
+      "finding": "AVMA exact VCT26005993 / 417438 and current Penn Recruiting archive independently name Philadelphia-only glioma trial (biopsy OR MRI-supported supratentorial lesion); current AVMA confirms 3-week systemic chemotherapy/immunotherapy washout, no previous gilvetmab and safe anesthesia. Registry date Dec 23 2030 unchanged. Current exact registry does not itemize financial terms; retain earlier funding evidence without re-dating. Primary clickable source replaced with verified registry protocol; saved exact institution restriction preserved.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:medvet-egfr-her2-vaccine-2026",
@@ -5644,13 +5666,14 @@
       "issue_id": "full_protocol:mizzou-bcell-btk-bi705564",
       "trial_id": "mizzou-bcell-btk-bi705564",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Missouri and CASE are both explicitly recruiting same BI705564 oral BTK inhibitor stage II–IV canine treatment-naive B-cell, age >1 and 10–50 kg, funded. Missouri includes ≥2 cm at two nodes; CASE wording >2 cm and additional drug washouts. Same drug alone does not establish Ethos anonymized study or unlisted sponsor sites.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "BI705564 oral BTK inhibitor for newly diagnosed canine B-cell lymphoma: 200 https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/ (15800 visible chars) Today's retrieval does not establish resolution of: Missouri and CASE are both explicitly recruiting same BI705564 oral BTK inhibitor stage II–IV canine treatment-naive B-cell, age >1 and 10–50 kg, funded. Missouri includes ≥2 cm at two nodes; CASE wording >2 cm and additional drug washouts. Same drug alone does not establish Ethos anonymized study or unlisted sponsor sites.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "OWNER_DECISION",
+      "question": "Do site protocols differ at exactly 2 cm, and is 705565 on CASE’s owner paragraph an error?",
+      "next_action": "Retain both sites and current matching semantics, do not assume a single verified boundary or drug code.",
+      "finding": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -5658,13 +5681,14 @@
       "issue_id": "full_protocol:tufts-sts-fap-car-t",
       "trial_id": "tufts-sts-fap-car-t",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Tufts native confirms 2–<8 cm STS, says ≥11 kg (22 lb), contradictory units; Davis exact 24677 separately says ≥11 kg, ≥1 year, accessible STS, exact date and up to $2,500 study side effect costs. Historical Colorado State Dan Regan record names optional oral drugs and protocol 5269, insufficient to merge as an additional site.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "FAP CAR-T cell therapy for canine soft tissue sarcoma: 200 https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells (7287 visible chars) Today's retrieval does not establish resolution of: Tufts native confirms 2–<8 cm STS, says ≥11 kg (22 lb), contradictory units; Davis exact 24677 separately says ≥11 kg, ≥1 year, accessible STS, exact date and up to $2,500 study side effect costs. Historical Colorado State Dan Regan record names optional oral drugs and protocol 5269, insufficient to merge as an additional site.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "OWNER_DECISION",
+      "question": "Is intended Tufts minimum weight 11 kg or 22 lb, and is CSU enrolling separately?",
+      "next_action": "Retain 11 kg currently structured and separately verified Davis cutoff. No new external participation claim.",
+      "finding": "Current UC Davis direct structured StudyPages 621016 (IACUC 24677) and Tufts exact recruiting listing share CSC-led FAP CAR-T STS; both officially name their respective local enrollment, sites, program contacts and support. Davis: Sep 15 2026–May 31 2027 local only, $4,400 visits/tests includes $2,000 surgery and local complication cap $2,500. Tufts pays care through Day 56 + $2,000 toward surgery; own page says at least 11 kg (22 lb, approximately 10 kg); do not reinterpret/copy age threshold or cap across sites nor infer current CSU from study leadership. 2cm inclusive, 8cm exclusive, chemo washout 14 days.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -5672,13 +5696,14 @@
       "issue_id": "full_protocol:vt-thyroid-histotripsy",
       "trial_id": "vt-thyroid-histotripsy",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Exact Virginia Tech protocol identifies pretreatment MRI and histotripsy as free and $3,000 toward surgery, then refers to additional help beyond $2,000 in the same page. Do not treat both numbers as a single unequivocal owner estimate.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Histotripsy for canine thyroid tumors: 200 https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-thyroid-tumors.html (6891 visible chars) Today's retrieval does not establish resolution of: Exact Virginia Tech protocol identifies pretreatment MRI and histotripsy as free and $3,000 toward surgery, then refers to additional help beyond $2,000 in the same page. Do not treat both numbers as a single unequivocal owner estimate.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "OWNER_DECISION",
+      "question": "Does the $2,000 footnote apply to the separate $3,000 thyroid credit?",
+      "next_action": "Keep current explicitly stated $3,000, avoid making a separate assistance/eligibility claim absent additional evidence.",
+      "finding": "Current exact primary note offers $3,000 credit toward thyroid resection after histotripsy; adjacent undifferentiated footnote refers to potential beyond $2,000. Dated/explicit scope and a separate STS histotripsy project cannot reconcile footnote. Preserve current verified clinical route and existing explicit $3,000, no expansion of economic claim absent clarification.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
       "full_protocol_review_complete": false
     },
@@ -5809,15 +5834,19 @@
       "issue_id": "full_protocol:wisc-osa-flash-radiotherapy",
       "trial_id": "wisc-osa-flash-radiotherapy",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "April 2026 current consent explicitly schedules and covers amputation one month after one assigned radiation session. No amendment or no-amputation arm found. Exact current master is access-held, so a current individual enrollment confirmation and full alternative eligibility beyond the consent cannot be certified.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Randomized FLASH versus conventional radiotherapy for canine appendicular osteosarcoma: skipped_exact_restriction https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/10/FLASH-flyer-editable.docx (0 visible chars) Today's retrieval does not establish resolution of: April 2026 current consent explicitly schedules and covers amputation one month after one assigned radiation session. No amendment or no-amputation arm found. Exact current master is access-held, so a current individual enrollment confirmation and full alternative eligibility beyond the consent cannot be certified.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "What are current exact dates and patient expenses in Wisconsin FLASH dose-finding?",
+      "next_action": "Public grant dates do not count as an enrollment deadline; wait for a permitted current clinic consent.",
+      "finding": "AKC CHF grant 03400-A explicitly identifies Madison FLASH vs standard radiation dose-finding in canine osteosarcoma; Feb 1 2025–Jan 31 2027 is grant period, not dated enrollment. Exact PDF/DOCX routes marked no-retry; named public consent/active capacity and costs unavailable in permitted primary. Keep existing dates/status.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:eu-ch-large-tumor-lattice-sbrt",
@@ -5879,15 +5908,19 @@
       "issue_id": "full_protocol:wsu-sts-local-immunotherapy",
       "trial_id": "wsu-sts-local-immunotherapy",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Central public registry describes WSU intratumoral T-cell engager but does not establish new exact WSU intake or costs separately from the Bend VRCCO route. Recorded VRCCO page restriction respected.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Local T-cell engager immunotherapy before surgery for canine soft tissue sarcoma: skipped_exact_restriction https://vrcvet.com/clinical-trials/ (0 visible chars) Today's retrieval does not establish resolution of: Central public registry describes WSU intratumoral T-cell engager but does not establish new exact WSU intake or costs separately from the Bend VRCCO route. Recorded VRCCO page restriction respected.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "What is the dimensional interpretation in Bend and current funding, and does Pullman currently enroll this exact protocol?",
+      "next_action": "Use only allowed sponsor or exact named new clinical sources; never retry the exact restricted WSU or VRCCO pages.",
+      "finding": "Exact 534230/VCT26005966 lists only the Bend VRCCO; current sponsor CASTR independently calls it ongoing. Registry identifies the local T-cell-engager trial, able to undergo anesthesia/surgery, superficial needle-accessible STS depth at least 1.7cm and minimum weight 5 kg. Historic patient-facing site wording size >1.7cm does not establish an identical measurement; do not change boundary globally. No Pullman opening or current $1,000 WSU credit. Preserve historic Bend $1,500 and funding dates while current owner itemization unpublished. July 30 2027 end unchanged; verified exact clickable registry link used.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:wisc-ptcl-90y-nm600-rpt",
@@ -5936,29 +5969,37 @@
       "issue_id": "full_protocol:ethos-osa-vaccine",
       "trial_id": "ethos-osa-vaccine",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Current cohort, whole participating roster, amputation/chemotherapy backbone and owner charges for the OSA-vaccine protocol.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Novel vaccine versus carboplatin after amputation for canine appendicular osteosarcoma: No eligible protocol route was read in this pass. Today's retrieval does not establish resolution of: Current cohort, whole participating roster, amputation/chemotherapy backbone and owner charges for the OSA-vaccine protocol.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "Does the completed historical protocol require archival funding/site correction independent of enrollment?",
+      "next_action": "Do not activate or substitute older sponsor locations; current registry confirms Completed and future study end is not recruitment.",
+      "finding": "Exact AVMA VCT25005864/565406 returns current Completed in registry feed and shows K9-ACV plus CD200AR-L eligibility. Feb 1 2027 is listed study end, not enrollment restart; 19 historical visible listed sites are not current recruiting sites. Sponsor previous completion evidence retained. No public status change and no claim of renewed full eligibility funding verification.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:tamu-mct-acid-suppressant",
       "trial_id": "tamu-mct-acid-suppressant",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Whether the acid-suppressant protocol has qualifying funded definitive tumor surgery or is only supportive research, and current intake/eligibility.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Acid-suppressant effects on resectable canine mast cell tumors: skipped_exact_restriction https://vetmed.tamu.edu/gilab/research/studies/ (0 visible chars) Today's retrieval does not establish resolution of: Whether the acid-suppressant protocol has qualifying funded definitive tumor surgery or is only supportive research, and current intake/eligibility.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "Is the resectable MCT acid-suppressant protocol still taking new patients, and are historical surgery contribution terms current?",
+      "next_action": "Keep the named primary GI Lab restriction and wait for current direct protocol or dated sponsor updates.",
+      "finding": "Current permitted professional association page explicitly identifies historical 2025 resectable mast-cell acid suppressants study and Dr Emily Gould; no current amendments, amount or new slot confirmation. Exact current GI lab page is under saved access restriction and was not opened. Do not conflate surgical pre-treatment effect protocol with ordinary symptom support.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:ethos-solid-relapse",
@@ -6147,15 +6188,19 @@
       "issue_id": "full_protocol:jhu-cigat-osa-cryo-immunotherapy-2026",
       "trial_id": "jhu-cigat-osa-cryo-immunotherapy-2026",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "VCT26005952 is the current primary JHU bone cancer record with treatment and still does not establish that every historical cryotherapy subgroup is open. Institutional page is exact-held. Distinguish actinium-225 and do not add or reactivate any arm without same official details.",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Intratumoral immunotherapy before amputation for canine limb osteosarcoma: 200 https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/ (72 visible chars); 200 https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery (72 visible chars) Today's retrieval does not establish resolution of: VCT26005952 is the current primary JHU bone cancer record with treatment and still does not establish that every historical cryotherapy subgroup is open. Institutional page is exact-held. Distinguish actinium-225 and do not add or reactivate any arm without same official details.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "Is the original cryo cohort currently separate/recruiting, or closed, and what externally delivered standard care is paid?",
+      "next_action": "Keep this confirmed non-cryo AVMA registry cohort separate; wait for named new primary cryotherapy evidence.",
+      "finding": "AVMA exact VCT26005952/933248 independently requires untreated histologically confirmed appendicular OSA, current CIGAT Baltimore, no systemic illness, staging without distant disease, combined peri-amputation intratumoral immunotherapy and carboplatin, later gilvetmab, endpoints and investigator. Stage/access and Aug 1 2028 unchanged. Registry describes free on-site CIGAT treatments and supplied checkpoint inhibitor; standard external amputation/chemotherapy not itemized. Cryoablation is not stated in this exact listing; 2020 experimental abstract is not proof of current cryo arm.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "full_protocol:jhu-cigat-brain-rt-tmz-2026",
@@ -6411,15 +6456,18 @@
       "issue_id": "protocol_identity:jhu-cigat-osa-cryo-immunotherapy-2026",
       "trial_id": "jhu-cigat-osa-cryo-immunotherapy-2026",
       "kind": "full_protocol",
-      "reviewed_at": "2026-11-30T03:15:25.215368-05:00",
-      "state": "OPEN_AVAILABLE",
-      "question": "Is AVMA VCT26005952 formally part of the earlier institutional protocol, and does any cryotherapy arm still enroll?",
-      "next_action": "Review exact protocol sources against this question and preserve unresolved fields; no outreach.",
-      "finding": "Intratumoral immunotherapy before amputation for canine limb osteosarcoma: 200 https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/ (72 visible chars); 200 https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery (72 visible chars) Today's retrieval does not establish resolution of: Is AVMA VCT26005952 formally part of the earlier institutional protocol, and does any cryotherapy arm still enroll?",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00",
+      "state": "BLOCKED",
+      "question": "Is the original cryo cohort currently separate/recruiting, or closed, and what externally delivered standard care is paid?",
+      "next_action": "Keep this confirmed non-cryo AVMA registry cohort separate; wait for named new primary cryotherapy evidence.",
+      "finding": "AVMA exact VCT26005952/933248 independently requires untreated histologically confirmed appendicular OSA, current CIGAT Baltimore, no systemic illness, staging without distant disease, combined peri-amputation intratumoral immunotherapy and carboplatin, later gilvetmab, endpoints and investigator. Stage/access and Aug 1 2028 unchanged. Registry describes free on-site CIGAT treatments and supplied checkpoint inhibitor; standard external amputation/chemotherapy not itemized. Cryoablation is not stated in this exact listing; 2020 experimental abstract is not proof of current cryo arm.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     },
     {
       "issue_id": "protocol_identity:utsw-hsa-temozolomide-propranolol",
@@ -6519,6 +6567,19 @@
       ],
       "question": "Does a current signed eligibility document still specify seven days without chemo or corticosteroids, beyond asking when past use stopped?",
       "next_action": "Look for a currently dated exact amendment or recruitment eligibility form tied to 358215; keep the earlier eligibility evidence date and do not change comparator values from omission."
+    },
+    {
+      "issue_id": "full_protocol:cornell-oscc-trametinib",
+      "trial_id": "cornell-oscc-trametinib",
+      "kind": "full_protocol",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "state": "OWNER_DECISION",
+      "question": "Prescreening at Cornell permits strongly suspected oral SCC, while actual eligibility at the hospital says diagnosed. Which case, if any, should be shown before biopsy?",
+      "next_action": "Keep current requirement until the clinical difference can be resolved; offer the institution’s existing screening only if owner decides.",
+      "finding": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date.",
+      "reviewed_at": "2026-11-30T04:58:29.925101-05:00"
     }
   ],
   "discovery_queries": [
@@ -9081,6 +9142,316 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/east-asia-and-peninsula-primary.json"
       ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"BI 705564\" Missouri canine B cell lymphoma trial recruiting enrollment study site client funding 2026 University of Missouri non Hodgkin",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"carboplatin\" \"osteosarcoma\" \"timing\" Missouri trial amputation chemotherapy veterinary funded current veterinary",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "Tufts clinical trial canine soft tissue sarcoma FAP CAR T VCCT-26-017 veterinary dosing trial tumor enrollment Massachusetts fee",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"417438\" AVMA canine glioma FLASH gilvetmab veterinary Penn funding trial recruitment VCT",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "Penn AVMA canine extremity sarcoma FLASH radiotherapy currently recruiting veterinary study official site study end funding protocol",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "AVMA canine osteosarcoma Wisconsin investigational FLASH trial active dogs enrollment or funding photon Madison BONE Study dates 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "AVMA canine oral melanoma gilvetmab Ethos clinical study funding recruiting checkpoint 2026 study sites",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "AVMA \"B-cell lymphoma\" Ethos canine study oral drug b cell participating clinical trial 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"565406\" autologous cancer vaccine checkpoint inhibitor Ethos dogs osteosarcoma recruitment IACUC tour 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "ETHOS SOLID relapse canine lymphoma study funding recruiting 2026 exact trial relapse NAVC CASTR AVMA",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"Cryo\" \"canine\" \"immunotherapy\" CIGAT 933248 Hopkins osteosarcoma study active 2026 Maryland AVMA",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "Johns Hopkins CIGAT brain tumor temozolomide dogs recruiting study site AVMA radiation canine brain cancer enrollment",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "Kubanda Johns Hopkins mammary tumors dogs cats cryoablation study 2026 2027 enrol veterinary CIGAT animal",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "Texas A&M mast cell tumor acid suppressants proton pump omeprazole treatment study Gi Lab ongoing 2026 clinical trial",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "USA",
+      "language": "en",
+      "query": "\"local immunotherapy\" \"soft tissue sarcoma\" dogs WSU Bend OHSU histotripsy anti PD1 clinical trial 2026 enrollment",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Germany",
+      "language": "de",
+      "query": "Deutschland Hund Katze Krebserkrankung Krebs Tumor aktuelle klinische Studie sucht Teilnehmer Tierklinik TiHo Hannover LMU FU Berlin Onkologie Mastzelltumor Lymphom 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Switzerland",
+      "language": "de",
+      "query": "Schweiz Tierspital Zürich Bern Hund Katze Krebs Studie Studienteilnahme Tumor Therapie neu 2026 2027 Tierklinik Onkologie",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "België hond kat kanker klinische studie rekrutering tumor therapie UGent hond kat kanker 2026 2027 proef behandeling",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "Nederland Universiteitskliniek Utrecht MCD kanker hond kat klinische onderzoek werving mastceltumor lymfoom behandeling 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Denmark",
+      "language": "da",
+      "query": "Danmark klinisk forsøg hund kræft svulster behandling rekruttering kat dyrehospital KU 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Sweden",
+      "language": "sv",
+      "query": "Sverige hund cancer klinisk studie rekryterar djursjukhus behandling tumör hundar katt lymfom 2026 2027 nya",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Czechia",
+      "language": "cs",
+      "query": "Česko klinická studie léčba nádorů psů a koček nábor veterinární onkologie Brno psů mastocytom osteosarkom 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "Canada",
+      "country": "Canada",
+      "language": "fr",
+      "query": "Canada Québec Montréal Ontario essai clinique chien chat cancer tumeur recrutement traitement oncologie vétérinaire 2026 2027 Saint-Hyacinthe",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "UK",
+      "country": "United Kingdom",
+      "language": "en",
+      "query": "UK dog cancer veterinary trial recruiting enrolment November 2026 December 2026 new sarcoma melanoma feline oral SCC pet university Glasgow Bristol Nottingham Edinburgh funded",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "country": "New Zealand",
+      "language": "en",
+      "query": "site:massey.ac.nz veterinary cancer clinical trial dog cat cancer study recruiting oncology treatment NZ trial 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "Southeast Asia",
+      "country": "Malaysia",
+      "language": "ms",
+      "query": "Malaysia kajian klinikal anjing kucing kanser rawatan klinikal tumor merekrut 2026 2027 Universiti Putra Malaysia veterinar",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "Southeast Asia",
+      "country": "Thailand",
+      "language": "th",
+      "query": "ประเทศไทย สุนัข แมว มะเร็ง รับสมัคร คลินิก ทดลอง รักษา คณะสัตวแพทย์ 2569 2570 เนื้องอก จุฬาลงกรณ์ เกษตรศาสตร์",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "Utrecht PEG-L-asparaginase lymfeklierkanker May Tijdschrift hond Diergeneeskunde PEG asparaginase klinische studie afgerond Gieling",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "PEG L-asparaginase canine lymphoma Utrecht Netherlands clinical trial recruitment 2026 Dierenziekenhuis trial date dog PEGASP",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "site:diergeneeskunde.nl \"PEG-L-asparaginase\" lymfeklierkanker inschrijven 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Netherlands",
+      "language": "nl",
+      "query": "site:uu.nl \"PEG-L-asparaginase\" hond lymfeklierkanker onderzoek 2026 2027",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ]
     }
   ],
   "discovered_urls": [
@@ -9342,7 +9713,19 @@
     "https://www.institutovoc.com/estudio-internacional-para-el-tratamiento-de-mastocitomas-con-terapias-dirigidas-masitinib/",
     "https://www.institutovoc.com/estudio-sobre-la-analgesia-multimodal-en-pacientes-con-tumores-oseos/",
     "https://www.institutovoc.com/estudio-clinico-fase-ii-sobre-la-administracion-de-trocoxil-mevacoxib-en-pacientes-con-neoplasias-malignas/",
-    "https://www.immuvera.com/"
+    "https://www.immuvera.com/",
+    "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/?ref=gallery",
+    "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
+    "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
+    "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/orale-chemotherapie-hunde-mit-tumor/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+    "https://www.akcchf.org/grant-directory/03400-a/",
+    "https://hcvma.org/members/trials/current-research-studies-amp-clinical-trials-at-the-gi-lab-2025"
   ],
   "leads": [
     {
@@ -9794,20 +10177,21 @@
     {
       "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials",
       "title": "COOL - Clinical Trials | Cornell University College of Veterinary Medicine",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Same originating group, canine oral SCC, oral trametinib and Cornell Ithaca cohort.",
+      "disposition": "DUPLICATE",
+      "reason": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date.",
       "missing_primary_reason": "Primary study route is not established from this result alone.",
       "evidence_refs": [
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-01.json",
         "research/audit-runs/daily-20261130T030513-0500/world-search/batch-13.json",
-        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
       "unperformed_steps": [],
-      "primary_url": "https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials",
+      "primary_url": "https://www.vet.cornell.edu/hospitals/clinical-trials/new-drug-oral-squamous-cell-carcinoma-dogs",
       "canonical_ids": [
         "cornell-oscc-trametinib"
       ],
-      "identity_comparison": "Same originating group, canine oral SCC, oral trametinib and Cornell Ithaca cohort."
+      "identity_comparison": "Two exact live Cornell sources share PI Santiago Peralta, trametinib, oral SCC, Ithaca, sponsor, same 126-day schedule and $1,000 credit. Official investigator lab allows strongly suspected OSCC for evaluation; hospital protocol says already diagnosed for eligibility. Preserve match gating until clinical decision separates referral/prescreen from actual enrollment. Owner-facing treatment cost terms and contact confirmed. No numeric intake closing date."
     },
     {
       "url": "https://www.paccalvet.com/",
@@ -12372,16 +12756,17 @@
       "url": "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/",
       "title": "UC Davis FAP CAR-T trial site VCCT-26-017",
       "evidence_refs": [
-        "research/audit-runs/daily-20261130T030513-0500/davis-site-deadline-attempts.json"
+        "research/audit-runs/daily-20261130T030513-0500/davis-site-deadline-attempts.json",
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
       ],
       "disposition": "VERIFIED_EXISTING",
-      "reason": "StudyPages record matches existing UC Davis site within the canonical FAP CAR-T sarcoma trial; exact published 2027-05-31 date is site specific.",
+      "reason": "Current UC Davis direct structured StudyPages 621016 (IACUC 24677) and Tufts exact recruiting listing share CSC-led FAP CAR-T STS; both officially name their respective local enrollment, sites, program contacts and support. Davis: Sep 15 2026–May 31 2027 local only, $4,400 visits/tests includes $2,000 surgery and local complication cap $2,500. Tufts pays care through Day 56 + $2,000 toward surgery; own page says at least 11 kg (22 lb, approximately 10 kg); do not reinterpret/copy age threshold or cap across sites nor infer current CSU from study leadership. 2cm inclusive, 8cm exclusive, chemo washout 14 days.",
       "unperformed_steps": [],
       "primary_url": "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/",
       "canonical_ids": [
         "tufts-sts-fap-car-t"
       ],
-      "identity_comparison": "StudyPages record matches existing UC Davis site within the canonical FAP CAR-T sarcoma trial; exact published 2027-05-31 date is site specific."
+      "identity_comparison": "Current UC Davis direct structured StudyPages 621016 (IACUC 24677) and Tufts exact recruiting listing share CSC-led FAP CAR-T STS; both officially name their respective local enrollment, sites, program contacts and support. Davis: Sep 15 2026–May 31 2027 local only, $4,400 visits/tests includes $2,000 surgery and local complication cap $2,500. Tufts pays care through Day 56 + $2,000 toward surgery; own page says at least 11 kg (22 lb, approximately 10 kg); do not reinterpret/copy age threshold or cap across sites nor infer current CSU from study leadership. 2cm inclusive, 8cm exclusive, chemo washout 14 days."
     },
     {
       "url": "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
@@ -13464,6 +13849,161 @@
       "reason": "Current sponsor homepage describes Nebumet proof-of-concept in dogs with advanced oral melanoma, asks veterinarians to contact the project, and also describes it as entering development. No exact recruiting country/site, published clinical eligibility, or financial terms. Distinguish from the four inactive European registration candidates for lung disease; do not deduplicate an oral melanoma cohort by sponsor/product alone.",
       "unperformed_steps": [],
       "missing_primary_reason": "No publicly named active clinical site with participant requirements and current recruitment."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+      "title": "FLASH-Based Radioimmunotherapy in Canine Glioma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "AVMA exact VCT26005993 / 417438 and current Penn Recruiting archive independently name Philadelphia-only glioma trial (biopsy OR MRI-supported supratentorial lesion); current AVMA confirms 3-week systemic chemotherapy/immunotherapy washout, no previous gilvetmab and safe anesthesia. Registry date Dec 23 2030 unchanged. Current exact registry does not itemize financial terms; retain earlier funding evidence without re-dating. Primary clickable source replaced with verified registry protocol; saved exact institution restriction preserved.",
+      "unperformed_steps": [],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+      "canonical_ids": [
+        "penn-glioma-flash-gilvetmab-2026"
+      ],
+      "identity_comparison": "AVMA exact VCT26005993 / 417438 and current Penn Recruiting archive independently name Philadelphia-only glioma trial (biopsy OR MRI-supported supratentorial lesion); current AVMA confirms 3-week systemic chemotherapy/immunotherapy washout, no previous gilvetmab and safe anesthesia. Registry date Dec 23 2030 unchanged. Current exact registry does not itemize financial terms; retain earlier funding evidence without re-dating. Primary clickable source replaced with verified registry protocol; saved exact institution restriction preserved."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+      "title": "Feasibility and dose-optimization clinical trial of local immunotherapy for solid tumors in canine cancer patients",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact 534230/VCT26005966 lists only the Bend VRCCO; current sponsor CASTR independently calls it ongoing. Registry identifies the local T-cell-engager trial, able to undergo anesthesia/surgery, superficial needle-accessible STS depth at least 1.7cm and minimum weight 5 kg. Historic patient-facing site wording size >1.7cm does not establish an identical measurement; do not change boundary globally. No Pullman opening or current $1,000 WSU credit. Preserve historic Bend $1,500 and funding dates while current owner itemization unpublished. July 30 2027 end unchanged; verified exact clickable registry link used.",
+      "unperformed_steps": [],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+      "canonical_ids": [
+        "wsu-sts-local-immunotherapy"
+      ],
+      "identity_comparison": "Exact 534230/VCT26005966 lists only the Bend VRCCO; current sponsor CASTR independently calls it ongoing. Registry identifies the local T-cell-engager trial, able to undergo anesthesia/surgery, superficial needle-accessible STS depth at least 1.7cm and minimum weight 5 kg. Historic patient-facing site wording size >1.7cm does not establish an identical measurement; do not change boundary globally. No Pullman opening or current $1,000 WSU credit. Preserve historic Bend $1,500 and funding dates while current owner itemization unpublished. July 30 2027 end unchanged; verified exact clickable registry link used."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+      "title": "Immune treatment of Canine Bone Cancer",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "AVMA exact VCT26005952/933248 independently requires untreated histologically confirmed appendicular OSA, current CIGAT Baltimore, no systemic illness, staging without distant disease, combined peri-amputation intratumoral immunotherapy and carboplatin, later gilvetmab, endpoints and investigator. Stage/access and Aug 1 2028 unchanged. Registry describes free on-site CIGAT treatments and supplied checkpoint inhibitor; standard external amputation/chemotherapy not itemized. Cryoablation is not stated in this exact listing; 2020 experimental abstract is not proof of current cryo arm.",
+      "unperformed_steps": [],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+      "canonical_ids": [
+        "jhu-cigat-osa-cryo-immunotherapy-2026"
+      ],
+      "identity_comparison": "AVMA exact VCT26005952/933248 independently requires untreated histologically confirmed appendicular OSA, current CIGAT Baltimore, no systemic illness, staging without distant disease, combined peri-amputation intratumoral immunotherapy and carboplatin, later gilvetmab, endpoints and investigator. Stage/access and Aug 1 2028 unchanged. Registry describes free on-site CIGAT treatments and supplied checkpoint inhibitor; standard external amputation/chemotherapy not itemized. Cryoablation is not stated in this exact listing; 2020 experimental abstract is not proof of current cryo arm."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/?ref=gallery",
+      "title": "Autologous Cancer Vaccine with Checkpoint Inhibitor for Treatment of Canine Osteosarcoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Exact AVMA VCT25005864/565406 returns current Completed in registry feed and shows K9-ACV plus CD200AR-L eligibility. Feb 1 2027 is listed study end, not enrollment restart; 19 historical visible listed sites are not current recruiting sites. Sponsor previous completion evidence retained. No public status change and no claim of renewed full eligibility funding verification.",
+      "unperformed_steps": [],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/?ref=gallery"
+    },
+    {
+      "url": "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
+      "title": "CASE Boulder canine B-cell BI 705564 exact",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
+      "canonical_ids": [
+        "mizzou-bcell-btk-bi705564"
+      ],
+      "identity_comparison": "Same existing multicenter family in University of Missouri Columbia and Colorado CASE Boulder exact recruitment postings. Both age >1, weight 10–50 kg, newly diagnosed B-cell Stage II–IV, paid study care, current enrollment. Missouri says at least two peripheral nodes ≥2 cm; CASE says >2 cm and drug heading 705564 but owner administration paragraph 705565. CASE publishes screening coverage as well as trial funding; preserve site-specific predicates/no global threshold expansion until clarified."
+    },
+    {
+      "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
+      "title": "LMU thyroid/Palladia link-body mismatch",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Same current exact LMU German oncology card link with Palladia/thyroid title contains full identical narrative about local peripheral nerves blocks from the separate OSA pain pilot, not a verifiable Palladia protocol. OSA pilot is analgesia only, not tumor-directed care. Searches of exact thyroid title did not surface dated accepted criteria, owner costs or study drug-access confirmation. No title-to-treatment inference.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "Literal primary body is the separate nerve block text; exact medication protocol unconfirmed."
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+      "title": "Utrecht canine PEG-L-asparaginase lymphoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Official Utrecht exact June 2024 update explicitly says applications stopped after sufficient dogs were registered; still published above earlier solicitation. Faculty study matches PEG-L-asparaginase with prednisolone comparison and tumor response. No contemporaneous reopening. No canonical entry found for this exact historical protocol; no new closure/removal from matcher.",
+      "unperformed_steps": [],
+      "primary_url": "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/"
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+      "title": "Zurich oral vinorelbine safety/dose study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+      "canonical_ids": [
+        "ch-zurich-oral-vinorelbine-phase1-2026"
+      ],
+      "identity_comparison": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/orale-chemotherapie-hunde-mit-tumor/",
+      "title": "Zurich former oral vinorelbine address",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "DUPLICATE",
+      "reason": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount.",
+      "unperformed_steps": [],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+      "canonical_ids": [
+        "ch-zurich-oral-vinorelbine-phase1-2026"
+      ],
+      "identity_comparison": "Zurich exact institution route is Phase I single oral vinorelbine dose and day-7 safety check, not recurring treatment; weight greater than 5 kg and no suitable/feasible standard treatment. Previously inactive canonical stays inactive per owner benefit rule. Older official alias 301 to same exact URL. No new recruitment deadline or funding amount."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+      "title": "Zurich endocrine monitoring during radiation",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "NOT_TREATMENT",
+      "reason": "Official Zurich 3 Nov 2026 hormonal-monitoring study of dogs already treated by pituitary/adrenal RT. Pays assays, does not fund/assign tumor-directed RT; no candidate on treatment-only site.",
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.akcchf.org/grant-directory/03400-a/",
+      "title": "Wisconsin osteosarcoma FLASH grant 03400-A",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "AKC CHF grant 03400-A explicitly identifies Madison FLASH vs standard radiation dose-finding in canine osteosarcoma; Feb 1 2025–Jan 31 2027 is grant period, not dated enrollment. Exact PDF/DOCX routes marked no-retry; named public consent/active capacity and costs unavailable in permitted primary. Keep existing dates/status.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "Research funding dates and grant aims only, not exact current owner enrollment schedule or costs."
+    },
+    {
+      "url": "https://hcvma.org/members/trials/current-research-studies-amp-clinical-trials-at-the-gi-lab-2025",
+      "title": "2025 TAMU mast-cell gastrointestinal lab list",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261130T030513-0500/avma-and-northwest-current-review.json"
+      ],
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Current permitted professional association page explicitly identifies historical 2025 resectable mast-cell acid suppressants study and Dr Emily Gould; no current amendments, amount or new slot confirmation. Exact current GI lab page is under saved access restriction and was not opened. Do not conflate surgical pre-treatment effect protocol with ordinary symptom support.",
+      "unperformed_steps": [],
+      "missing_primary_reason": "2025 secondary protocol corroboration only; no current exact public owner enrollment update."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261130T030513-0500/deadline-review.json",
