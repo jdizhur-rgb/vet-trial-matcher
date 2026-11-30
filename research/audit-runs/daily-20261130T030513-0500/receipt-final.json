@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261130T030513-0500",
-  "generated_at": "2026-11-30T05:50:28.387477-05:00",
+  "generated_at": "2026-11-30T05:55:16.777079-05:00",
   "source_total": 170,
   "attempted_total": 146,
   "content_sufficient_total": 64,
@@ -799,7 +799,7 @@
     {
       "source_id": "usa-ohio-state-current-trials",
       "opened_this_run": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "content_sufficient": false,
       "protocols_seen": null,
       "master_result": "partial",
@@ -814,6 +814,17 @@
           "result": "http_response",
           "body_sha256": "b38f1e0c6e1bcab6230e373a987f1d3164413e4a15b183dcae6ccdbb10ea16d9",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/sites/default/files/documents/rdvm-trial-flyer-7.31.26.pdf",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:52:11.284771-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "920ad64cfe070016f32ec408418be199f585ee6c1c9a0e26aff09f048a4d4ab8",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/ovc-and-ohio-state-exact-rosters.json"
         }
       ],
       "route_used": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
@@ -826,8 +837,8 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-usa-ohio-state-current-trials-65c993c23b04.json"
         }
       ],
-      "finding": "Ohio State Veterinary Medical Center Clinical Trials Office: master 200: https://vmc.vet.osu.edu/clinical-trials-office/current-trials. Exact catalog URL hits in links: osu-sts-immune-infiltrate, osu-mct-ai-node, osu-sts-microscopic-extension, osu-oral-melanoma, osu-hepatic-adrenal-thromboembolism, osu-feline-margin-oct, osu-sts-mic-nk, osu-osa-ai-sbrt; this does not establish the full current roster.",
-      "review_finding": "All eight visible oncology roster rows classified by actual study burden. Two canonical interventional studies in this group. OSU roster does not independently confirm the sponsor-listed LEAH site. The separate current PDF and additional studies outside oncology section have not been reconciled."
+      "finding": "Ohio State institution current HTML and its clinical trial flyer dated 31 July 2026 opened separately. All eight flyer Cancer rows individually matched: three treatment cohorts existing (injected immunotherapy for oral melanoma, anti-MIC plus NK for STS, AI-aided stabilization with SBRT in appendicular OSA); five remaining rows measure hepatic/adrenal thrombosis, feline margin imaging, STS immune cells or microscopic extension and mast-cell nodal image analysis. The flyer contains no LEAH CAR-T entry, and current institute page does not independently confirm local participation. No contradictory closure or current Ohio intake conclusion inferred from absence.",
+      "review_finding": "Ohio State institution current HTML and its clinical trial flyer dated 31 July 2026 opened separately. All eight flyer Cancer rows individually matched: three treatment cohorts existing (injected immunotherapy for oral melanoma, anti-MIC plus NK for STS, AI-aided stabilization with SBRT in appendicular OSA); five remaining rows measure hepatic/adrenal thrombosis, feline margin imaging, STS immune cells or microscopic extension and mast-cell nodal image analysis. The flyer contains no LEAH CAR-T entry, and current institute page does not independently confirm local participation. No contradictory closure or current Ohio intake conclusion inferred from absence."
     },
     {
       "source_id": "usa-oregon-state-oncology-trials",
@@ -2223,6 +2234,17 @@
           "result": "http_response",
           "body_sha256": "c05ed0a98293376b051dd2b3a9a468a9c8af223cc51b3b1c5c8a952856723eb6",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:52:10.847175-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "9eaab3f39db02320c3275aeca265bc75d4867a3517c69ed9132a75b77c56dd10",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/ovc-and-ohio-state-exact-rosters.json"
         }
       ],
       "route_used": "https://ovcclinicaltrials.uoguelph.ca/",
@@ -2249,7 +2271,7 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-canada-ovc-active-oncology-trials-4abf9a46ef39.json"
         }
       ],
-      "finding": "Ontario Veterinary College Clinical Trials: master 200: https://ovcclinicaltrials.uoguelph.ca/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/. Exact catalog URL hits in links: ca-ovc-osa-hifu, ca-ovc-oral-melanoma-palladia; this does not establish the full current roster.",
+      "finding": "Ontario Veterinary College Clinical Trials: master 200: https://ovcclinicaltrials.uoguelph.ca/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/, fallback 200: https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/. Exact catalog URL hits in links: ca-ovc-osa-hifu, ca-ovc-oral-melanoma-palladia; this does not establish the full current roster. University of Guelph canine oncology master explicitly states ON HOLD FOR RECRUITMENT for the dog porphysome/PDT protocol. Opened the exact individual protocol: two canine arms, PDT plus surgery or PDT alone, confirmed oral tumors, dogs ≤60 kg, no extensive bone infiltration per protocol. Sponsor covers intervention, consultation, specimen assays and related care; owner responsible for staging outside protocol and optional postoperative therapy. Individual page explains participation but does not overrule the official roster pause. Not the separately active feline oral SCC cohort. Do not activate or treat as a duplicate of it.",
       "review_finding": "The home page, dog and cat oncology rosters were read independently. Exact dog HIFU and Palladia protocols read in addition to feline oncology/AVMA evidence. Funding and visits match the current canonical records. Canine Porphysome is on hold, feline is independent.",
       "current_roster": [
         {
@@ -8543,6 +8565,17 @@
           "result": "http_response",
           "body_sha256": "877c5c5b1f3db4cc22627360c2f2d26d68b2b58cb18dbe53b32b30bee560b3e5",
           "evidence_file": "research/audit-runs/daily-20261130T030513-0500/native-evidence-index.json"
+        },
+        {
+          "url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+          "route": "exact_protocol",
+          "method": "native_http",
+          "completed_at": "2026-11-30T05:54:03.368730-05:00",
+          "status": 200,
+          "opened": true,
+          "result": "http_response",
+          "body_sha256": "877c5c5b1f3db4cc22627360c2f2d26d68b2b58cb18dbe53b32b30bee560b3e5",
+          "evidence_file": "research/audit-runs/daily-20261130T030513-0500/terminal-country-queries.json"
         }
       ],
       "route_used": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
@@ -8562,7 +8595,7 @@
           "previous_evidence": "research/audit-runs/daily-20261129T030429-0500/source-evidence-pass2/source-denmark-copenhagen-veterinary-research-dce66c3e04f8.json"
         }
       ],
-      "finding": "University of Copenhagen companion-animal research projects: master 200: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/, fallback 200: https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/. Exact catalog URL hits in links: dk-copenhagen-flash-superficial-tumors; this does not establish the full current roster.",
+      "finding": "University of Copenhagen companion-animal research projects: master 200: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/, fallback 200: https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/. Exact catalog URL hits in links: dk-copenhagen-flash-superficial-tumors; this does not establish the full current roster. University of Copenhagen current public patient-project table lists known FLASH superficial canine tumors and other research. Compared against the primary study page: the hydroxyapatite osteosarcoma line remained in the intake table after its main study moved to Completed; August 2024–December 2025, laboratory chemo distribution in tissue collected after euthanasia, not a treatment trial. Other tumor studies there are specimen, histiocytoma regression/biology, mammary genetics or diagnostics.",
       "current_roster": [
         {
           "id": "dk-copenhagen-flash-superficial-tumors",
