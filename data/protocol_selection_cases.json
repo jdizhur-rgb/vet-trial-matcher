@@ -13362,9 +13362,9 @@
     },
     {
       "trial_id": "ethos-epush-hsa",
-      "source_url": "https://www.ethosdiscovery.org/clinical-study/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-epush/",
-      "reviewed_at": "2026-10-10",
-      "criteria": "Entry before splenectomy for ruptured splenic tumor. Primary splenic location and planned surgery are required; published bounds are strictly >5 and <45kg.",
+      "source_url": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+      "reviewed_at": "2026-12-01T03:39:18.022017-05:00",
+      "criteria": "Current CASE exact published primary plus First Coast direct public clinical page and AVMA exact VCT21005266. Treating sites directly verified independently from aggregate roster. Canine ruptured splenic mass, no evidence of metastasis, >5 and <45 kg, planned splenectomy; only pathology-confirmed nonmetastatic HSA enters phase 2. CASE publishes its specific benefit amounts; do not apply them to First Coast absent local confirmation.",
       "cases": [
         {
           "name": "published diagnosis with missing material answers remains for screening",
@@ -13475,12 +13475,86 @@
           "unknown_contains": [
             "Phase"
           ]
+        },
+        {
+          "name": "Dec 1 ePUSH: qualifying pre-splenectomy route remains shown for study-team screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "surgery": "No",
+            "age_known": true,
+            "age": 8,
+            "weight_known": true,
+            "weight_lb": 44.09245243697,
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "Phase"
+          ]
+        },
+        {
+          "name": "Dec 1 ePUSH: previous splenectomy no longer reaches Phase 1 study entry",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "surgery": "Yes",
+            "age_known": true,
+            "age": 8,
+            "weight_known": true,
+            "weight_lb": 44.09245243697,
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy",
+              "Immunotherapy"
+            ],
+            "prior_procedure": "Splenectomy"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 1 ePUSH: unknown staging remains a screening question",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "surgery": "No",
+            "age_known": true,
+            "age": 8,
+            "weight_known": true,
+            "weight_lb": 44.09245243697,
+            "metastasis": "I don't know",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "Phase"
+          ]
         }
       ],
       "source_evidence_reused": true,
       "selection_reconciled_at": "2026-10-22T01:20:49.544983+00:00",
-      "source_visit_refreshed_this_run": false,
-      "selection_sha256": "68398ae235e5c21059d0539ae658f6f9f2f36022658110bebb1af037351ad83b"
+      "source_visit_refreshed_this_run": true,
+      "selection_sha256": "f0210a395a3792d46ac179638e2790782d695722aa29ae2be5869c6554d5a3f6",
+      "previous_reviewed_at": "2026-10-10",
+      "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/ethos-epush-current-site-reconciliation.json",
+      "primary_evidence_review_run": "daily-20261201T025900-0500",
+      "full_protocol_reverified": false
     },
     {
       "trial_id": "au-melbourne-hsa-autologous-vaccine-multicenter",
