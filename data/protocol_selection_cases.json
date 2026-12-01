@@ -11925,9 +11925,9 @@
     },
     {
       "trial_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
-      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
-      "criteria": "Tokyo dog/cat solid tumour with measurable lesion and no curative standard; sample and successful organoid drug selection; visits weeks 1,3,5; study drug waived, other costs unreported; 03-5841-5420.",
+      "source_url": "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT002_DrNakagawaDrKato.pdf",
+      "reviewed_at": "2026-12-01T03:17:37.634115-05:00",
+      "criteria": "JVCS-CT002 in the signed public investigator form and the current Tokyo invitation identify the same Bunkyo organoid-guided canine/feline solid-tumor trial with weeks 1, 3 and 5 at the hospital. No established curative standard; measurable lesion; no haematological disease; no anticancer drug, targeted drug or radiation within two weeks; expected survival at least three weeks; organoid-selected drug and sampling. Tokyo intake and exact funding split read in the invitation and PDF.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -12004,17 +12004,81 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 1 CT002: a measurable feline sarcoma without standard care can be screened",
+          "patient": {
+            "country": "Japan",
+            "species": "Cat",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "expected survival weeks: 3",
+            "chemo washout days: 14",
+            "radiation washout days: 14",
+            "targeted therapy washout (days): 14"
+          ]
+        },
+        {
+          "name": "Dec 1 CT002: hematologic lymphoma is outside the solid-tumor cohort",
+          "patient": {
+            "country": "Japan",
+            "species": "Cat",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 1 CT002: previous therapy with an unknown date stays a prescreen; no blanket prior therapy exclusion",
+          "patient": {
+            "country": "Japan",
+            "species": "Cat",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "I don't know",
+            "chemo": "Previously received",
+            "radiation": "Previously received"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "chemo washout days: 14",
+            "radiation washout days: 14",
+            "targeted therapy washout (days): 14",
+            "expected survival weeks: 3"
+          ]
+        },
+        {
+          "name": "Dec 1 CT002: confirmed curative standard available excludes",
+          "patient": {
+            "country": "Japan",
+            "species": "Cat",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "No"
+          },
+          "expected": "exclude"
         }
       ],
-      "selection_sha256": "f5e44dd581b84a2f3efcd5d5f602bcafc9ada484f5c3f323f2fc3c2411734c49",
+      "selection_sha256": "1009f02ca7b2bd65438256d2e9c8a649660b64ada32b63fb5d1454120be5ae37",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "primary_evidence_review_run": "daily-20261201T025900-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:41:53.719038-05:00",
+      "primary_evidence_source_run": "daily-20261201T025900-0500",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
       "primary_evidence_key": "c31ff6d792f65918b52c",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-01T03:17:37.634115-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/confirmed-data-evidence.json"
     },
     {
       "trial_id": "jp-tokyo-macromolecular-pirarubicin-solid-tumors",
