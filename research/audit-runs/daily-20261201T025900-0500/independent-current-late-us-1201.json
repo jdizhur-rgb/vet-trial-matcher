@@ -1,0 +1,317 @@
+{
+  "run_id": "daily-20261201T025900-0500",
+  "reviewed_at": "2026-12-01T05:03:37.569961-05:00",
+  "scope": "Individually compared exact scanned/current protocol vs canonical facts and replayed protocol-derived cases. Original canonical evidence dates retained.",
+  "rows": [
+    {
+      "trial_id": "vt-liver-laseit-pdt",
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html",
+      "native_read_at": "2026-12-01T03:07:33.363832-05:00",
+      "native_sha256": "6fcad9d31fb4abd7354ef068247af971a8b45a3e0738b1c5a2ec02c050fc0a55",
+      "document_print_path": "institutional clinical protocol HTML",
+      "source_facts": "Virginia Tech current exact clinic protocol, Dr Joanne Tuohy. Recent canine resectable hepatic lesion, preoperative tests, owner plans surgical removal; severe unrelated comorbidity or nonoperable not eligible. Standard surgery after LASEIT photodynamic intervention. Study PDT plus CT/recheck and 2-day stay; surgery credit $2,000. Owner pre-enrollment evaluation, travel and complications/remaining surgery cost. No absolute cutoff in current owner protocol.",
+      "tests_to_replay": [
+        {
+          "name": "17 Nov current primary: unknown needs pre-screen",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Hepatocellular carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "17 Nov current primary: explicit exclusion",
+          "patient": {
+            "country": "USA",
+            "species": "Cat",
+            "cancer": "Hepatocellular carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "17 Nov current primary: expected candidate",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Hepatocellular carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "Yes"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    },
+    {
+      "trial_id": "vt-thyroid-histotripsy",
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-thyroid-tumors.html",
+      "native_read_at": "2026-12-01T03:07:03.681081-05:00",
+      "native_sha256": "8ec4ca8b9b93cca215940aca9a367e8776241258ece443d7b4eed5ba8c15443a",
+      "document_print_path": "institutional clinical protocol HTML",
+      "source_facts": "Virginia Tech current Dr Joanne Tuohy/Robyn Fox referral. Dog with resectable thyroid tumor and planned surgery, anesthesia-safe without life-threatening illness. MRI planning and histotripsy then resection at study site. MRI and the investigational procedure included; $3,000 for resection, standard screening and residual care not stated funded. No absolute cutoff in exact current document.",
+      "tests_to_replay": [
+        {
+          "name": "Dec 1 current thyroid tumor, surgery plan and anesthesia screening unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Thyroid carcinoma",
+            "diagnosis_status": "Confirmed by a vet"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "different species outside protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Thyroid carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "fresh primary supported candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Thyroid carcinoma"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-15"
+    },
+    {
+      "trial_id": "vt-brain-verteporfin-pdt",
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/new-therapy-for-canine-brain-tumors.html",
+      "native_read_at": "2026-12-01T03:07:03.685818-05:00",
+      "native_sha256": "5c0256d5cf31bd422baee5305db463e18873510f48b9eb06698f63cb3ab4b32f",
+      "document_print_path": "institutional clinical protocol HTML",
+      "source_facts": "Virginia Tech current Roanoke protocol, Dr John Rossmeisl. Newly diagnosed, MRI or biopsy, resectable canine brain tumor, anesthesia/surgery fit; cannot have prior therapy for brain disease or severe systemic illness. Verteporfin PDT with removal; scheduled exams/work-up after enrollment, surgery, anesthesia, MRIs and PDT funded; diagnosis before enrollment, travel, medication/local recheck and emergencies not. No absolute cohort cutoff posted.",
+      "tests_to_replay": [
+        {
+          "name": "18 Nov unknown diagnosis requires study screening",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "18 Nov explicit primary contradiction",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "brain_present": "Yes",
+            "radiation": "Previously received",
+            "surgery": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "18 Nov full primary candidate",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "brain_present": "Yes",
+            "radiation": "Never",
+            "surgery": "Yes"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-18"
+    },
+    {
+      "trial_id": "vt-canine-glioma-ced",
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/molecular-combinatorial-therapy.html",
+      "native_read_at": "2026-12-01T03:07:15.144752-05:00",
+      "native_sha256": "8db2b20258416121f64a8258ec8c97a850aed91154b08e0dcd3634014f538502",
+      "document_print_path": "institutional clinical protocol HTML",
+      "source_facts": "Roanoke Virginia Tech Dr John Rossmeisl, direct and AVMA VCT16000005. Dog 3–45 kg with mild/moderate neurologic signs and single MRI-suggestive eligible glioma at least 1 cm; excludes specified anatomic sites, prior radiation and exact chemo/surgery six-week and immune six-month restriction. Direct CNS drug delivery. Exact protocol funds treatment, admission and study follow-up after diagnosis; initial diagnostic MRI, travel and seizure-control costs not covered. Registry same June 5, 2027 local study endpoint.",
+      "tests_to_replay": [
+        {
+          "name": "Nov 9 unknown answers require screening",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Nov 9 published contradiction",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Nov 9 primary candidate",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 20
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    },
+    {
+      "trial_id": "uf-feline-oscc",
+      "protocol_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+      "native_read_at": "2026-12-01T03:06:34.637793-05:00",
+      "native_sha256": "a189c2e31106c73363c131a980398d1ec052eacecae73c13d9a2e681f0c86e51",
+      "document_print_path": "institutional clinical protocol HTML",
+      "source_facts": "Current University of Florida Gainesville feline OSCC RNA vaccine protocol with exact owner interest route/Dr Rowan Milner. Histopathological confirmation and trial site oncology screening after staging. Advanced or systemic/metastatic disease excluded as stated. Vaccine and study-related post-dose checks are covered; workup and any standard surgery/radiation/chemo remain owner-paid. Published clinical invitation notes limited enrollment and appointment wait, no exact calendar end date.",
+      "tests_to_replay": [
+        {
+          "name": "Nov 9 unknown answers require screening",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Nov 9 published contradiction",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Nov 9 primary candidate",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    },
+    {
+      "trial_id": "utsw-vroc-glioma-car-neutrophils-rt",
+      "protocol_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%206.pdf",
+      "native_read_at": "2026-12-01T04:37:29.365023-05:00",
+      "native_sha256": "01ab4d5db138008fad3c50d97901958fc4663faafbb993d68193c81bb0759945",
+      "document_print_path": "UTSW VROC scanned brochure 6",
+      "source_facts": "Dallas UT Southwestern VROC study 6 brochure and exact registry VCT25005903. Canine glioma/eligible brain tumor, prednisone eligibility, clinical stability; excludes prior radiation to current cancer, severe risk and uninterruptible supplements, or incompatible concurrent oncology treatment without washout. Radiation with distinct arms, not every arm includes CAR-neutrophils, study costs subsidized; outside care owner-paid. Paige Neumann (VROC coordinator). Same June 1 2029 registry study end, no separate published recruitment end.",
+      "tests_to_replay": [
+        {
+          "name": "Nov 9 unknown answers require screening",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Nov 9 published contradiction",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Nov 9 primary candidate",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    },
+    {
+      "trial_id": "utsw-vroc-glioma-ferumoxytol-rt",
+      "protocol_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%207.pdf",
+      "native_read_at": "2026-12-01T04:37:29.498801-05:00",
+      "native_sha256": "0e9ecb700e277b0d4a5893d88b1cd27f60859f6c1c0b39b180d259e781eb5129",
+      "document_print_path": "UTSW VROC scanned brochure 7",
+      "source_facts": "Dallas UTSW VROC study 7 brochure and exact registry VCT25005902. Canine glioma/eligible brain-tumor under exact screening; requires prednisone capability, clinical stability, and washout; prior local radiation and continuous antioxidant supplementation explicitly excluded. Ferumoxytol protocol with RT, separately identified. Fully or partly subsidized at site discretion; ordinary off-study owner costs remain. Coordinator Paige Neumann. June 1 2027 same published study period endpoint.",
+      "tests_to_replay": [
+        {
+          "name": "Nov 9 unknown answers require screening",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Nov 9 published contradiction",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Nov 9 primary candidate",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "review"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    },
+    {
+      "trial_id": "utsw-vroc-melanoma-carboplatin-hifu",
+      "protocol_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
+      "native_read_at": "2026-12-01T03:07:04.889472-05:00",
+      "native_sha256": "203f6e5a9a913f89b202c90aa3feef83031ddc60c23502940dd2522806fba7e7",
+      "document_print_path": "UTSW VROC scanned brochure 4",
+      "source_facts": "Dallas UTSW VROC exact study 4 brochure on current list, lead coordinator Paige Neumann. Canine melanoma with documented eligibility, therapeutic carboplatin arm via intratumoral or IV with/without HIFU. Owner-paid study, possible discretionary subsidies; exact clinical exclusions/readiness in sheet, no fixed calendar cutoff. Not the completed CRT-NP/PD-L1 trial.",
+      "tests_to_replay": [
+        {
+          "name": "Unknown age needs an explicit screen",
+          "patient": {
+            "cancer": "Oral melanoma"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "age strictly above"
+          ]
+        },
+        {
+          "name": "Dog older than six months can reach prescreen",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 0.75
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Exact six-month boundary excludes",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 0.5
+          },
+          "expected": "exclude"
+        }
+      ],
+      "prior_canonical_verification_date": "2026-11-17"
+    }
+  ]
+}
