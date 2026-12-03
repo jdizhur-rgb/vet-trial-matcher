@@ -1,0 +1,88 @@
+{
+  "run_id": "daily-20261203T025830-0500",
+  "status": "INCOMPLETE",
+  "mode": "scheduled",
+  "started_at": "2026-12-03T02:58:30.878773-05:00",
+  "ended_at_observed_minute": "2026-12-03T05:50-05:00",
+  "time_precision": "minute",
+  "scheduled_deadline": "2026-12-03T06:00:00-05:00",
+  "initial_main": "7d374b28f3827e0f1493b250e2c72d3524ce5fc6",
+  "stop": {
+    "reason": "runtime_failure",
+    "detail": "Two independent invocations of the workspace executor failed before process creation, including a simple date and pwd command. The environment was then reported unavailable; stopped clinical work before the scheduled deadline.",
+    "evidence_refs": [
+      "workspace exec tool failures (two)",
+      "environment status unavailable from client"
+    ],
+    "actual_error": "Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "failed_tool_cells": [
+      "g2:415",
+      "g2:416"
+    ]
+  },
+  "checkpoint": {
+    "preceding_remote_archive_commit": "7c8f39c7114cb63824e242f42d0ff3dd7717b2f9",
+    "preceding_remote_archive": "segment-0547/manifest.json",
+    "latest_local_values_before_failure": {
+      "sources_total": 174,
+      "attempted": 149,
+      "processing_complete": 170,
+      "content_sufficient": 95,
+      "partial": 49,
+      "unreachable": 5,
+      "not_checked": 25,
+      "discovery_queries": 171,
+      "regions": 12,
+      "leads": {
+        "already_known": 166,
+        "not_treatment": 150,
+        "pending_evidence": 103,
+        "confirmed_closed": 20,
+        "blocked": 21,
+        "source_index_reviewed": 28,
+        "duplicates": 2
+      },
+      "individual_issue_states": {
+        "OWNER_DECISION": 19,
+        "RESOLVED": 1,
+        "BLOCKED": 51,
+        "POLICY_RESOLVED": 3
+      },
+      "available_remaining": 47,
+      "public_trial_reconciliation": {
+        "full": 9,
+        "partial": 120,
+        "blocked_or_unreadable": 31,
+        "exact_avma_policy_closed": 1
+      }
+    },
+    "latest_local_values_provenance": "Direct outputs of the last successfully executed deadline/accounting run and intermediate gate; the remote compressed archive predates that computation."
+  },
+  "remaining": {
+    "available_source_decisions": [
+      "usa-canine-cancer-alliance-research",
+      "global-vettrials-directory",
+      "usa-veterinary-oncology-services-trials",
+      "global-pettrialfinder-secondary"
+    ],
+    "lead_steps": 43,
+    "total": 47,
+    "clinical_28day_pending": 47,
+    "deadline_cutoff_not_verified": 189,
+    "administrative": [
+      "Seal actual-stop in the executable run format",
+      "Re-run the execution gate and strict receipt/gap at the terminal state",
+      "Publish and verify latest source-attempt timestamps only with the original receipts",
+      "Advance the queue only following actual validator PASS"
+    ]
+  },
+  "gate": {
+    "last_executed_status": "FAIL",
+    "error": "explicit stop reason/detail required",
+    "final_after_failure": "NOT_RUN_RUNTIME_FAILURE",
+    "queue_published": false,
+    "queue_remote_git_blob_sha": "aadb2d8da96cc459ec0767ba0ca8b7e2f7a5df83",
+    "queue_matches_initial_main": true
+  },
+  "notes": "This independent failure checkpoint records only observed values. It is neither the executable gate's output nor a completed execution-review."
+}
