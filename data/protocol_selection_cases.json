@@ -12056,7 +12056,7 @@
     {
       "trial_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
       "source_url": "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT002_DrNakagawaDrKato.pdf",
-      "reviewed_at": "2026-12-01T03:17:37.634115-05:00",
+      "reviewed_at": "2026-12-03T04:38:26.059334-05:00",
       "criteria": "JVCS-CT002 in the signed public investigator form and the current Tokyo invitation identify the same Bunkyo organoid-guided canine/feline solid-tumor trial with weeks 1, 3 and 5 at the hospital. No established curative standard; measurable lesion; no haematological disease; no anticancer drug, targeted drug or radiation within two weeks; expected survival at least three weeks; organoid-selected drug and sampling. Tokyo intake and exact funding split read in the invitation and PDF.",
       "cases": [
         {
@@ -12196,19 +12196,71 @@
             "standard_therapy_unavailable": "No"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "3 Dec CT002 reference: measurable solid tumor with no curative standard",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "3 Dec CT002 reference: lymphoma excluded separately",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "3 Dec CT002 reference: measurable target absent",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "No evidence of disease (NED)",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "3 Dec CT002 reference: unresolved curative standard or survival is prescreen",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "standard_therapy_unavailable": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "standard anticancer",
+            "survival"
+          ]
         }
       ],
       "selection_sha256": "1009f02ca7b2bd65438256d2e9c8a649660b64ada32b63fb5d1454120be5ae37",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261201T025900-0500",
+      "primary_evidence_review_run": "daily-20261203T025830-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261201T025900-0500",
-      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
-      "primary_evidence_key": "c31ff6d792f65918b52c",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
-      "source_read_at": "2026-12-01T03:17:37.634115-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/confirmed-data-evidence.json"
+      "primary_evidence_source_run": "daily-20261203T025830-0500",
+      "previous_reviewed_at": "2026-12-01T03:17:37.634115-05:00",
+      "source_evidence_file": "research/audit-runs/daily-20261203T025830-0500/tokyo-ct002-current-review.json",
+      "primary_evidence_key": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+      "primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/tokyo-ct002-current-review.json",
+      "source_read_at": "2026-12-03T03:07:56.813851-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261203T025830-0500/tokyo-ct002-current-review.json"
     },
     {
       "trial_id": "jp-tokyo-macromolecular-pirarubicin-solid-tumors",

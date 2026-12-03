@@ -1,0 +1,94 @@
+{
+  "run_id": "daily-20261203T025830-0500",
+  "trial_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+  "reviewed_at": "2026-12-03T04:38:26.059334-05:00",
+  "previous_clinical_dates": {
+    "verified": "2026-11-17",
+    "funding_verified": "2026-11-09",
+    "protocol_reviewed_at": "2026-11-17T09:13:52.690Z",
+    "eligibility_reviewed_at": "2026-12-01T03:17:37.634115-05:00"
+  },
+  "previous_independent_review": {
+    "reviewed_at": "2026-12-01T03:17:37.634115-05:00",
+    "source_read_at": "2026-12-01T03:17:37.634115-05:00",
+    "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/confirmed-data-evidence.json",
+    "primary_evidence_source_run": "daily-20261201T025900-0500"
+  },
+  "current_source_attempts": [
+    [
+      "research/audit-runs/daily-20261203T025830-0500/current/a52acc24aea9ef66cce5b1.json",
+      "2026-12-03T03:07:56.813851-05:00",
+      "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT002_DrNakagawaDrKato.pdf"
+    ],
+    [
+      "research/audit-runs/daily-20261203T025830-0500/current/c31ff6d792f65918b52c36.json",
+      "2026-12-03T03:01:22.685759-05:00",
+      "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research"
+    ]
+  ],
+  "published_cutoff_preserved": "2028-03-31",
+  "finding": "Exact JVCS CT002 plus current University of Tokyo roster: same measurable dog/cat solid tumor without curative standard, organoid-selected targeted drug, Tokyo visits weeks 1/3/5 and Monday availability. Investigator form sets expected survival at least 3 weeks and 14-day chemotherapy, targeted therapy and radiation exclusions. Those four thresholds already exist in canonical requires; current implementation preserves unknown clinician-confirmed facts as prescreening. Site master waives drug cost; form assigns organoid/research assessments to study and routine tests/new specimen collection to owner. Contact 03-5841-5420. No data delta.",
+  "published_owner_cost": "The study covers the organoid screening test, the trial drug and research-only sampling and analysis. Owners pay for collection of a new tumour sample when needed, and for routine imaging and blood tests.",
+  "reviewed_by_facts": [
+    "identity",
+    "recruitment_sites",
+    "eligibility",
+    "funding",
+    "contacts"
+  ],
+  "retained_expected_cases": [
+    {
+      "name": "3 Dec CT002 reference: measurable solid tumor with no curative standard",
+      "patient": {
+        "species": "Dog",
+        "country": "Japan",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "standard_therapy_unavailable": "Yes"
+      },
+      "expected": "review"
+    },
+    {
+      "name": "3 Dec CT002 reference: lymphoma excluded separately",
+      "patient": {
+        "species": "Dog",
+        "country": "Japan",
+        "cancer": "Lymphoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "standard_therapy_unavailable": "Yes"
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "3 Dec CT002 reference: measurable target absent",
+      "patient": {
+        "species": "Dog",
+        "country": "Japan",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "No evidence of disease (NED)",
+        "standard_therapy_unavailable": "Yes"
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "3 Dec CT002 reference: unresolved curative standard or survival is prescreen",
+      "patient": {
+        "species": "Dog",
+        "country": "Japan",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "standard_therapy_unavailable": "I don't know"
+      },
+      "expected": "screen",
+      "unknown_contains": [
+        "standard anticancer",
+        "survival"
+      ]
+    }
+  ],
+  "case_evidence": "research/audit-runs/daily-20261203T025830-0500/tokyo-ct002-matcher-cases.txt"
+}
