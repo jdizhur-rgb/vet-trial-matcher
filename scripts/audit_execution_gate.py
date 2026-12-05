@@ -205,6 +205,8 @@ def initialize(directory, root, now, scheduled=False):
     baseline = {"schema_version": 1, "run_id": directory.name, "started_at": now.isoformat(),
         "execution_deadline": deadline.isoformat(), "scheduled": scheduled,
         "source_ids": [s["id"] for s in inventory], "catalog_ids": [t["id"] for t in catalog],
+        "source_dates_at_start": {s["id"]: {key: s.get(key) for key in ("last_checked", "last_checked_at")}
+                                  for s in inventory},
         "public_ids": [t["id"] for t in public], "issues": queue["issues"],
         "resolved_history": queue["resolved_history"],
         "input_hashes": {name: hashlib.sha256((root / "data" / name).read_bytes()).hexdigest()
@@ -246,10 +248,22 @@ def validate(baseline, review, receipt, root):
     expected_sources = set(baseline["source_ids"]) | set(added_sources)
     if set(sources) != expected_sources or set(source_reviews) != set(sources):
         errors.append("every frozen source needs one current decision")
+    frozen_dates = baseline.get("source_dates_at_start")
+    if frozen_dates is not None and (not isinstance(frozen_dates, dict)
+                                     or set(frozen_dates) != set(baseline["source_ids"])
+                                     or any(not isinstance(value, dict) for value in frozen_dates.values())):
+        errors.append("start-of-run source date snapshot must cover exactly the frozen inventory")
+        frozen_dates = None
     sufficient = 0
     available = []
     for sid, source in sources.items():
         decision = source_reviews.get(sid, {})
+        if frozen_dates is not None:
+            dates = frozen_dates.get(sid, {})
+            for field in ("last_checked", "last_checked_at"):
+                previous_key = "previous_" + field
+                if previous_key not in source or source[previous_key] != dates.get(field):
+                    errors.append(f"{sid}: {previous_key} differs from the frozen start-of-run value")
         derived = current_source_sufficient(source, decision, root, start, end)
         sufficient += derived
         if source.get("content_sufficient") is not derived:

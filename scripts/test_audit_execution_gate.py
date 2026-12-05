@@ -57,6 +57,16 @@ class ExecutionTests(unittest.TestCase):
     def test_complete_current_accounting_passes(self):
         self.assertEqual(self.check()[0], [])
 
+    def test_checkpoint_timestamp_does_not_replace_original_source_date(self):
+        dates = {"last_checked": "2026-11-01", "last_checked_at": "2026-11-01T04:00:00+00:00"}
+        self.baseline["source_dates_at_start"] = {"s": dates}
+        self.source.update(previous_last_checked=dates["last_checked"], previous_last_checked_at=dates["last_checked_at"])
+        self.assertEqual(self.check()[0], [])
+        self.source["previous_last_checked_at"] = self.start.isoformat()
+        self.assertTrue(any("previous_last_checked_at differs" in e for e in self.check()[0]))
+        self.source.pop("previous_last_checked")
+        self.assertTrue(any("previous_last_checked differs" in e for e in self.check()[0]))
+
     def add_current_source(self):
         data = self.root / "data"
         data.mkdir(exist_ok=True)

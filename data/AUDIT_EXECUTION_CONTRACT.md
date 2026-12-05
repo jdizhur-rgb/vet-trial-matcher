@@ -86,6 +86,12 @@ the actual current inventory and receive the same complete current decision and
 receipt accounting. Every frozen source remains mandatory; undeclared additions,
 missing original IDs and rewriting the baseline are not permitted.
 
+For new starts, `init` freezes each source's original `last_checked` and
+`last_checked_at`. Copy those to `previous_last_checked` and
+`previous_last_checked_at` in each receipt. Both are null for a newly
+discovered source. The gate rejects dates taken from a checkpoint of the
+same run; no request changes either of the recorded starting values.
+
 ## Owner policy resolutions — 2026-11-03
 
 Apply `data/audit_owner_policy.json` and the November3 algorithm section. `POLICY_RESOLVED` is a separate terminal state for the owner-approved exact AVMA closure or study-end date interpretation. It does not assert a full protocol/independent-case review. Save `resolved_scope`, `policy_resolution` with rule, primary evidence references and exact identity comparison, `previous_verified`, and `full_protocol_review_complete=false`. AVMA closure requires the same persisted VCT/status and a nonmatchable canonical record; date interpretation requires the persisted primary-derived `recruitment_end` and source basis. Keep original clinical/evidence dates. Unrelated funding/eligibility/site questions remain pending. The gate reports policy resolutions separately and still seeds a new full review when the unchanged clinical date reaches28days. Ordinary `RESOLVED` retains every existing five-fact/case requirement.
