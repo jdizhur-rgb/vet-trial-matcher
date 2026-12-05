@@ -2,6 +2,7 @@
 """Current-evidence and durable-work gate; never fetches sites or grants access.
 
 init RUN_DIR freezes IDs/queues and creates an UNREVIEWED execution-review.json.
+preview RUN_DIR --receipt RECEIPT checks work saved so far without finalizing.
 check RUN_DIR --receipt RECEIPT validates decisions; --queue-out PATH persists the
 validated unresolved handoff. PASS validates the accounting, not medical truth.
 """
@@ -220,9 +221,12 @@ def initialize(directory, root, now, scheduled=False):
     return baseline
 
 
-def validate(baseline, review, receipt, root):
+def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     errors = []
-    start, end = timestamp(baseline.get("started_at")), timestamp(review.get("ended_at"))
+    interim = checkpoint_at is not None
+    pending = {}
+    start = timestamp(baseline.get("started_at"))
+    end = timestamp(checkpoint_at.isoformat() if interim else review.get("ended_at"))
     if not start or not end or end < start:
         return ["valid timezone-aware start/end required"], {"status": "FAIL"}, []
     if baseline.get("run_id") != review.get("run_id") or receipt.get("run_id") != baseline.get("run_id"):
@@ -246,8 +250,12 @@ def validate(baseline, review, receipt, root):
         if not set(added_sources) <= current_sources:
             errors.append("added source identities must exist in the actual current inventory")
     expected_sources = set(baseline["source_ids"]) | set(added_sources)
-    if set(sources) != expected_sources or set(source_reviews) != set(sources):
+    missing_source_reviews = set(sources) - set(source_reviews)
+    if (set(sources) != expected_sources or set(source_reviews) - set(sources)
+            or (missing_source_reviews and not interim)):
         errors.append("every frozen source needs one current decision")
+    if interim:
+        pending["source_decisions"] = sorted(missing_source_reviews)
     frozen_dates = baseline.get("source_dates_at_start")
     if frozen_dates is not None and (not isinstance(frozen_dates, dict)
                                      or set(frozen_dates) != set(baseline["source_ids"])
@@ -268,6 +276,10 @@ def validate(baseline, review, receipt, root):
         sufficient += derived
         if source.get("content_sufficient") is not derived:
             errors.append(f"{sid}: content_sufficient differs from current evidence")
+        if interim and sid in missing_source_reviews:
+            if source.get("processing_complete"):
+                errors.append(f"{sid}: processing completion unsupported")
+            continue
         at = timestamp(decision.get("reviewed_at"))
         if not at or not start <= at <= end or not decision.get("finding"):
             errors.append(f"{sid}: missing current individual review")
@@ -289,8 +301,11 @@ def validate(baseline, review, receipt, root):
         current_ids = {x["id"] for x in read(root / "data/trials_base.json")}
         if not set(review["added_catalog_ids"]) <= current_ids:
             errors.append("added catalog identities must exist in the actual current canonical catalog")
-    if set(old) - set(updates):
-        errors.append("inherited issues omitted: " + ", ".join(sorted(set(old) - set(updates))))
+    missing_issues = sorted(set(old) - set(updates))
+    if interim:
+        pending["inherited_issue_decisions"] = missing_issues
+    elif missing_issues:
+        errors.append("inherited issues omitted: " + ", ".join(missing_issues))
     next_queue = []
     for iid, item in updates.items():
         previous = old.get(iid)
@@ -341,7 +356,10 @@ def validate(baseline, review, receipt, root):
     coverage = {(q.get("region"), q.get("pass")) for q in queries
                 if q.get("country") and q.get("language") and q.get("query")
                 and exists_refs(q.get("evidence_refs"), root)}
-    if not {(r, p) for r in REGIONS for p in PASSES} <= coverage:
+    missing_passes = {(r, p) for r in REGIONS for p in PASSES} - coverage
+    if interim:
+        pending["discovery_region_passes"] = sorted(missing_passes)
+    elif missing_passes:
         errors.append("discovery missing country/language-specific saved queries in required region/pass")
     lead_ids = []
     for lead in review.get("leads", []):
@@ -364,13 +382,22 @@ def validate(baseline, review, receipt, root):
     if not isinstance(expected_leads, list) or set(expected_leads) != set(lead_ids) or len(lead_ids) != len(set(lead_ids)):
         errors.append("all discovered URLs must receive one disposition")
     ref = review.get("deadline_review_ref")
-    if not ref or not exists_refs([ref], root):
+    if interim and not ref:
+        pending["deadline_ledger"] = True
+    elif not ref or not exists_refs([ref], root):
         errors.append("daily deadline ledger missing")
     else:
         ledger = read(root / ref)
         ids = [r.get("record_id") for r in ledger.get("rows", [])]
         if len(ids) != len(set(ids)) or set(ids) != set(baseline["catalog_ids"]):
             errors.append("deadline ledger must cover every frozen canonical ID")
+
+    if interim:
+        return errors, {"status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
+                        "finalized": False, "queue_updated": False, "checked_at": end.isoformat(),
+                        "source_sufficient": sufficient, "source_total": len(sources),
+                        "issues_before": len(old), "current_issue_decisions": len(updates),
+                        "pending": pending, "available_remaining": available}, []
 
     stop = review.get("stop", {})
     reason = stop.get("reason")
@@ -404,7 +431,7 @@ def validate(baseline, review, receipt, root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["init", "check"])
+    parser.add_argument("action", choices=["init", "preview", "check"])
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--queue-out", type=Path)
@@ -415,15 +442,22 @@ def main():
         print(json.dumps({"status": "INITIALIZED_NOT_REVIEWED", "issues": len(baseline["issues"])}))
         return
     if not args.receipt:
-        parser.error("check requires --receipt")
+        parser.error(f"{args.action} requires --receipt")
+    interim = args.action == "preview"
+    if interim and args.queue_out:
+        parser.error("preview cannot replace the durable queue")
+    checkpoint_at = datetime.now(ZoneInfo("America/New_York")) if interim else None
     errors, summary, queue = validate(read(args.run_dir / "execution-baseline.json"),
-        read(args.run_dir / "execution-review.json"), read(args.receipt), ROOT)
-    write(args.run_dir / "execution-validation.json", {**summary, "errors": errors})
+        read(args.run_dir / "execution-review.json"), read(args.receipt), ROOT,
+        checkpoint_at=checkpoint_at)
+    report = {**summary, "errors": errors}
+    write(args.run_dir / ("execution-preview.json" if interim else "execution-validation.json"), report)
     if args.queue_out:
         if errors:
+            print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
             parser.error("invalid accounting cannot replace durable queue; save incomplete checkpoint separately")
         write(args.queue_out, {"schema_version": 1, "last_run_id": args.run_dir.name, "issues": queue})
-    print(json.dumps({**summary, "errors": errors}, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
     raise SystemExit(bool(errors))
 
 

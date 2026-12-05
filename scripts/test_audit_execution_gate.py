@@ -57,6 +57,40 @@ class ExecutionTests(unittest.TestCase):
     def test_complete_current_accounting_passes(self):
         self.assertEqual(self.check()[0], [])
 
+    def test_unfinished_checkpoint_has_pending_items_and_returns_no_queue(self):
+        issue = self.issue("OPEN_AVAILABLE")
+        self.review.update(ended_at=None, source_reviews=[], issue_updates=[],
+                           deadline_review_ref=None, discovery_queries=[], stop={})
+        self.source.update(content_sufficient=False, processing_complete=False)
+        self.receipt["content_sufficient_total"] = 0
+        errors, summary, handoff = validate(self.baseline, self.review, self.receipt, self.root,
+                                            checkpoint_at=self.end)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["status"], "CHECKPOINT_INCOMPLETE")
+        self.assertFalse(summary["finalized"])
+        self.assertFalse(summary["queue_updated"])
+        self.assertEqual(summary["pending"]["source_decisions"], ["s"])
+        self.assertEqual(summary["pending"]["inherited_issue_decisions"], [issue["issue_id"]])
+        self.assertEqual(len(summary["pending"]["discovery_region_passes"]), 24)
+        self.assertEqual(handoff, [])
+        self.assertTrue(self.check()[0])
+
+    def test_interim_source_count_and_completed_flag_still_require_evidence(self):
+        self.review.update(ended_at=None, source_reviews=[], stop={})
+        errors, summary, handoff = validate(self.baseline, self.review, self.receipt, self.root,
+                                            checkpoint_at=self.end)
+        self.assertTrue(any("content_sufficient differs" in error for error in errors))
+        self.assertTrue(any("processing completion unsupported" in error for error in errors))
+        self.assertEqual(summary["status"], "FAIL")
+        self.assertEqual(handoff, [])
+
+    def test_interim_cannot_hide_receipt_source_file_omission(self):
+        self.review.update(ended_at=None, source_reviews=[], stop={})
+        self.receipt.update(sources=[], content_sufficient_total=0)
+        errors, _, _ = validate(self.baseline, self.review, self.receipt, self.root,
+                                 checkpoint_at=self.end)
+        self.assertTrue(any("every frozen source" in error for error in errors))
+
     def test_checkpoint_timestamp_does_not_replace_original_source_date(self):
         dates = {"last_checked": "2026-11-01", "last_checked_at": "2026-11-01T04:00:00+00:00"}
         self.baseline["source_dates_at_start"] = {"s": dates}

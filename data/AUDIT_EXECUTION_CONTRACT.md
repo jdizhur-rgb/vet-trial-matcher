@@ -44,9 +44,17 @@ for future actual daily runs; do not retrofit or overwrite earlier snapshots.
 ## Interim checkpoints
 
 ```sh
+python scripts/audit_execution_gate.py preview research/audit-runs/<run_id> --receipt research/audit-runs/<run_id>/receipt-working.json
 python scripts/audit_checkpoint.py save research/audit-runs/<run_id> segment-<unique> --stage sources --report <russian-progress.md> --receipt receipt-working.json
 python scripts/audit_checkpoint.py verify research/audit-runs/<run_id>/segment-<unique>
 ```
+
+After a working receipt exists, preserve `execution-preview.json` with each
+checkpoint. The preview separates unfinished source/issue decisions from evidence
+errors in claims already recorded. It does not use or set an end time, claims no
+final PASS, and cannot update the durable queue. If it fails, include the actual
+error and correct it within the active audit; today's unfinished work is not an
+error by itself. Finish with the full `check` and strict validators above.
 
 Use `--stage initialized` without a receipt for the first checkpoint.
 Repeat `--artifact` for the small, current ledgers or evidence needed to
