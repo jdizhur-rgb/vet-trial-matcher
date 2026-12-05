@@ -1,0 +1,1595 @@
+{
+  "run_id": "manual-20261205T143841-0500",
+  "reviewed_at": "2026-12-05T15:50:26.491683-05:00",
+  "rows": [
+    {
+      "source_id": "usa-johns-hopkins-cigat",
+      "master_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:00:31.465749+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.hopkinsmedicine.org/radiology/vctn",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.471550+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.hopkinsmedicine.org/-/media/radiology/_docs/cancer-trial.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:58.463337+00:00",
+          "completed_at": "2026-12-05T20:25:02.878658+00:00",
+          "http_status": 403,
+          "sha256": "787c68aa729e1a4b0fbc3a826084ca2c65bb87ccc6d911bfd04e3c839ef0ca9f",
+          "barrier": "explicit_http_denial",
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        }
+      ],
+      "finding": "Exact limb OSA immune treatment is listed by AVMA. Separate metastatic actinium cohort has a registry study-end label but no independently verified open clinic route or fees. Main CIGAT and VCTN routes retain exact access holds, and a separate PDF attempt was denied.",
+      "canonical_ids": [
+        "jhu-cigat-osa-cryo-immunotherapy-2026",
+        "jhu-metastatic-osa-actinium"
+      ]
+    },
+    {
+      "source_id": "usa-michigan-state-oncology-trials",
+      "master_url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:03:37.973323-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/veterinarians/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T08:55:58.476296-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json"
+        },
+        {
+          "url": "https://cvm.msu.edu/hospital/services/oncology",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:07.047444+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+          "barrier": "imperva_challenge"
+        }
+      ],
+      "finding": "General oncology service is independently readable. Referral master is held at both saved URLs. Current exact AVMA links corroborate the older catalog entries, without lawful confirmation of the full MSU provider list.",
+      "canonical_ids": [
+        "msu-tcell-lymphoma",
+        "msu-hs-quasiorganelle",
+        "msu-mct-steroids",
+        "msu-feline-mammary-met",
+        "msu-sting-cmp002-solid-tumors"
+      ]
+    },
+    {
+      "source_id": "usa-minnesota-current-clinical-trials",
+      "master_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.472089+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
+          "decision": "recorded_elsewhere"
+        },
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:55.897968+00:00",
+          "completed_at": "2026-12-05T19:42:58.754415+00:00",
+          "http_status": 200,
+          "sha256": "cd045e6b3cdfcd4d8b1c1f25c583d3fb84540b1006afba11468f0862ce7fdb69",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        }
+      ],
+      "finding": "Exact official UMN B-cell CAR-T trial is readable and corroborates current sponsored screening/future care. Separate UMN clinic evidence and registry substantiate distinct glioma trials. This does not establish all master-list offerings.",
+      "canonical_ids": [
+        "leah-bcell-cart-2026",
+        "umn-glioma-zika-autologous-vax",
+        "umn-glioma-nanoparticle-gene",
+        "umn-canine-oral-melanoma-aav-vaccine"
+      ]
+    },
+    {
+      "source_id": "usa-penn-vet-clinical-trials",
+      "master_url": "https://www.vet.upenn.edu/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.472712+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:43:16.797939+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "4be85733aea37f5d6687174c72d6aeb28ecd5f66f1cdc3088d443707a6e2a425",
+          "barrier": null
+        },
+        {
+          "url": "https://www.vet.upenn.edu/veterinary_specialty/oncology/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.473938+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/ryan-hospital/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.477451+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.473231+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/intraoperative-detection-of-oral-squamous-cell-carcinoma-margins-in-dogs-using-cathepsin-activated-near-infrared-nir-imaging/",
+          "decision": "recorded_elsewhere"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/ryan-hospital/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.477451+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:43:13.056826+00:00",
+          "completed_at": "2026-12-05T19:43:16.797939+00:00",
+          "http_status": 200,
+          "sha256": "4be85733aea37f5d6687174c72d6aeb28ecd5f66f1cdc3088d443707a6e2a425",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/trial_status/recruiting/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:18:42.679598+00:00",
+          "completed_at": "2026-12-05T20:18:46.275190+00:00",
+          "http_status": 200,
+          "sha256": "1b7d6c4e5c74d1b43393867df1eab22950a755c1b0d7dbd48c837aed4a637579",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/targeted-study-attempts.json"
+        }
+      ],
+      "finding": "Accessible recruiting archive and separate exact clinical pages substantiate named current cohorts; hold persists on principal general source and Ryan replacement path. Penn date list shows the November posting on known metastatic OSA.",
+      "canonical_ids": [
+        "penn-psma-theranostic-prostate",
+        "penn-oral-scc-nir-margin-2026",
+        "penn-glioma-flash-gilvetmab-2026",
+        "penn-flash-metastatic-osa-gilvetmab-2026"
+      ]
+    },
+    {
+      "source_id": "usa-uc-davis-vcct",
+      "master_url": "https://clinicaltrials.vetmed.ucdavis.edu/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://clinicaltrials.vetmed.ucdavis.edu/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:03:41.767658-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://clinicaltrials.vetmed.ucdavis.edu/clinical-trial-articles-news",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:06:02.291307-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:43:17.122268+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "3836b8c53202f9d9e617dfee34fedb6903c1f57b5e256643774767e880ca6651",
+          "barrier": null
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:43:13.051925+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "bbf9f5cbab717412dfdd03cc261ac2a4e32eb465aebf59329ab45bafc9fe8c14",
+          "barrier": null
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:43:11.719127+00:00",
+          "completed_at": "2026-12-05T19:43:13.051925+00:00",
+          "http_status": 200,
+          "sha256": "bbf9f5cbab717412dfdd03cc261ac2a4e32eb465aebf59329ab45bafc9fe8c14",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:43:13.052170+00:00",
+          "completed_at": "2026-12-05T19:43:17.122268+00:00",
+          "http_status": 200,
+          "sha256": "3836b8c53202f9d9e617dfee34fedb6903c1f57b5e256643774767e880ca6651",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        }
+      ],
+      "finding": "Official UC Davis StudyPages current list and JSON both returned 200 as an independent hosted endpoint. Primary dated body verification remains selective. CARE and PRISM are distinct and registry flags alone are not intake confirmation.",
+      "canonical_ids": [
+        "ucd-care-canine-glioma",
+        "ucd-prism-canine-glioma",
+        "ucd-oral-margin"
+      ]
+    },
+    {
+      "source_id": "usa-georgia-clinical-trials",
+      "master_url": "https://vet.uga.edu/research/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vet.uga.edu/research/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-27T04:52:21-04:00",
+          "origin": "research/audit-runs/daily-20261027T030001-0400/webremaining9.json"
+        },
+        {
+          "url": "https://vet.uga.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-19T03:27:25-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-04-independent-fallbacks.json"
+        },
+        {
+          "url": "https://vet.uga.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-19T03:27:25-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-04-independent-fallbacks.json"
+        },
+        {
+          "url": "https://vet.uga.edu/clinical-trial/dogs-diagnosed-with-b-cell-lymphoma/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T18:59:57.475697+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://vet.uga.edu/clinical-trial/dogs-with-pituitary-tumors-and-cushings-disease/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:06.902054+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "3a790580d9a113a7f2c32570d171ffba98dbfcc36c10b989121ad76a6b07a91d",
+          "barrier": null
+        }
+      ],
+      "finding": "Separate primary Georgia protocol confirms the existing pituitary sorafenib/radiation cohort. The general clinical index and exact IVP URL are held. No claim of new local IVP funding from snippets.",
+      "canonical_ids": [
+        "uga-bcell-ivp",
+        "uga-sorafenib-radiation-pituitary-macroadenoma"
+      ]
+    },
+    {
+      "source_id": "usa-bluepearl-science-clinical-studies",
+      "master_url": "https://bluepearlvet.com/current-clinical-studies/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://bluepearlvet.com/current-clinical-studies/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T18:53:51.053211+00:00",
+          "origin": "research/audit-runs/manual-20261205T135251-0500/master-attempts.json"
+        }
+      ],
+      "finding": "Network master and configured paths have saved no-request decisions. The sponsor independently reports completed Paccal enrollment. Sponsor evidence cannot establish other current BluePearl cohorts.",
+      "canonical_ids": [
+        "bluepearl-hsa-paccal"
+      ]
+    },
+    {
+      "source_id": "usa-wisconsin-oncology-studies",
+      "master_url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        }
+      ],
+      "finding": "University roster route is held. Exact AVMA PTCL is Recruiting, metastatic RPT is Suspended, and those two cannot share statuses. Existing FLASH requires institution consent.",
+      "canonical_ids": [
+        "wisc-osa-flash-radiotherapy",
+        "wisc-ptcl-90y-nm600-rpt",
+        "wisc-rpt-metastatic"
+      ]
+    },
+    {
+      "source_id": "usa-ethos-clinical-studies",
+      "master_url": "https://www.ethosvet.com/clinical-studies/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.ethosvet.com/clinical-studies/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
+        },
+        {
+          "url": "https://www.ethosvet.com/medical-professionals/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-19T03:31:58-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json"
+        },
+        {
+          "url": "https://www.ethosvet.com/faqs-clinical-studies-at-ethos/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-19T03:31:58-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json"
+        }
+      ],
+      "finding": "Network master is held. Exact sponsor or direct hospitals substantiate known programs at selected sites. Some study status and local costs differ, with SOLID untreated versus relapse separately tracked.",
+      "canonical_ids": [
+        "ethos-solid-relapse",
+        "ethos-epush-hsa",
+        "ethos-mimic-osa-lung"
+      ]
+    },
+    {
+      "source_id": "usa-ethos-discovery-studies",
+      "master_url": "https://www.ethosdiscovery.org/clinical-studies/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-studies/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:34.171248+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/page/3/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:36.381957+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/page/2/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:36.364282+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:34.796801+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        }
+      ],
+      "finding": "Master source has a saved hold. Distinct sponsor protocol and selected clinic evidence are preserved in earlier study decisions. A linked local study can have narrow eligibility that the master historically generalized.",
+      "canonical_ids": [
+        "ethos-solid-relapse",
+        "ethos-epush-hsa",
+        "ethos-mimic-osa-lung"
+      ]
+    },
+    {
+      "source_id": "netherlands-utrecht-interventional-oncology",
+      "master_url": "https://vetoncology.sites.uu.nl/research/interventional/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vetoncology.sites.uu.nl/research/interventional/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        }
+      ],
+      "finding": "Interventional master is held. Separate Utrecht owner trial index discovery is recorded under its own evidence. Routine treatment descriptions cannot prove oncology trial access, and no fresh change was established.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "uk-rvc-clinical-investigation-centre",
+      "master_url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/Media/Default/Research/documents/Consent-form-Insulinoma-Treatment-Survey.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:18.032641+00:00",
+          "http_status": 403,
+          "error": null,
+          "sha256": "141b290538ab135ffacac29107c948557f54f0e07aacf58fb088ace5e2be51eb",
+          "barrier": "explicit_http_denial"
+        }
+      ],
+      "finding": "Investigation centre entry remains held. Separate QoL insulinoma survey document returned HTTP 403 after independent public discovery. Its title does not identify a new therapeutic toceranib study.",
+      "canonical_ids": [
+        "uk-rvc-insulinoma-toceranib"
+      ]
+    },
+    {
+      "source_id": "usa-penn-comparative-immunotherapy-trials",
+      "master_url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:00:38.046703+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:00:42.635965+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:05:31.473231+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/therapies-trials/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:07.262342+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "d405636150f08192ad3d3000feba95ddd213f1d8731181261162eb5a69cfa2f9",
+          "barrier": null
+        },
+        {
+          "url": "https://www.vet.upenn.edu/wp-content/uploads/2025/08/CART-IL18-Flyer.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:12.639583+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "cef1eb78aa35fa5a59722cb8c3ebf88e74c3e379015985f104f5f0c4bff995ab",
+          "barrier": null
+        }
+      ],
+      "finding": "CIP main exact route held. Mason lab separate therapies page reports no current lab trials and links CIP. Exact two osteosarcoma CAR-iNKT registry cohorts are suspended; the older Penn B-cell VCT25005914 is Completed. A different brochure is not current delivery evidence.",
+      "canonical_ids": [
+        "penn-osa-carinkt",
+        "penn-osa-car-inkt-newly-diagnosed",
+        "penn-bcell-car-t-registry"
+      ]
+    },
+    {
+      "source_id": "usa-penn-atherton-laboratory",
+      "master_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:00:42.635965+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/our-research/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:07.293666+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "1824f0003e59579d6fd07c5d92197070c15a144512833ff80c99b710d4c221d7",
+          "barrier": null
+        }
+      ],
+      "finding": "Separate lab research page describes translational and preclinical work, and does not publish current case criteria for the existing HS study. Main lab route is held. Do not infer a new cohort from other projects.",
+      "canonical_ids": [
+        "penn-atherton-steap1-car-t-hs"
+      ]
+    },
+    {
+      "source_id": "usa-vrcco-clinical-trials",
+      "master_url": "https://vrcvet.com/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vrcvet.com/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T18:59:57.548904+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        }
+      ],
+      "finding": "Clinic master is held. Exact AVMA and separate CASTR page link Bend investigator and existing STS therapies. Local provider costs and possible other trials are unverified.",
+      "canonical_ids": [
+        "wsu-sts-local-immunotherapy",
+        "castr-vrcco-sts-tcell-engager"
+      ]
+    },
+    {
+      "source_id": "usa-wsu-vth-clinical-studies",
+      "master_url": "https://hospital.vetmed.wsu.edu/appointments/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://hospital.vetmed.wsu.edu/appointments/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        },
+        {
+          "url": "https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
+        }
+      ],
+      "finding": "VTH appointment page has a saved hold and is not an assigned trial in itself. Exact registry names current distinct STS interventions elsewhere, without establishing a full WSU site roster.",
+      "canonical_ids": [
+        "wsu-sts-local-immunotherapy"
+      ]
+    },
+    {
+      "source_id": "china-petcura-mrna-iit",
+      "master_url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T19:00:31.448824+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:36.125879+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/for-vets/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:31.149634+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "e46d6af97f6be0350df8469075fff054a7846eecd73cc4577296745d098950b6",
+          "barrier": null
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:31.106168+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "4fb30da0ea22d827b10c3f09abc65b1127319ab4e33f6e10a3ac2d27984edc6c",
+          "barrier": null
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:27.279352+00:00",
+          "completed_at": "2026-12-05T19:42:31.106168+00:00",
+          "http_status": 200,
+          "sha256": "4fb30da0ea22d827b10c3f09abc65b1127319ab4e33f6e10a3ac2d27984edc6c",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/for-vets/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:27.470761+00:00",
+          "completed_at": "2026-12-05T19:42:31.149634+00:00",
+          "http_status": 200,
+          "sha256": "e46d6af97f6be0350df8469075fff054a7846eecd73cc4577296745d098950b6",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:31.106304+00:00",
+          "completed_at": "2026-12-05T19:42:36.125879+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:49.514Z",
+          "readable": true,
+          "web_ref": "turn127012220view4",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Official city and clinician routes are readable. They describe the existing individualized therapeutic study across named geographic areas, with remaining current exact public protocol and fees not established under the master hold.",
+      "canonical_ids": [
+        "china-petcura-personalized-mrna-iit-2026"
+      ]
+    },
+    {
+      "source_id": "usa-nci-comparative-oncology-trials",
+      "master_url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        }
+      ],
+      "finding": "National site route is held. Exact COTC033 master and AVMA closure conflict remain appropriately left inactive. COTC034’s Tufts paid treatment pathway is separate.",
+      "canonical_ids": [
+        "csu-cotc033-vaccine-immunity",
+        "tufts-cotc034-osa-funded-amputation-2026"
+      ]
+    },
+    {
+      "source_id": "japan-jsamc-current-clinical-trials",
+      "master_url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "research/audit-runs/daily-20261029T030505-0400/discovery-primary-2.json"
+        },
+        {
+          "url": "https://www.cure-cancer.jp/",
+          "decision": "recorded_elsewhere"
+        },
+        {
+          "url": "https://jsamc.jp/dr_info/clinical/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:12.449804+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "f1b93db93ca075da471bbec4b562616da34df6d03e64662029b0c5b041a33dad",
+          "barrier": null
+        },
+        {
+          "url": "https://www.cure-cancer.jp/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:41:41.179636+00:00",
+          "completed_at": "2026-12-05T19:41:45.769117+00:00",
+          "http_status": 200,
+          "sha256": "ee044dff3375356ea907ba2ce39d89ab4d0ddca303f2702e51b703e3aae1aea1",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        }
+      ],
+      "finding": "Separate hospital research index and affiliated cancer clinic page are readable. Neither is the held exact feline protocol and neither supports a new current site or costs. Confirmed current Yamaguchi statements are separately recorded.",
+      "canonical_ids": [
+        "jp-jsamc-feline-anti-pd1"
+      ]
+    },
+    {
+      "source_id": "usa-veterinary-cancer-care-clinical-trials",
+      "master_url": "https://vetcancercare.com/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vetcancercare.com/clinical-trials/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:04:20.046706-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0913/siteground-challenge-and-umn-archive.json"
+        }
+      ],
+      "finding": "Exact master held. Separately published VOS evidence applies to VOS data and cannot identify an independent VCC trial. No unique cohort is established.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "japan-jvcog-current-clinical-trials",
+      "master_url": "https://www.jvcog.jp/clinical/index.html",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.jvcog.jp/clinical/index.html",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "explicit_prior_master_denial_narrative"
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/03rinsho.html",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:12.501427+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "9bcc9b0bf794df3f89fb39c8aba88ca9c9ddbb8e4d64bb61efac1bd639bbe4cb",
+          "barrier": null
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:14.690224+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "98d672daa5b58e7f46762d4f3c636ba4664aa4de44f5372036700ec001a7a29c",
+          "barrier": null
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/03rinsho.html",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
+        }
+      ],
+      "finding": "Readable new JVCOG overview expressly says the canine lymphoma DNA vaccine closed and the novel drug trial ended September 15, 2016. Older DNA trial still invites referral. Active cat mammary organoid work develops a chemosensitivity test and does not show assigned treatment.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "brazil-usp-loct-oncolytic-virus-program",
+      "master_url": "https://loct.fzea.usp.br/?page_id=848",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://loct.fzea.usp.br/?page_id=848",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-31T03:32:49.666146-04:00",
+          "origin": "research/audit-runs/daily-20261031T032935-0400/automatic-review-rejection.json"
+        },
+        {
+          "url": "https://loct.fzea.usp.br/?page_id=165",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:14.743804+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "0539acb76dfe6f6e76f1c288dacb45b03824506fa89b6b74aad929ef76be6a06",
+          "barrier": null
+        }
+      ],
+      "finding": "USP ONVEP oncology service overview is readable as a separate public document. It provides clinical service contacts and no current participant enrollment or trial funding. Held program route remains untouched.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "sponsor-paccal-vet-owner-trials",
+      "master_url": "https://www.paccalvet.com/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.paccalvet.com/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:39:45.007303+00:00",
+          "http_status": 503,
+          "error": null,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null
+        },
+        {
+          "url": "https://www.paccalvet.com/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:39:40.097022+00:00",
+          "completed_at": "2026-12-05T19:39:45.007303+00:00",
+          "http_status": 503,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.paccalvet.com/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:49.514Z",
+          "readable": false,
+          "web_ref": "turn127012220view2",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Sponsor self-service was 503 natively and no direct clinically readable owner roster emerged from allowed fallback. Independent Vivesto dated sponsor results explicitly closed named dog and cat pilot cohorts.",
+      "canonical_ids": [
+        "bluepearl-hsa-paccal"
+      ]
+    },
+    {
+      "source_id": "usa-oklahoma-state-clinical-trials",
+      "master_url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:04:34.185540-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital.okstate.edu/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:07:07.516300-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:06:24.667239-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vetmed.okstate.edu/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:05:46.664989-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital-cs.okstate.edu/info-for-researchers",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:05:53.701449-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital.okstate.edu/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:07:07.516300-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        }
+      ],
+      "finding": "Exact university clinical trial master and separately indexed hospital home both have holds. General recruitment homepage is not an exact anticancer protocol.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "fr-armonia-current-clinical-studies",
+      "master_url": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-16T18:59:47.653454+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        }
+      ],
+      "finding": "Exact AniCura Armonia page held. Indexed clinical description relates blood monitoring and recurrence prediction during standard CHOP, without new anticancer trial assignment or funded treatment.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "foundation-mibagents-canine-trials",
+      "master_url": "https://mibagents.org/research/canine-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://mibagents.org/research/canine-trials",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:12.651617+00:00",
+          "http_status": 301,
+          "error": null,
+          "sha256": "87a9323ac85ce28867d5d7ce590c8f29b8d1a999961fca71bb33adef48683691",
+          "barrier": null
+        },
+        {
+          "url": "https://www.mibagents.org/research/canine-trials",
+          "decision": "existing_route_or_loop"
+        },
+        {
+          "url": "https://mibagents.org/research/canine-trials",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:09.073066+00:00",
+          "completed_at": "2026-12-05T19:40:12.651617+00:00",
+          "http_status": 301,
+          "sha256": "87a9323ac85ce28867d5d7ce590c8f29b8d1a999961fca71bb33adef48683691",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        }
+      ],
+      "finding": "Native route redirected to a held destination, so no linked current roster was read from this source. General OSA foundation listings may include inactive leads.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "uk-ukri-antigenesis-canine-immunotherapy-project",
+      "master_url": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:19.360161+00:00",
+          "http_status": 202,
+          "error": null,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null
+        },
+        {
+          "url": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:14.679968+00:00",
+          "completed_at": "2026-12-05T19:40:19.360161+00:00",
+          "http_status": 202,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view2",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Funding project record responded without a confirmed patient protocol and allowed Web did not establish local clinical enrollment. The grant period is not an intake date.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "uk-cambridge-veterinary-clinical-trials",
+      "master_url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-19T03:24:37-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-02.json"
+        },
+        {
+          "url": "https://www.vet.cam.ac.uk/node/2971",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-30",
+          "origin": "research/audit-runs/daily-20261030T030022-0400/web-3.json"
+        },
+        {
+          "url": "https://www.vet.cam.ac.uk/news/get-free-diagnostic-testing-suspected-canine-transmissible-cancer-cases",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-17T03:10:52-04:00",
+          "origin": "research/audit-runs/daily-20261017T025640-0400/discovery-primary-web1.json#turn836view0"
+        },
+        {
+          "url": "https://www.hospital.vet.cam.ac.uk/small-animal-services/oncology",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:07.270945+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "4c137337b133c43529d3fd4fd8cc09dc99dadac110da1a922a268d1c1e10aa63",
+          "barrier": null
+        }
+      ],
+      "finding": "Hospital Oncology service is independently readable. New CTVT announcement concerns free diagnostic testing, not assigned cancer therapy. Direct general list and exact announcement have active holds.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "australia-anzcvs-oncology-research-news",
+      "master_url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:19.350409+00:00",
+          "http_status": 500,
+          "error": null,
+          "sha256": "2ddf8a7c92a0649f7c389fab1b6b9377665bf540089620131b7740180a0206b6",
+          "barrier": null
+        },
+        {
+          "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-18T04:01:20-04:00",
+          "origin": "research/audit-runs/daily-20261018T030540-0400/discovery-primary-recovery-3.json"
+        },
+        {
+          "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:14.682291+00:00",
+          "completed_at": "2026-12-05T19:40:19.350409+00:00",
+          "http_status": 500,
+          "sha256": "2ddf8a7c92a0649f7c389fab1b6b9377665bf540089620131b7740180a0206b6",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:49.514Z",
+          "readable": false,
+          "web_ref": "turn127012220view1",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Configured chapter source returned 500 and allowed Web fallback did not establish current study intake. UQ and national PetTrials separately list characterized existing cohorts.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "brazil-usp-onvex-precision-oncology",
+      "master_url": "https://bv.fapesp.br/pt/auxilios/118356/onvex-oncologia-veterinaria-de-precisao-por-reposicionamento-translacional/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://bv.fapesp.br/pt/auxilios/118356/onvex-oncologia-veterinaria-de-precisao-por-reposicionamento-translacional/",
+          "decision": "do_not_request",
+          "observed_at": null,
+          "origin": "research/audit-runs/daily-20261029T030505-0400/execution-deviations.json"
+        }
+      ],
+      "finding": "FAPESP grant route is held. USP separately visible labs and clinical service describe general research but publish no exact patient assignment, site or owner expense.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "japan-vmdp-clinical-development",
+      "master_url": "https://www.vmdp.jp/development/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vmdp.jp/development/",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-18 09:15:55 UTC",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        }
+      ],
+      "finding": "Exact developer route held. No dated treating hospital protocol or client treatment intake was established by independent results.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "tw-gongwin-animal-oncology",
+      "master_url": "https://www.gongwinbiopharm.com/pipeline",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.gongwinbiopharm.com/pipeline",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-02T09:12:31.637182+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/29ab7dcb371b5c5c79.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/all-investors",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-02T09:12:34.681318+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/20ebe9fbcf3283e25d.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-188976",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-02T09:12:34.670609+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/56e5424b9a284a0cc2.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-432714",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-02T09:12:31.496250+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/a5ae2d8fd0c510390d.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-297399",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:16.116433+00:00",
+          "http_status": 403,
+          "error": null,
+          "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+          "barrier": "explicit_http_denial"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-318462",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:16.088075+00:00",
+          "http_status": 403,
+          "error": null,
+          "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+          "barrier": "explicit_http_denial"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-432703",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:18.651041+00:00",
+          "http_status": 403,
+          "error": null,
+          "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+          "barrier": "explicit_http_denial"
+        }
+      ],
+      "finding": "Publisher master is held and three separate currently indexed Gongwin pages returned 403. Exchange announcement reported a November marketing license notice and previous field enrollment completed. Future commercial supply and clinic availability require independent verification.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "kr-namc-solid-tumor-study",
+      "master_url": "https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-22T03:43:08-04:00",
+          "origin": "research/audit-runs/daily-20261022T030531-0400/web-13.json"
+        }
+      ],
+      "finding": "Exact center board protocol is held. No current alternative named study with costs was established. South Korean commercial Vaxleukin is distinct from a facility trial.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "in-ivri-oncology-research",
+      "master_url": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:35.311911+00:00",
+          "http_status": 503,
+          "error": null,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null
+        },
+        {
+          "url": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:35.329129+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:28.002596+00:00",
+          "completed_at": "2026-12-05T19:40:35.311911+00:00",
+          "http_status": 503,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:30.315639+00:00",
+          "completed_at": "2026-12-05T19:42:35.329129+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view3",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        },
+        {
+          "url": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:55.177Z",
+          "readable": false,
+          "web_ref": "turn495159546view3",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "IVRI public job/project material and research reports do not include a specific companion oncology treatment, owner-facing screening or trial costs. No publication candidate from a grant listing alone.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "br-usp-fmvz-clinical-recruitment-news",
+      "master_url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/",
+          "decision": "do_not_request",
+          "observed_at": "2026-10-31T03:32:49.666146-04:00",
+          "origin": "research/audit-runs/daily-20261031T032935-0400/automatic-review-rejection.json"
+        },
+        {
+          "url": "https://comunica.fmvz.usp.br/elementor-16313/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:11.853549+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "0feb58bf33ee01df5a9c187871b71e25f9a5e4a77c646bb61f890b5d37c95a4b",
+          "barrier": null
+        }
+      ],
+      "finding": "Separate USP call index is readable. The saved case study announcement is held and its indexed text identifies perioperative analgesia/anesthesia and historical May cutoff rather than funded assigned anticancer therapy.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "korea-vaxcell-animal-oncology-platform",
+      "master_url": "https://www.vaxcell-bio.com/en/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vaxcell-bio.com/en/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:43.754503+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/animal01.php",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:42.263504+00:00",
+          "http_status": 503,
+          "error": null,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:38.743370+00:00",
+          "completed_at": "2026-12-05T19:40:43.754503+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/animal01.php",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:36.127504+00:00",
+          "completed_at": "2026-12-05T19:42:42.263504+00:00",
+          "http_status": 503,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:49.514Z",
+          "readable": true,
+          "web_ref": "turn127012220view3",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/animal01.php",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:55.497Z",
+          "readable": true,
+          "web_ref": "turn351539803view3",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Web public product information is available at a different level from native 503. Existing Korean commercial prescription record already combines named indications; commercial page does not establish trial enrollment.",
+      "canonical_ids": [
+        "korea-vaxleukin15-mammary-2026",
+        "korea-vaxleukin15-lymphoma-2026"
+      ]
+    },
+    {
+      "source_id": "directory-dogcancertcc-clinical-trials",
+      "master_url": "https://www.dogcancertcc.com/clinical-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.dogcancertcc.com/clinical-trials",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:43.754109+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://www.dogcancertcc.com/clinical-trials",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:38.744480+00:00",
+          "completed_at": "2026-12-05T19:40:43.754109+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.dogcancertcc.com/clinical-trials",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view0",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Allowed Web could read index signals only. Directory-listed candidates require independent exact clinician or registry identity, funding and confirmed current status.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "brazil-ufpel-electroporation-oncology-project",
+      "master_url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-18 09:16:53 UTC",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        },
+        {
+          "url": "https://institucional.ufpel.edu.br/servidores/id/21596",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-18T09:39:28+00:00",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        },
+        {
+          "url": "https://institucional.ufpel.edu.br/projetos/id/u7937",
+          "decision": "do_not_request",
+          "observed_at": "2026-11-18T09:39:28+00:00",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        },
+        {
+          "url": "https://anais-siiepe.ufpel.edu.br/2025/CA_06837.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T20:46:14.515453+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "886573e3d95b8d4768638e6e6cbea0aff8e8983e7fc74b46892ab8e16da682ef",
+          "barrier": null
+        }
+      ],
+      "finding": "Exact grant project route is held. Independently published congress abstract describes veterinary electrochemotherapy experience, without open allocation, eligibility or current client costs.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "usa-vccs-egfr-her2-clinical-trial",
+      "master_url": "https://vetcancerconcierge.com/clinical-trials/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://vetcancerconcierge.com/clinical-trials/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:43.759640+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://vetcancerconcierge.com/clinical-trials/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:38.749530+00:00",
+          "completed_at": "2026-12-05T19:40:43.759640+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://vetcancerconcierge.com/clinical-trials/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view4",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Allowed public review points to the same vaccine family as current MedVet. No new local provider slots or owner cost confirmed from concierge description.",
+      "canonical_ids": [
+        "medvet-egfr-her2-vaccine-2026"
+      ]
+    },
+    {
+      "source_id": "tw-protectvac-pt001-recruitment",
+      "master_url": "https://www.protectvac.com/news-18.html",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.protectvac.com/news-18.html",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:43.762494+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://www.protectvac.com/news-18.html",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:38.752328+00:00",
+          "completed_at": "2026-12-05T19:40:43.762494+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.protectvac.com/news-18.html",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view1",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Sponsor official recruiting notice available via Web. It confirms the named canine oral melanoma cohort and does not broaden match to other tumors from FurBaby hospital generic headline. Full time-sensitive site list and costs remain partial.",
+      "canonical_ids": [
+        "taiwan-protect-pt001-oral-melanoma"
+      ]
+    },
+    {
+      "source_id": "at-vetmeduni-feline-lymphoma-study",
+      "master_url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:43.762952+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:23.244559+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "6dee74c0fb1fef3f00c51670f9ddb19544cf06c19acc46502654efc0c7952a9b",
+          "barrier": null
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:38.753423+00:00",
+          "completed_at": "2026-12-05T19:40:43.762952+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:16.982711+00:00",
+          "completed_at": "2026-12-05T19:42:23.244559+00:00",
+          "http_status": 200,
+          "sha256": "6dee74c0fb1fef3f00c51670f9ddb19544cf06c19acc46502654efc0c7952a9b",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:49.514Z",
+          "readable": true,
+          "web_ref": "turn127012220view0",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Allowed exact reference PDF is from 2016, and separate 2020 magazine is not renewal. No current exact feline lymphoma invitation established.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "pl-sggw-nanooncology-research",
+      "master_url": "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:48.454790+00:00",
+          "http_status": 301,
+          "error": null,
+          "sha256": "46a614b2f621bdd952b4c5f7f9d0deaad615396b32058a2fe0caabe973445d2b",
+          "barrier": null
+        },
+        {
+          "url": "https://wmw.sggw.edu.pl/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:40:53.467119+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/laboratorium-nanoonkologii-doswiadczalnej-i-klinicznej/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:49.323748+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "7ab5bdacc644cb44974225de5f878bfb397385495bff9ecd59e1e3b119106185",
+          "barrier": null
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:42:49.309798+00:00",
+          "http_status": 200,
+          "error": null,
+          "sha256": "0b9e0bf7a7840d4fa4591958abd88c0bce8b28faa7b23d0c8583086904ae5e70",
+          "barrier": null
+        },
+        {
+          "url": "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:43.764679+00:00",
+          "completed_at": "2026-12-05T19:40:48.454790+00:00",
+          "http_status": 301,
+          "sha256": "46a614b2f621bdd952b4c5f7f9d0deaad615396b32058a2fe0caabe973445d2b",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://wmw.sggw.edu.pl/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:40:48.455821+00:00",
+          "completed_at": "2026-12-05T19:40:53.467119+00:00",
+          "http_status": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:42.265139+00:00",
+          "completed_at": "2026-12-05T19:42:49.309798+00:00",
+          "http_status": 200,
+          "sha256": "0b9e0bf7a7840d4fa4591958abd88c0bce8b28faa7b23d0c8583086904ae5e70",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/laboratorium-nanoonkologii-doswiadczalnej-i-klinicznej/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T19:42:42.781035+00:00",
+          "completed_at": "2026-12-05T19:42:49.323748+00:00",
+          "http_status": 200,
+          "sha256": "7ab5bdacc644cb44974225de5f878bfb397385495bff9ecd59e1e3b119106185",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://wmw.sggw.edu.pl/",
+          "method": "web_open",
+          "completed_at": "2026-12-05T19:44:44.351Z",
+          "readable": true,
+          "web_ref": "turn742389022view5",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        }
+      ],
+      "finding": "Public alternative laboratory pages are readable. Current materials describe research without confirmed treatment assignment and fees for a specific pet clinical cohort. The former master redirects and is not full clinical evidence.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
+      "master_url": "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:05:32.926734-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json"
+        }
+      ],
+      "finding": "Exact NUS announcement is held. Public discovery identifies prior investigation without an independent named present enrolment clinic or current expense evidence.",
+      "canonical_ids": []
+    },
+    {
+      "source_id": "usa-uc-davis-toedebusch-lab-trials",
+      "master_url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T07:35:05.412752-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://behavior.vetmed.ucdavis.edu/index.php/news/clinical-trials-dogs-glioma-brain-tumors",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:18:42.681211+00:00",
+          "completed_at": "2026-12-05T20:18:47.678985+00:00",
+          "http_status": 403,
+          "sha256": "92d7c053eb1ce1f835e8a0c3ed06d691c282f8eabf02618163efa0b4c39d6b39",
+          "barrier": "explicit_http_denial",
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/targeted-study-attempts.json"
+        }
+      ],
+      "finding": "Original laboratory route is held. Separate UC Davis news route now also returned explicit 403. Direct hosted clinical studies are accumulated in UC Davis gallery and exact record reviews. No additional current trial inferred from news headline.",
+      "canonical_ids": [
+        "ucd-care-canine-glioma",
+        "ucd-prism-canine-glioma"
+      ]
+    },
+    {
+      "source_id": "foundation-morris-penn-urothelial-gilvetmab-rt",
+      "master_url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
+      "actual_attempts_and_holds": [
+        {
+          "url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
+          "decision": "do_not_request",
+          "observed_at": "2026-12-05T08:43:29.548923-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0848/exact-route-control.json"
+        }
+      ],
+      "finding": "Foundation route held. A distinct funded research description is not proof that legacy Penn AVMA Completed registry record reopened. No new current site or eligibility found.",
+      "canonical_ids": [
+        "penn-anti-pd1-urothelial-carcinoma"
+      ]
+    }
+  ]
+}
