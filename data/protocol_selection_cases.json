@@ -8628,7 +8628,7 @@
     {
       "trial_id": "jp-nihon-mutation-positive-lung-cancer",
       "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "criteria": "Fujisawa, Japan; oral targeted lung cancer therapy; at least 4 kg, mutation-positive on centre testing, surgery not selected or unsuitable, daily function and residual disease; weekly for 3 weeks; costs not published; Tani via 0466-84-3900.",
       "cases": [
         {
@@ -8723,18 +8723,60 @@
             "weight_known": false
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent ANMEC lung: confirmed primary lung cancer and at least 4kg",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Primary lung tumor",
+            "weight_known": true,
+            "weight_lb": 10.0
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent ANMEC lung: exact weight below 4kg",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Primary lung tumor",
+            "weight_known": true,
+            "weight_lb": 8
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent ANMEC lung: weight and diagnosis unresolved",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Primary lung tumor",
+            "weight_known": false,
+            "weight_lb": null
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "e7644a91d14e676ca59d4a9ac95ba8757dd8251d121f72773fd1853bd58eb5eb",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
       "source_retrieved_at": "2026-10-28T03:08:51.255185-04:00",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:09:41.486581-05:00",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "primary_evidence_key": "dcb962e4f7f36991e73e",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-05T11:01:17.476256-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json"
     },
     {
       "trial_id": "illinois-daunomustine-multicentric-lymphoma",
@@ -13125,7 +13167,7 @@
     {
       "trial_id": "jp-gifu-feline-oscc-radiotherapy-lavurchin",
       "source_url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
-      "reviewed_at": "2026-12-01T03:07:25.979051-05:00",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "criteria": "Cat with oral squamous-cell carcinoma and ability to attend five-day radiation plus months one, three and six rechecks. Lavurchin adjunct to radiation at Gifu University; not injectable GCN2 or feline PDT. Trial drug free; routine treatment fees remain. Gifu University Animal Hospital 058-293-2962 and vethsptl@t.gifu-u.ac.jp according to current flyer. No narrower published cutoff on these current primary materials.",
       "cases": [
         {
@@ -13217,19 +13259,56 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent Gifu oral SCC: pathology confirmed and radiation feasible",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "radiation_affordability": "Would consider radiation",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent Gifu oral SCC: owners decline the required radiation",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "radiation_affordability": "Would not consider radiation",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent Gifu oral SCC: unknown pathology result left for prescreen",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "radiation_affordability": "Would consider radiation",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "999e4c225654cbd160e4fab1cc858e566a27b88c989145f2c89a63b6e86a1756",
-      "primary_evidence_review_run": "daily-20261201T025900-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261201T025900-0500",
-      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-12-01T03:07:25.979051-05:00",
       "full_protocol_reverified": true,
-      "source_evidence_file": "research/audit-runs/daily-20261201T025900-0500/independent-protocol-fields-americas-europe-asia-1201.json",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
       "primary_evidence_key": "1cc33d9212fed44961ba",
-      "primary_evidence_ref": "research/audit-runs/daily-20261201T025900-0500/independent-protocol-fields-americas-europe-asia-1201.json",
-      "source_read_at": "2026-12-01T03:07:25.979051-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/independent-protocol-fields-americas-europe-asia-1201.json"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "source_read_at": "2026-12-05T11:02:06-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261201T025900-0500/independent-protocol-fields-americas-europe-asia-1201.json"
     },
     {
       "trial_id": "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
@@ -13341,7 +13420,7 @@
     {
       "trial_id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
       "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "criteria": "Fujisawa, Japan; currently listed; path/cytology/PCR confirmed B-cell-lineage dog or cat malignancy; stable preceding therapy for one week, able to attend and maintain daily function; proteasome inhibitor; costs not disclosed; medical oncology Tani via 0466-84-3900.",
       "cases": [
         {
@@ -13449,19 +13528,58 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent ANMEC B-cell: cat with confirmed B-cell histology",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "cancer": "B-cell lymphoma",
+            "lymphoma_type": "B-cell"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent ANMEC B-cell: similarly situated cat with T-cell lymphoma",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "cancer": "T-cell lymphoma",
+            "lymphoma_type": "T-cell"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent ANMEC B-cell: unknown basis for a provisional B-cell diagnosis",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "cancer": "B-cell lymphoma",
+            "lymphoma_type": "B-cell"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "9255085d797a2c0a227bcfe66cb84fb6a709d79a7add9f773ea38ebb36025c57",
       "selection_reconciled_at": "2026-10-22T01:20:49.544983+00:00",
       "source_visit_refreshed_this_run": true,
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
       "source_retrieved_at": "2026-10-28T03:08:50.671273-04:00",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:09:41.486581-05:00",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "primary_evidence_key": "5890c1c32fccbdd04fa2",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-05T11:02:06-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json"
     },
     {
       "trial_id": "ca-ovc-feline-oscc-porphysome-pdt",
@@ -15033,7 +15151,7 @@
     {
       "trial_id": "jp-nihon-head-neck-alternating-magnetic-field",
       "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "source_retrieved_at": "2026-10-28T03:08:55.286626-04:00",
       "evidence_run": "daily-20261027T030001-0400",
       "evidence_file": "research/audit-runs/daily-20261027T030001-0400/evidence/dc2eaef3be47b40991.json",
@@ -15134,22 +15252,58 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent ANMEC magnetic field: confirmed canine oral melanoma with residual lesion",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent ANMEC magnetic field: matched feline patient outside published dog population",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent ANMEC magnetic field: oral malignancy only suspected with pathology unknown",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "7d8e39fef9e63c97d16175a09ab2b44bea8cb40f95adb18531f8274533fe3107",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:09:41.486581-05:00",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "primary_evidence_key": "a829a13cac55e4866a1c",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-05T11:01:23.256752-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json"
     },
     {
       "trial_id": "jp-nihon-canine-glioma-il12",
       "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "source_retrieved_at": "2026-10-28T03:08:55.398588-04:00",
       "evidence_run": "daily-20261027T030001-0400",
       "evidence_file": "research/audit-runs/daily-20261027T030001-0400/evidence/abbb8ea89466a11acb.json",
@@ -15250,17 +15404,56 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent ANMEC glioma: confirmed canine glioma still present",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent ANMEC glioma: same presentation in a cat",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent ANMEC glioma: unknown diagnostic confirmation",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "5123be272f2827d7670c60879980220dec8e28c5df17c93e0fc62b1922ca7b4c",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:09:41.486581-05:00",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "primary_evidence_key": "e49fec4709e252c98d92",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-05T11:02:06-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json"
     },
     {
       "trial_id": "ethos-mimic-osa-lung",
@@ -15590,7 +15783,7 @@
     {
       "trial_id": "jp-vsec-ucc-mogamulizumab-radiation",
       "source_url": "https://vsec.jp/hospital/clinical-research/",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
+      "reviewed_at": "2026-12-05T11:08:09.118560-05:00",
       "full_protocol_reverified": true,
       "criteria": "VSEC Kawaguchi accepts suspected or confirmed canine lower UCC; randomized mogamulizumab or placebo plus firocoxib and compulsory radiation in either arm. Prior chemo/RT/surgery, hydronephrosis or obstruction, IRIS 3–4 CKD and poor prognosis excluded. Funding not published; UCC coordinator research-ucd@vsec.jp. No dated recruitment end; 12 weeks is per patient.",
       "cases": [
@@ -15727,16 +15920,58 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 5 independent VSEC UCC: confirmed UCC without prior chemo; radiation feasible",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "radiation_affordability": "Would consider radiation",
+            "chemo": "Never received",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 5 independent VSEC UCC: confirmed UCC with no willingness for compulsory radiation",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "radiation_affordability": "Would not consider radiation",
+            "chemo": "Never received",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 5 independent VSEC UCC: unknown diagnosis and willingness",
+          "patient": {
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Dog",
+            "radiation_affordability": "I don't know",
+            "chemo": "Never received",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "437233a0b5ce72c5ce4a039c08db4c66a927cd742911afb3482a91cd6f8ca93a",
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
-      "previous_reviewed_at": "2026-11-17T08:27:30.897Z",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
-      "primary_evidence_key": "40b94d4a79d65c38739b"
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json",
+      "primary_evidence_key": "40b94d4a79d65c38739b",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "source_read_at": "2026-12-05T10:07:11.443358-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/six-japan-independent-1108.json"
     },
     {
       "trial_id": "midwestern-glendale-canine-cancer-chemotherapy",
