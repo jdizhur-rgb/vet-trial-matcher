@@ -63,6 +63,16 @@ def validate(receipt, inventory):
         name = row.get("source_id", "unknown")
         count = row.get("protocols_seen")
         attempted_urls = row.get("attempted_urls") or []
+        inv = inventory_by_id.get(name, {})
+        if row.get("opened_this_run") and receipt.get("verify_persisted_source_decisions") is True:
+            if inv.get("last_audit_run_id") != receipt.get("run_id"):
+                errors.append(f"{name}: inventory did not save this run's source decision")
+            for flag in ("content_sufficient", "processing_complete"):
+                if inv.get(flag) is not row.get(flag) or type(row.get(flag)) is not bool:
+                    errors.append(f"{name}: persisted {flag} differs from receipt")
+            for key in ("last_checked", "last_checked_at"):
+                if "persisted_" + key not in row or inv.get(key) != row["persisted_" + key]:
+                    errors.append(f"{name}: persisted {key} differs from receipt")
 
         if row.get("content_sufficient"):
             if type(count) is not int or count < 0:
@@ -90,7 +100,6 @@ def validate(receipt, inventory):
             gap += f" despite protocols_seen={count}"
         coverage_gaps.append(gap)
 
-        inv = inventory_by_id.get(name, {})
         fallbacks = inv.get("fallback_urls") or inv.get("official_fallback_urls") or []
         attempted = {
             _norm_url(item.get("url"))

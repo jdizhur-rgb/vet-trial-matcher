@@ -2,6 +2,7 @@
 """Check saved exact-route restrictions and detect captured denials; no network."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -69,18 +70,29 @@ def decide(urls, restrictions):
     return rows
 
 
+def captured_response(http_status, payload, expected_sha256=None):
+    """Do not classify a capture that no longer matches the attempt ledger."""
+    sha256 = hashlib.sha256(payload).hexdigest()
+    matches = None if expected_sha256 is None else sha256 == expected_sha256
+    return {"http_status": http_status, "sha256": sha256, "sha256_matches": matches,
+            "barrier": detect_access_barrier(http_status, payload) if matches is not False else None}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("urls", nargs="*", help="one or more direct official URLs")
     parser.add_argument("--response-body", type=Path, help="captured response file, without fetching it")
     parser.add_argument("--http-status", type=int, help="final HTTP status for --response-body")
+    parser.add_argument("--expected-sha256", help="recorded body digest for this particular attempt")
     args = parser.parse_args()
-    if args.response_body is not None or args.http_status is not None:
+    if args.response_body is not None or args.http_status is not None or args.expected_sha256 is not None:
         if args.urls or args.response_body is None or args.http_status is None:
             parser.error("use --response-body FILE and --http-status NUMBER together, without URLs")
-        barrier = detect_access_barrier(args.http_status, args.response_body.read_bytes())
-        print(json.dumps({"http_status": args.http_status, "barrier": barrier}))
-        return int(barrier is not None)
+        if args.expected_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", args.expected_sha256):
+            parser.error("--expected-sha256 must be a lowercase hexadecimal SHA-256 digest")
+        result = captured_response(args.http_status, args.response_body.read_bytes(), args.expected_sha256)
+        print(json.dumps(result))
+        return int(result["barrier"] is not None or result["sha256_matches"] is False)
     if not args.urls:
         parser.error("provide at least one URL or a captured response")
     restrictions = json.loads(DEFAULT_RESTRICTIONS.read_text(encoding="utf-8"))["routes"]

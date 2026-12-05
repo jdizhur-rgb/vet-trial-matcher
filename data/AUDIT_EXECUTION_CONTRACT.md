@@ -81,6 +81,12 @@ can return HTTP 202. Record the denial on that exact route and never count it as
 body use `python scripts/audit_route_preflight.py --http-status STATUS
 --response-body FILE`; the check does not request the page again.
 
+Save each actual response with an attempt-specific filename, even when different
+routes redirect to the same URL. Check the captured bytes against their recorded
+digest (`--expected-sha256 HASH`); a mismatch only proves that the stored bytes
+cannot support that attempt. Preserve the transport receipt and leave its
+clinical evidence gap open rather than reusing a different response.
+
 Newly verified sources may be declared in `added_source_ids`. Each must exist in
 the actual current inventory and receive the same complete current decision and
 receipt accounting. Every frozen source remains mandatory; undeclared additions,
@@ -91,6 +97,10 @@ For new starts, `init` freezes each source's original `last_checked` and
 `previous_last_checked_at` in each receipt. Both are null for a newly
 discovered source. The gate rejects dates taken from a checkpoint of the
 same run; no request changes either of the recorded starting values.
+For each opened source, persist the current receipt's sufficiency and processing
+decisions with the same run ID and dates. The strict validator checks the saved
+values on receipts with `verify_persisted_source_decisions: true`; use it on new
+runs. This does not make prior decisions evidence for a later run.
 
 ## Owner policy resolutions — 2026-11-03
 

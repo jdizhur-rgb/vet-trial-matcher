@@ -1,6 +1,7 @@
 import unittest
+from hashlib import sha256
 
-from audit_route_preflight import decide, detect_access_barrier
+from audit_route_preflight import captured_response, decide, detect_access_barrier
 
 
 class RoutePreflight(unittest.TestCase):
@@ -43,6 +44,15 @@ class RoutePreflight(unittest.TestCase):
         self.assertIsNone(detect_access_barrier(200, page))
         self.assertIsNone(detect_access_barrier(404, b"Not found"))
         self.assertIsNone(detect_access_barrier(429, b"Try again later"))
+
+    def test_overwritten_redirect_capture_is_unusable_for_earlier_attempt(self):
+        earlier = b"Clinical protocol for the earlier request"
+        later = b'<title>Just a moment...</title>'
+        expected = sha256(earlier).hexdigest()
+        self.assertTrue(captured_response(200, earlier, expected)["sha256_matches"])
+        overwritten = captured_response(200, later, expected)
+        self.assertFalse(overwritten["sha256_matches"])
+        self.assertIsNone(overwritten["barrier"])
 
 
 if __name__ == "__main__":
