@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Regression checks for an incomplete checkpoint and its recovery."""
+
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from audit_checkpoint import save, verify
+
+
+class CheckpointTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.run = self.root / "manual-20261205T100000-0500"
+        self.run.mkdir()
+        self.now = datetime(2026, 12, 5, 15, tzinfo=timezone.utc)
+        self.queue = self.root / "audit_execution_queue.json"
+        self.queue.write_text("unchanged")
+        self.baseline = {
+            "run_id": self.run.name,
+            "started_at": self.now.isoformat(),
+            "execution_deadline": (self.now + timedelta(hours=3)).isoformat(),
+            "source_ids": ["a", "b"],
+            "catalog_ids": ["trial"],
+            "public_ids": ["trial"],
+            "issues": [],
+        }
+        self.review = {
+            "run_id": self.run.name, "source_reviews": [], "issue_updates": [],
+            "leads": [], "discovery_queries": [],
+        }
+        self.write("execution-baseline.json", self.baseline)
+        self.write("execution-review.json", self.review)
+        self.report = f"Режим аудита: INCOMPLETE. Запуск {self.run.name}."
+
+    def write(self, name, value):
+        (self.run / name).write_text(json.dumps(value))
+
+    def test_start_and_recovered_checkpoint_leave_queue_unchanged(self):
+        segment = self.run / "segment-start"
+        result = save(self.run, segment.name, "initialized", self.report, now=self.now)
+        self.assertIsNone(result["metrics"]["sources_with_actual_request"])
+        self.assertEqual(result, verify(segment))
+        self.write("execution-review.json", {})
+        self.assertEqual(result, verify(segment))
+        self.assertEqual("unchanged", self.queue.read_text())
+        self.assertFalse(result["queue_updated"])
+
+    def test_restriction_does_not_count_as_request_and_proof_is_immutable(self):
+        self.write("receipt-working.json", {
+            "run_id": self.run.name,
+            "sources": [
+                {"source_id": "a", "attempted_urls": [
+                    {"completed_at": self.now.isoformat(), "method": "restriction_review_no_request"},
+                ], "processing_complete": True},
+                {"source_id": "b", "attempted_urls": [
+                    {"completed_at": self.now.isoformat(), "method": "curl"},
+                ]},
+            ],
+        })
+        result = save(self.run, "segment-sources", "sources", self.report,
+                      receipt="receipt-working.json", now=self.now)
+        self.assertEqual(1, result["metrics"]["sources_with_actual_request"])
+        self.assertEqual(1, result["metrics"]["source_processing_claims"])
+        self.assertEqual(0, result["metrics"]["source_sufficiency_claims"])
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            save(self.run, "segment-sources", "sources", self.report, now=self.now)
+        (self.run / "segment-sources/report.md").write_text("altered")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            verify(self.run / "segment-sources")
+
+    def test_interrupted_write_does_not_publish_a_partial_segment(self):
+        with patch("audit_checkpoint.Path.rename", side_effect=OSError("lost runtime")):
+            with self.assertRaises(OSError):
+                save(self.run, "segment-interrupted", "clinical", self.report, now=self.now)
+        self.assertFalse((self.run / "segment-interrupted").exists())
+        self.assertFalse(list(self.run.glob(".audit-checkpoint-*")))
+
+    def test_other_run_or_outside_run_artifact_rejected(self):
+        with self.assertRaisesRegex(ValueError, "relative run artifact"):
+            save(self.run, "segment-wrong", "sources", self.report,
+                 artifacts=["../audit_execution_queue.json"], now=self.now)
+        (self.run / "linked.json").symlink_to(self.queue)
+        with self.assertRaisesRegex(ValueError, "not a link"):
+            save(self.run, "segment-link", "sources", self.report,
+                 artifacts=["linked.json"], now=self.now)
+        self.write("execution-review.json", {**self.review, "run_id": "another-run"})
+        with self.assertRaisesRegex(ValueError, "run ID mismatch"):
+            save(self.run, "segment-id", "sources", self.report, now=self.now)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -41,6 +41,23 @@ INCOMPLETE receipt; never forge a PASS to authorize publication. Run the existin
 strict receipt and gap-review validators as well. This new contract is required
 for future actual daily runs; do not retrofit or overwrite earlier snapshots.
 
+## Interim checkpoints
+
+```sh
+python scripts/audit_checkpoint.py save research/audit-runs/<run_id> segment-<unique> --stage sources --report <russian-progress.md> --receipt receipt-working.json
+python scripts/audit_checkpoint.py verify research/audit-runs/<run_id>/segment-<unique>
+```
+
+Use `--stage initialized` without a receipt for the first checkpoint.
+Repeat `--artifact` for the small, current ledgers or evidence needed to
+recover the segment. Artifacts must be inside that run directory and must
+contain no credentials or raw third-party browser session tokens. The
+manifest hashes the copied artifacts and report; a manifest with an invalid
+digest cannot be used for the handoff. A verified checkpoint remains
+INCOMPLETE and never replaces the durable queue. Publish it and confirm its
+remote existence before relying on it. A remote checkpoint is a report-delivery
+fallback, not permission to turn historical evidence into today's visits.
+
 ## Current source decisions
 
 `source_reviews` must cover every frozen `source_id` exactly once. Each row has:
