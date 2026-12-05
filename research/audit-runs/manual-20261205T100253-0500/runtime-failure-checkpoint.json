@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "manual-20261205T100253-0500",
+  "started_at": "2026-12-05T10:03:56.124288-05:00",
+  "execution_deadline": "2026-12-05T13:03:56.124288-05:00",
+  "ended_at": "2026-12-05T12:20:48.600-05:00",
+  "status": "INCOMPLETE",
+  "stop": {
+    "reason": "runtime_failure",
+    "detail": "The selected Work environment reported reconnecting, exec-server recovery exceeded 45 seconds, then the environment explicitly switched to offline.",
+    "evidence_refs": [
+      "research/audit-runs/manual-20261205T100253-0500/runtime-failure-checkpoint.json"
+    ]
+  },
+  "failure": {
+    "tool": "exec_command",
+    "observed_error": "Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl82YTk0MWQzNjVmODg4MTkxYjMzZDk2MTgyZjFhMTEwYg",
+    "environment_transitions": [
+      "reconnecting",
+      "offline"
+    ],
+    "host_or_platform_root_cause": "not established"
+  },
+  "separate_github_readback": {
+    "observed_at": "2026-12-05T12:20:48.600-05:00",
+    "head": "94b0a4c0272a86d120900bf7796638c59080ab96",
+    "tree": "203809380ff86c4536e762a5711676edf396a7f7",
+    "catalog_workflow": 47545845157,
+    "pages_workflow": 47545845146,
+    "all_latest_push_workflows": "success",
+    "source_inventory_git_blob": "75304480125763ed6f75776d9e1ef36f6580ce60",
+    "unchanged_queue_git_blob": "aadb2d8da96cc459ec0767ba0ca8b7e2f7a5df83"
+  },
+  "last_verified_segment": "research/audit-runs/manual-20261205T100253-0500/segment-1205/checkpoint.json",
+  "checkpoint_captured_at": "2026-12-05T12:04:45.022374-05:00",
+  "checkpoint_metrics": {
+    "frozen_sources": 180,
+    "source_decisions_recorded": 131,
+    "frozen_catalog": 332,
+    "frozen_public": 161,
+    "inherited_issues": 67,
+    "issue_decisions_recorded": 68,
+    "issue_states_recorded": {
+      "BLOCKED": 20,
+      "OPEN_AVAILABLE": 37,
+      "OWNER_DECISION": 10,
+      "RESOLVED": 1
+    },
+    "discovery_queries_recorded": 220,
+    "lead_decisions_recorded": 136,
+    "sources_with_actual_request": 155,
+    "source_processing_claims": 26,
+    "source_sufficiency_claims": 26,
+    "receipt_rows": 182
+  },
+  "accounting": {
+    "full_execution_gate": "NOT_RUN_RUNTIME_FAILURE",
+    "queue_updated": false,
+    "strict_receipt_at_checkpoint": "INCOMPLETE",
+    "strict_gap_structure_at_checkpoint": "PASS",
+    "clinical_coverage_at_published_checkpoint": 31,
+    "clinical_coverage_locally_before_failure": 49,
+    "public_total": 161
+  },
+  "unfinished": [
+    "Run final Python gate and strict validators in a working execution environment after a newly timestamped continuation run.",
+    "Recover or re-establish the unpublished exact protocol artifacts, retain original evidence dates; validate before publishing MIMIC changes.",
+    "Do not reopen the precise newly denied NCI URL, or widen this restriction to the institution.",
+    "Remaining clinical/current full source activities are not closed."
+  ],
+  "prior_evidence": "research/audit-runs/manual-20261205T100253-0500/segment-1056/runtime-diagnosis.json"
+}
