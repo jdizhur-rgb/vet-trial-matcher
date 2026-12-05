@@ -200,6 +200,14 @@ def continuation_plan(root):
     updates = {item["issue_id"]: item for item in review["issue_updates"]}
     leads = {item["url"]: item for item in review["leads"]}
     coverage = {(item["region"], item["pass"]) for item in review["discovery_queries"]}
+    pending_sources = source_ids - source_reviews.keys()
+    earlier_priorities = []
+    if "continuation-plan.json" in manifest["files"]:
+        earlier = load_json(read_input(segment, "continuation-plan.json"))
+        if earlier.get("status") == "HANDOFF_ONLY":
+            earlier_priorities = [
+                sid for sid in earlier.get("sources_without_decision", []) if sid in pending_sources
+            ]
     return {
         "status": "HANDOFF_ONLY",
         "prior_run_id": manifest["run_id"],
@@ -207,7 +215,8 @@ def continuation_plan(root):
         "captured_at": manifest["captured_at"],
         "report": str((segment / "report.md").relative_to(root)),
         "prior_metrics": manifest["metrics"],
-        "sources_without_decision": sorted(source_ids - source_reviews.keys()),
+        "previously_unreviewed_sources_first": earlier_priorities,
+        "sources_without_decision": sorted(pending_sources),
         "source_reviews_to_finish": [
             {"source_id": sid, "next_steps": item.get("remaining_available_steps", [])}
             for sid, item in sorted(source_reviews.items())

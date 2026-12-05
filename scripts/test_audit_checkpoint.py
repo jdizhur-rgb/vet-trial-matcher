@@ -87,8 +87,12 @@ class CheckpointTest(unittest.TestCase):
             "run_id": self.run.name,
             "sources": [{"source_id": "a", "processing_complete": True}],
         })
+        self.write("continuation-plan.json", {
+            "status": "HANDOFF_ONLY", "sources_without_decision": ["a", "b"],
+        })
         segment = self.run / "segment-sources"
-        save(self.run, segment.name, "sources", self.report, receipt="receipt-working.json", now=self.now)
+        save(self.run, segment.name, "sources", self.report,
+             artifacts=["continuation-plan.json"], receipt="receipt-working.json", now=self.now)
         data = self.root / "data"
         data.mkdir()
         state = data / "audit_state.json"
@@ -100,6 +104,7 @@ class CheckpointTest(unittest.TestCase):
         plan = continuation_plan(self.root)
         self.assertEqual(plan["status"], "HANDOFF_ONLY")
         self.assertEqual(plan["sources_without_decision"], ["b"])
+        self.assertEqual(plan["previously_unreviewed_sources_first"], ["b"])
         self.assertEqual(plan["source_reviews_to_finish"], [])
         self.assertEqual(plan["available_issue_steps"], [
             {"issue_id": "open", "next_action": "Read the protocol"},
