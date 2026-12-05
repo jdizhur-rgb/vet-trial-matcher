@@ -11524,7 +11524,7 @@
     {
       "trial_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
       "source_url": "https://www.tierspital.uzh.ch/wp-content/uploads/2025/09/250916_Information_Study_english.pdf",
-      "reviewed_at": "2026-11-18T09:03:39+00:00",
+      "reviewed_at": "2026-12-05T11:30:56.457940-05:00",
       "criteria": "Ten-session radiotherapy randomized totemozolomide/lomustine versusplacebo; CurrentZurich individualpageparticipationpossible; universityneurology+RT; MRIsuspectedhighgradeglioma screened, biopsyconfirmsbeforetherapy; adequateblood/marrow/liver/kidneyfunctionandneurologicassessment.; Brainbiopsy,chemotherapyandassociatedlabstestsfree;RTdiscounted. FollowMRIevery6monthsorindicatednotcalendarcutoff.; +41446359595,neurologie@vetclinics.uzh.ch",
       "cases": [
         {
@@ -11667,17 +11667,56 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: confirmed dog glioma with radiation feasible",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "radiation_affordability": "Would consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: required radiation declined",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "radiation_affordability": "Would not consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: diagnosis not confirmed",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "I don't know",
+            "radiation_affordability": "Would consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "e031eecc5c8eb8a09e83595260828341878c92d0570be37b01f626d035465113",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261118T030402-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-17T09:46:23.727Z",
-      "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-18T09:03:39+00:00",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json",
       "primary_evidence_key": "33f57cf322de7a2b6968",
-      "primary_evidence_ref": "research/audit-runs/daily-20261118T030402-0500/protocol-decisions-003.json"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261118T030402-0500/protocol-decisions-003.json",
+      "source_read_at": "2026-12-05T11:08:48.248429-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json"
     },
     {
       "trial_id": "be-ghent-fluorescence-lifetime-cancer-surgery",
@@ -12145,7 +12184,7 @@
     {
       "trial_id": "au-uq-appendicular-osteosarcoma-vaccine",
       "source_url": "https://uqvets.com.au/about/clinical-research-trials",
-      "reviewed_at": "2026-11-09T10:05:43.925776-05:00",
+      "reviewed_at": "2026-12-05T11:30:56.457940-05:00",
       "criteria": "Dog of any breed with recent limb-long-bone OSA, no evidence of metastasis on exam/radiographs and surgery planned; tumor and blood collected at surgery; current page does not alter original local logistics.",
       "cases": [
         {
@@ -12204,13 +12243,52 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: confirmed limb OSA with no known metastases",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastasis"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: confirmed spread excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: unknown diagnosis requires prescreen",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "I don't know",
+            "metastasis": "No known metastasis"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "59142c549af5551464126769cf1ac3c9a4a4caf55ace9894cff915ee35250074",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "continue-20261109T075757-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "full_protocol_reverified": true,
-      "primary_evidence_source_run": "continue-20261109T075757-0500"
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-11-09T10:05:43.925776-05:00",
+      "previous_primary_evidence_ref": null,
+      "source_read_at": "2026-12-05T11:25:06.979571-05:00",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json",
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/independent-uq-zurich-1132.json"
     },
     {
       "trial_id": "au-gamgee-personalized-mrna-vaccine",

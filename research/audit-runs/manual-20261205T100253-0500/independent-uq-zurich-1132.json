@@ -1,0 +1,122 @@
+{
+  "run_id": "manual-20261205T100253-0500",
+  "reviewed_at": "2026-12-05T11:30:56.457940-05:00",
+  "rows": {
+    "au-uq-appendicular-osteosarcoma-vaccine": {
+      "url": "https://veterinary-science.uq.edu.au/community/clinical-trials",
+      "site": "Gatton / University of Queensland Vet School",
+      "treatment": "Canine appendicular osteosarcoma vaccine",
+      "recruitment": "University clinical trial list and independent UQ clinic link current named invitation with application link; no posted closing date.",
+      "eligibility": "Diagnosed appendicular long-bone osteosarcoma, no evidence of metastasis at screening and pursuing surgery; all breeds; no unrelated cohort inferred.",
+      "funding": "Open official posting does not contain financial terms. Not characterized as free, and no new funding-verification date.",
+      "contacts": "Named clinic investigator José Granados Soler; link to clinic application form read without submission.",
+      "cases": [
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: confirmed limb OSA with no known metastases",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastasis"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: confirmed spread excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec au-uq-appendicular-osteosarcoma-vaccine: unknown diagnosis requires prescreen",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "I don't know",
+            "metastasis": "No known metastasis"
+          },
+          "expected": "screen"
+        }
+      ],
+      "attempt": {
+        "url": "https://veterinary-science.uq.edu.au/community/clinical-trials",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T11:25:02.375578-05:00",
+        "completed_at": "2026-12-05T11:25:06.979571-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "d7abf570f79c90d04b5adeb4d4946a5539605447889548600b97188ff1e1b20d",
+        "bytes": 71126,
+        "barrier": null,
+        "redirect_url": null
+      }
+    },
+    "ch-zurich-canine-high-grade-glioma-chemoradiation": {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "site": "Zurich Veterinary Hospital, neurology and radiotherapy",
+      "treatment": "High-grade canine glioma combined study radiation and chemotherapy",
+      "recruitment": "Current institution oncology index and named case page invite qualifying dogs. No posted final deadline.",
+      "eligibility": "Suspected high-grade glioma evaluation with MRI and confirmation by biopsy for treatment; for assessed eligible animals, study radiotherapy with recorded chemotherapy comparison. Publication does not imply all brain tumors qualify.",
+      "funding": "Brain biopsy, study chemotherapy and labs covered, radiotherapy discounted, no claim of free entire standard care.",
+      "contacts": "Veterinary hospital neurology +41 44 635 9595 and current institutional study contacts.",
+      "cases": [
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: confirmed dog glioma with radiation feasible",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "radiation_affordability": "Would consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: required radiation declined",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "radiation_affordability": "Would not consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: diagnosis not confirmed",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Glioma",
+            "diagnosis_status": "I don't know",
+            "radiation_affordability": "Would consider radiation",
+            "brain_present": "Yes"
+          },
+          "expected": "screen"
+        }
+      ],
+      "attempt": {
+        "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T11:08:44.230713-05:00",
+        "completed_at": "2026-12-05T11:08:48.248429-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "4b778671740eeb2b383dab70c71c87ed66d954b347bc165dcb04ea5015d87f9f",
+        "bytes": 178073,
+        "barrier": null,
+        "redirect_url": null
+      }
+    }
+  },
+  "test_input_correction": "The live UI emits Confirmed metastases. The failed first check used a diagnosis label the UI does not emit. Expected exclusion was not changed."
+}
