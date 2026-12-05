@@ -76,8 +76,8 @@ only checks the saved URL ledger: it does not override a current approval denial
 access challenge or the audit's scope restrictions.
 
 Check native response envelopes before reading them as source evidence. An
-Imperva access challenge can return HTTP 200; it must still be recorded as a
-denial on that exact route and never counted as a current protocol. For a saved
+Imperva access challenge can return HTTP 200 and a SiteGround CAPTCHA interstitial
+can return HTTP 202. Record the denial on that exact route and never count it as a current protocol. For a saved
 body use `python scripts/audit_route_preflight.py --http-status STATUS
 --response-body FILE`; the check does not request the page again.
 

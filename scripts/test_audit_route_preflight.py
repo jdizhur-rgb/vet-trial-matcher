@@ -35,6 +35,8 @@ class RoutePreflight(unittest.TestCase):
         bootstrap = b'<meta name="robots" content="noindex,nofollow"><script src="/_incapsula_resource?x=1"></script>'
         self.assertEqual(detect_access_barrier(200, denial), "imperva_challenge")
         self.assertEqual(detect_access_barrier(200, bootstrap), "imperva_challenge")
+        redirect = b'<meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=study">'
+        self.assertEqual(detect_access_barrier(202, redirect), "siteground_challenge")
 
     def test_legitimate_script_and_ordinary_absence_are_not_denials(self):
         page = b'<script src="/_Incapsula_Resource?x=1"></script><h1>Canine clinical trials</h1>'
