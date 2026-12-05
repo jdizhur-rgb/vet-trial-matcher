@@ -9553,8 +9553,66 @@
       "content_sufficient": false,
       "processing_complete": false,
       "fingerprint_method": "Per-route SHA-256 of current normalized extracted text; composite includes route identities. Fingerprints do not indicate clinical sufficiency."
+    },
+    {
+      "id": "korea-vetclinicals-study-recruitment",
+      "name": "Veterinary clinical research recruitment (Korea)",
+      "country": "South Korea",
+      "source_type": "cro_sponsor",
+      "master_url": "https://vetclinicals.org/",
+      "required_cadence": "daily",
+      "last_checked": "2026-12-05",
+      "last_checked_at": "2026-12-05T07:25:38.976279-05:00",
+      "last_result": "partial",
+      "content_fingerprint": null,
+      "last_route_used": "https://vetclinicals.org/",
+      "last_http_status": 200,
+      "last_audit_run_id": "manual-20261205T070233-0500",
+      "notes": "Current Korean sponsor index lists one feline FIP specimen collection study, no dog/cat oncology treatment in the visible roster. Sponsor site self-identifies as registered veterinary CRO; follow actual clinical links only.",
+      "last_attempts": [
+        {
+          "url": "https://vetclinicals.org/",
+          "route": "master",
+          "method": "curl",
+          "completed_at": "2026-12-05T07:25:38.976279-05:00",
+          "result": "http_response",
+          "opened": true,
+          "status": 200,
+          "evidence_file": "research/audit-runs/manual-20261205T070233-0500/segment-0737/new-source-observations.json",
+          "body_sha256": "011515258ad5e202adba1cd40461fa813ad07b6760df3dc876036c45865ac6b6"
+        }
+      ]
+    },
+    {
+      "id": "usa-uc-davis-toedebusch-lab-trials",
+      "name": "UC Davis Toedebusch Laboratory clinical trials",
+      "country": "USA",
+      "source_type": "investigator_lab",
+      "master_url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
+      "required_cadence": "daily",
+      "last_checked": "2026-12-05",
+      "last_checked_at": "2026-12-05T07:35:05.412752-05:00",
+      "last_result": "unreachable",
+      "content_fingerprint": null,
+      "last_route_used": null,
+      "last_http_status": 403,
+      "last_audit_run_id": "manual-20261205T070233-0500",
+      "notes": "Official investigator clinical-trials page found independently, exact initial request returns 403. The restriction applies to this route, not UC Davis VCCT or unrelated official trial pages.",
+      "last_attempts": [
+        {
+          "url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
+          "route": "master",
+          "method": "curl",
+          "completed_at": "2026-12-05T07:35:05.412752-05:00",
+          "result": "explicit denial; no retry",
+          "opened": true,
+          "status": 403,
+          "evidence_file": "research/audit-runs/manual-20261205T070233-0500/segment-0737/new-source-observations.json",
+          "body_sha256": "f82bd8d8822e8bfd57c8174563895ce5e40aded147c60c24a4be0e453f55a5f8"
+        }
+      ]
     }
   ],
   "last_audit_run_id": "manual-20261205T070233-0500",
-  "last_audit_at": "2026-12-05T07:33:08.088574-05:00"
+  "last_audit_at": "2026-12-05T07:36:46.256214-05:00"
 }
