@@ -17,9 +17,9 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T14:44:55.497000-05:00",
-      "last_result": "partial",
-      "last_http_status": null,
+      "last_checked_at": "2026-12-05T15:56:59.574051-05:00",
+      "last_result": "reachable",
+      "last_http_status": 200,
       "content_fingerprint": "sha256:436cfee6caed7293b4447aa18ae6b9ef8d36bb29c6ca11631ac7cf66950feb4d",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
       "last_attempts": [
@@ -54,7 +54,7 @@
           "sha256": "91b41fa471f8094aca3084cc5fdf33790defaab909f37344284bc6d8b846787e",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/avma-recruiting-roster-reconciliation.json"
         },
         {
           "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
@@ -72,19 +72,60 @@
           "readable": false,
           "web_ref": "turn351539803view2",
           "evidence_file": "research/audit-runs/manual-20261205T143841-0500/web-fallback-evidence.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "method": "shell_curl",
+          "completed_at": "2026-12-05T19:45:42.330591+00:00",
+          "http_status": 200,
+          "sha256": "d8e3247d3b737a18ef433b64b766b4ef53b5458be1ef0257959bed8ed131e353",
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/avma-recruiting-roster-reconciliation.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/treating-dogs-with-glioma-using-radiation-and-immunotherapy-294689/?ref=gallery",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:56:52.538756+00:00",
+          "completed_at": "2026-12-05T20:56:56.438195+00:00",
+          "http_status": 200,
+          "sha256": "c67fe3e269a324be785e22231ee8ccb2a38e4dadc9dfa93d09a27cad6d3f0419",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/avma-retry-attempts.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-422595/?ref=gallery",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:56:52.540047+00:00",
+          "completed_at": "2026-12-05T20:56:56.466012+00:00",
+          "http_status": 200,
+          "sha256": "5b572f2ef52fa48803d71c1ac35649ff7196029eae953a146a2454076455a194",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/avma-retry-attempts.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:56:56.438344+00:00",
+          "completed_at": "2026-12-05T20:56:59.574051+00:00",
+          "http_status": 200,
+          "sha256": "e89ed060ef2ea115f6f1163af7c7310e57c39a816a2a772c70a254246c60ec12",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/avma-retry-attempts.json"
         }
       ],
-      "last_route_used": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+      "last_route_used": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
       "notes": "AVMA Veterinary Clinical Trials Registry: reviewed 4 configured current routes; readable=4, exact restrictions preserved=0. The two live registry JSON pages contain 859 unique records and 54 Recruiting oncology records; every oncology row received an exact protocol disposition. Original clinical evidence dates preserved.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: AVMA Veterinary Clinical Trials Registry: 6 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: {\"studies\": [{\"id\": 15978, \"is_similar\": false, \"description\": \"The goal of oral cancer surgery is to remove all cancer cells to prevent local recurrence and distant spread to other organs. However, there is currently no 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
         "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500"
       ],
-      "last_run_source_finding": "All 864 unique registry listings enumerated over two current native response pages. Among explicit dog/cat Oncology category, 55 Recruiting, 373 Completed, 3 Completed with Results, 12 Suspended and 1 Pending. 56 exact-link or code candidates require protocol identity confirmation."
+      "last_run_source_finding": "Entire current 864-record registry enumerated from both official pages; all 55 Recruiting oncology dog/cat entries and 3 separately tagged brain cancer entries read by exact ID. Compare existing records, treatment scope, registry closures and four isolated unresolved interpretation or local site leads without changing clinical decisions."
     },
     {
       "id": "registry-uk-vcsr",
@@ -10036,5 +10077,5 @@
     }
   ],
   "last_audit_run_id": "manual-20261205T143841-0500",
-  "last_audit_at": "2026-12-05T15:53:18.224130-05:00"
+  "last_audit_at": "2026-12-05T15:59:32.708107-05:00"
 }
