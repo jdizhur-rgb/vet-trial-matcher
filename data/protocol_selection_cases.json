@@ -17144,6 +17144,120 @@
       "primary_evidence_review_run": "daily-20261129T030429-0500",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json"
+    },
+    {
+      "trial_id": "csu-osa-expedited-carboplatin",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
+      "reviewed_at": "2026-12-05T07:19:40.970070-05:00",
+      "criteria": "Published CSU IACUC 5721: dog with limb osteosarcoma being considered for amputation and carboplatin, initial dose within 24 hours, all study visits in Fort Collins. Screening required.",
+      "selection_sha256": "26a2e3088056af71e4239e454834e68b57d22e7add44f395a77ecf82e3134c55",
+      "cases": [
+        {
+          "name": "Named limb osteosarcoma, owner considers planned amputation and chemo; CSU prescreen remains mandatory",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Other site: axial osteosarcoma",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — non-limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Surgery declined",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Chemotherapy declined",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Different diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Uncertain diagnosis and limb site require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "appendicular location"
+          ]
+        }
+      ],
+      "source_evidence_file": "research/audit-runs/manual-20261205T070233-0500/csu-expedited-carboplatin.json",
+      "source_retrieved_at": "2026-12-05T07:17:32.141345-05:00",
+      "full_protocol_reverified": true
     }
   ]
 }
