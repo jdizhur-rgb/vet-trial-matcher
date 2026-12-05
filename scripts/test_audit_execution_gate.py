@@ -172,6 +172,20 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(summary["issues_resolved"], 1)
         self.assertEqual(handoff[0]["state"], "RESOLVED")
 
+    def test_inherited_protocol_identity_has_a_valid_open_handoff(self):
+        item = self.issue("OWNER_DECISION")
+        for row in (item, self.baseline["issues"][0]):
+            row.update(issue_id="protocol_identity:trial", kind="protocol_identity")
+        errors, summary, handoff = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["issues_resolved"], 0)
+        self.assertEqual(handoff[0]["state"], "OWNER_DECISION")
+        item["state"] = "RESOLVED"
+        self.assertTrue(any("exact primary protocol identity" in e for e in self.check()[0]))
+        item["identity_review"] = {"canonical_ids": ["trial"], "comparison": "Exact cohort and intervention compared",
+                                   "decision": "Keep independent cohort", "primary_evidence_refs": ["evidence.json"]}
+        self.assertEqual(self.check()[0], [])
+
     def seed_files(self, prior):
         data = self.root / "data"
         data.mkdir()

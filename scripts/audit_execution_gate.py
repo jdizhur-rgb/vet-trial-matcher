@@ -30,6 +30,7 @@ LEAD_STATES = {"ADDED", "VERIFIED_EXISTING", "DUPLICATE", "CLOSED_CONFIRMED",
                "NOT_TREATMENT", "PENDING_EVIDENCE", "BLOCKED", "SOURCE_INDEX_REVIEWED"}
 RESOLVED_STATES = {"RESOLVED", "POLICY_RESOLVED"}
 ISSUE_STATES = RESOLVED_STATES | {"OPEN_AVAILABLE", "BLOCKED", "DEFERRED", "OWNER_DECISION"}
+ISSUE_KINDS = {"full_protocol", "independent_selection", "protocol_identity"}
 
 
 def policy_resolution_valid(item, previous, root):
@@ -283,7 +284,7 @@ def validate(baseline, review, receipt, root):
             errors.append(f"{iid}: issue identity changed")
         if item.get("trial_id") not in known_catalog_ids:
             errors.append(f"{iid}: unknown trial identity")
-        if item.get("kind") not in {"full_protocol", "independent_selection"}:
+        if item.get("kind") not in ISSUE_KINDS:
             errors.append(f"{iid}: unknown issue kind")
         state = item.get("state")
         at = timestamp(item.get("reviewed_at"))
@@ -300,6 +301,13 @@ def validate(baseline, review, receipt, root):
                 errors.append(f"{iid}: incomplete full protocol review")
             if item.get("kind") == "independent_selection" and not {"positive", "negative", "unknown"} <= set(item.get("cases_checked", [])):
                 errors.append(f"{iid}: independent source-derived cases missing")
+            if item.get("kind") == "protocol_identity":
+                identity = item.get("identity_review", {})
+                ids = identity.get("canonical_ids", [])
+                if (not ids or item.get("trial_id") not in ids or not set(ids) <= known_catalog_ids
+                        or not identity.get("comparison") or not identity.get("decision")
+                        or not exists_refs(identity.get("primary_evidence_refs"), root)):
+                    errors.append(f"{iid}: exact primary protocol identity comparison required")
         else:
             if not item.get("question") or not item.get("next_action"):
                 errors.append(f"{iid}: concrete remaining question/action required")
