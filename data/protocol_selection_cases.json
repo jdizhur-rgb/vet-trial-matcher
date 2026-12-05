@@ -8977,9 +8977,9 @@
     },
     {
       "trial_id": "wisc-ptcl-90y-nm600-rpt",
-      "source_url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/",
-      "reviewed_at": "2026-10-16T19:32:02.907532+00:00",
-      "criteria": "Wisconsin PTCL registry inclusion explicitly requires age older than one year,>=10kg,confirmed PTCL and biopsy-accessible measurable lesion.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+      "reviewed_at": "2026-12-05T09:45:02.707736-05:00",
+      "criteria": "Current UW Madison VCT26005953 protocol requires flow-cytometric/IHC confirmed PTCL, age strictly above 1 year, weight at least 10 kg, biopsy-accessible measurable tumor and site screening. Exact local plan and owner expenses independently checked; original Oct 16 review retained in run evidence.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -9008,6 +9008,45 @@
             "species": "Cat"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "The current AVMA exact protocol admits a dog >1 year, ≥10 kg, with confirmed measurable PTCL, after study screening.",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "age_known": true,
+            "age": 2,
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 30
+          },
+          "expected": "review"
+        },
+        {
+          "name": "A 20 lb dog is below the distinct 10 kg minimum in the current AVMA primary.",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "age_known": true,
+            "age": 2,
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 20
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unconfirmed type, age, weight and the measurable biopsy target remain clinician checks.",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "06c9c6e08443f3149870f7a63e1d7240dde17915325057c559a75f6564c3c394"
