@@ -16200,10 +16200,10 @@
     {
       "trial_id": "ethos-mimic-osa-lung",
       "source_url": "https://veterinaryclinicaltrials.org/s/minimally-invasive-metastasectomy-in-canines-mimic-trial-108296/?ref=gallery",
-      "reviewed_at": "2026-10-27T06:47:18.703374-04:00",
+      "reviewed_at": "2026-12-05T18:28:13.483946+00:00",
       "full_protocol_reverified": false,
-      "source_evidence_file": "research/audit-runs/daily-20261027T030001-0400/avma-oncology-union.json#15839",
-      "criteria": "Official registry protocol describes canine lung metastases treated by video-assisted thoracoscopic surgery. Declining surgery contradicts the intervention; absent metastasis contradicts disease scope. Institutional current site/intake and numeric weight criteria remain unconfirmed, and are not independently derived from this registry description.",
+      "source_evidence_file": "research/audit-runs/manual-20261205T132619-0500/mimic-current.json",
+      "criteria": "Exact AVMA VCT21005334 criteria require dogs weighing >5 kg, a controllable local tumor and presumed lung metastasis. The declared intervention is video-assisted thoracoscopic metastasectomy. Current site intake and owner costs were not established by this review.",
       "cases": [
         {
           "name": "canine OSA with lung metastases; team screening needed",
@@ -16259,9 +16259,45 @@
             "cancer": "Osteosarcoma"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "Below 5 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 11.001066882782
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Exactly 5 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 11.023113109
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Above 5 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 11.045159335217999
+          },
+          "expected": "review"
         }
       ],
-      "selection_sha256": "48a2ab4a9dfeede3513aa7df4e46b136d8effac254e3d971affdfb4aca6c2f9b"
+      "selection_sha256": "5f9ae81479ebea3e8619b9430fc31150962f212aac40103482d2e91ce68bdaeb"
     },
     {
       "trial_id": "uk-edinburgh-oral-melanoma-tigilanol-tiglate",
