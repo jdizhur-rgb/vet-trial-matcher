@@ -1,0 +1,109 @@
+{
+  "run_id": "manual-20261205T070233-0500",
+  "recorded_at": "2026-12-05T08:35:27.820706-05:00",
+  "exact_id": "taiwan-protect-pt001-oral-melanoma",
+  "exact_sponsor_site_roster": "https://www.protectvac.com/news-18.html",
+  "current_individual_address_evidence": [
+    {
+      "requested_url": "https://www.jsah.com.tw/contact",
+      "uses": [
+        [
+          "taiwan-protect-pt001-oral-melanoma",
+          "canonical_trial_site_address_verification"
+        ]
+      ],
+      "attempts": [
+        {
+          "url": "https://www.jsah.com.tw/contact",
+          "attempted_at": "2026-12-05T08:34:14.658783-05:00",
+          "completed_at": "2026-12-05T08:34:22.188945-05:00",
+          "method": "curl",
+          "http_status": 200,
+          "exit": 0,
+          "redirect_url": null,
+          "decision": null,
+          "error": null,
+          "bytes": 28993,
+          "sha256": "78f4d542675fb7fdc33fe2c465c0cd995192b8c76af212a2efd0d44a73c3b41d",
+          "body": "raw/5f9c42e7fa0ae947e80ec.body"
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.animal.taichung.gov.tw/1521448/1521543/1521544/2147505",
+      "uses": [
+        [
+          "taiwan-protect-pt001-oral-melanoma",
+          "canonical_trial_site_address_verification"
+        ]
+      ],
+      "attempts": [
+        {
+          "url": "https://www.animal.taichung.gov.tw/1521448/1521543/1521544/2147505",
+          "attempted_at": "2026-12-05T08:34:14.659205-05:00",
+          "completed_at": "2026-12-05T08:34:24.407017-05:00",
+          "method": "curl",
+          "http_status": 503,
+          "exit": 0,
+          "redirect_url": null,
+          "decision": null,
+          "error": null,
+          "bytes": 91,
+          "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+          "body": "raw/788d6b19e32f35278fad6.body"
+        },
+        {
+          "url": "https://www.animal.taichung.gov.tw/1521448/1521543/1521544/2147505",
+          "attempted_at": "2026-12-05T08:34:24.407975-05:00",
+          "completed_at": "2026-12-05T08:34:33.785331-05:00",
+          "method": "curl",
+          "http_status": 503,
+          "exit": 0,
+          "redirect_url": null,
+          "decision": null,
+          "error": null,
+          "bytes": 91,
+          "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+          "body": "raw/fb072508a331454e73d34.body"
+        }
+      ]
+    }
+  ],
+  "external_web_results": {
+    "half_1": "https://www.jsah.com.tw/contact",
+    "half_2": "https://www.animal.taichung.gov.tw/1521448/1521543/1521544/2147505",
+    "note": "Hospital current address independently read with native 200. For Taichung registry, shell 503 twice; same exact public URL separately read via Web, line 164 shows Wenxin Rd Section 4 no. 776; no outreach."
+  },
+  "prefixed_run_1528f44_download_sha256": "282c7db60a523382f0410bc6bdd0b917a5d8cafd65658f1b5d0d20ab7204d76f",
+  "before_addr": [
+    {
+      "hospital": "沃可動物醫院",
+      "city": "Taichung",
+      "state": "Taiwan",
+      "address": "Woke Animal Hospital, No. 776, Sec. 4, Wenxin Rd, Beitun Dist, Taichung City, Taiwan"
+    },
+    {
+      "hospital": "中興梅西動物醫院",
+      "city": "Kaohsiung",
+      "state": "Taiwan",
+      "address": "Woke Animal Hospital, No. 776, Sec. 4, Wenxin Rd, Beitun Dist, Taichung City, Taiwan"
+    }
+  ],
+  "after_build_sha256": "58909124511af804ad8f51a5b48e19187a59ce1552bb8100d5ae5d79537710cd",
+  "after_addr": [
+    {
+      "hospital": "沃可動物醫院",
+      "city": "Taichung",
+      "state": "Taiwan",
+      "address": "Woke Animal Hospital, No. 776, Sec. 4, Wenxin Rd, Beitun Dist, Taichung City, Taiwan"
+    },
+    {
+      "hospital": "中興梅西動物醫院",
+      "city": "Kaohsiung",
+      "state": "Taiwan",
+      "address": "中興梅西動物醫療中心, No. 498, Wenfu Rd, Zuoying Dist., Kaohsiung City, Taiwan"
+    }
+  ],
+  "browser_before_live": "Two Taiwan browse results; PT001 contact/financial note rendered; last two already-enrolling list items printed same Taichung address despite different names. Exact screening contact remains separate.",
+  "technical_cause": "ASCII-only hospital key normalizer collapsed all entirely Chinese names to the empty key, which was indexed to the last all-Chinese alias. Preserve Unicode letters and disallow blank aliases."
+}

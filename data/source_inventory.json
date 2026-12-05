@@ -3176,7 +3176,7 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-05",
       "last_checked_at": "2026-12-05T07:04:11.660488-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:44bf224697dcb1006eb55fcad8ba82905796eb222390cb3a283c56da41811447",
       "fingerprint_method": "Per-route SHA-256 of current normalized extracted text; composite includes route identities. Fingerprints do not indicate clinical sufficiency.",
@@ -5943,11 +5943,12 @@
       "master_url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/",
       "required_cadence": "daily",
       "fallback_urls": [
-        "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/"
+        "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
+        "https://chuvac.vetagro-sup.fr/etudes-cliniques/"
       ],
       "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T07:06:29.660885-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-05T08:22:44.390248-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:55fbb2e68b23b1e5fc2ddaf8cade33ea0bea549958625d1f2208ff015c9dee32",
       "fingerprint_method": "Per-route SHA-256 of current normalized extracted text; composite includes route identities. Fingerprints do not indicate clinical sufficiency.",
@@ -5973,6 +5974,17 @@
           "status": 200,
           "body_sha256": "8d7ea02ac1fb50527d9ec29d6c6577a447aafff65afaf6070c88e4e05130ca47",
           "evidence_file": "research/audit-runs/manual-20261205T070233-0500/segment-0732/source-date-journal.json"
+        },
+        {
+          "url": "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
+          "route": "fallback",
+          "method": "curl",
+          "completed_at": "2026-12-05T08:22:44.390248-05:00",
+          "result": "http_response",
+          "opened": true,
+          "status": 200,
+          "evidence_file": "research/audit-runs/manual-20261205T070233-0500/segment-0830/europe-east-asia-current-roster-and-identity.json",
+          "body_sha256": "d6585124b3e38dfed9d3fb7c581b2f863a5975207f7d9725137b6126d0284da2"
         }
       ],
       "last_route_used": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
@@ -9669,6 +9681,46 @@
         }
       ],
       "notes": "Current clinic exact article recruits for PT001 in dogs with stage II–III oral malignant melanoma under Protect Animal Health, with a study-specific oncology evaluation appointment (no separate treatment protocol claimed). Dated Sept 18 2026 on clinic article index; screen contact and study-related blood-test subsidy documented; no evidence drug administered here or all charges covered."
+    },
+    {
+      "id": "belgium-liege-companion-clinical-trials",
+      "name": "University of Liège companion-animal clinical trials",
+      "country": "Belgium",
+      "source_type": "university",
+      "master_url": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
+      "required_cadence": "daily",
+      "last_checked": "2026-12-05",
+      "last_checked_at": "2026-12-05T08:28:46.673942-05:00",
+      "last_audit_run_id": "manual-20261205T070233-0500",
+      "last_result": "reachable",
+      "last_http_status": 200,
+      "last_route_used": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
+      "content_fingerprint": "sha256:6166400580dd53eecaf64c5e53d3ab09f417afe2e1e6dc396acbafdc7cc03df2",
+      "last_attempts": [
+        {
+          "url": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
+          "attempted_at": "2026-12-05T08:28:43.301494-05:00",
+          "completed_at": "2026-12-05T08:28:46.673942-05:00",
+          "method": "curl",
+          "http_status": 200,
+          "exit": 0,
+          "redirect_url": null,
+          "decision": null,
+          "error": null,
+          "bytes": 190093,
+          "sha256": "6166400580dd53eecaf64c5e53d3ab09f417afe2e1e6dc396acbafdc7cc03df2",
+          "source_id": "belgium-liege-companion-clinical-trials",
+          "configured_url": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
+          "configured_role": "master",
+          "evidence_file": "research/audit-runs/manual-20261205T070233-0500/segment-0830/europe-east-asia-current-roster-and-identity.json",
+          "route": "master",
+          "result": "http_response",
+          "opened": true,
+          "status": 200,
+          "body_sha256": "6166400580dd53eecaf64c5e53d3ab09f417afe2e1e6dc396acbafdc7cc03df2"
+        }
+      ],
+      "notes": "Current official Liège roster, evaluating companion animals. The sole oncology item is urothelial carcinoma: confirmation and clinical sampling for cytokine/immune response, no assigned clinical cancer treatment. ResistOmics is non-oncology disease and lab characterization. Extracorporeal program addresses poisoning, renal and immune disease; other names are Westie pulmonary fibrosis, chronic rhinitis and urinary microbiome/continence. No qualifying dog/cat tumor treatment in this named roster."
     }
   ],
   "last_audit_run_id": "manual-20261205T070233-0500",

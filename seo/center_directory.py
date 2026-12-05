@@ -97,6 +97,7 @@ LOCATIONS = {
     "Bubble Animal Hospital": "Bubble Animal Hospital, No. 102, Sec. 1, Longde Rd, Nantun Dist, Taichung City, Taiwan",
     "Jimmy Harry Animal Hospital": "Jimmy Harry Animal Hospital, No. 250 Dasheng St, Nantun Dist, Taichung City 408, Taiwan",
     "Woke Animal Hospital": "Woke Animal Hospital, No. 776, Sec. 4, Wenxin Rd, Beitun Dist, Taichung City, Taiwan",
+    "中興梅西動物醫療中心": "中興梅西動物醫療中心, No. 498, Wenfu Rd, Zuoying Dist., Kaohsiung City, Taiwan",
 
     # MedVet study locations
     "MedVet Salt Lake City": "MedVet Salt Lake City, 331 W Bearcat Dr, Salt Lake City, UT 84115",
@@ -201,18 +202,21 @@ ALIASES = {
     "Bubble Animal Hospital (泡泡動物醫院)": "Bubble Animal Hospital",
     "Jimmy Harry Animal Hospital (吉米哈利動物醫院)": "Jimmy Harry Animal Hospital",
     "沃可動物醫院": "Woke Animal Hospital",
+    "中興梅西動物醫院": "中興梅西動物醫療中心",
 }
 
 
 def normalize(value):
-    text = str(value or "").lower().replace("&", " and ")
-    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+    text = str(value or "").casefold().replace("&", " and ")
+    # Keep Unicode letters and numbers: discarding them can assign the address
+    # of one clinic to every other clinic whose name is written in that script.
+    return re.sub(r"[\W_]+", " ", text).strip()
 
 
-_CANONICAL_INDEX = {normalize(k): k for k in LOCATIONS}
+_CANONICAL_INDEX = {key: name for name in LOCATIONS if (key := normalize(name))}
 for alias, canonical in ALIASES.items():
-    if canonical in LOCATIONS:
-        _CANONICAL_INDEX[normalize(alias)] = canonical
+    if (key := normalize(alias)) and canonical in LOCATIONS:
+        _CANONICAL_INDEX[key] = canonical
 _INDEX = {key: LOCATIONS[canonical] for key, canonical in _CANONICAL_INDEX.items()}
 _GROUP_INDEX = {normalize(k): tuple(v) for k, v in LOCATION_GROUPS.items()}
 

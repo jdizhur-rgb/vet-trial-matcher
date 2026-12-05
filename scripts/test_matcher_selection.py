@@ -15,6 +15,11 @@ by_id = {t['id']: t for t in rows}
 # The shared branch lookup must stay accurate even when the trial is archived.
 assert '734 Alpha Dr' in address_for('Metropolitan Veterinary Hospital', 'Cleveland')
 assert '1053 S Cleveland-Massillon Rd' in address_for('Metropolitan Veterinary Hospital', 'Akron')
+# PT001 lists separate Taichung and Kaohsiung facilities in Chinese.
+assert '776' in address_for('沃可動物醫院', 'Taichung')
+assert '498' in address_for('中興梅西動物醫院', 'Kaohsiung')
+assert not address_for('不存在的獸醫院')
+assert not address_for('')
 matrix = json.loads(subprocess.check_output(['node', 'scripts/test_matcher_selection.js', '--matrix'], cwd=ROOT, text=True))
 checks = 0
 for entry in matrix:
