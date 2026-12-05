@@ -68,6 +68,13 @@ invented clinical roster. Their available processing can finish while clinical
 roster sufficiency remains false. For restrictions record the exact prior
 artifact and scope; do not invent a fresh visit, HTTP403 or institution-wide ban.
 
+Before direct opens in either shell or Web, including URLs selected from search
+results and redirect targets, run `python scripts/audit_route_preflight.py URL …`.
+Do not open rows that report `do_not_request`; retain the original evidence
+and date. A search result alone is not a direct visit, and an all-clear result
+only checks the saved URL ledger: it does not override a current approval denial,
+access challenge or the audit's scope restrictions.
+
 Newly verified sources may be declared in `added_source_ids`. Each must exist in
 the actual current inventory and receive the same complete current decision and
 receipt accounting. Every frozen source remains mandatory; undeclared additions,

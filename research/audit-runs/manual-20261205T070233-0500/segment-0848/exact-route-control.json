@@ -1,0 +1,65 @@
+{
+  "run_id": "manual-20261205T070233-0500",
+  "new_exact_denials": [
+    {
+      "url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
+      "do_not_retry": true,
+      "observed_at": "2026-12-05T08:43:29.548923-05:00",
+      "http_status": 403,
+      "record_ids": [],
+      "restriction_kind": "captcha",
+      "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0848/exact-route-control.json",
+      "native_result": {
+        "url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
+        "attempted_at": "2026-12-05T08:43:25.625970-05:00",
+        "completed_at": "2026-12-05T08:43:29.548923-05:00",
+        "method": "curl",
+        "http_status": 403,
+        "exit": 0,
+        "redirect_url": null,
+        "decision": "access challenge; no retry",
+        "error": null,
+        "bytes": 5600,
+        "sha256": "654cb0b4d4fdb3e589e3705390dd34c34851011fd9de2bcba8096dfc9326b620"
+      }
+    },
+    {
+      "url": "https://www.vetmed.wisc.edu/uwvc/wp-content/uploads/2024/09/SOCH-Clinical-Trial-Flyer.pdf",
+      "do_not_retry": true,
+      "observed_at": "2026-12-05T08:43:29.693890-05:00",
+      "http_status": 403,
+      "record_ids": [
+        "csu-soch-hsa"
+      ],
+      "restriction_kind": "explicit_http_denial",
+      "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0848/exact-route-control.json",
+      "native_result": {
+        "url": "https://www.vetmed.wisc.edu/uwvc/wp-content/uploads/2024/09/SOCH-Clinical-Trial-Flyer.pdf",
+        "attempted_at": "2026-12-05T08:43:25.626961-05:00",
+        "completed_at": "2026-12-05T08:43:29.693890-05:00",
+        "method": "curl",
+        "http_status": 403,
+        "exit": 0,
+        "redirect_url": null,
+        "decision": "explicit denial; no retry",
+        "error": null,
+        "bytes": 175,
+        "sha256": "4b799723a691611f23e5b41c11e31540752b65515ad1ad92000f45c842fae0f9"
+      }
+    }
+  ],
+  "known_restriction_incident": {
+    "saved_restriction": {
+      "url": "https://medipaws.com.au/clinical-research/dogs-with-splenic-haemangiosarcoma",
+      "do_not_retry": true,
+      "observed_at": "2026-10-16T19:00:46.744832+00:00",
+      "http_status": 403,
+      "record_ids": [
+        "au-melbourne-hsa-autologous-vaccine-multicenter"
+      ],
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    "incident": "While processing search results around 08:38 EST, a directed Web open targeted this exact URL without consulting the saved ledger first. No native retry. Returned text excluded from all new status, date, and other evidence. No permission changed and no form, login or message attempted.",
+    "corrective_measure": "Run scripts/audit_route_preflight.py for all direct candidate URLs and redirect targets, in shell and Web. Reuse prior date and route only as preserved restriction, not as a new attempt asserting clinical information."
+  }
+}

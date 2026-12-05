@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CORE=[
  ("audit-execution-regressions","scripts/test_audit_execution_gate.py"),
  ("audit-gap-regressions","scripts/test_audit_gap_review.py"),
+ ("audit-route-regressions","scripts/test_audit_route_preflight.py"),
  ("catalog","scripts/validate_trials_catalog.py"),
  ("sources","scripts/validate_source_inventory.py"),
  ("hygiene","scripts/validate_repository_hygiene.py"),
