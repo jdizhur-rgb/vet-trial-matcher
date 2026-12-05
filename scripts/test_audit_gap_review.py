@@ -32,6 +32,26 @@ class GapReviewTests(unittest.TestCase):
         review["rows"][0]["evidence"]["attempted_urls"] = ["https://example.org/not-visited"]
         self.assertTrue(validate(review, self.receipt)[0])
 
+    def test_runtime_interruption_before_request_needs_no_fake_attempt(self):
+        receipt = copy.deepcopy(self.receipt)
+        receipt["sources"][0].update(opened_this_run=False, attempted_urls=[], processing_complete=False)
+        review = copy.deepcopy(self.review)
+        row = review["rows"][0]
+        row.update(processing_assessment="executor_unfinished", unperformed_steps=["Read the primary URL"])
+        row["evidence"]["attempted_urls"] = []
+        errors, summary = validate(review, receipt)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["processing_completion"], "INCOMPLETE")
+        self.assertEqual(summary["strict_coverage_status"], "INCOMPLETE")
+        row["processing_assessment"] = "external_blocker"
+        self.assertTrue(any("actual receipt attempts" in x for x in validate(review, receipt)[0]))
+
+    def test_visited_source_cannot_erase_attempt_evidence(self):
+        review = copy.deepcopy(self.review)
+        review["rows"][0]["evidence"]["attempted_urls"] = []
+        self.receipt["sources"][0]["opened_this_run"] = True
+        self.assertTrue(validate(review, self.receipt)[0])
+
     def test_route_coverage_prose_does_not_prove_reconciliation(self):
         review = copy.deepcopy(self.review)
         row = review["rows"][0]

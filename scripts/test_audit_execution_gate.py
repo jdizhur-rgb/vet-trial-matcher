@@ -6,11 +6,22 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from audit_execution_gate import current_source_sufficient, validate, REGIONS, PASSES, seed_queue
+from audit_execution_gate import current_source_sufficient, validate, REGIONS, PASSES, seed_queue, write
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_interrupted_queue_replace_leaves_old_bytes(self):
+        queue = self.root / "queue.json"
+        original = b'{"last_run_id":"previous"}\n'
+        queue.write_bytes(original)
+        with patch("audit_execution_gate.os.replace", side_effect=OSError("executor interruption")):
+            with self.assertRaisesRegex(OSError, "executor interruption"):
+                write(queue, {"last_run_id": "new"})
+        self.assertEqual(queue.read_bytes(), original)
+        self.assertEqual(list(self.root.glob(".queue.json.*.tmp")), [])
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

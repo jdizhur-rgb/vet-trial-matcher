@@ -37,10 +37,19 @@ def validate(review, receipt):
             if not isinstance(row.get(key), str) or not row[key].strip():
                 errors.append(f"{sid}: missing {key}")
         evidence = row.get("evidence", {})
-        recorded = {a.get("url") for a in gaps.get(sid, {}).get("attempted_urls", [])}
-        urls = evidence.get("attempted_urls", [])
-        if evidence.get("source_id") != sid or not urls or not set(urls) <= recorded:
-            errors.append(f"{sid}: evidence must reference actual receipt attempts")
+        source = gaps.get(sid, {})
+        recorded = {a.get("url") for a in source.get("attempted_urls", []) if a.get("url")}
+        urls = evidence.get("attempted_urls")
+        # An interruption before a request must stay distinguishable from an
+        # external blocker or a source with actual attempt evidence.
+        explicitly_unvisited = (
+            source.get("opened_this_run") is False and not source.get("processing_complete")
+            and not recorded and urls == []
+            and assessment in {"executor_unfinished", "not_established"}
+        )
+        actual_attempts = isinstance(urls, list) and bool(urls) and set(urls) <= recorded
+        if evidence.get("source_id") != sid or not (explicitly_unvisited or actual_attempts):
+            errors.append(f"{sid}: evidence must reference actual receipt attempts or document an unvisited gap")
         if assessment == "external_blocker":
             # A partial label alone is never evidence that all available work finished.
             decision = row.get("completion_decision", {})
