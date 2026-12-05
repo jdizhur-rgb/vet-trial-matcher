@@ -1,0 +1,152 @@
+{
+  "run_id": "manual-20261205T100253-0500",
+  "reviewed_at": "2026-12-05T10:53:55.968047-05:00",
+  "rows": {
+    "ca-ovc-oral-melanoma-palladia": {
+      "primary": {
+        "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T10:47:54.137106-05:00",
+        "completed_at": "2026-12-05T10:47:57.708483-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "087f4fbce3ba1871e105ec6d9c1340700865fb2ef4a9e986e744a39331861a60",
+        "bytes": 48515,
+        "barrier": null,
+        "redirect_url": null
+      },
+      "roster": {
+        "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T10:47:44.645484-05:00",
+        "completed_at": "2026-12-05T10:47:49.855517-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "3db4322d8d57f8520f5bce791134c58331876a160b30c69521d712fbfaffc7a5",
+        "bytes": 87900,
+        "barrier": null,
+        "redirect_url": null
+      },
+      "identity_status_eligibility_sites_and_funding": "Palladia (toceranib) for biopsy-confirmed and measurable canine oral melanoma at OVC Guelph. No previous chemotherapy; prior melanoma vaccine allowed. Staging and medication including dispensing and administration are covered.",
+      "contacts": "Participating investigator named on project page. OVC central trial contact through the current species roster, no change to existing clinical-trials coordinator.",
+      "same_day_cutoff": "No explicit calendar date on exact program and current species roster.",
+      "cases": [
+        {
+          "name": "5 Dec OVC Palladia: biopsy-confirmed measurable canine oral melanoma and no previous chemotherapy",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Never received"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec OVC Palladia: prior cytotoxic chemotherapy excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec OVC Palladia: unknown pathology and chemotherapy require clarification",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology/cytology",
+            "prior chemotherapy"
+          ]
+        }
+      ]
+    },
+    "ca-ovc-osa-hifu": {
+      "primary": {
+        "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T10:49:09.821648-05:00",
+        "completed_at": "2026-12-05T10:49:13.967117-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "bbc5f4d6b26138fceda0233ad84da6aea35053f724d796d3fc8b3bb54ca28dc6",
+        "bytes": 49751,
+        "barrier": null,
+        "redirect_url": null
+      },
+      "roster": {
+        "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+        "kind": "REQUEST",
+        "attempted_at": "2026-12-05T10:47:44.645484-05:00",
+        "completed_at": "2026-12-05T10:47:49.855517-05:00",
+        "http_status": 200,
+        "error": null,
+        "sha256": "3db4322d8d57f8520f5bce791134c58331876a160b30c69521d712fbfaffc7a5",
+        "bytes": 87900,
+        "barrier": null,
+        "redirect_url": null
+      },
+      "identity_status_eligibility_sites_and_funding": "Exact distal-radius confirmed/nonmetastatic canine osteosarcoma MRI-guided HIFU, no prior surgery/radiotherapy. Prior chemotherapy and bisphosphonate individually assessed. Requires SickKids Toronto and OVC Guelph. Study covers MRI, HIFU, associated anesthesia and biopsies/analysis.",
+      "contacts": "Participating investigator named on project page. OVC central trial contact through the current species roster, no change to existing clinical-trials coordinator.",
+      "same_day_cutoff": "No explicit calendar date on exact program and current species roster.",
+      "cases": [
+        {
+          "name": "5 Dec OVC HIFU: potentially eligible confirmed distal radius osteosarcoma",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "osa_site_detail": "Distal radius"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec OVC HIFU: confirmed bone-tumor metastasis excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "osa_location": "Appendicular — limb bone",
+            "osa_site_detail": "Distal radius"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec OVC HIFU: unknown bone location and pathology stay prescreen questions",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
+        }
+      ]
+    }
+  }
+}

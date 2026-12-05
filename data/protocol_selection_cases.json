@@ -6307,7 +6307,7 @@
     {
       "trial_id": "ca-ovc-oral-melanoma-palladia",
       "source_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
-      "reviewed_at": "2026-12-03T05:07:21.785810-05:00",
+      "reviewed_at": "2026-12-05T10:53:55.968047-05:00",
       "criteria": "Exact current OVC canine oncology roster includes the Palladia card without a hold. The primary participant protocol and original March 2024 flyer independently agree: dogs with biopsy-proven measurable oral melanoma, no prior chemotherapy; prior melanoma vaccination allowed. Multiple visits at University of Guelph OVC. The study covers initial staging labs, chest radiographs and biopsy, Palladia and dispensing/administration; no other amounts promised. Flyer publishes ovc.clinicaltrials@uoguelph.ca; current treating institution offers an owner study inquiry form. No written later cutoff or remaining seats published.",
       "cases": [
         {
@@ -6455,11 +6455,51 @@
             "chemo": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "5 Dec OVC Palladia: biopsy-confirmed measurable canine oral melanoma and no previous chemotherapy",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Never received"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec OVC Palladia: prior cytotoxic chemotherapy excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec OVC Palladia: unknown pathology and chemotherapy require clarification",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology/cytology",
+            "prior chemotherapy"
+          ]
         }
       ],
       "selection_sha256": "2b8f71c49ea374a8fc2fbb8558f9517f785fdf2779f08235f4cf37a393b9d918",
-      "source_read_at": "2026-12-03T03:06:13.330308-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json",
+      "source_read_at": "2026-12-05T10:47:57.708483-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
       "field_review": {
         "species": "Dog",
         "diagnosis": "Biopsy-confirmed oral melanoma",
@@ -6470,19 +6510,20 @@
         "contact": "Dr Anthony Mutsaers / Dr Gabby Allegrini; OVC trial service",
         "unpublished": "Other individual screening criteria require team confirmation."
       },
-      "primary_evidence_review_run": "daily-20261203T025830-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261203T025830-0500",
-      "previous_reviewed_at": "2026-12-01T03:57:30.065206-05:00",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-12-03T05:07:21.785810-05:00",
       "full_protocol_reverified": true,
-      "source_evidence_file": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
       "primary_evidence_key": "ca-ovc-oral-melanoma-palladia",
-      "primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json"
     },
     {
       "trial_id": "ca-ovc-osa-hifu",
       "source_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
-      "reviewed_at": "2026-12-01T03:06:51.434933-05:00",
+      "reviewed_at": "2026-12-05T10:53:55.968047-05:00",
       "criteria": "OVC current canine trial roster and exact participant document: dogs with confirmed distal-radius OSA and no evidence of metastases or previous surgery/radiation for this OSA. Prior chemo/bisphosphonates case-by-case. At least one visit to SickKids Toronto with possible repeat treatment/imaging, multiple Guelph visits. MRI, HIFU, associated anesthesia, study biopsies and analyses covered. Institutional owner intake; no owner cost promise beyond listed coverage. No exact deadline published.",
       "cases": [
         {
@@ -6643,11 +6684,55 @@
             "metastasis": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "5 Dec OVC HIFU: potentially eligible confirmed distal radius osteosarcoma",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "osa_site_detail": "Distal radius"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec OVC HIFU: confirmed bone-tumor metastasis excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "osa_location": "Appendicular — limb bone",
+            "osa_site_detail": "Distal radius"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec OVC HIFU: unknown bone location and pathology stay prescreen questions",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "7e47c7b779c7f8edc10e26b57130baa39fdb50ff23b9a0970da4f515d996fe23",
-      "source_read_at": "2026-12-01T03:06:51.434933-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261201T025900-0500/canada-ovc-current-clinical-evidence.json",
+      "source_read_at": "2026-12-05T10:49:13.967117-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
       "field_review": {
         "species": "Dog",
         "diagnosis": "Confirmed distal-radius osteosarcoma, no metastasis",
@@ -6658,14 +6743,15 @@
         "contact": "Dr Brigitte Brisson / OVC Clinical Trials",
         "unpublished": "Exact anatomy and prior treatment indication remain screening questions."
       },
-      "primary_evidence_review_run": "daily-20261201T025900-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261201T025900-0500",
-      "previous_reviewed_at": "2026-11-17T09:24:15.789Z",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-12-01T03:06:51.434933-05:00",
       "full_protocol_reverified": true,
-      "source_evidence_file": "research/audit-runs/daily-20261201T025900-0500/canada-ovc-current-clinical-evidence.json",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
       "primary_evidence_key": "3193dcda36762f25ceca",
-      "primary_evidence_ref": "research/audit-runs/daily-20261201T025900-0500/canada-ovc-current-clinical-evidence.json"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/guelph-ovc-treatment-primary-1053.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261201T025900-0500/canada-ovc-current-clinical-evidence.json"
     },
     {
       "trial_id": "uk-liverpool-dogfight-glioma-ferumoxytol-rt",
