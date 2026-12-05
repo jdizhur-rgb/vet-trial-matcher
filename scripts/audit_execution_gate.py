@@ -403,7 +403,10 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     reason = stop.get("reason")
     if reason not in {"completed_available_work", "time_limit", "runtime_failure"} or not stop.get("detail"):
         errors.append("explicit stop reason/detail required")
-    if reason == "completed_available_work" and available:
+    unfinished_sources = sorted(
+        sid for sid, row in sources.items() if not row.get("processing_complete")
+    )
+    if reason == "completed_available_work" and (available or unfinished_sources):
         errors.append("cannot finish available work while permitted tasks remain")
     if reason == "time_limit":
         limit = timestamp(stop.get("deadline"))
@@ -419,7 +422,10 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "policy_questions_resolved": sum(x.get("state") == "POLICY_RESOLVED" for x in updates.values()),
         "issues_remaining": len(next_queue), "available_remaining": available,
         "issue_states": dict(Counter(x.get("state") for x in updates.values())),
-        "execution": "INCOMPLETE" if available or any(not x.get("processing_complete") for x in sources.values()) else "PASS",
+        "stop_reason": reason,
+        "unfinished_sources": unfinished_sources,
+        "execution": ("PASS" if reason == "completed_available_work" and not errors
+                      else "INCOMPLETE"),
         "clinical_reconciliation": "INCOMPLETE" if next_queue else "PASS",
         "discovery": "INCOMPLETE" if any(x.get("disposition") in {"PENDING_EVIDENCE", "BLOCKED"}
                                             for x in review.get("leads", [])) else "PASS_WITH_COVERAGE_LIMITS",

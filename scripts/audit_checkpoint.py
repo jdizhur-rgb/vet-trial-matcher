@@ -15,6 +15,9 @@ import tempfile
 from zoneinfo import ZoneInfo
 
 
+from audit_execution_gate import PASSES, REGIONS
+
+
 STAGES = ("initialized", "sources", "discovery", "clinical", "validation", "publication")
 NY = ZoneInfo("America/New_York")
 REQUIRED = ("execution-baseline.json", "execution-review.json")
@@ -158,6 +161,79 @@ def verify(directory):
     return manifest
 
 
+
+def continuation_plan(root):
+    """Read the durable handoff without importing any prior audit decisions."""
+    root = root.resolve()
+    state = load_json(read_input(root, "data/audit_state.json"))
+    pointer = state.get("last_incomplete_checkpoint")
+    if not pointer:
+        return {"status": "NO_CHECKPOINT"}
+
+    runs = root / "research/audit-runs"
+    manifest_name = pointer["manifest"]
+    manifest_path = root / manifest_name
+    read_input(root, manifest_name)
+    segment = manifest_path.parent
+    if segment.parent.parent != runs or manifest_path.name != "checkpoint.json":
+        raise ValueError("invalid audit-state checkpoint path")
+    manifest = verify(segment)
+    if manifest["run_id"] != pointer["run_id"]:
+        raise ValueError("audit-state checkpoint belongs to another run")
+
+    baseline, review = (load_json(read_input(segment, name)) for name in REQUIRED)
+    if any(item["run_id"] != manifest["run_id"] for item in (baseline, review)):
+        raise ValueError("checkpoint ledger belongs to another run")
+    receipt_name = pointer.get("receipt")
+    receipt_rows = {}
+    if receipt_name:
+        receipt = Path(receipt_name)
+        if receipt.parent != segment.relative_to(root) or receipt.name not in manifest["files"]:
+            raise ValueError("audit-state receipt is outside the verified checkpoint")
+        saved_receipt = load_json(read_input(segment, receipt.name))
+        if saved_receipt["run_id"] != manifest["run_id"]:
+            raise ValueError("checkpoint receipt belongs to another run")
+        receipt_rows = {row["source_id"]: row for row in saved_receipt["sources"]}
+
+    source_ids = set(baseline["source_ids"]) | set(review.get("added_source_ids", []))
+    source_reviews = {item["source_id"]: item for item in review["source_reviews"]}
+    updates = {item["issue_id"]: item for item in review["issue_updates"]}
+    leads = {item["url"]: item for item in review["leads"]}
+    coverage = {(item["region"], item["pass"]) for item in review["discovery_queries"]}
+    return {
+        "status": "HANDOFF_ONLY",
+        "prior_run_id": manifest["run_id"],
+        "checkpoint": manifest_name,
+        "captured_at": manifest["captured_at"],
+        "report": str((segment / "report.md").relative_to(root)),
+        "prior_metrics": manifest["metrics"],
+        "sources_without_decision": sorted(source_ids - source_reviews.keys()),
+        "source_reviews_to_finish": [
+            {"source_id": sid, "next_steps": item.get("remaining_available_steps", [])}
+            for sid, item in sorted(source_reviews.items())
+            if not receipt_rows.get(sid, {}).get("processing_complete")
+            or item.get("remaining_available_steps")
+        ],
+        "inherited_issues_without_decision": sorted(
+            {item["issue_id"] for item in baseline["issues"]} - updates.keys()
+        ),
+        "available_issue_steps": [
+            {"issue_id": iid, "next_action": item["next_action"]}
+            for iid, item in sorted(updates.items()) if item["state"] == "OPEN_AVAILABLE"
+        ],
+        "undecided_leads": sorted(set(review.get("discovered_urls", [])) - leads.keys()),
+        "available_lead_steps": [
+            {"url": url, "next_steps": item["unperformed_steps"]}
+            for url, item in sorted(leads.items()) if item.get("unperformed_steps")
+        ],
+        "missing_region_passes_in_snapshot": sorted(
+            {(region, phase) for region in REGIONS for phase in PASSES} - coverage
+        ),
+        "prior_deadline_ledger": review.get("deadline_review_ref"),
+        "prior_final_checks_pending": True,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -170,13 +246,17 @@ def main():
     capture.add_argument("--artifact", action="append", default=[])
     check = sub.add_parser("verify")
     check.add_argument("directory", type=Path)
+    resume = sub.add_parser("plan")
+    resume.add_argument("--root", type=Path, default=Path.cwd())
     args = parser.parse_args()
     try:
         if args.command == "save":
             result = save(args.run, args.segment, args.stage,
                           args.report.read_text(), args.artifact, args.receipt)
-        else:
+        elif args.command == "verify":
             result = verify(args.directory)
+        else:
+            result = continuation_plan(args.root)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"checkpoint error: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))

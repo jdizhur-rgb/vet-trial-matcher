@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from audit_checkpoint import save, verify
+from audit_checkpoint import continuation_plan, save, verify
 
 
 class CheckpointTest(unittest.TestCase):
@@ -73,6 +73,41 @@ class CheckpointTest(unittest.TestCase):
         (self.run / "segment-sources/report.md").write_text("altered")
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             verify(self.run / "segment-sources")
+
+    def test_continuation_prioritizes_unfinished_work_without_importing_reviews(self):
+        self.run = self.root / "research/audit-runs" / self.run.name
+        self.run.mkdir(parents=True)
+        self.write("execution-baseline.json", self.baseline)
+        self.review["source_reviews"] = [{"source_id": "a", "remaining_available_steps": []}]
+        self.review["issue_updates"] = [{
+            "issue_id": "open", "state": "OPEN_AVAILABLE", "next_action": "Read the protocol",
+        }]
+        self.write("execution-review.json", self.review)
+        self.write("receipt-working.json", {
+            "run_id": self.run.name,
+            "sources": [{"source_id": "a", "processing_complete": True}],
+        })
+        segment = self.run / "segment-sources"
+        save(self.run, segment.name, "sources", self.report, receipt="receipt-working.json", now=self.now)
+        data = self.root / "data"
+        data.mkdir()
+        state = data / "audit_state.json"
+        state.write_text(json.dumps({"last_incomplete_checkpoint": {
+            "run_id": self.run.name,
+            "manifest": str((segment / "checkpoint.json").relative_to(self.root)),
+            "receipt": str((segment / "receipt-working.json").relative_to(self.root)),
+        }}))
+        plan = continuation_plan(self.root)
+        self.assertEqual(plan["status"], "HANDOFF_ONLY")
+        self.assertEqual(plan["sources_without_decision"], ["b"])
+        self.assertEqual(plan["source_reviews_to_finish"], [])
+        self.assertEqual(plan["available_issue_steps"], [
+            {"issue_id": "open", "next_action": "Read the protocol"},
+        ])
+        self.assertEqual(self.queue.read_text(), "unchanged")
+        (segment / "execution-review.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            continuation_plan(self.root)
 
     def test_interrupted_write_does_not_publish_a_partial_segment(self):
         with patch("audit_checkpoint.Path.rename", side_effect=OSError("lost runtime")):

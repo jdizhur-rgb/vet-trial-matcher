@@ -57,6 +57,23 @@ class ExecutionTests(unittest.TestCase):
     def test_complete_current_accounting_passes(self):
         self.assertEqual(self.check()[0], [])
 
+    def test_runtime_failure_cannot_mark_execution_complete(self):
+        self.review["stop"] = {
+            "reason": "runtime_failure", "detail": "Connection lost",
+            "evidence_refs": ["evidence.json"],
+        }
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["status"], "PASS")
+        self.assertEqual(summary["execution"], "INCOMPLETE")
+
+    def test_unfinished_source_prevents_completed_available_work(self):
+        self.source["processing_complete"] = False
+        errors, summary, _ = self.check()
+        self.assertIn("cannot finish available work while permitted tasks remain", errors)
+        self.assertEqual(summary["unfinished_sources"], ["s"])
+        self.assertEqual(summary["execution"], "INCOMPLETE")
+
     def test_unfinished_checkpoint_has_pending_items_and_returns_no_queue(self):
         issue = self.issue("OPEN_AVAILABLE")
         self.review.update(ended_at=None, source_reviews=[], issue_updates=[],
