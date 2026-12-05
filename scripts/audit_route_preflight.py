@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report saved exact-route restrictions before direct audit requests; no network."""
+"""Check saved exact-route restrictions and detect captured denials; no network."""
 
 import argparse
 import json
@@ -11,6 +11,23 @@ from urllib.parse import parse_qsl, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESTRICTIONS = ROOT / "data" / "source_access_restrictions.json"
 UNRESERVED = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~"
+
+
+def detect_access_barrier(http_status, payload):
+    """Identify a denial or challenge even if the server labels it 200."""
+    if http_status in {401, 403, 407, 451}:
+        return "explicit_http_denial"
+    body = payload[:150_000].lower()
+    if b'id="challenge-form"' in body or b'<title>just a moment' in body:
+        return "interactive_challenge"
+    # An ordinary Imperva resource can coexist with real page content. An
+    # incident message or minimal noindex bootstrap is a different response.
+    if b'/_incapsula_resource?' in body and (
+        b'incapsula incident id' in body
+        or (len(payload) < 2_000 and b'noindex' in body and b'nofollow' in body)
+    ):
+        return "imperva_challenge"
+    return None
 
 
 def route_key(url):
@@ -52,8 +69,18 @@ def decide(urls, restrictions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("urls", nargs="+", help="one or more direct official URLs")
+    parser.add_argument("urls", nargs="*", help="one or more direct official URLs")
+    parser.add_argument("--response-body", type=Path, help="captured response file, without fetching it")
+    parser.add_argument("--http-status", type=int, help="final HTTP status for --response-body")
     args = parser.parse_args()
+    if args.response_body is not None or args.http_status is not None:
+        if args.urls or args.response_body is None or args.http_status is None:
+            parser.error("use --response-body FILE and --http-status NUMBER together, without URLs")
+        barrier = detect_access_barrier(args.http_status, args.response_body.read_bytes())
+        print(json.dumps({"http_status": args.http_status, "barrier": barrier}))
+        return int(barrier is not None)
+    if not args.urls:
+        parser.error("provide at least one URL or a captured response")
     restrictions = json.loads(DEFAULT_RESTRICTIONS.read_text(encoding="utf-8"))["routes"]
     rows = decide(args.urls, restrictions)
     print(json.dumps(rows, ensure_ascii=False, indent=2))

@@ -1,6 +1,6 @@
 import unittest
 
-from audit_route_preflight import decide
+from audit_route_preflight import decide, detect_access_barrier
 
 
 class RoutePreflight(unittest.TestCase):
@@ -27,6 +27,20 @@ class RoutePreflight(unittest.TestCase):
                       [{"url": url, "do_not_retry": False}])
         self.assertEqual([row["decision"] for row in rows],
                          ["no_saved_exact_restriction", "invalid_url"])
+
+
+    def test_denial_and_both_imperva_200_response_shapes(self):
+        self.assertEqual(detect_access_barrier(403, b"Forbidden"), "explicit_http_denial")
+        denial = b'<iframe src="/_Incapsula_Resource?x=1">Request unsuccessful. Incapsula incident ID: SAMPLE</iframe>'
+        bootstrap = b'<meta name="robots" content="noindex,nofollow"><script src="/_incapsula_resource?x=1"></script>'
+        self.assertEqual(detect_access_barrier(200, denial), "imperva_challenge")
+        self.assertEqual(detect_access_barrier(200, bootstrap), "imperva_challenge")
+
+    def test_legitimate_script_and_ordinary_absence_are_not_denials(self):
+        page = b'<script src="/_Incapsula_Resource?x=1"></script><h1>Canine clinical trials</h1>'
+        self.assertIsNone(detect_access_barrier(200, page))
+        self.assertIsNone(detect_access_barrier(404, b"Not found"))
+        self.assertIsNone(detect_access_barrier(429, b"Try again later"))
 
 
 if __name__ == "__main__":
