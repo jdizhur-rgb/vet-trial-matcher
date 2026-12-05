@@ -1,0 +1,93 @@
+{
+  "run_id": "manual-20261205T100253-0500",
+  "trial_id": "cornell-smart-start-bcell-lymphoma",
+  "reviewed_at": "2026-12-05T10:45:34.412233-05:00",
+  "primary": {
+    "url": "https://www.vet.cornell.edu/hospitals/clinical-trials/smart-start-therapy-canine-b-cell-lymphoma",
+    "kind": "REQUEST",
+    "attempted_at": "2026-12-05T10:38:20.578650-05:00",
+    "completed_at": "2026-12-05T10:38:25.964536-05:00",
+    "http_status": 200,
+    "error": null,
+    "sha256": "f315c85ab7b339a48d10df727b41c351c5a48f1775973b2f84b74e72912674ca",
+    "bytes": 112794,
+    "barrier": null,
+    "redirect_url": null
+  },
+  "roster": {
+    "url": "https://www.vet.cornell.edu/hospitals/clinical-trials",
+    "kind": "REQUEST",
+    "attempted_at": "2026-12-05T10:08:30.882796-05:00",
+    "completed_at": "2026-12-05T10:08:36.299173-05:00",
+    "http_status": 200,
+    "error": null,
+    "sha256": "895c6cd377348c2cb60ba68c1658a8da7f5fc53553b74d4b55e7649a863f11a5",
+    "bytes": 110153,
+    "barrier": null,
+    "redirect_url": null
+  },
+  "identity": "Companion dogs with newly diagnosed B-cell lymphoma. Assign short targeted therapy according to subtype before standard CHOP, no placebo, as linked from the current Cornell roster.",
+  "site": "Cornell University Hospital for Animals, Ithaca, NY.",
+  "enrollment": "Current Cornell roster links the exact study and exact primary invites cases. No cutoff published there.",
+  "eligibility": "Confirmed B-cell lymphoma. No prior therapy other than prednisolone; owner agrees to CHOP. No change.",
+  "funding": "Study-specific tests and procedures covered. 10% discount for listed eligible care, plus $1,000 toward chemotherapy. Unrelated/routine care remains owner costs.",
+  "contacts": "607-253-3060, vet-research@cornell.edu, Cornell oncology and clinical trials coordinator.",
+  "cases": [
+    {
+      "name": "5 Dec Smart-Start: confirmed B-cell lymphoma, no previous chemotherapy",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "B-cell lymphoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "chemo": "Never received",
+        "prefs": [
+          "Chemotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": "review"
+    },
+    {
+      "name": "5 Dec Smart-Start: prior cytotoxic chemotherapy excludes",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "B-cell lymphoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "chemo": "Previously received",
+        "prefs": [
+          "Chemotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "5 Dec Smart-Start: unknown diagnosis and previous chemotherapy stay prescreen questions",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "B-cell lymphoma",
+        "diagnosis_status": "I don't know",
+        "tumor_status": "Tumor still present / measurable",
+        "chemo": "I don't know",
+        "prefs": [
+          "Chemotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": "screen",
+      "unknown_contains": [
+        "pathology/cytology confirmation",
+        "prior chemotherapy",
+        "study chemotherapy"
+      ]
+    }
+  ]
+}

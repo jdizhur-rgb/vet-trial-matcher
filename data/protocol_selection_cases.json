@@ -2004,7 +2004,7 @@
     {
       "trial_id": "cornell-smart-start-bcell-lymphoma",
       "source_url": "https://www.vet.cornell.edu/hospitals/clinical-trials/smart-start-therapy-canine-b-cell-lymphoma",
-      "reviewed_at": "2026-12-03T05:07:21.785810-05:00",
+      "reviewed_at": "2026-12-05T10:45:34.412233-05:00",
       "criteria": "Cornell University Hospital for Animals, Ithaca NY. Exact current canine B-cell lymphoma only, no previous treatment other than allowed prednisolone and willing for standard CHOP. Individualized lead-in before standard chemotherapy. Study-only work no extra charges; 10% reduction on standard chemotherapy visits and $1,000 toward chemotherapy; other usual care charged. No absolute cutoff date published.",
       "cases": [
         {
@@ -2218,19 +2218,76 @@
             "chemo": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "5 Dec Smart-Start: confirmed B-cell lymphoma, no previous chemotherapy",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never received",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "5 Dec Smart-Start: prior cytotoxic chemotherapy excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Previously received",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "5 Dec Smart-Start: unknown diagnosis and previous chemotherapy stay prescreen questions",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "I don't know",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "pathology/cytology confirmation",
+            "prior chemotherapy",
+            "study chemotherapy"
+          ]
         }
       ],
       "selection_sha256": "7a8cbb30ac2623135e61fdba2557140bbf969c84b7fbc73ea86da36dcd8bab8e",
-      "primary_evidence_review_run": "daily-20261203T025830-0500",
+      "primary_evidence_review_run": "manual-20261205T100253-0500",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261203T025830-0500",
-      "previous_reviewed_at": "2026-12-01T03:07:16.048355-05:00",
+      "primary_evidence_source_run": "manual-20261205T100253-0500",
+      "previous_reviewed_at": "2026-12-03T05:07:21.785810-05:00",
       "full_protocol_reverified": true,
-      "source_evidence_file": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json",
+      "source_evidence_file": "research/audit-runs/manual-20261205T100253-0500/cornell-smart-start-current-review.json",
       "primary_evidence_key": "cornell-smart-start-bcell-lymphoma",
-      "primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json",
-      "source_read_at": "2026-12-03T03:07:33.734857-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json"
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T100253-0500/cornell-smart-start-current-review.json",
+      "source_read_at": "2026-12-05T10:38:25.964536-05:00",
+      "current_primary_evidence": "research/audit-runs/manual-20261205T100253-0500/cornell-smart-start-current-review.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/current-full-reread-supplement.json"
     },
     {
       "trial_id": "osu-oral-melanoma",
