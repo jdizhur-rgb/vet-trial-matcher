@@ -46,11 +46,17 @@ jobs:
           python-version: '3.12'
       - name: Reject copied Google API keys before building
         run: python scripts/check_evidence_keys.py
-      - name: Build production site from committed source
-        run: python scripts/build_static_site.py
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Verify committed trial catalog and matcher selection before building
+        run: |
+          python scripts/build_matcher_data.py
+          git diff --exit-code -- seo/static/matcher/trials.json
+          node scripts/test_matcher_selection.js
+          python scripts/test_matcher_selection.py
+      - name: Build production site from committed source
+        run: python scripts/build_static_site.py
       - name: Verify searches wait for catalog loading
         run: node scripts/test_matcher_catalog_loading.js
       - name: Validate production site with current catalog

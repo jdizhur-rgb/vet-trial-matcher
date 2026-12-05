@@ -81,13 +81,13 @@ Apply `data/audit_owner_policy.json` and the November3 algorithm section. `POLIC
 
 Each baseline issue needs one `issue_updates` row, preserving `issue_id`,
 `trial_id`, `kind`. Newly found issues must also be added. Kinds are
-`full_protocol` and `independent_selection`; source questions and dates retain
+`full_protocol`, `independent_selection` and `protocol_identity`; source questions and dates retain
 their separate existing ledgers. Each update records actual `reviewed_at`,
 `finding`, `evidence_refs` and one state:
 
 | State | Required evidence |
 |---|---|
-| `RESOLVED` | Full protocol `facts_checked`: identity, recruitment_sites, eligibility, funding, contacts; independent review `cases_checked`: positive, negative, unknown |
+| `RESOLVED` | Full protocol `facts_checked`: identity, recruitment_sites, eligibility, funding, contacts; independent review `cases_checked`: positive, negative, unknown; protocol identity `identity_review`: `canonical_ids`, `comparison`, `decision`, `primary_evidence_refs` |
 | `OPEN_AVAILABLE` | Concrete remaining question and next permitted action; do it within the run |
 | `BLOCKED` | Question, next action and `restriction_or_unpublished_evidence_refs` establishing the exact gap |
 | `DEFERRED` | Question, next action, explicit future timezone-aware `recheck_after` and `deferral_basis`; never defer a crossed deadline or new primary signal |
