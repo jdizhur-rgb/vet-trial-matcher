@@ -1,0 +1,18 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=161 treatment=158 access=3
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 102 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+SOURCE_DERIVED_SELECTION_OK public_reviewed=161/161 pending=0 retained_reviews=178 cases=1550
+MATCHER_SELECTION_OK canonical=332 public=161 checks=1530 criteria=223
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py
+MATCHER_SELECTION_PARITY_OK public=161 disease_checks=19320
+Traceback (most recent call last):
+  File "/workspace/scratch/288d5a51cec5/vet-trial-matcher/scripts/test_matcher_selection.py", line 77, in <module>
+    assert excluded == (case['expected'] == 'exclude'), case['name']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Dec 5 tufts-osa-actionable-targets-2026 — specific rule excludes
+FAIL /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py: exit 1

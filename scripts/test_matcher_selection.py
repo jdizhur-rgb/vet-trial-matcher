@@ -70,12 +70,18 @@ assert medvet['requires'].get('confirmed') is True
 assert 'histology_or_long_bone_osa_exception' not in medvet['requires']
 print(f'MATCHER_SELECTION_PARITY_OK public={len(matrix)} disease_checks={checks}')
 
-# Source-derived Tufts cohort cases exercise the shared legacy screening path.
-for case in next(r for r in json.loads((ROOT / 'data/protocol_selection_cases.json').read_text())['reviews'] if r['trial_id'] == 'tufts-osa-actionable-targets-2026')['cases'][3:]:
+# The live legacy path applies numeric limits as well as cohort screening.
+# Test both here so lower-weight candidates cannot appear as Python-only matches.
+tufts_osa = by_id['tufts-osa-actionable-targets-2026']
+tufts_cases = next(r for r in json.loads((ROOT / 'data/protocol_selection_cases.json').read_text())['reviews']
+                   if r['trial_id'] == tufts_osa['id'])['cases']
+for case in tufts_cases:
     patient = {**case['patient'], 'prefs': set(case['patient'].get('prefs', ['Surgery', 'Targeted therapy']))}
-    excluded, _ = protocol_screening(by_id['tufts-osa-actionable-targets-2026'], patient)
-    assert excluded == (case['expected'] == 'exclude'), case['name']
-print('TUFTS_OSA_COHORT_PARITY_OK cases=8')
+    excluded, _ = protocol_screening(tufts_osa, patient)
+    accepted = universal_limits_pass(tufts_osa.get('requires', {}), patient) and not excluded
+    accepted = accepted and patient.get('species', 'Dog') in tufts_osa['species']
+    assert accepted == (case['expected'] != 'exclude'), case['name']
+print(f'TUFTS_OSA_COHORT_PARITY_OK cases={len(tufts_cases)}')
 
 # Primary-site and lineage answers must affect the real shared Python gate.
 for trial_id in ['uf-hsa-vaccine', 'tufts-hsa-liquid', 'ethos-epush-hsa', 'au-melbourne-hsa-autologous-vaccine-multicenter']:
