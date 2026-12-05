@@ -18997,6 +18997,184 @@
       "source_read_at": "2026-12-05T20:18:48.208624+00:00",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/purdue-osteosarcoma-treatment-access.json",
       "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/purdue-osteosarcoma-treatment-access.json"
+    },
+    {
+      "trial_id": "ca-ovc-canine-oral-porphysome-pdt",
+      "source_url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+      "reviewed_at": "2026-12-05T15:27:33.710642-05:00",
+      "criteria": "Current Ontario Veterinary College canine study requires confirmed oral tumor, weight no more than 60 kg, no previous therapy for the oral tumor, and CT and anesthesia review. Study team assigns either PDT with surgery or PDT alone.",
+      "cases": [
+        {
+          "name": "Confirmed previously untreated oral melanoma below the inclusive 60 kg upper limit",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "ct screening",
+            "anesthesia fit"
+          ]
+        },
+        {
+          "name": "Confirmed oral squamous cell carcinoma is within the canine oral cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 75,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Oral tumor of another type is considered by the published protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral tumor — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 50,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Weight above the eligibility ceiling excludes the dog",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 133,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior local radiotherapy excludes the oral-treatment cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Owner reported unconfirmed oral tumor fails the confirmed-diagnosis requirement",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Feline candidates must use the distinct feline cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "Canada",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Melanoma outside the mouth is outside the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Melanoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Uncertain diagnosis and weight require prescreening",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": false,
+            "weight_lb": 132.27,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "confirmation of the diagnosis",
+            "maximum weight",
+            "anesthesia fit"
+          ]
+        }
+      ],
+      "selection_sha256": "f0ace881b182dedb77f11e6a20427a5d41e2bfb0dc1add7abf2356a6fe6618fa",
+      "full_protocol_reverified": true,
+      "primary_evidence_source_run": "manual-20261205T143841-0500",
+      "primary_evidence_review_run": "manual-20261205T143841-0500",
+      "source_visit_refreshed_this_run": true,
+      "source_read_at": "2026-12-05T20:24:57.005700+00:00",
+      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/ovc-canine-oral-pdt.json",
+      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/ovc-canine-oral-pdt.json"
     }
   ]
 }

@@ -180,7 +180,8 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Cancer Society clinical-trial resources: 2 current route decisions; HTTP statuses ['none']; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vetcancersociety.org/resources/clinical-trials"
-      ]
+      ],
+      "last_run_source_finding": "VCS is a directory. Links to AVMA, university hospitals, PetCure, VOS, VSSO and NCI identify investigation paths. Its generic clinical trial guidance carries no current study status claims."
     },
     {
       "id": "usa-auburn-vet-clinical-trials",
@@ -442,29 +443,30 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T11:18:17.136715-05:00",
+      "last_checked_at": "2026-12-05T15:25:02.878658-05:00",
       "last_result": "unreachable",
       "last_http_status": 403,
       "content_fingerprint": null,
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
       "last_attempts": [
         {
-          "url": "https://www.hopkinsmedicine.org/radiology/veterinarians",
-          "completed_at": "2026-12-05T11:18:17.136715-05:00",
+          "url": "https://www.hopkinsmedicine.org/-/media/radiology/_docs/cancer-trial.pdf",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:58.463337+00:00",
+          "completed_at": "2026-12-05T20:25:02.878658+00:00",
           "http_status": 403,
-          "method": "curl",
-          "sha256": "444d71d9baf9fff1769f6a0d85a285efbd0247abcd0babaad126458e83144990",
-          "result": "explicit_http_denial",
-          "evidence_file": "research/audit-runs/manual-20261205T100253-0500/exact-access-and-independent-1121.json"
+          "sha256": "787c68aa729e1a4b0fbc3a826084ca2c65bb87ccc6d911bfd04e3c839ef0ca9f",
+          "barrier": "explicit_http_denial",
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
         }
       ],
-      "last_route_used": "https://www.hopkinsmedicine.org/radiology/veterinarians",
+      "last_route_used": "https://www.hopkinsmedicine.org/-/media/radiology/_docs/cancer-trial.pdf",
       "notes": "Johns Hopkins Center for Image-Guided Animal Therapy: reviewed 2 configured current routes; readable=0, exact restrictions preserved=2. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "manual-20261205T100253-0500",
+      "last_audit_run_id": "manual-20261205T143841-0500",
       "content_sufficient": false,
       "processing_complete": false,
-      "fingerprint_routes": [],
-      "last_run_source_finding": "Configured exact trial and VCTN routes held. Separately allowed CIGAT research program route tested with 403 and preserved. Exact AVMA 933248 / VCT26005952 directly read and proves an active bone cancer protocol only."
+      "fingerprint_routes": []
     },
     {
       "id": "usa-lsu-vet-clinical-trials",
@@ -2047,8 +2049,8 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T14:42:26.897583-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-05T15:26:06.405867-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:877ed13ecfc0c18b02661542a7c151b731c9b5da00ce0692652d1cda14d80c58",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
@@ -2062,7 +2064,7 @@
           "sha256": "df986caa354c97f070929c77e272ef356358a10620a03607d18e8ab69e09764b",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         },
         {
           "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
@@ -2085,13 +2087,90 @@
           "barrier": null,
           "error": null,
           "evidence_file": "research/audit-runs/manual-20261205T143841-0500/configured-route-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:52.538504+00:00",
+          "completed_at": "2026-12-05T20:24:57.005700+00:00",
+          "http_status": 200,
+          "sha256": "62ba4bb51b1ec5cb79b81a86c9722febc7fc3ba77405b8bf3bc6ee4e2912a781",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:52.539731+00:00",
+          "completed_at": "2026-12-05T20:24:57.206006+00:00",
+          "http_status": 200,
+          "sha256": "688e62183ad5eb5fb49f33e8aafaca58b63476ae61d0f1bf41fd4865db1c01a5",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:57.206150+00:00",
+          "completed_at": "2026-12-05T20:24:59.853720+00:00",
+          "http_status": 200,
+          "sha256": "45c54de4deb77363a105fd4748fcbd38df4365756ab15e6bbee7449f604969c7",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:57.005855+00:00",
+          "completed_at": "2026-12-05T20:24:59.889592+00:00",
+          "http_status": 200,
+          "sha256": "37070e87f4507b1291229b2b005aa149ce519b103c182e4e561b1f1ae9b15150",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/clinical-trials-with-active-recruitment/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:25:58.418078+00:00",
+          "completed_at": "2026-12-05T20:26:02.429548+00:00",
+          "http_status": 200,
+          "sha256": "fe3b942b3d18e815f190959a9a331cb817348d653dc027e0d719343bf3b2167f",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/ovc-coordinator-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/contact-us/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:25:58.416773+00:00",
+          "completed_at": "2026-12-05T20:26:02.465742+00:00",
+          "http_status": 200,
+          "sha256": "59a775ec87ef8259b8654257bd2d6549d0d72ceb99d273f2962ddc943d2135f8",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/ovc-coordinator-attempts.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/location-of-facilities/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:26:02.429707+00:00",
+          "completed_at": "2026-12-05T20:26:06.405867+00:00",
+          "http_status": 200,
+          "sha256": "fe43b924c9c30f4c48488fdccd15dd3f1b9f76e53afe20ac8f1d92f65caef584",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/ovc-coordinator-attempts.json"
         }
       ],
-      "last_route_used": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+      "last_route_used": "https://ovcclinicaltrials.uoguelph.ca/location-of-facilities/",
       "notes": "Current native Ontario Veterinary College root and both species rosters; three active treatment entries already canonical, separate canine PDT on hold, observational studies filtered out. Five source-level decisions, independent per-trial requirements separately tracked.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Current OVC canine and feline oncology rosters were read. HIFU osteosarcoma, Palladia oral melanoma, and feline porphysome PDT reconcile to catalog IDs; diagnostic/prognostic studies are not treatments and the canine porphysome oral-tumor study is explicitly ON HOLD. Active treatment identities are already canonical. The canine porphysome study is held and is recorded as a closed lead rather than added to matching. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://ovcclinicaltrials.uoguelph.ca/",
@@ -2100,7 +2179,8 @@
         "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
         "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
         "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/"
-      ]
+      ],
+      "last_run_source_finding": "Current canine and feline clinical oncology lists expose four anticancer cohorts. HIFU distal radial OSA, Palladia oral melanoma and feline oral SCC Porphysome remain current. Distinct canine oral Porphysome therapies have funded assigned PDT with surgery or without and were added from exact clinical protocol. OSA blood/CT monitoring, oral LiDAR staging credit, biopsy for T-cell lymphoma prognosis, the biobank and held thyroid diagnostic research are outside treatment allocation."
     },
     {
       "id": "europe-esvonc-ongoing-trials",
@@ -2930,7 +3010,8 @@
       "fingerprint_routes": [
         "https://pettrials.com.au/trials/",
         "https://veterinary-science.uq.edu.au/community/clinical-trials"
-      ]
+      ],
+      "last_run_source_finding": "Public trials category offers an oncology discovery filter and some owner-facing sign-in/notification links. Current visible list supplies insufficient exact canine/feline treatment candidate content."
     },
     {
       "id": "australia-sash-clinical-research",
@@ -3062,7 +3143,7 @@
       "master_url": "https://www.bvsc.com.au/foundation/",
       "required_cadence": "daily",
       "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T14:39:29.228890-05:00",
+      "last_checked_at": "2026-12-05T15:25:08.384256-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:0fad2b1a979d578a74a019de368864525513ab9c63c65bf7071df0ba99c0c4cd",
@@ -3078,9 +3159,64 @@
           "barrier": null,
           "error": null,
           "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:52.543061+00:00",
+          "completed_at": "2026-12-05T20:24:58.447480+00:00",
+          "http_status": 200,
+          "sha256": "1546dbe9698b408776df1b56acd0949c350c3e30898091cc7fc41a45268724f6",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:52.544705+00:00",
+          "completed_at": "2026-12-05T20:24:58.462163+00:00",
+          "http_status": 200,
+          "sha256": "7fc18304a791ef54045780aeba9d160164a28a20af387773d4372957f9b3fa7b",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/lymphosarcoma-half-body-irradiation/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:58.447669+00:00",
+          "completed_at": "2026-12-05T20:25:03.967953+00:00",
+          "http_status": 200,
+          "sha256": "c0483e6b64f8b8b2aca64eea120878f752fd56a3112d443408c5fcdcb345cf3c",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/prostate-cancer/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:24:58.463530+00:00",
+          "completed_at": "2026-12-05T20:25:04.115007+00:00",
+          "http_status": 200,
+          "sha256": "7c3230cfed29b87f53bfe8763e2dbbd409b0dfb256ae514e4eb68d07b3325c73",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "method": "shell_curl",
+          "attempted_at": "2026-12-05T20:25:03.968110+00:00",
+          "completed_at": "2026-12-05T20:25:08.384256+00:00",
+          "http_status": 200,
+          "sha256": "dce98d7ea02e6353c99b50cf516f2542b3a6f2210d3578aa90f1491bf2cacb80",
+          "barrier": null,
+          "error": null,
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/regional-study-attempts.json"
         }
       ],
-      "last_route_used": "https://www.bvsc.com.au/foundation/",
+      "last_route_used": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
       "notes": "All five current BVSC Foundation project links were read separately. Completed STS and osteosarcoma projects; reported historic lymphoma study; two nonrecruiting research topics with no published patient treatment protocol. No fresh treatment intake in this public list.",
       "last_audit_run_id": "manual-20261205T143841-0500",
       "content_sufficient": false,
@@ -3094,7 +3230,8 @@
         "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
         "https://www.bvsc.com.au/vet-services/prostate-cancer/",
         "https://www.bvsc.com.au/veterinarians/information-sheets/lymphosarcoma/"
-      ]
+      ],
+      "last_run_source_finding": "Exact hospital PET/CT OSA and tigilanol STS reports say the studies completed. The funded Australian Auranofin report has historical outcomes. Half-body irradiation for lymphoma is described by prior results; prostate and cutaneous SCC services discuss clinical options or research without patient-facing trial terms."
     },
     {
       "id": "australia-anzcvs-science-week-oncology",
@@ -3455,7 +3592,7 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-05",
       "last_checked_at": "2026-12-05T14:39:33.973835-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:bcafccc44e473e093edb2ead5706dd146c5072abb0403087fad9ac53b8d75b77",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
@@ -3469,18 +3606,19 @@
           "sha256": "5e9bd4fae6fd677db12deff1e320a3db10df723202a38d85e2ec89e56f3b6a99",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         }
       ],
       "last_route_used": "https://www.caudjlab.com/newdetail.aspx?id=73",
       "notes": "Zhongnong Dongjun Laboratory oncology recruitment: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 3 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Zhongnong Dongjun Laboratory oncology recruitment: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: 新闻详细页 - 中农董军实验室 - 用户服务系统 注册 | 登录 首页 实验室 送检流程 学习园地 新闻资讯 下载专区 联系我们 登录 注册 最新新闻资讯 实验室检验课程合集 | 中农董军实验室 2026-10-22 炎症未必是细菌，培养请搭配细胞学 2026-09-16 全新上线 | 犬猫认知功能障碍症（CDS）精准诊断方案 2026-09-09 2026年度宠物医院合作赋能计划 2026-09-08 新闻资讯详情 临床招募｜犬三类肿 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.caudjlab.com/newdetail.aspx?id=73"
-      ]
+      ],
+      "last_run_source_finding": "The laboratory’s direct current recruitment announcement enumerates three treatment cohorts: recurrent/unresected canine mast cell tumor, osteosarcoma with specified local and lung scope, and oral SCC. All already have distinct canonical records. Drug and study checks offered; exact clinic allocation and additional fees remain per-protocol gaps."
     },
     {
       "id": "china-petcura-mrna-iit",
@@ -3911,7 +4049,8 @@
       "fingerprint_routes": [
         "https://vettrials.org/api/trials?limit=100&page=2",
         "https://vettrials.org/api/trials?limit=1000"
-      ]
+      ],
+      "last_run_source_finding": "Directory exposes public dog and cat listings and species filters. Its general home page does not establish which oncology opportunities allocate current anticancer treatment."
     },
     {
       "id": "canada-saskatchewan-wcvm-research-requests",
@@ -4293,7 +4432,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Centro de Oncologia Estima clinical studies: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: COE – Estima Resultados de Exames Requisição de Exames (12) 3411-6460 HOME QUEM SOMOS EXAMES E ESPECIALIDADES EQUIPE CONTATO Menu HOME QUEM SOMOS EXAMES E ESPECIALIDADES EQUIPE CONTATO Facebook Twitter Github Bitbucket H 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Hospital cancer-center page describes its clinician, routine cancer treatment and marrow sampling; history mentions chemotherapy/immunotherapy without an open research invitation or a named trial protocol."
     },
     {
       "id": "sponsor-ardent-oncology-clinical-trial",
@@ -4388,7 +4528,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Ecole nationale veterinaire Alfort innovative clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Essais cliniques et traitements innovants × L'EnvA Formation S’informer sur les études et la profession vétérinaire Devenir vétérinaire Devenir Auxiliaire de Santé Vétérinaire Être étudiant à l’EnvA Bénéficier des parten 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Exact hospital page gives archived-style CANC_2019_1 canine TG6002 description and Canc_2019_2 carboplatin PK. No dated current recruitment/owner availability for TG6002; PK does not qualify for treatment matching."
     },
     {
       "id": "france-oniris-biokera-osa-trial",
@@ -4399,7 +4540,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-05",
       "last_checked_at": "2026-12-05T14:39:51.402402-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": null,
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
@@ -4413,16 +4554,17 @@
           "sha256": "cb4080aa58e283af6d5b037f1fb1900fe50db25e49ba93dff9283bc970b675a9",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         }
       ],
       "last_route_used": "https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien/",
       "notes": "Exact Oniris invitation names current Nantes enrollment for palliative cementoplasty in large/giant dogs with imaging-consistent appendicular OSA. Matched inactive existing BIOCERA-VET record: small published prior cohort in 2021 and no new exact recruitment calendar deadline or confirmed additional sites. The native calendar PDF uses inclusion/day zero/follow-up milestones, not dated closure. The clinical primary benefit reported is mechanical/pain palliation and initial visit paid; no new anti-tumor evidence or confirmation for remaining funding. Existing inactive decision preserved.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Oniris canine appendicular osteosarcoma clinical trial: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Recrutement pour un essai clinique multicentrique pour le traitement par cimentation des ostéosarcomes appendiculaires chez le chien fr en L'école Oniris Laboratoires de diagnostic Formation continue Toggle navigation Ac 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Exact owner protocol advertises bone cement for pain and skeletal stabilization of canine appendicular OSA. It does not assign anticancer chemotherapy, radiotherapy or an equivalent tumor-directed intervention. No separately listed oncology treatment cohort on this study page."
     },
     {
       "id": "foundation-perseus-clinical-trial-discovery",
@@ -4457,7 +4599,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The Perseus Foundation clinical-trial discovery: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials top of page The Perseus Foundation Researching Cures. Saving Lives. Research & Innovation Perseus Foundation The MiliDog Fund T Cell Therapy Cancer Resources Triad Cancer Care Clinical Trials About Us Our 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Foundation index links university and private programs, many through older URL forms, and describes clinical trial phases. No independent current owner-facing treatment enrollment in those generic directory sections."
     },
     {
       "id": "sponsor-evvivax-clinical-trials",
@@ -4645,7 +4788,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Dog Cancer Foundation clinical-trial discovery directory: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials for Dogs with Cancer Start Here My Dog Was Just Diagnosed Reduce My Dog's Cancer Risk My Dog is Starting Treatment My Dog Needs Help With Nutrition My Dog is in Palliative Care Help Through The End Of Lif 5 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Foundation explains trials and links NCI, PetCure, registry and university centers. No independent current enrollment for a specific treatment; a department list is discovery evidence."
     },
     {
       "id": "japan-gifu-oncology-clinical-trials",
@@ -5193,7 +5337,8 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Society of Surgical Oncology — Open Research Trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Research Trials — VSSO Home Resources Allied Organisations EVENTS Research News About Jobs Join/login PODCAST Contact Back Resources Disease specific info Training programs VSSO policies Back 2026 VCS & VSSO Collaborativ 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vsso.org/research-trials"
-      ]
+      ],
+      "last_run_source_finding": "Society research page includes retrospective lymphadenectomy, postoperative outcome and GIST analyses. Its listed clinician collaboration concepts do not by themselves establish new patient treatment intake."
     },
     {
       "id": "usa-veterinary-oncology-services-trials",
@@ -5801,7 +5946,8 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: German Veterinary Medical Society clinical-study registry: 4 current route decisions; HTTP statuses [200, 404, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Klinische Studien in der Veterinärmedizin - dvg.de Skip to content Toggle Navigation Start Die DVG Der Verein Mitglied werden Fachgruppen Team Preise und Stiftungen Organigramm Desinfektion Konsiliarlabore Tagungen Indus 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/"
-      ]
+      ],
+      "last_run_source_finding": "DVG lists exact Zurich feline FISS study and plexus fluorescence surgery, plus diagnostic mapping/PET and HS genetics. The clinical hospital FISS entry and dated DVG flyer differ on practical treatment terms; no unverified transfer to current matcher."
     },
     {
       "id": "uk-edinburgh-small-animal-clinical-trials",
@@ -7194,7 +7340,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The Kids Research Institute — canine sarcoma gel research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Perth dogs helping to fight cancer Skip to content Donate Donate Discover . • Prevent . • Cure . Subscribe News & events Contact us Project websites Home / Our research / Research impact / 2023 / Collaboration Perth dogs 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Perth institute article reports limited prior treatment with local immunotherapy gel during surgery and described outcomes. Institute news does not establish a current candidate invitation or costs."
     },
     {
       "id": "australia-adelaide-fido-mammary-research",
@@ -7240,7 +7387,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Adelaide — FiDo mammary-cancer research: 2 current route decisions; HTTP statuses [302]; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Former Adelaide clinical research URL now redirects to a broad university health college page. Current page does not carry the FaDO/FIDO mammary oncology trial or owner screening terms."
     },
     {
       "id": "jp-jasmine-oncology-studies",
@@ -7584,7 +7732,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Australian Animal Cancer Foundation research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Our Work - Australian Animal Cancer Foundation Skip to content Toggle Navigation About Us About Us Board Members Message from the Founder How You Can Help How Your Donation Helps Workplace Giving Day For Duke Annual Even 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "Foundation reports completed feline oral SCC radiation work, descriptive HSA proteomics, Australian OSA Auranofin results and earlier canine STS surgery/cisplatin. No current patient recruitment or pricing on the central foundation project description."
     },
     {
       "id": "br-usp-fmvz-clinical-recruitment-news",
@@ -7652,7 +7801,8 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Pet Trial Finder public secondary trial signals: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Pet Trial Finder — Clinical trial matching for dogs & cats Processing... Pet Trial Finder How it works Why trials? Cancer types Resources Registry Support Find trials — $7 Find trials — $7 Your vet knows cancer. They may 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": []
+      "fingerprint_routes": [],
+      "last_run_source_finding": "The service describes canine oncology coverage and a paid search. Public articles on osteosarcoma, anal-sac carcinoma and histiocytic sarcoma point toward relevant leads; general platform count is not an independent current primary protocol."
     },
     {
       "id": "usa-calusa-uconn-study-signal",
@@ -7875,7 +8025,7 @@
       ],
       "last_checked": "2026-12-05",
       "last_checked_at": "2026-12-05T14:43:40.306357-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:ec69e5d0216a5b05f75c38dcf137b09943ac8b82d38a7788773896d1724f026f",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
@@ -7889,7 +8039,7 @@
           "sha256": "d10942b1a8f855d307bb6a2480a8f2825dcaaf98cad76637c1a8997970cddfe3",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         },
         {
           "url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
@@ -7906,12 +8056,13 @@
       "last_route_used": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
       "notes": "Copenhagen university current research master and separate owner table reviewed. FLASH trial canine skin, subcutaneous or oral tumor with anticipated radiation benefit, trial pays treatment and follow-ups, owner pays rabies/passport for travel to Sweden. 2020–2027 identifies the project only; no specific intake end. Other cancer patient rows are sample donation, histiocytic or mammary genetics, brain/osteo diagnostics, or postmortem hydroxyapatite distribution. The latter section explicitly completed, Aug 2024–Dec 2025, despite still linked in owner table; no protocol allocated to living dogs.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Copenhagen companion-animal research projects: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Forskningsprojekter – Københavns Universitet Emnenavigation Indhold Footerlinks Start Toggle navigation Find vej Find en medarbejder Job KUnet English Uddannelse på KU Bachelor Kandidat Ph.d.-uddannelse Efteruddannelse K 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/"
-      ]
+      ],
+      "last_run_source_finding": "The exact current patient roster and investigator program list one anticancer pathway, FLASH for superficial or oral tumors. The hydroxyapatite osteosarcoma project is postmortem/ex vivo. HS/histiocytoma and mammary/blood research projects collect data or tissue. Glioma research is genetic and diagnostic."
     },
     {
       "id": "korea-vaxcell-animal-oncology-platform",
@@ -8434,7 +8585,8 @@
       "fingerprint_routes": [
         "https://hifasvet.com/productos/#oncopet",
         "https://hifasvet.com/wp-content/uploads/2025/03/Hifas_Onco_Pet_6.pdf"
-      ]
+      ],
+      "last_run_source_finding": "Company exposes Hifas Onco Pet feline SCC and canine postoperative mammary research descriptions. Sponsor reports design and investigator clinic but there is no corroborated current exact owner recruitment and qualifying disease treatment access."
     },
     {
       "id": "no-immuvera-nebumet-development",
@@ -9001,7 +9153,8 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Avammune Therapeutics — veterinary oncology discovery: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Resources | Avammune About Us Company Team Platform Pipeline All assets AVA-NP-695 AVA-ADR AVA-ERL Resources News Publications Conference Abstracts Insights Contact Us Partnerships Careers Enquiries Insights News Dogs wi 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.avammune.com/resources"
-      ]
+      ],
+      "last_run_source_finding": "Sponsor resource links the known UQ Enzistat program. ADAR and cancer abstracts on the same page do not identify other current companion-animal treatments. Prior UQ dated study story requires current clinic intake support."
     },
     {
       "id": "mt3-clinical-news",
@@ -9059,7 +9212,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-05",
       "last_checked_at": "2026-12-05T14:41:02.289236-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:169a82e8e90dc2c3250507fa0af157dbdf2169b9635da35bd1ddb8eaae03c76b",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
@@ -9073,18 +9226,19 @@
           "sha256": "d73ab886c98e952dabaadda3df7ecaf429498d48089a69bd6a8303410d1496c0",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         }
       ],
       "last_route_used": "https://clinaxel.com/projects/",
       "notes": "Exact CRO project table shows six European oncology rows, individually counted: CX25/008 dog/cat Ended plus five anonymous dog oncology rows all Ended. None in the public active or upcoming columns is oncology. Table explicitly not exhaustive, so scope is exact publicly posted portfolio only and no unnamed aliases to existing canonical protocols.",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Clinaxel (formerly OCR) — clinical research projects: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Projects - Clinaxel Home Veterinarians and Practice Managers Animal Owners Projects Industry English Français ( French ) Italiano ( Italian ) Deutsch ( German ) Español ( Spanish ) Contact Us Projects The list below is n 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://clinaxel.com/projects/"
-      ]
+      ],
+      "last_run_source_finding": "All six public Oncology portfolio rows show Ended, including the European dual-species entry and single-species records. The active portfolio rows shown are obesity and ophthalmology rather than oncology; no public active oncology enrollment listed."
     },
     {
       "id": "canivax-clinical-development",
@@ -9232,15 +9386,15 @@
         "https://penvetreferral.com.au/saving-limbs-changing-lives/"
       ],
       "required_cadence": "daily",
-      "last_result": "partial",
+      "last_result": "reachable",
       "notes": "Current investigator exact primary invitation says one place remains, same canine distal limb STS cohort and physical treatment partner. Separate Peninsula primary owner description compares same collaboration. Does not establish holiday availability, no closing date, existing owner triage and costs kept.",
       "last_checked": "2026-12-05",
       "content_fingerprint": "sha256:9577c3b239bb3ad65d16ddf5d37421202df6b9f93948dfe4cbedd00b104ca1fb",
       "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
       "last_checked_at": "2026-12-05T14:42:24.512416-05:00",
       "last_audit_run_id": "manual-20261205T143841-0500",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_attempts": [
         {
           "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
@@ -9251,7 +9405,7 @@
           "sha256": "9fd0aff9532cb00c537d0ff557cfd2aee8cf839bc315d2ad67d894a1b3fa946b",
           "barrier": null,
           "error": null,
-          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/master-attempts.json"
+          "evidence_file": "research/audit-runs/manual-20261205T143841-0500/source-adjudications-regional.json"
         },
         {
           "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
@@ -9271,7 +9425,8 @@
       "fingerprint_routes": [
         "https://www.drarthurhouse.com.au/saving-dogs-legs",
         "https://www.drarthurhouse.com.au/clinical-trials"
-      ]
+      ],
+      "last_run_source_finding": "Exact study owner page identifies one distal-limb canine STS synchrotron treatment cohort and the separately allowed Peninsula clinician invitation corroborates it. Other orthopaedic studies on the clinician index are outside oncology. No new site or amount verified."
     },
     {
       "id": "usa-first-coast-clinical-studies",
@@ -9697,7 +9852,8 @@
         "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
         "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien"
       ],
-      "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication."
+      "fingerprint_method": "Current SHA-256 of normalized public HTML/PDF text per listed current route, includes route identity, no completeness implication.",
+      "last_run_source_finding": "Current Lyège active research landing contains general navigation. ESVONC separately identifies canine bladder biomarker and immune-response characterization; that title describes diagnostics and prognosis. No exact site clinical treatment entry established."
     },
     {
       "id": "foundation-morris-penn-urothelial-gilvetmab-rt",
@@ -9842,5 +9998,5 @@
     }
   ],
   "last_audit_run_id": "manual-20261205T143841-0500",
-  "last_audit_at": "2026-12-05T15:21:06.625388-05:00"
+  "last_audit_at": "2026-12-05T15:29:39.384445-05:00"
 }
