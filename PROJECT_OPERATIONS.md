@@ -1043,3 +1043,7 @@ Use `python scripts/audit_checkpoint.py plan` on fresh main before resuming. It 
 ## Final response gate for daily trial audits — 2026-12-05
 
 Use the final-response rule at the top of `data/DAILY_AUDIT_TASK.md`. Before ending a turn, inspect the latest execution preview, the actual run deadline and the runtime state. Any permitted pending source, issue, discovery or deadline action means continue in the same live run. Pending unreviewed decisions cannot be inferred away from an empty available list. Checkpoint publication, passing site tests, and a saved INCOMPLETE report are milestones. Record the actual allowed stop reason and evidence before delivering the final status. This rule follows the December 5 13:52 manual run that stopped after a verified checkpoint while the runtime and time window remained available.
+
+## Current protocol-ledger compatibility — 2026-12-06
+
+Daily startup accepts both the legacy protocol receipt's trial_id and the per-record protocol ledger's record_id. The latter's partial, blocked, owner and unverified decisions seed retained work; FULL_CURRENT_REVIEW does not seed new work solely by appearing in that ledger. Existing resolved identities keep the established 28-day rules. Conflicting or duplicate identities fail closed. The original startup raised KeyError on the valid December 5 ledger, independently of GitHub and executor availability.

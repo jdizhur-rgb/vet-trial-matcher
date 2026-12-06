@@ -9369,7 +9369,7 @@
             "species": "Dog",
             "cancer": "Primary lung tumor",
             "weight_known": true,
-            "weight_lb": 10.0
+            "weight_lb": 10
           },
           "expected": "review"
         },
@@ -12955,7 +12955,7 @@
             "prefs": [
               "Experimental drug",
               "Targeted therapy",
-            "Chemotherapy",
+              "Chemotherapy",
               "Surgery"
             ]
           },
@@ -16435,10 +16435,10 @@
     {
       "trial_id": "ethos-mimic-osa-lung",
       "source_url": "https://veterinaryclinicaltrials.org/s/minimally-invasive-metastasectomy-in-canines-mimic-trial-108296/?ref=gallery",
-      "reviewed_at": "2026-12-05T18:28:13.483946+00:00",
+      "reviewed_at": "2026-12-06T03:08:23.307742-05:00",
       "full_protocol_reverified": false,
-      "source_evidence_file": "research/audit-runs/manual-20261205T132619-0500/mimic-current.json",
-      "criteria": "Exact AVMA VCT21005334 criteria require dogs weighing >5 kg, a controllable local tumor and presumed lung metastasis. The declared intervention is video-assisted thoracoscopic metastasectomy. Current site intake and owner costs were not established by this review.",
+      "source_evidence_file": "research/audit-runs/daily-20261206T030407-0500/mimic-current-evidence.json",
+      "criteria": "Exact AVMA VCT21005334 criteria require dogs weighing >5 kg, a controllable local tumor and presumed lung metastasis. The declared intervention is video-assisted thoracoscopic metastasectomy. Current site intake and owner costs were not established by this review. Dec 6 exact primary confirms the existing >5 kg boundary and radiographic presumptive lung metastases; AVMA date adopted for sponsor-confirmed San Marcos only. Current local intake details and cost remain unresolved.",
       "cases": [
         {
           "name": "canine OSA with lung metastases; team screening needed",
@@ -16530,9 +16530,50 @@
             "weight_lb": 11.045159335217999
           },
           "expected": "review"
+        },
+        {
+          "name": "Dec 6 MIMIC weight strictly above 5 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 11.243575371179999
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 6 MIMIC weight exactly 5 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 11.023113109
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 6 MIMIC unknown weight must remain for screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "screen"
         }
       ],
-      "selection_sha256": "5f9ae81479ebea3e8619b9430fc31150962f212aac40103482d2e91ce68bdaeb"
+      "selection_sha256": "4c55f92f5126efd17e62e714929055e163d8046cfe6abf7969f1e9c45fd9edb1",
+      "previous_reviewed_at": "2026-12-05T18:28:13.483946+00:00",
+      "source_read_at": "2026-12-06T03:06:45.539301-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261206T030407-0500/mimic-current-evidence.json",
+      "source_visit_refreshed_this_run": true
     },
     {
       "trial_id": "uk-edinburgh-oral-melanoma-tigilanol-tiglate",
