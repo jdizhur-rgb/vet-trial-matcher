@@ -8364,6 +8364,22 @@
             "species": "Cat"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "Non-specific measurable disease and confirmed metastasis still require review of lung lesion size",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "measurable lung metastases",
+            "lung metastatic lesion strictly above (cm): 1"
+          ]
         }
       ],
       "selection_sha256": "44f362937e5babecc910ac5a6cb841d10179c162c2008e02f4248ad371ae0e7a",
@@ -18506,7 +18522,10 @@
             "metastasis": "No known metastases",
             "surgery": "No"
           },
-          "expected": "review"
+          "expected": "review",
+          "unknown_contains": [
+            "below the elbow or stifle"
+          ]
         },
         {
           "name": "Known metastases",
@@ -18534,7 +18553,8 @@
           },
           "expected": "review",
           "unknown_contains": [
-            "staging"
+            "staging",
+            "below the elbow or stifle"
           ]
         },
         {
@@ -18548,7 +18568,10 @@
             "metastasis": "No known metastases",
             "surgery": "No"
           },
-          "expected": "review"
+          "expected": "review",
+          "unknown_contains": [
+            "below the elbow or stifle"
+          ]
         },
         {
           "name": "Peninsula pilot: known metastatic STS is excluded",
@@ -18577,11 +18600,12 @@
           "expected": "screen",
           "unknown_contains": [
             "staging",
-            "anesthesia candidate"
+            "anesthesia candidate",
+            "below the elbow or stifle"
           ]
         }
       ],
-      "selection_sha256": "2a25b299dbcaff8dc5cede2eac6103998b4510962d0c392ed993696c17bb335d",
+      "selection_sha256": "073aad58dfcbe533e8c34cd61cab7e9374482a8808d3d129139c151339c7096c",
       "full_protocol_reverified": false,
       "primary_evidence_review_run": "daily-20261130T030513-0500",
       "source_visit_refreshed_this_run": true,
@@ -18595,7 +18619,9 @@
         "source_evidence_file": "research/audit-runs/manual-20261127T085310-0500/peninsula-primary.json",
         "selection_sha256": "3e0f101438e2ddce2624a8b915562ea4a1fe696e677c132ea31954782c8a90ee"
       },
-      "review_notes": "Current investigator protocol and matched Peninsula referral clinic agree general anesthesia eligibility must be assessed. No end date or financial terms published."
+      "review_notes": "Current investigator protocol and matched Peninsula referral clinic agree general anesthesia eligibility must be assessed. No end date or financial terms published.",
+      "selection_reconciled_at": "2026-12-06T15:35:10.094Z",
+      "selection_evidence_ref": "research/audit-runs/manual-20261206T092822-0500/current-screening-evidence.json"
     },
     {
       "trial_id": "au-uq-enzistat-solid-tumors-2026",
