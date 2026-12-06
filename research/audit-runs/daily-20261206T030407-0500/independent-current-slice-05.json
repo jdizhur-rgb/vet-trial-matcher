@@ -1,0 +1,136 @@
+{
+  "run_id": "daily-20261206T030407-0500",
+  "checked_at": "2026-12-06T09:58:32.066Z",
+  "basis": [
+    "clinical-official-web-36.json",
+    "source-substantive-evidence-14.json"
+  ],
+  "rows": [
+    {
+      "record_id": "uf-feline-oscc",
+      "source_reason": "Current exact UF clinical protocol: histopathology and staging, oral SCC cats with no advanced/metastatic disease, funding specific to study visits; no claim of pathology subtype by matcher itself.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: advanced disease",
+              "exclusion: major systemic comorbidity"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "actual": null,
+          "passed": true
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "actual": null,
+          "passed": true
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "actual": null,
+          "passed": true
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "I don't know",
+            "metastasis": "I don't know",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: advanced disease",
+              "exclusion: major systemic comorbidity",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether staging confirms no metastasis"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
