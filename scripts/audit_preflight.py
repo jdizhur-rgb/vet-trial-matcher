@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 CORE=[
  ("audit-checkpoint-regressions","scripts/test_audit_checkpoint.py"),
+ ("audit-recovery-regressions","scripts/test_audit_recovery.py"),
  ("audit-execution-regressions","scripts/test_audit_execution_gate.py"),
  ("audit-gap-regressions","scripts/test_audit_gap_review.py"),
  ("audit-route-regressions","scripts/test_audit_route_preflight.py"),

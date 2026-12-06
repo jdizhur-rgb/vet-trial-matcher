@@ -482,16 +482,18 @@ def main():
     if interim and args.queue_out:
         parser.error("preview cannot replace the durable queue")
     checkpoint_at = datetime.now(ZoneInfo("America/New_York")) if interim else None
-    errors, summary, queue = validate(read(args.run_dir / "execution-baseline.json"),
-        read(args.run_dir / "execution-review.json"), read(args.receipt), ROOT,
-        checkpoint_at=checkpoint_at)
-    report = {**summary, "errors": errors}
+    baseline = read(args.run_dir / "execution-baseline.json")
+    review = read(args.run_dir / "execution-review.json")
+    errors, summary, queue = validate(baseline, review, read(args.receipt), ROOT,
+                                     checkpoint_at=checkpoint_at)
+    report = {**summary, "run_id": baseline["run_id"], "ended_at": review.get("ended_at"),
+              "errors": errors}
     write(args.run_dir / ("execution-preview.json" if interim else "execution-validation.json"), report)
     if args.queue_out:
         if errors:
             print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
             parser.error("invalid accounting cannot replace durable queue; save incomplete checkpoint separately")
-        write(args.queue_out, {"schema_version": 1, "last_run_id": args.run_dir.name, "issues": queue})
+        write(args.queue_out, {"schema_version": 1, "last_run_id": baseline["run_id"], "issues": queue})
     print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
     raise SystemExit(bool(errors))
 

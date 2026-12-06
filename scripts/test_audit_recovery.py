@@ -1,0 +1,157 @@
+"""Exercise recovery with a killed worker and a new clean working directory."""
+
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from audit_checkpoint import save
+from audit_execution_gate import PASSES, REGIONS, validate, write
+from audit_recovery import claim, decide, journal_path, read_journal, record_progress, restore
+
+
+class AuditRecoveryTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.now = datetime(2026, 12, 6, 8, tzinfo=timezone.utc)
+        self.day = self.now.date()
+        self.primary, self.backup, self.retry = ("1" * 32, "2" * 32, "3" * 32)
+        self.record = read_journal(self.root, self.day)
+
+    def test_delayed_duplicate_and_bounded_retries(self):
+        self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
+        self.assertEqual("ACTIVE", claim(self.record, self.backup, "recovery", self.now))
+        later = self.now + timedelta(minutes=36)
+        self.assertEqual("RECOVERY_REQUIRED", claim(self.record, self.backup, "scheduled", later))
+        self.assertEqual("RESTART", claim(self.record, self.backup, "recovery", later))
+        self.assertEqual("INTERRUPTED", self.record["attempts"][0]["status"])
+        with self.assertRaisesRegex(ValueError, "no longer owns"):
+            record_progress(self.root, self.record, self.primary, later, "sources", None, None, None)
+        record_progress(self.root, self.record, self.backup, later, "stopped", None, "lost shell", None)
+        self.assertEqual("RESTART", claim(self.record, self.retry, "recovery", later))
+        self.assertEqual("EXHAUSTED", decide(self.record, later + timedelta(hours=4)))
+
+    def test_abrupt_worker_exit_and_same_run_restore(self):
+        self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
+        rid = self.record["run_id"]
+        rel_run = Path("research/audit-runs") / rid
+        run = self.root / rel_run
+        source = {"source_id": "first", "processing_complete": True,
+                  "attempted_urls": [{"method": "curl", "completed_at": self.now.isoformat()}]}
+        baseline = {"run_id": rid, "started_at": self.now.isoformat(),
+                    "execution_deadline": self.record["attempts"][0]["deadline"],
+                    "source_ids": ["first", "second"], "catalog_ids": [], "public_ids": [], "issues": []}
+        review = {"run_id": rid, "source_reviews": [{"source_id": "first"}], "issue_updates": [],
+                  "leads": [], "discovery_queries": []}
+        write(self.root / journal_path(self.day), self.record)
+        write(run / "execution-baseline.json", baseline)
+        write(run / "execution-review.json", review)
+        write(run / "receipt-working.json", {"run_id": rid, "sources": [source]})
+        # Only the verified remote segment and journal survive process death.
+        scripts = str(Path(__file__).resolve().parent)
+        child = '''
+from datetime import datetime, timedelta
+from pathlib import Path
+import os
+import sys
+
+from audit_checkpoint import save
+from audit_execution_gate import write
+from audit_recovery import journal_path, read_journal, record_progress
+
+root, path, owner, value = sys.argv[1:]
+root = Path(root)
+run = root / path
+now = datetime.fromisoformat(value)
+record = read_journal(root, now.date())
+segment = "segment-before-crash"
+save(run, segment, "sources", f"INCOMPLETE {run.name}",
+     receipt="receipt-working.json", now=now)
+record_progress(root, record, owner, now, "sources", f"{path}/{segment}/checkpoint.json", None, None)
+write(root / journal_path(now.date()), record)
+write(run / "unpublished.json", {"not_durable": True})
+os._exit(79)
+'''
+        env = {"PYTHONPATH": scripts}
+        captured = self.now + timedelta(minutes=5)
+        result = subprocess.run([sys.executable, "-c", child, str(self.root), str(rel_run),
+                                 self.primary, captured.isoformat()], env=env, check=False)
+        self.assertEqual(79, result.returncode)
+        fresh = self.root / "fresh"
+        fresh.mkdir()
+        journal = journal_path(self.day)
+        (fresh / journal).parent.mkdir(parents=True)
+        shutil.copyfile(self.root / journal, fresh / journal)
+        segment = rel_run / "segment-before-crash"
+        shutil.copytree(self.root / segment, fresh / segment)
+        record = read_journal(fresh, self.day)
+        later = self.now + timedelta(minutes=41)
+        self.assertEqual("RESUME", claim(record, self.backup, "recovery", later))
+        self.assertEqual(rid, record["run_id"])
+        restored = restore(fresh, record, self.backup, later)
+        workspace = fresh / restored["workdir"]
+        self.assertFalse((fresh / rel_run / "unpublished.json").exists())
+        self.assertEqual(review, json.loads((workspace / "execution-review.json").read_text()))
+        receipt = json.loads((workspace / "receipt-working.json").read_text())
+        self.assertEqual([source], receipt["sources"])
+        current = json.loads((workspace / "execution-baseline.json").read_text())
+        self.assertEqual(current["original_execution_deadline"], baseline["execution_deadline"])
+        self.assertEqual(current["execution_deadline"], record["attempts"][-1]["deadline"])
+        self.assertEqual(1, restored["metrics"]["source_processing_claims"])
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            restore(fresh, record, self.backup, later)
+
+        evidence = str(segment / "report.md")
+        review["source_reviews"] = [
+            {"source_id": item, "reviewed_at": stamp.isoformat(), "finding": "Fixture reviewed",
+             "remaining_available_steps": [], "completion_basis": "Fixture",
+             "evidence_refs": [evidence]}
+            for item, stamp in (("first", captured), ("second", later))
+        ]
+        write(workspace / "execution-review.json", review)
+        receipt["sources"].append({"source_id": "second", "processing_complete": True})
+        receipt["content_sufficient_total"] = 0
+        for row in receipt["sources"]:
+            row["content_sufficient"] = False
+        write(workspace / "receipt-working.json", receipt)
+        save(fresh / rel_run, "segment-after-recovery", "validation", f"INCOMPLETE {rid}",
+             receipt="receipt-working.json", now=later, workdir=workspace)
+        record_progress(fresh, record, self.backup, later, "validation",
+                        str(rel_run / "segment-after-recovery/checkpoint.json"), None, None)
+        report = workspace / "report.md"
+        report.write_text(f"Fixture final report for {rid}")
+        validation = {"run_id": rid, "ended_at": later.isoformat()}
+        write(workspace / "execution-validation.json",
+              {**validation, "status": "PASS", "execution": "INCOMPLETE"})
+        with self.assertRaisesRegex(ValueError, "execution gate"):
+            record_progress(fresh, record, self.backup, later, "complete", None, None,
+                            str(report.relative_to(fresh)))
+        deadline_ledger = workspace / "deadline-review.json"
+        write(deadline_ledger, {"rows": []})
+        review.update(
+            ended_at=later.isoformat(), discovered_urls=[],
+            deadline_review_ref=str(deadline_ledger.relative_to(fresh)),
+            discovery_queries=[
+                {"region": region, "pass": phase, "country": "Fixture", "language": "en",
+                 "query": "fixture", "evidence_refs": [evidence]}
+                for region in sorted(REGIONS) for phase in sorted(PASSES)
+            ],
+            stop={"reason": "completed_available_work", "detail": "Fixture completed"},
+        )
+        errors, summary, _ = validate(current, review, receipt, fresh)
+        self.assertEqual([], errors)
+        self.assertEqual("PASS", summary["execution"])
+        write(workspace / "execution-validation.json", {**validation, **summary})
+        record_progress(fresh, record, self.backup, later, "complete", None, None,
+                        str(report.relative_to(fresh)))
+        self.assertEqual("COMPLETE", claim(record, self.retry, "recovery", later))
+
+
+if __name__ == "__main__":
+    unittest.main()

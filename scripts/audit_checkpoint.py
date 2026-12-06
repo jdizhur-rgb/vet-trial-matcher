@@ -97,7 +97,7 @@ def statistics(baseline, review, receipt=None):
     }
 
 
-def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None):
+def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, workdir=None):
     run = run.resolve()
     if (not re.fullmatch(r"segment-[A-Za-z0-9][A-Za-z0-9_-]*", segment)
             or stage not in STAGES):
@@ -107,8 +107,12 @@ def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None):
         raise ValueError("checkpoint already exists; choose a new segment")
     if set(artifacts) & {"checkpoint.json", "report.md"} or receipt in {"checkpoint.json", "report.md"}:
         raise ValueError("reserved checkpoint filename")
+    workdir = workdir.resolve() if workdir else run
+    if workdir != run and (workdir.parent != run
+                           or not re.fullmatch(r"attempt-[a-f0-9]{32}", workdir.name)):
+        raise ValueError("checkpoint workspace must belong to the run")
     names = dict.fromkeys([*REQUIRED, *artifacts, *([receipt] if receipt else [])])
-    data = {name: read_input(run, name) for name in names}
+    data = {name: read_input(workdir, name) for name in names}
     baseline, review = (load_json(data[n]) for n in REQUIRED)
     record = load_json(data[receipt]) if receipt else None
     if any(obj["run_id"] != run.name for obj in (baseline, review, *([record] if record else []))):
@@ -128,6 +132,8 @@ def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None):
         "accounting": "CHECKPOINT_ONLY", "queue_updated": False,
         "metrics": statistics(baseline, review, record),
     }
+    if receipt:
+        manifest["receipt"] = receipt
     data["report.md"] = (report + "\n").encode()
     manifest["files"] = {name: digest(payload) for name, payload in data.items()}
     temp = Path(tempfile.mkdtemp(prefix=".audit-checkpoint-", dir=run))
@@ -154,6 +160,8 @@ def verify(directory):
             or manifest.get("queue_updated") is not False):
         raise ValueError("invalid checkpoint identity or accounting claim")
     files = manifest["files"]
+    if manifest.get("receipt") and manifest["receipt"] not in files:
+        raise ValueError("checkpoint receipt is missing from its digests")
     if not set((*REQUIRED, "report.md")) <= files.keys():
         raise ValueError("checkpoint is missing required artifacts")
     for name, expected in files.items():
@@ -296,6 +304,7 @@ def main():
     capture.add_argument("--stage", required=True, choices=STAGES)
     capture.add_argument("--report", type=Path, required=True)
     capture.add_argument("--receipt")
+    capture.add_argument("--workdir", type=Path)
     capture.add_argument("--artifact", action="append", default=[])
     check = sub.add_parser("verify")
     check.add_argument("directory", type=Path)
@@ -305,7 +314,7 @@ def main():
     try:
         if args.command == "save":
             result = save(args.run, args.segment, args.stage,
-                          args.report.read_text(), args.artifact, args.receipt)
+                          args.report.read_text(), args.artifact, args.receipt, workdir=args.workdir)
         elif args.command == "verify":
             result = verify(args.directory)
         else:
