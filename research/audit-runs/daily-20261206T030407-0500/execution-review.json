@@ -638,39 +638,6 @@
       ]
     },
     {
-      "source_id": "europe-oncowaf-clinical-trials",
-      "reviewed_at": "2026-12-06T03:44:50.436850-05:00",
-      "finding": "Current registry response populates clinical rows and public links. Verified Zürich and Liège/Utrecht source links, and isolated inconsistent registry eligibility examples. The registry-only Portuguese chemodectoma field reports a self-contradictory size range; no current local intake is established from this registry alone.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json",
-        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
-      ],
-      "remaining_available_steps": [
-        "Extract and enumerate every native result, follow opened clinical protocol links, and review original facility statements for Portugal and unresolved independent partners."
-      ],
-      "completion_basis": false,
-      "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {
-        "protocols": "Keep exact treatment candidates pending primary site confirmation; no duplicate by registry hostname."
-      },
-      "roster_evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
-      ],
-      "change_reviews": [
-        {
-          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json",
-          "document": "https://oncowaf.be/en/ClinicalTrials/searchResults",
-          "current_sha256": "b2d267709b766766461147cc6dc31810854c85256083a26626db2d50a811276e",
-          "finding": "Current registry response populates clinical rows and public links. Verified Zürich and Liège/Utrecht source links, and isolated inconsistent registry eligibility examples. The registry-only Portuguese chemodectoma field reports a self-contradictory size range; no current local intake is established from this registry alone.",
-          "catalog_impact": {
-            "protocols": "Keep exact treatment candidates pending primary site confirmation; no duplicate by registry hostname."
-          }
-        }
-      ]
-    },
-    {
       "source_id": "japan-gifu-vmc-neurology-clinical-trials",
       "reviewed_at": "2026-12-06T03:44:50.436896-05:00",
       "finding": "Current Gifu neurology text gives legacy planned BCNU canine glioma partnership and its Japanese university partner. Same independently retrieved Japanese host primary clinical notice explicitly ends study March 31, 2026; linked campus crowdfunding is historical, not another trial. The other neurology entry is drug-resistant epilepsy.",
@@ -2603,45 +2570,979 @@
       ]
     },
     {
-      "source_id": "fr-vetagro-cicv-current-studies",
-      "reviewed_at": "2026-12-06T04:17:47.475472-05:00",
-      "finding": "Official CICV program page plus separate exact owner-facing currently conducted FINDIMMUNE oral treatment case read. No broad funding assumption from the program description.",
+      "source_id": "switzerland-zurich-clinical-studies",
+      "reviewed_at": "2026-12-06T04:23:06.616167-05:00",
+      "finding": "Read native clinical index, oncology roster and separate soft-tissue surgery roster. Exact six current study protocols compared, plus separate imaging candidates; old pilot closure and difference between STS and PNST confirmed.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-07.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
         "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
       ],
       "remaining_available_steps": [
-        "Check permitted CHUVAC clinical studies index and separately public original consent for time/diagnostic fee distinction."
+        "Finish institution-wide list reconciliation: exact post-RT endocrine study, heart-base treatment, any separately current injection-site sarcoma protocol, location/coverage where publicly stated."
       ],
       "completion_basis": false,
       "current_official_content": true,
       "roster_complete": false,
       "protocols": [
-        "eu-fr-oral-intratumoral-immunotherapy"
+        "ch-zurich-sts-fluorescence-guided-surgery",
+        "eu-ch-pnst-plexus-fluorescence-surgery",
+        "eu-ch-large-tumor-lattice-sbrt",
+        "ch-zurich-feline-oscc-flash-proton-rt",
+        "ch-zurich-canine-high-grade-glioma-chemoradiation",
+        "ch-zurich-canine-meningioma-genomic-rt"
       ],
       "catalog_comparison": {
-        "eu-fr-oral-intratumoral-immunotherapy": "Same VetAgro/FINDIMMUNE canine malignant oral melanoma or SCC, intra-tumor clinical intervention with ten visits over six months. Treatment and study follow-up covered; uncovered diagnostic/travel terms, stage and start/close dates not published."
+        "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+        "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+        "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+        "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+        "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+        "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+        "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+        "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
       },
       "roster_evidence_refs": [
         "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
       ],
       "change_reviews": [
         {
-          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-07.json",
-          "document": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/",
-          "current_sha256": "95b5ecba14d452467583951b77b722dedca2768f53d676169340dc067b85de3f",
-          "finding": "Institutional clinical research operations page only, not an owner roster.",
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "current_sha256": "c7c212ca58999909b91707f281698ca6a6ed798b33c5c838d421926cd30c9053",
+          "finding": "Institution-wide index is broader than individual oncology/surgery lists.",
           "catalog_impact": {
-            "eu-fr-oral-intratumoral-immunotherapy": "Same VetAgro/FINDIMMUNE canine malignant oral melanoma or SCC, intra-tumor clinical intervention with ten visits over six months. Treatment and study follow-up covered; uncovered diagnostic/travel terms, stage and start/close dates not published."
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
           }
         },
         {
-          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-07.json",
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
+          "current_sha256": "915a38266ad5a9b0dc99bc967a5983d2de7eaef27a6e064572190252b7656f0c",
+          "finding": "Four specific research entries, not pending sinonasal prior study.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/kleintiere/kleintierchirurgie/klinische-studien/",
+          "current_sha256": "76399b69ded59e119eeae08709f8dc96495c8196c27ccd2d468fca8b2da1854e",
+          "finding": "Two current fluorescence surgery cohorts, one staging cohort and two explicitly completed projects.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+          "current_sha256": "79503b4aad7ad69cd2a230e7455e4eca0902235dec09a7f859ff1b1cea1ab5cf",
+          "finding": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+          "current_sha256": "02c981edd7e2a144172d7b9f3231b396c91c5985fc052061ce206bf2e2123bed",
+          "finding": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+          "current_sha256": "730f68825a4204f09acefb3e9a1c4f16a41bbf1b00bbca7c965dd3dd03c63be1",
+          "finding": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "current_sha256": "7c4305cc839d22f4869177136d15dc5c09fb6d85b0e42c1c4bea1001f6beb38f",
+          "finding": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+          "current_sha256": "d61b82a3073642dd92f28e01d19c2afb09ace18f45fd0a6f433973b20978f8a5",
+          "finding": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+          "current_sha256": "1b2e8ab99eef4481483ea8f40a7b77cfa1141c2cb9982423469a84330b2acbe4",
+          "finding": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+          "current_sha256": "02d321fa710d1aa55fbee43cd17dd75723ef47aa47ad2b8b1d7d9cdc4f5092dc",
+          "finding": "Read native clinical index, oncology roster and separate soft-tissue surgery roster. Exact six current study protocols compared, plus separate imaging candidates; old pilot closure and difference between STS and PNST confirmed.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+          "current_sha256": "122bab39ab03161155f35bd43365b07cdc06425a49afac052fdb80b0aa3f28cf",
+          "finding": "Read native clinical index, oncology roster and separate soft-tissue surgery roster. Exact six current study protocols compared, plus separate imaging candidates; old pilot closure and difference between STS and PNST confirmed.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+          "current_sha256": "5451c5074277c88899d8227a8c701ff7bb78a8e44fcec7491a6a091fbefcc847",
+          "finding": "Read native clinical index, oncology roster and separate soft-tissue surgery roster. Exact six current study protocols compared, plus separate imaging candidates; old pilot closure and difference between STS and PNST confirmed.",
+          "catalog_impact": {
+            "ch-zurich-sts-fluorescence-guided-surgery": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes.",
+            "eu-ch-pnst-plexus-fluorescence-surgery": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics.",
+            "eu-ch-large-tumor-lattice-sbrt": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility.",
+            "ch-zurich-feline-oscc-flash-proton-rt": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial.",
+            "ch-zurich-canine-high-grade-glioma-chemoradiation": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced.",
+            "ch-zurich-canine-meningioma-genomic-rt": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention.",
+            "closed-pilot-and-lymph-node-imaging": "Same department marks older fluorescence pilot and mast-cell lymph-node imaging methods comparison closed.",
+            "petct-sarcoma": "Diagnostic imaging of dogs with soft-tissue or bone sarcoma, not a study treatment allocation."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "italy-bologna-oncology-clinical-trials",
+      "reviewed_at": "2026-12-06T04:23:06.616491-05:00",
+      "finding": "Native current category enumerates exactly three clinical cohorts and labels each CONCLUSO. All linked exact protocols opened, verified scope, and checked against possible cross-site lookalikes.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "All three clinical trials and explicit current parent closures read; no other current oncology treatment row published on this source.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [],
+      "catalog_comparison": {
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
+          "current_sha256": "25bd3c2767ae8cfe3236049fd911431522f57e4513b943b866ec6a5970f5b935",
+          "finding": "Three individual study headings each explicitly concluded.",
+          "catalog_impact": {
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+          "current_sha256": "555530cebcebec34de9cca8086a50511e9b32c52a68de145da1dc64879df2e58",
+          "finding": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+          "catalog_impact": {
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+          "current_sha256": "1ada30d8387423ea8930e32f14dc0271e9640067f7cef1c429649bcf062768d0",
+          "finding": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+          "catalog_impact": {
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+          "current_sha256": "7460680c7deb99c0221c9e2f63cf7573c7e2e40dad1f9f28bd2a85973228bcc9",
+          "finding": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure.",
+          "catalog_impact": {
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+            "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "fr-vetagro-cicv-current-studies",
+      "reviewed_at": "2026-12-06T04:23:06.616750-05:00",
+      "finding": "Whole current CHUVAC studies page plus native program and exact oncology protocol read. Seven studies: only FINDIMMUNE is oncology. General periodontal trial full coverage applies only to periodontal trial, not oral cancer.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Complete current owner recruitment index enumerated, its single exact oncology study linked and read, scope and absence of price/date in exact protocol stated separately.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        "eu-fr-oral-intratumoral-immunotherapy"
+      ],
+      "catalog_comparison": {
+        "eu-fr-oral-intratumoral-immunotherapy": "One oncology study, canine oral melanoma or SCC at VetAgro Sup; FINDIMMUNE private collaboration. Investigator treatment and study follow-up covered. Other current rows are nononcology. Initial diagnostic outlay and last intake not posted on official sites.",
+        "six-other-studies": "Dry eye, UTIs, arthritis, chronic canine GI, feline constipation and canine periodontal resorption are outside oncologic scope."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
+          "current_sha256": "d6585124b3e38dfed9d3fb7c581b2f863a5975207f7d9725137b6126d0284da2",
+          "finding": "Seven actual studies; separate active FINDIMMUNE cohort.",
+          "catalog_impact": {
+            "eu-fr-oral-intratumoral-immunotherapy": "One oncology study, canine oral melanoma or SCC at VetAgro Sup; FINDIMMUNE private collaboration. Investigator treatment and study follow-up covered. Other current rows are nononcology. Initial diagnostic outlay and last intake not posted on official sites.",
+            "six-other-studies": "Dry eye, UTIs, arthritis, chronic canine GI, feline constipation and canine periodontal resorption are outside oncologic scope."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
           "document": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
           "current_sha256": "403e388ad7ddd5ec2cc45b3be422fb3a2b5ca100bc526cff1c4466feb8ecbe8a",
-          "finding": "Exact individual owner invitation: dog oral SCC or melanoma and study follow-up coverage.",
+          "finding": "Protocol-level therapy and clinical cost terms.",
           "catalog_impact": {
-            "eu-fr-oral-intratumoral-immunotherapy": "Same VetAgro/FINDIMMUNE canine malignant oral melanoma or SCC, intra-tumor clinical intervention with ten visits over six months. Treatment and study follow-up covered; uncovered diagnostic/travel terms, stage and start/close dates not published."
+            "eu-fr-oral-intratumoral-immunotherapy": "One oncology study, canine oral melanoma or SCC at VetAgro Sup; FINDIMMUNE private collaboration. Investigator treatment and study follow-up covered. Other current rows are nononcology. Initial diagnostic outlay and last intake not posted on official sites.",
+            "six-other-studies": "Dry eye, UTIs, arthritis, chronic canine GI, feline constipation and canine periodontal resorption are outside oncologic scope."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/",
+          "current_sha256": "95b5ecba14d452467583951b77b722dedca2768f53d676169340dc067b85de3f",
+          "finding": "Program office description distinguished from study scope.",
+          "catalog_impact": {
+            "eu-fr-oral-intratumoral-immunotherapy": "One oncology study, canine oral melanoma or SCC at VetAgro Sup; FINDIMMUNE private collaboration. Investigator treatment and study follow-up covered. Other current rows are nononcology. Initial diagnostic outlay and last intake not posted on official sites.",
+            "six-other-studies": "Dry eye, UTIs, arthritis, chronic canine GI, feline constipation and canine periodontal resorption are outside oncologic scope."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "fr-armonia-current-clinical-studies",
+      "reviewed_at": "2026-12-06T04:23:06.616811-05:00",
+      "finding": "Exact AniCura current roster route held; observed Oncowaf’s specific live French HIFU entry from separately permitted domain. Lists confirmed UCC after unavailable/refused/failed conventional pathway, anesthetic fitness and life expectancy ≥1 month. Primary site capacity and cost cannot be inferred.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Find separately permitted exact protocol publication or site-affiliated registry intake/funding information. The saved AniCura route remains held."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "eu-fr-hifu-urothelial"
+      ],
+      "catalog_comparison": {
+        "eu-fr-hifu-urothelial": "Secondary live entry has same HIFU intervention, diagnosis and site as canonical. It does not independently establish date, financial or open roster sufficiency."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://oncowaf.be/en/ClinicalTrials/searchResults",
+          "current_sha256": "b2d267709b766766461147cc6dc31810854c85256083a26626db2d50a811276e",
+          "finding": "Exact AniCura current roster route held; observed Oncowaf’s specific live French HIFU entry from separately permitted domain. Lists confirmed UCC after unavailable/refused/failed conventional pathway, anesthetic fitness and life expectancy ≥1 month. Primary site capacity and cost cannot be inferred.",
+          "catalog_impact": {
+            "eu-fr-hifu-urothelial": "Secondary live entry has same HIFU intervention, diagnosis and site as canonical. It does not independently establish date, financial or open roster sufficiency."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "sweden-slu-oxc101-canine-oncology",
+      "reviewed_at": "2026-12-06T04:23:06.616952-05:00",
+      "finding": "Three actual sources separated: native initial SLU OXC-101 lymphoma/post-splenectomy HSA pilot labeled Jan 2023–Dec 2025; Magiska Kulan 2.0 describes broader research; FAPESP 25/23134-0 covers Sweden-hosted visiting fellowship, not Brazilian patient admission or automatic current extension.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Find exact SLU veterinary hospital published owner intake for current OXC-101, with study phase and site. Do not promote FAPESP timeframe to closing date."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "se-slu-oxc101-lymphoma-hsa-watch",
+        "se-slu-oxc101-precision-cancer"
+      ],
+      "catalog_comparison": {
+        "se-slu-oxc101-lymphoma-hsa-watch": "Exact 2023–25 pilot from official project, current owner intake not present.",
+        "se-slu-oxc101-precision-cancer": "Wider lab/project science, no new study-level enrollment.",
+        "FAPESP-25/23134-0": "Feb 2026–Jan 2027 Swedish-hosted project funding, adds proposed mammary investigation, lacks patient intake stage."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
+          "current_sha256": "269e4db496fae446d7dfac4011860ee4cea64b2bf0cccbd5677ae0acb8aeac27",
+          "finding": "Old dated pilot, not advertised current intake.",
+          "catalog_impact": {
+            "se-slu-oxc101-lymphoma-hsa-watch": "Exact 2023–25 pilot from official project, current owner intake not present.",
+            "se-slu-oxc101-precision-cancer": "Wider lab/project science, no new study-level enrollment.",
+            "FAPESP-25/23134-0": "Feb 2026–Jan 2027 Swedish-hosted project funding, adds proposed mammary investigation, lacks patient intake stage."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund",
+          "current_sha256": "ecb81b36351cc7b0ef3fef10f348307be77fe4e0043979863f5c0ab084457e82",
+          "finding": "Current research overview only.",
+          "catalog_impact": {
+            "se-slu-oxc101-lymphoma-hsa-watch": "Exact 2023–25 pilot from official project, current owner intake not present.",
+            "se-slu-oxc101-precision-cancer": "Wider lab/project science, no new study-level enrollment.",
+            "FAPESP-25/23134-0": "Feb 2026–Jan 2027 Swedish-hosted project funding, adds proposed mammary investigation, lacks patient intake stage."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+          "document": "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/",
+          "current_sha256": "6d4021ddd1cb346c8ab48085fe330fffebb553c4f7f4efa2efe139b9b855cea7",
+          "finding": "Sweden-hosted FAPESP fellowship, not Brazilian study site.",
+          "catalog_impact": {
+            "se-slu-oxc101-lymphoma-hsa-watch": "Exact 2023–25 pilot from official project, current owner intake not present.",
+            "se-slu-oxc101-precision-cancer": "Wider lab/project science, no new study-level enrollment.",
+            "FAPESP-25/23134-0": "Feb 2026–Jan 2027 Swedish-hosted project funding, adds proposed mammary investigation, lacks patient intake stage."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "belgium-ghent-small-animal-clinical-research",
+      "reviewed_at": "2026-12-06T04:26:42.508539-05:00",
+      "finding": "Full current Ghent study index and each oncology section separated. GCN2 is clinical treatment, lifetime measurement and cardiology research have distinct scope. Older-looking separate anti-EGFR surgical navigation must be reconciled before activation.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Find exact current sponsor/clinic intake or dated status for the archived-looking anti-EGFR carcinoma guided surgery; complete archive vs current cohort distinction."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "be-ghent-feline-mammary-gcn2-inhibitor",
+        "be-ghent-fluorescence-lifetime-cancer-surgery"
+      ],
+      "catalog_comparison": {
+        "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+        "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+        "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+        "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek",
+          "current_sha256": "9158c51b3e9e173cb6a6f6aceb7b7bb4e79b6d0a910b60c12c961e325ed59837",
+          "finding": "Current research page has five entries, only three cancer-related. No anti-EGFR invitation in current list.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/studie-katten_met_borstkanker.html",
+          "current_sha256": "ce8ae502cbc87d8b35faa2e4abf0cf0f7b55fa02a5769ed37e479a56067521b8",
+          "finding": "Feline mammary study owner/referral role.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+          "current_sha256": "829b6658b8f1cfd6cbe1dbb219af145368b3f569e0bc530d44bb4d6fed049463",
+          "finding": "Feline mammary GCN2 exact route.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+          "current_sha256": "86a766a12a1e742efea6f8b65081b311d1e2d31cbfd732d45a6c27252f49d3da",
+          "finding": "ICG lifetime measurement, different scope, dye, timing and study team from anti-EGFR.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
+          "current_sha256": "2908b824a16bce3e2039f89c4c05a4026cae0cacc22a83e67ccd6e02bf785aac",
+          "finding": "Cardiac monitoring with separately prescribed doxorubicin.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+          "current_sha256": "a97e4cd995b23512501f1d710daec0e35068d6684ce1d3e9d8232651075333fd",
+          "finding": "Distinct trial owner consent and payment; current intake not evidenced in master.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+          "current_sha256": "9cbe05f6a8fbae9c4fa82d8704d8cd76f73ac60dab3011261ee66b2aef27c31d",
+          "finding": "Same distinct trial clinician sheet, no distant metastases; not dated.",
+          "catalog_impact": {
+            "be-ghent-feline-mammary-gcn2-inhibitor": "Existing exact GCN2 perioperative animal treatment.",
+            "be-ghent-fluorescence-lifetime-cancer-surgery": "Existing hidden diagnostic imaging comparison. Actual surgery routine; no inferred separate surgical treatment offer.",
+            "doxorubicin-heart-imaging": "Monitoring, standard chemotherapy not allocated.",
+            "anti-egfr-nanobody-dog-surgery": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "jp-jasmine-oncology-studies",
+      "reviewed_at": "2026-12-06T04:26:42.509164-05:00",
+      "finding": "Exact native stakeholder clinical page and two related outputs read. Canine nasal radiation is a protocol lead with two named academic sites, but detailed participating source absent. Separate canine B-cell lymphoid JVCOG entry says acceptance paused, no reopening inferred.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Seek exact Azabu and Nihon veterinary patient clinical intake protocol. Verify precise JVCOG DLBCL listing independently on allowed source, no treatment claim from this referral hub."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [],
+      "catalog_comparison": {
+        "nasal-adenocarcinoma-rt": "JASMINE current clinical study page names canine nasal adenocarcinoma novel radiation at Azabu and Nihon universities, but does not specify treatment protocol/eligibility/site-level costs or entry status. Azabu output is retrospective 2008–2022 reirradiation. Yamaguchi seminar about healthy dogs safety and future work is not evidence of the same current enrolling cohort.",
+        "canine-dlbcl-JVCOG": "Reference to JVCOG at University of Tokyo is explicitly acceptance paused. Need separate exact JVCOG treatment identity, not generic lymphoma vaccine."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://jasmine-vet.co.jp/ref/study/",
+          "current_sha256": "eeffaab0284d69fbc3daaf2de9f8591605651be612d966c919d7115f3b141575",
+          "finding": "Two recruitment entries including one explicitly paused and one named radiotherapy without protocol.",
+          "catalog_impact": {
+            "nasal-adenocarcinoma-rt": "JASMINE current clinical study page names canine nasal adenocarcinoma novel radiation at Azabu and Nihon universities, but does not specify treatment protocol/eligibility/site-level costs or entry status. Azabu output is retrospective 2008–2022 reirradiation. Yamaguchi seminar about healthy dogs safety and future work is not evidence of the same current enrolling cohort.",
+            "canine-dlbcl-JVCOG": "Reference to JVCOG at University of Tokyo is explicitly acceptance paused. Need separate exact JVCOG treatment identity, not generic lymphoma vaccine."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.azabu-u.ac.jp/cooperation/event/2025/0603_46062.html",
+          "current_sha256": "4dd20d88d6144587659f2c9e01ced4271387763ed3162c561417c90d7f130d2f",
+          "finding": "Archived retrospective cohort, not novel current trial proof.",
+          "catalog_impact": {
+            "nasal-adenocarcinoma-rt": "JASMINE current clinical study page names canine nasal adenocarcinoma novel radiation at Azabu and Nihon universities, but does not specify treatment protocol/eligibility/site-level costs or entry status. Azabu output is retrospective 2008–2022 reirradiation. Yamaguchi seminar about healthy dogs safety and future work is not evidence of the same current enrolling cohort.",
+            "canine-dlbcl-JVCOG": "Reference to JVCOG at University of Tokyo is explicitly acceptance paused. Need separate exact JVCOG treatment identity, not generic lymphoma vaccine."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.yamaguchi-u.ac.jp/vet/doc/seminar/2025/seminar1106.pdf",
+          "current_sha256": "e3b834af71b5138e6382ad13943da7553adcb2673f58c6069b39443fa466a609",
+          "finding": "Published conference/heathy-dog evidence, no specific current cancer trial identity.",
+          "catalog_impact": {
+            "nasal-adenocarcinoma-rt": "JASMINE current clinical study page names canine nasal adenocarcinoma novel radiation at Azabu and Nihon universities, but does not specify treatment protocol/eligibility/site-level costs or entry status. Azabu output is retrospective 2008–2022 reirradiation. Yamaguchi seminar about healthy dogs safety and future work is not evidence of the same current enrolling cohort.",
+            "canine-dlbcl-JVCOG": "Reference to JVCOG at University of Tokyo is explicitly acceptance paused. Need separate exact JVCOG treatment identity, not generic lymphoma vaccine."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "europe-oncowaf-clinical-trials",
+      "reviewed_at": "2026-12-06T04:26:42.511929-05:00",
+      "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Seek individual allowed primary owner protocol for Évora, two ATLANTICO indications, three Frégis rows and the specific Italian Portoni/Teramo candidates. Separate RVC exact hold and local-site available alternatives."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "eu-fr-hifu-urothelial",
+        "eu-fr-oral-intratumoral-immunotherapy",
+        "eu-pt-hepatic-thermoablation",
+        "eu-pt-chemodectoma-microwave",
+        "eu-pt-mammary-pdt",
+        "eu-ch-large-tumor-lattice-sbrt",
+        "eu-it-mucosal-melanoma-autologous-vaccine",
+        "uk-rvc-insulinoma-toceranib",
+        "eu-ch-pnst-plexus-fluorescence-surgery",
+        "ch-zurich-canine-meningioma-genomic-rt",
+        "ch-zurich-sts-fluorescence-guided-surgery",
+        "fr-fregis-chemodectoma-thermoablation",
+        "fr-fregis-hepatic-tumor-thermoablation",
+        "fr-fregis-hepatic-embolization",
+        "ch-zurich-canine-high-grade-glioma-chemoradiation",
+        "nl-utrecht-osteosarcoma-oncolytic-virus-access",
+        "be-ghent-fluorescence-lifetime-cancer-surgery",
+        "ch-zurich-oral-vinorelbine-phase1-2026",
+        "ch-zurich-heart-base-sbrt-monitoring-2026"
+      ],
+      "catalog_comparison": {
+        "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+        "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+        "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+        "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+        "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+        "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+        "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+        "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+        "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+        "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+        "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+        "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+        "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+        "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+        "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+        "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+        "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+        "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+        "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+        "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+        "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+        "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+        "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+        "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+        "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+        "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+        "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+        "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://oncowaf.be/en/ClinicalTrials/searchResults",
+          "current_sha256": "b2d267709b766766461147cc6dc31810854c85256083a26626db2d50a811276e",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.crig.ugent.be/en/vivienne-velic",
+          "current_sha256": "46fc390ecb93b08644a36519bb38e0cb1e5c02bf51311f64fd2d5375e1886efe",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+          "current_sha256": "122bab39ab03161155f35bd43365b07cdc06425a49afac052fdb80b0aa3f28cf",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+          "current_sha256": "5451c5074277c88899d8227a8c701ff7bb78a8e44fcec7491a6a091fbefcc847",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+          "current_sha256": "02d321fa710d1aa55fbee43cd17dd75723ef47aa47ad2b8b1d7d9cdc4f5092dc",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
+          "current_sha256": "2908b824a16bce3e2039f89c4c05a4026cae0cacc22a83e67ccd6e02bf785aac",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+          "current_sha256": "d95832f9af33c711c81b525117d0b52af6df90de9e7f85d8376f7477ac106b54",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+          "document": "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
+          "current_sha256": "8c12972ce7b15a936d451f9ad72c99324e907693a411d65e5a9f557f6c71ad9c",
+          "finding": "Entire downloaded native Oncowaf table enumerated; 28 individual rows including blank records and all differing sites not collapsed. Primary comparisons for confirmed current sites, diagnostic entries and hidden watches saved. Registry is not the primary clinic and no outstanding low evidence case was reopened.",
+          "catalog_impact": {
+            "1: Comparison of dyes Indocyanine Green and AngiostampTM to improve surgical therapy": "Exact existing eu-ch-pnst-plexus-fluorescence-surgery, Zurich.",
+            "2: Comparison of dyes (anti-αvβ3 integrin NIR fluorescent probe and Indocyanin green) for precision surgical resection": "Exact existing ch-zurich-sts-fluorescence-guided-surgery, Zurich.",
+            "3: Prospective evaluation of palliative and adjuvant toceranib phosphate therapy in dogs diagnosed with metastatic or recurrent insulinomas": "uk-rvc-insulinoma-toceranib same prospective UK/NL model. RVC primary held; unrelated quality-of-life survey not direct treatment proof. Prior off-match unchanged.",
+            "4: Research into the characteristics of dogs with a phaeochromocytoma in order to develop new treatment methods": "Utrecht pheochromocytoma tissue/diagnostic study, exact non-treatment.",
+            "5: Chemoradiation for high-grade glioma": "ch-zurich-canine-high-grade-glioma-chemoradiation exact.",
+            "6: Treatment via thermoablation by microwaves or radiofrequency": "eu-pt-hepatic-thermoablation Portugal ATLANTICO watch, no fresh primary exact owner protocol.",
+            "7: Treatment by local application of microwaves": "eu-pt-chemodectoma-microwave ATLANTICO watch; secondary numeric wording (<1 and >5) noninterpretable as one range, no change.",
+            "8: Characterisation of biomarkers and immune response to improve diagnosis, prognosis and treatment": "Liège canine UCC diagnostic, native exact non-treatment.",
+            "9: Focused ultrasound anti-cancer treatment at high intensity: evaluation of tolerance and efficacy": "eu-fr-hifu-urothelial exact Armonia alternative secondary route, saved official master hold.",
+            "10: Sample collection of Flat-coated retrievers to study histiocytic sarcoma and develop DNA test": "Utrecht histiocytic sarcoma diagnostic genetics and clinical samples.",
+            "11: Viral therapy for bone cancer": "nl-utrecht-osteosarcoma-oncolytic-virus-access remains unpublished as current recruiting; not promoted.",
+            "12: Improve the detection and classification of sarcomas using new PET tracers": "Exact Zurich diagnostic PET-CT staging, no matching treatment.",
+            "13: Intra-tumoral immunotherapy with oral malignant tumours": "eu-fr-oral-intratumoral-immunotherapy exact French therapeutic FINDIMMUNE project.",
+            "14: Cardiac ultrasound to explore the effects of chemotherapy on the heart (diagnostic trial)": "Ghent advanced heart monitoring with ordinary chemotherapy, not treatment study.",
+            "15: New imaging technique to guide surgery": "be-ghent-fluorescence-lifetime-cancer-surgery existing hidden. Main native Dutch page read, exact English link timed out.",
+            "16: Treatment of hepatic tumours via thermoablation": "fr-fregis-hepatic-tumor-thermoablation watch; no protocol-level current official page.",
+            "17: Treatment by local thermoablation either echoguided or via open surgery with concomitant pericardiectomy": "fr-fregis-chemodectoma-thermoablation watch; no protocol-level current official page.",
+            "18: Embolization/chemoembolization of hepatic tumours and metastases": "fr-fregis-hepatic-embolization watch; no protocol-level current official page.",
+            "19: Lattice or SBRT radiotherapy for large tumours": "eu-ch-large-tumor-lattice-sbrt exact existing Zurich; about dogs by specific eligibility.",
+            "20: Use of autologous hydroxyapatite-based cancer vaccine": "eu-it-mucosal-melanoma-autologous-vaccine watch; Portoni roster differs from Teramo and no identity link proven.",
+            "21: [blank registration]": "Teramo entry lacks study title/intervention. Current public professional appointment attachment or an academic cohort is not equivalent to enrolment at Portoni Rossi.",
+            "22: Photodynamic therapy": "eu-pt-mammary-pdt Évora watch; target Portuguese treatment search found university staff and care, no exact current protocol.",
+            "23: Investigation into the link between tumour genetics and radiotherapy efficiency": "ch-zurich-canine-meningioma-genomic-rt existing cohort, same exact clinic.",
+            "24: Oral chemotherapy": "ch-zurich-oral-vinorelbine-phase1-2026 current oral generic link redirects to exact pilot, keep hidden; no new assignment inferred.",
+            "25: Hormonal changes after radiation therapy": "Zurich hormonal after RT diagnostic follow-up, exact current provider.",
+            "26: Radiation therapy for heart base tumors": "ch-zurich-heart-base-sbrt-monitoring-2026 exact existing; whether one should match an observational cardiac safety cohort remains a clinical scope question.",
+            "27: Anti-vimentin immunotherapy – targeting tumor blood vessels": "Belgium canine anti-vimentin UCC unresolved; linked primary actually describes feline SCC, cannot infer duplicates or active intake.",
+            "28: [blank registration]": "Sanimalia contact-only blank row, no clinical trial identity."
           }
         }
       ]
@@ -3152,17 +4053,58 @@
       ]
     },
     {
+      "issue_id": "full_protocol:it-turin-meravax-visceral-cardiac-hsa",
+      "trial_id": "it-turin-meravax-visceral-cardiac-hsa",
+      "kind": "full_protocol",
+      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-12-06T04:23:06.616656-05:00",
+      "finding": "Today’s exact Turin phase 2 study sheet specifies CSPG4-positive confirmed stage I/II postresection HSA, first doxo within 21 days, five planned doses, distinct owner paid vaccine and hospital-covered monitoring. Bologna separately marks a different heterologous vaccine schedule concluded. The Turin patent page says technology available, not recruitment.",
+      "question": "Is this exact University of Turin visceral/cardiac hemangiosarcoma cohort still accepting referrals in December 2026, and what are the current vaccine and standard-care costs?",
+      "next_action": "Seek exact veterinary hospital recruiting notice with dates. Retrieve published study coordinator route only as public information; no outreach. Keep off matching while unconfirmed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ]
+    },
+    {
       "issue_id": "full_protocol:eu-fr-oral-intratumoral-immunotherapy",
       "trial_id": "eu-fr-oral-intratumoral-immunotherapy",
       "kind": "full_protocol",
       "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-06T04:17:47.475489-05:00",
-      "finding": "Current exact VetAgro/FINDIMMUNE page names dog oral tumor types, appointment location and coverage of investigational study care. Initial prescreen fees, stage rules, and exact date of opening/closing absent.",
+      "reviewed_at": "2026-12-06T04:23:06.616803-05:00",
+      "finding": "Current exact and CHUVAC current roster show one enrolling same oral study. Independently published Oncowaf lists 5 kg minimum, measurable ≥1 cm, stages I–III without distant metastases. Exact clinical page does not detail stage, show 12-month enrollment anchor or disclose initial diagnostics fees.",
       "question": "Is a separately dated signed consent or site protocol available for initial screening fees, exact stage-to-metastasis mapping and the start of the sponsor's 12-month enrollment period?",
-      "next_action": "Look for exact allowed CHUVAC listing/consent or sponsor site-specific enrollment period; do not guess from six-month participant duration.",
+      "next_action": "Seek exact authorized program contact document/intake notice to corroborate stage scope against existing primary; no automatic owner gate update from secondary registry only.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-07.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
         "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ]
+    },
+    {
+      "issue_id": "full_protocol:eu-fr-hifu-urothelial",
+      "trial_id": "eu-fr-hifu-urothelial",
+      "kind": "full_protocol",
+      "state": "OPEN_AVAILABLE",
+      "reviewed_at": "2026-12-06T04:23:06.616820-05:00",
+      "finding": "Native Oncowaf exact row matches Armonia study based on disease, institution and HIFU intervention. It gives conventional therapy failed/inapplicable/declined and minimum prognosis; no current first-party capacity or owner charges. Exact hospital route not requested under existing restriction.",
+      "question": "Current HIFU-UCC intake, standard-treatment-failed/inapplicable/refused criterion, complete local eligibility and owner charges.",
+      "next_action": "Find separately allowed first-party current study-specific source; no institution-wide ban or status change.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ]
+    },
+    {
+      "issue_id": "full_protocol:ch-zurich-heart-base-sbrt-monitoring-2026",
+      "trial_id": "ch-zurich-heart-base-sbrt-monitoring-2026",
+      "kind": "full_protocol",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-06T04:26:42.508790-05:00",
+      "finding": "Current exact official Zürich page asks for already-treated or planned radiotherapy dogs and describes research cardiac assessments as covered. Existing matcher calls it treatment; published study does not clearly provide RT as a study intervention or pay it.",
+      "question": "Should the heart-base safety-monitoring protocol remain matchable as treatment without verified study-assigned SBRT or confirmed alternative access?",
+      "next_action": "Decide scope with owner; keep publication as-is and do not infer radiotherapy coverage.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
       ]
     }
   ],
@@ -4786,6 +5728,186 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
       ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Brazil",
+      "language": "pt",
+      "query": "\"25/06427-3\" cães vacina autóloga câncer ensaio clínico recrutando Igor Vicente oncologia veterinária FAPESP",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Brazil",
+      "language": "pt",
+      "query": "\"26/09473-9\" experiência vacina tumor autóloga cães Vicente recrutamento hospital clínica oncologia veterinária FAPESP tratamento",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Brazil",
+      "language": "pt",
+      "query": "recrutamento cães câncer bexiga próstata hemangiossarcoma vacina autóloga Igor Tiagua Vicente ensaio clínico 2026 cadastro",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Italy",
+      "language": "it",
+      "query": "site:unito.it Meravax trial emangiosarcoma CSPG4 fase 2 arruolamento Grugliasco dicembre 2026 immunoterapia Morello Ferraris",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "France",
+      "language": "fr",
+      "query": "Armonia HIFU chien carcinome urothélial Oncowaf inclusion consentement tumeur vessie recrutement France essai vétérinaire 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Sweden",
+      "language": "sv",
+      "query": "SLU OXC-101 hund cancer studie rekrytering djurägare Uppsala december 2026 lymfom hemangiosarkom juvertumör",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Mexico",
+      "language": "es",
+      "query": "Ensenada clínica veterinaria cáncer nanopartículas plata perros reclutamiento Universidad UABC protocolo 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "Gent hond blaas urotheelcarcinoom anti-vimentin immunotherapie klinische studie honden rekrutering UGent Velic 2026 anti vimentine",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Portugal",
+      "language": "pt",
+      "query": "Universidade Évora cadela tumor mamário terapia fotodinâmica ensaio clínico recrutamento tutores 2026 fotodinâmica veterinária",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Portugal",
+      "language": "pt",
+      "query": "AniCura Atlântico cão termoablação tumor fígado quimiodectoma micro-ondas recrutamento ensaio clínico 2026 oncowaf veterinário",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Italy",
+      "language": "it",
+      "query": "Portoni Rossi trial melanoma mucosale vaccino autologo idrossiapatite reclutamento 2026 cane AniCura",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "France",
+      "language": "fr",
+      "query": "Frégis essai clinique chien hépatocarcinome thermoablation embolisation chimioembolisation recrutement France 2026 CHV distinct",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "United Kingdom",
+      "language": "en",
+      "query": "metastatic recurrent insulinoma toceranib trial recruitment RVC Buishand Liverpool Edinburgh 2026 dog clinical trial ethics",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "\"Nayra Valle\" hond nanobody fluorescentie studie hoofd halskanker rekrutering gast 2026 Universiteit Gent geïncludeerd",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Belgium",
+      "language": "en",
+      "query": "\"Nayra Valle\" nanobody fluorescence guided surgery canine carcinoma clinical trial Ghent recruiting ongoing 2026 enrolled investigation",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Belgium",
+      "language": "nl",
+      "query": "site:ugent.be \"hoofd-halskanker-info-eigenaars\" \"studie\" lopende klinische studies hond 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Europe",
+      "country": "Italy",
+      "language": "it",
+      "query": "Hastim \"Teramo\" vaccino autologo melanoma canine studi clinici reclutamento 2026 Oncowaf Portoni Rossi HAP immunoterapia",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Brazil",
+      "language": "pt",
+      "query": "\"VetPrecision\" \"vacina autóloga\" cães oncologia tratamento câncer recrutamento ensaio paciente 2026 Campinas São Paulo",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
     }
   ],
   "discovered_urls": [
@@ -4932,7 +6054,25 @@
     "https://www.drarthurhouse.com.au/saving-dogs-legs",
     "https://pettrials.com.au/trials/#murdoch-immunotherapy",
     "https://sashvets.com/services/sash-research/",
-    "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/"
+    "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+    "https://www.unito.it/sites/default/files/protocollo_brevetto_meravax_2025.pdf",
+    "https://unifind.unito.it/resource/project/CAVF_RIC_N_COMP_24_01",
+    "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
+    "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
+    "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/",
+    "https://bv.fapesp.br/pt/bolsas/240757/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+    "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+    "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+    "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+    "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+    "https://bv.fapesp.br/pt/auxilios/120001/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+    "https://jasmine-vet.co.jp/ref/study/"
   ],
   "leads": [
     {
@@ -5125,18 +6265,6 @@
       ]
     },
     {
-      "url": "https://www.crig.ugent.be/en/vivienne-velic",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Ghent researcher project describes planned three-stage extracellular vimentin vaccine research for feline SCC: tissue mapping, healthy-cat safety, then naturally occurring patient trial. This is not the GCN2 feline mammary study and no current SCC vaccine intake sheet was found in current veterinary listing.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/continuation-leads-current.json"
-      ],
-      "primary_url": "https://www.crig.ugent.be/en/vivienne-velic",
-      "unperformed_steps": [
-        "Check exact project and UGent owner trial links by eVim/vimentin and head/neck disease; record unavailable protocol if no current owner invitation."
-      ]
-    },
-    {
       "url": "https://vcahospitals.com/vca-pet-cancer-alliance/clinical-studies-and-specialty-medicine",
       "disposition": "PENDING_EVIDENCE",
       "reason": "VCA’s native Clinical Studies & Specialty Medicine is an educational FAQ, not a clinic directory or a roster of current protocols. It mentions VCA Clinical Studies and AVMA but its owner FAQ placeholder has no direct study listing or VCA cancer-treatment protocol in the page.",
@@ -5289,103 +6417,6 @@
       "identity_comparison": "Feline oral SCC, Porphysome PDT, Michelle Oblak and OVC Guelph; VCT24005799 exact registry. No canine hold applied."
     },
     {
-      "url": "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
-      "disposition": "NOT_TREATMENT",
-      "reason": "Utrecht seeks flat-coated retriever samples with histiocytic sarcoma and healthy breed controls over 10 years for genetics; no anticancer treatment assigned.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ]
-    },
-    {
-      "url": "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
-      "disposition": "NOT_TREATMENT",
-      "reason": "Ghent assesses cardiotoxicity by heart ultrasound in dogs receiving independent doxorubicin-based clinical care. Trial measures cardiac outcomes rather than assigning cancer treatment.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ]
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
-      "disposition": "NOT_TREATMENT",
-      "reason": "Zurich study compares PET-CT staging plus tracers in dog sarcomas to conventional staging; no anticancer treatment is assigned by the study.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ]
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
-      "disposition": "NOT_TREATMENT",
-      "reason": "Zurich follow-up of hormonal changes in dogs receiving separately indicated standard stereotactic RT for pituitary/adrenal tumors; hormone sampling is the research assignment.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ]
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Zurich ADAM-12 phase 0 same ZH226/2024 safety and preliminary biological effect in feline sarcoma not amenable to surgery or radiotherapy, existing watch record and no automatic activation.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
-      "canonical_ids": [
-        "ch-uzh-feline-sts-adam12-phase0-2026"
-      ],
-      "identity_comparison": "Zurich ADAM-12 phase 0 same ZH226/2024 safety and preliminary biological effect in feline sarcoma not amenable to surgery or radiotherapy, existing watch record and no automatic activation."
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Zurich current stereotactic hypofractionated RT for dog heart-base masses plus measured cardiac follow-up, exact current site and no new arm.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
-      "canonical_ids": [
-        "ch-zurich-heart-base-sbrt-monitoring-2026"
-      ],
-      "identity_comparison": "Zurich current stereotactic hypofractionated RT for dog heart-base masses plus measured cardiac follow-up, exact current site and no new arm."
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Current Zurich plus PSI feline oral-SCC randomized conventional proton versus FLASH protocol; same intervention, site and species.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
-      "canonical_ids": [
-        "ch-zurich-feline-oscc-flash-proton-rt"
-      ],
-      "identity_comparison": "Current Zurich plus PSI feline oral-SCC randomized conventional proton versus FLASH protocol; same intervention, site and species."
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Current near-infrared fluorescence-assisted surgical mapping in canine brachial/lumbar plexus tumors, exact Zurich sites and same surgery arm.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
-      "canonical_ids": [
-        "eu-ch-pnst-plexus-fluorescence-surgery"
-      ],
-      "identity_comparison": "Current near-infrared fluorescence-assisted surgical mapping in canine brachial/lumbar plexus tumors, exact Zurich sites and same surgery arm."
-    },
-    {
-      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
-      "disposition": "VERIFIED_EXISTING",
-      "reason": "Current Zurich study using fluorescents to guide surgical removal of canine STS; definite same modality/site, species header not enough to claim any distinct feline arm.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
-      "canonical_ids": [
-        "ch-zurich-sts-fluorescence-guided-surgery"
-      ],
-      "identity_comparison": "Current Zurich study using fluorescents to guide surgical removal of canine STS; definite same modality/site, species header not enough to claim any distinct feline arm."
-    },
-    {
       "url": "https://www.nvlu.ac.jp/amedical/clinical-research/03.html",
       "disposition": "CLOSED_CONFIRMED",
       "reason": "NVLU exact cohort of previously untreated dogs with MRI-suggested glioma and BCNU implant at tumor surgery. Official protocol window 2023-09-01 through 2026-03-31, current linked 2023 fundraising article and Gifu planned notice identify the same project, no documented extension/current restarted peer cohort. Excluded as elapsed, not proof all data collection ended.",
@@ -5403,26 +6434,6 @@
       ],
       "unperformed_steps": [
         "Follow ESVONC entries without a named direct owner protocol for French liver tumors, Italian mucosal melanoma and Portugal therapy. Document available and unavailable details by trial."
-      ],
-      "protocol_links_examined": [
-        "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien",
-        "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
-        "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
-        "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
-        "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
-        "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
-        "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/"
-      ]
-    },
-    {
-      "url": "https://oncowaf.be/en/ClinicalTrials/searchResults",
-      "disposition": "SOURCE_INDEX_REVIEWED",
-      "reason": "Actual results list read and individually followed a subset, including primary clinics in CH and BE; other cohort and facility rows remain unsettled.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-03.json"
-      ],
-      "unperformed_steps": [
-        "Complete direct primary reconciliation for the still unresolved registry rows; search for spelled provider names and program titles."
       ],
       "protocol_links_examined": [
         "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien",
@@ -6718,6 +7729,350 @@
         "eu-fr-oral-intratumoral-immunotherapy"
       ],
       "identity_comparison": "Same VetAgro/FINDIMMUNE canine malignant oral melanoma or SCC, intra-tumor clinical intervention with ten visits over six months. Treatment and study follow-up covered; uncovered diagnostic/travel terms, stage and start/close dates not published."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "canonical_ids": [
+        "ch-zurich-sts-fluorescence-guided-surgery"
+      ],
+      "identity_comparison": "Exact current surgical two-dye dog and cat confirmed STS study explicitly modifies resection based on residual guide; distinct from PNST and closed pilot, anesthesia-ineligible severe heart/kidney illness excludes."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+      "canonical_ids": [
+        "eu-ch-pnst-plexus-fluorescence-surgery"
+      ],
+      "identity_comparison": "Separate planned surgical excision for canine brachial or lumbosacral plexus PNST, MRI/CT-suspicion enough for prescreen, cytology useful but not necessary, new dye free and consent; separate from general STS despite shared ethics."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "canonical_ids": [
+        "eu-ch-large-tumor-lattice-sbrt"
+      ],
+      "identity_comparison": "Current exact comparison of two RT options. Detailed study text only operationally includes dogs. Broader species formatting is not exact eligibility."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "canonical_ids": [
+        "ch-zurich-feline-oscc-flash-proton-rt"
+      ],
+      "identity_comparison": "Current feline-only OSCC randomized FLASH vs usual protons, on-site coordination and reduced radiation/recheck fees; not Denmark or Gifu trial."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "canonical_ids": [
+        "ch-zurich-canine-high-grade-glioma-chemoradiation"
+      ],
+      "identity_comparison": "Study-start MRI plus biopsy-confirmed high-grade canine glioma, random chemo/placebo on RT; biopsy, drugs, labs covered and RT reduced."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "canonical_ids": [
+        "ch-zurich-canine-meningioma-genomic-rt"
+      ],
+      "identity_comparison": "Active biopsy/genomic-response study under RT in canine meningioma; preserve published intake and financial uncertainty. This is not a glioma intervention."
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna concluded canine appendicular OSA heterologous vaccine postsurgery with standard carboplatin; no recurrence of intake.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane"
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna concluded surgically removed aggressive canine oral melanoma heterologous vaccine, distinct from Torino CSPG4 studies.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane"
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna concluded canine surgery/adjuvant doxorubicin heterologous vaccine in stage I/II visceral/cardiac HSA. Uses a different platform and schedule than Turin CSPG4-positive Meravax; no automatic cross-site closure.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane"
+    },
+    {
+      "url": "https://www.unito.it/sites/default/files/protocollo_brevetto_meravax_2025.pdf",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.unito.it/sites/default/files/protocollo_brevetto_meravax_2025.pdf",
+      "canonical_ids": [
+        "it-turin-meravax-visceral-cardiac-hsa"
+      ],
+      "identity_comparison": "Exact Torino CSPG4+ phase2 HSA vaccinated after primary removal and dose-intense doxorubicin, owner pays vaccine and hospital covers specified monitoring. Publication still no slot confirmation; keep off matching."
+    },
+    {
+      "url": "https://unifind.unito.it/resource/project/CAVF_RIC_N_COMP_24_01",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Named Turin Meravax canine osteosarcoma research project is distinct by cohort from exact HSA protocol and closed Bologna heterologous OSA, but owner enrollment and exact site/criteria missing.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://unifind.unito.it/resource/project/CAVF_RIC_N_COMP_24_01",
+      "unperformed_steps": [
+        "Find named Torino veterinary hospital owner-facing active osteosarcoma enrollment protocol; preserve funding date only."
+      ]
+    },
+    {
+      "url": "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Native list and linked exact oncology protocol verified, remaining sections out of scope.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "protocol_links_examined": [
+        "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/"
+      ]
+    },
+    {
+      "url": "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact publisher page and canonical trial compared.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
+      "canonical_ids": [
+        "se-slu-oxc101-lymphoma-hsa-watch"
+      ],
+      "identity_comparison": "Exact Swedish OXC-101 canine pilot under Henrik Rönnberg, label Dec 2025 end; future cohort not inferred. Existing hidden watch."
+    },
+    {
+      "url": "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Research funds support possible later cohort in Sweden, not geographically Brazilian patient enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-08.json"
+      ],
+      "primary_url": "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/",
+      "unperformed_steps": [
+        "Find current SLU hospital owner invitation and matching protocol before proposing any new entry."
+      ]
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+      "unperformed_steps": [
+        "Find current dated exact first-party enrollment/public registry entry or closed notice. No new activation."
+      ]
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Ghent Anti-EGFR Nanobody fluorescence-guided surgery: official distinct dog-only surgical carcinoma protocol with intraoperative action, Nayra Valle/Hilde De Rooster and histology/first consult coverage. Different from routine ICG lifetime comparison (Simone Janssen, dog/cat, dosing before prior day, pathology payment). Neither undated clinical page links to today’s current roster, and 2024 conference abstract of this same intervention exists; need explicit active local enrollment evidence.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+      "unperformed_steps": [
+        "Find current dated exact first-party enrollment/public registry entry or closed notice. No new activation."
+      ]
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current exact provider document reviewed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+      "canonical_ids": [
+        "be-ghent-fluorescence-lifetime-cancer-surgery"
+      ],
+      "identity_comparison": "Existing Ghent dog/cat lifetime measurement with ICG and Simone Janssen; not therapeutic adjustment mandated by the protocol. Remains diagnostic."
+    },
+    {
+      "url": "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Cardiac monitoring study with independently prescribed chemotherapy; no trial-assigned cancer regimen.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond"
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current exact provider document reviewed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+      "canonical_ids": [
+        "ch-uzh-feline-sts-adam12-phase0-2026"
+      ],
+      "identity_comparison": "Current Zurich ZH226/2024 two-dose ADAM-12 phase0 feline safety study when surgery or RT no longer feasible. Existing watchlist intentionally excludes phase0. Distinct from fluorescence removal cohort; current registry no basis to alter owner policy."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current exact provider document reviewed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+      "canonical_ids": [
+        "ch-zurich-heart-base-sbrt-monitoring-2026"
+      ],
+      "identity_comparison": "Same Zurich enrolled dogs have heart-base chemodectoma undergoing indicated RT; the research description follows ordinary cardiac safety monitoring, pays heart tests, and does not say study assigns or pays the RT. Current inclusion in matching needs editorial scope decision, no automatic change."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Current Zurich endocrine study follows routine stereotactic RT for pituitary/adrenal tumors with samples and hormonal tests; cancer treatment is independently prescribed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/"
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Current Zurich canine bone and STS advanced PET-CT is a staging comparison, not assigned anticancer treatment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/"
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Utrecht pheochromocytoma describes independently decided ordinary surgery plus tissue research/diagnostics, not an assigned trial treatment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://diergeneeskunde.nl/onderzoek/feochromocytoom/"
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Utrecht flat-coat histiocytic sarcoma diagnostic genetics/samples, includes healthy controls, no anticancer therapy.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/"
+    },
+    {
+      "url": "https://www.crig.ugent.be/en/vivienne-velic",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Oncowaf canine bladder anti-vimentin listing links this first-party researcher’s page. Actual researcher page is a feline SCC project with possible future patient testing and explicitly different species/disease. Do not link as proof of either current canine UCC or feline SCC enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://www.crig.ugent.be/en/vivienne-velic",
+      "unperformed_steps": [
+        "Find canine bladder phase/site sponsor protocol and separate evidence for feline SCC enrollment if claimed."
+      ]
+    },
+    {
+      "url": "https://bv.fapesp.br/pt/auxilios/120001/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Exact VetPrecision prospective project is scientifically distinct from Gamgee, PETcura, UQ and Melbourne canine protocols. No clinical owner-facing inclusion/consent/site or affirmative current signup published.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://bv.fapesp.br/pt/auxilios/120001/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+      "missing_primary_reason": "Native award dates are grant term and the two linked technical grants, not an enrolling clinical campaign.",
+      "unperformed_steps": [
+        "Look for a specifically identified veterinary enrollment and sponsor involvement distinct from ordinary VetPrecision commercial services."
+      ]
+    },
+    {
+      "url": "https://bv.fapesp.br/pt/bolsas/240757/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "Same FAPESP parent award as the separately read VetPrecision R&D publication; no statement of open enrolment on either.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://bv.fapesp.br/pt/auxilios/120001/avaliacao-da-toxicidade-e-seguranca-de-uma-vacina-autologa-antitumoral-para-tratamento-de-caes-com-d/",
+      "unperformed_steps": [
+        "Seek a dated protocol-specific owner recruitment notice, not an occupational or funding announcement."
+      ]
+    },
+    {
+      "url": "https://jasmine-vet.co.jp/ref/study/",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "JASMINE current clinical study page names canine nasal adenocarcinoma novel radiation at Azabu and Nihon universities, but does not specify treatment protocol/eligibility/site-level costs or entry status. Azabu output is retrospective 2008–2022 reirradiation. Yamaguchi seminar about healthy dogs safety and future work is not evidence of the same current enrolling cohort.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json"
+      ],
+      "primary_url": "https://jasmine-vet.co.jp/ref/study/",
+      "unperformed_steps": [
+        "Find current exact owner protocol for Azabu/Nihon recruitment; differentiate from retrospective Azabu research and general access to radiation."
+      ]
+    },
+    {
+      "url": "https://oncowaf.be/en/ClinicalTrials/searchResults",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Entire 28-row table classified with listed primary links; scope not claimed clinically complete.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-09.json",
+        "research/audit-runs/daily-20261206T030407-0500/oncowaf-row-decisions-current.json"
+      ],
+      "unperformed_steps": [
+        "Independent treatment-source proof missing for named Portuguese, French, Italian and UK/NL rows."
+      ],
+      "protocol_links_examined": [
+        "https://www.crig.ugent.be/en/vivienne-velic",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/weichteilsarkome-hunde-petct/",
+        "https://www.ugent.be/di/khd/nl/onderzoek/betere-hartscreening-chemo-hond",
+        "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+        "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/"
+      ]
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261206T030407-0500/deadline-review.json",
