@@ -1,0 +1,258 @@
+{
+  "run_id": "daily-20261206T030407-0500",
+  "checked_at": "2026-12-06T10:47:20.075Z",
+  "basis": [
+    "source-substantive-evidence-21.json",
+    "source-substantive-evidence-23.json"
+  ],
+  "rows": [
+    {
+      "record_id": "osu-sts-mic-nk",
+      "source_reason": "Canine localized confirmed STS on the exact OSU clinical page, prior tumor-site radiation excluded. Unknown clinical confirmation must lead to screening instead of eligibility guarantee.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "penn-oral-scc-nir-margin-2026",
+      "source_reason": "Exact Penn NIR page is a local funded surgery support pathway for diagnosed oral SCC dogs, no prior cancer treatments and surgery appropriate. Other histology and previous chemotherapy excluded.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required previously untreated",
+              "required study surgery/amputation has not yet been confirmed",
+              "Confirmed oral SCC suitable for surgical excision; no prior or current surgery, radiation or chemotherapy for this cancer; travel to Penn Vet in Philadelphia is required."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required previously untreated",
+              "pathology/cytology confirmation of the diagnosis",
+              "required study surgery/amputation has not yet been confirmed",
+              "Confirmed oral SCC suitable for surgical excision; no prior or current surgery, radiation or chemotherapy for this cancer; travel to Penn Vet in Philadelphia is required."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "leah-bcell-cart-2026",
+      "source_reason": "Exact UMN and Missouri study notices agree on dog lymphoid disease and clinical prescreen. Thresholds and costs differ by site. No global cat or wrong-cancer pathway; unknown confirmation must be reviewed.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Large B-cell lymphoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 38,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": false,
+          "actual": null
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Large B-cell lymphoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 38,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Large B-cell lymphoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 38,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": false,
+          "actual": null
+        }
+      ],
+      "passed": false
+    }
+  ]
+}
