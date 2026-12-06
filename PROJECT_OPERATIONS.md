@@ -1051,3 +1051,9 @@ The continuation plan now reads the late summary linked to the verified checkpoi
 The execution gate requires successful captured content before accepting roster evidence. Save the native HTTP status or the explicit usable Web open result, the current capture digest and any access barrier. A failed or blocked fetch remains transport evidence. The 60 sufficient-source claims in the December 6 morning checkpoint were checked against this stricter rule and all passed.
 
 Daily startup accepts both the legacy protocol receipt's trial_id and the per-record protocol ledger's record_id. The latter's partial, blocked, owner and unverified decisions seed retained work; FULL_CURRENT_REVIEW does not seed new work solely by appearing in that ledger. Existing resolved identities keep the established 28-day rules. Conflicting or duplicate identities fail closed. The original startup raised KeyError on the valid December 5 ledger, independently of GitHub and executor availability.
+
+## Keep confirmed external gaps out of immediate continuation — 2026-12-06
+
+The December 6 manual audit recorded 151 requests by 09:38 ET and continued reconciling source evidence until its executor disconnected around 11:38 ET. Preserve transport and clinical reconciliation as separate timings. The scheduled invocation reported a generic failure, so its failing stage and relationship to the manual disconnect are unknown.
+
+The continuation plan separates validated prior external blockers with no remaining executable steps from immediate source work. The blocker, missing evidence and recheck action remain in the plan. An absent or invalid gap review, or a conflicting source decision, keeps the work pending. The checkpoint from this run previously offered 90 source reviews for immediate work, including 27 confirmed external blockers with no remaining action. The corrected plan offers the 63 unfinished reviews and leaves source coverage and completion gates intact.

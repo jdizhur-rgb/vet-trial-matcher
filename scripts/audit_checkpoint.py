@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 
 from audit_execution_gate import PASSES, REGIONS
+from validate_audit_gap_review import validate as validate_gap_review
 
 
 STAGES = ("initialized", "sources", "discovery", "clinical", "validation", "publication")
@@ -201,6 +202,7 @@ def continuation_plan(root):
         raise ValueError("checkpoint ledger belongs to another run")
     receipt_name = pointer.get("receipt")
     receipt_rows = {}
+    gap_rows = {}
     if receipt_name:
         receipt = Path(receipt_name)
         if receipt.parent != segment.relative_to(root) or receipt.name not in manifest["files"]:
@@ -209,6 +211,12 @@ def continuation_plan(root):
         if saved_receipt["run_id"] != manifest["run_id"]:
             raise ValueError("checkpoint receipt belongs to another run")
         receipt_rows = {row["source_id"]: row for row in saved_receipt["sources"]}
+        gap_files = {"gap-review.json", "gap-review-working.json"} & manifest["files"].keys()
+        if len(gap_files) == 1:
+            gap_review = load_json(read_input(segment, next(iter(gap_files))))
+            errors, _ = validate_gap_review(gap_review, saved_receipt)
+            if not errors:
+                gap_rows = {row["source_id"]: row for row in gap_review["rows"]}
 
     source_ids = set(baseline["source_ids"]) | set(review.get("added_source_ids", []))
     source_reviews = {item["source_id"]: item for item in review["source_reviews"]}
@@ -231,6 +239,22 @@ def continuation_plan(root):
         *sorted(pending_sources - late_source_ids - set(earlier_priorities)),
         *sorted(pending_sources & late_source_ids),
     ]
+    source_reviews_to_finish = []
+    previous_external_source_gaps = []
+    for sid, item in sorted(source_reviews.items()):
+        steps = item.get("remaining_available_steps") or []
+        gap = gap_rows.get(sid, {})
+        if not steps and gap.get("processing_assessment") == "external_blocker":
+            previous_external_source_gaps.append({
+                "source_id": sid,
+                "remaining_fact": gap["completion_decision"]["remaining_fact"],
+                "recheck_action": gap["next_action"],
+            })
+            continue
+        steps = steps or gap.get("unperformed_steps", [])
+        if steps or not receipt_rows.get(sid, {}).get("processing_complete"):
+            source_reviews_to_finish.append({"source_id": sid, "next_steps": steps})
+
     return {
         "status": "HANDOFF_ONLY",
         "prior_run_id": manifest["run_id"],
@@ -241,12 +265,8 @@ def continuation_plan(root):
         "previously_unreviewed_sources_first": earlier_priorities,
         "sources_without_decision": source_order,
         "late_handoff": late_handoff or None,
-        "source_reviews_to_finish": [
-            {"source_id": sid, "next_steps": item.get("remaining_available_steps", [])}
-            for sid, item in sorted(source_reviews.items())
-            if not receipt_rows.get(sid, {}).get("processing_complete")
-            or item.get("remaining_available_steps")
-        ],
+        "source_reviews_to_finish": source_reviews_to_finish,
+        "previous_external_source_gaps": previous_external_source_gaps,
         "inherited_issues_without_decision": sorted(
             {item["issue_id"] for item in baseline["issues"]} - updates.keys()
         ),

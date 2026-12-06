@@ -134,6 +134,65 @@ class CheckpointTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             continuation_plan(self.root)
 
+    def test_continuation_keeps_verified_external_gaps_out_of_immediate_work(self):
+        self.run = self.root / "research/audit-runs" / self.run.name
+        self.run.mkdir(parents=True)
+        self.write("execution-baseline.json", self.baseline)
+        self.review["source_reviews"] = [{"source_id": sid} for sid in ("a", "b")]
+        self.write("execution-review.json", self.review)
+        self.write("receipt-working.json", {
+            "run_id": self.run.name,
+            "sources": [
+                {"source_id": "a", "attempted_urls": [{"url": "https://example.org/a"}]},
+                {"source_id": "b", "opened_this_run": False},
+            ],
+        })
+        rows = [
+            {
+                "source_id": "a", "category": "source_unavailable",
+                "processing_assessment": "external_blocker",
+                "question": "Can owners enroll?", "reason": "No public intake",
+                "next_action": "Check when the center publishes intake",
+                "evidence": {"source_id": "a", "attempted_urls": ["https://example.org/a"]},
+                "completion_decision": {
+                    "remaining_fact": "Current intake",
+                    "routes_exhausted_evidence": "Current attempted primary page",
+                    "available_reconciliation_done_evidence": "Older clinical period reconciled",
+                },
+            },
+            {
+                "source_id": "b", "category": "roster_unestablished",
+                "processing_assessment": "executor_unfinished",
+                "question": "Which studies?", "reason": "Local interruption",
+                "next_action": "Read the roster", "unperformed_steps": ["Read the roster"],
+                "evidence": {"source_id": "b", "attempted_urls": []},
+            },
+        ]
+        state = self.root / "data/audit_state.json"
+        state.parent.mkdir()
+
+        def plan(segment_name):
+            self.write("gap-review-working.json", {"original_run_id": self.run.name, "rows": rows})
+            save(self.run, segment_name, "sources", self.report, now=self.now,
+                 artifacts=["gap-review-working.json"], receipt="receipt-working.json")
+            segment = (self.run / segment_name).relative_to(self.root)
+            state.write_text(json.dumps({"last_incomplete_checkpoint": {
+                "run_id": self.run.name, "manifest": str(segment / "checkpoint.json"),
+                "receipt": str(segment / "receipt-working.json"),
+            }}))
+            return continuation_plan(self.root)
+
+        good = plan("segment-verified")
+        self.assertEqual(good["source_reviews_to_finish"], [
+            {"source_id": "b", "next_steps": ["Read the roster"]},
+        ])
+        self.assertEqual(good["previous_external_source_gaps"][0]["source_id"], "a")
+
+        rows[0]["completion_decision"].pop("remaining_fact")
+        invalid = plan("segment-invalid")
+        self.assertEqual(invalid["previous_external_source_gaps"], [])
+        self.assertEqual([row["source_id"] for row in invalid["source_reviews_to_finish"]], ["a", "b"])
+
     def test_interrupted_write_does_not_publish_a_partial_segment(self):
         with patch("audit_checkpoint.Path.rename", side_effect=OSError("lost runtime")):
             with self.assertRaises(OSError):
