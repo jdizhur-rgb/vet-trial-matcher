@@ -2,7 +2,363 @@
   "schema_version": 1,
   "run_id": "daily-20261206T030407-0500",
   "ended_at": null,
-  "source_reviews": [],
+  "source_reviews": [
+    {
+      "source_id": "registry-uk-vcsr",
+      "reviewed_at": "2026-12-06T03:25:22.577710-05:00",
+      "finding": "Native list renders four records; only one oncology entry. Exact UK-VCSR-2026-00001 explicitly says it is demonstration sample data despite its Recruiting badge. Other three are equine allergies, equine gastric ulcers and feline kidney diet.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "All four registry entries classified and the only listed oncology candidate opened and read.",
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [],
+      "catalog_comparison": {
+        "UK-VCSR-2026-00001": "No clinical study; excluded from treatment discovery. Non-oncology registry rows outside eligibility scope."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.veterinarystudiesregistry.co.uk/studies",
+          "current_sha256": "3070d500de3f38097e07ac90eefdd54142ce3f94dd29c8a05f269832d64eec3e",
+          "finding": "Four records enumerated; only one labelled oncology.",
+          "catalog_impact": {
+            "UK-VCSR-2026-00001": "No clinical study; excluded from treatment discovery. Non-oncology registry rows outside eligibility scope."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
+          "current_sha256": "c0d6bbf25100012a1f90bd8e9a620f6bfc8be08ec050ba9b9c46b8e924ca4b5d",
+          "finding": "Site labels the apparent canine lymphoma invitation a generated demonstration.",
+          "catalog_impact": {
+            "UK-VCSR-2026-00001": "No clinical study; excluded from treatment discovery. Non-oncology registry rows outside eligibility scope."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "japan-gifu-oncology-clinical-trials",
+      "reviewed_at": "2026-12-06T03:25:22.577768-05:00",
+      "finding": "Read Japanese current oncology index and its single treatment protocol. Oral SCC in cats: radiotherapy for five days plus SQAP (Lavurchin), follow-up 1/3/6 months, drug free and standard treatment still billed; study-labeled contact to Gifu.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Full native oncology index exposes exactly one current clinical entry, and exact protocol enumerated and compared to canonical.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        "jp-gifu-feline-oscc-radiotherapy-lavurchin"
+      ],
+      "catalog_comparison": {
+        "jp-gifu-feline-oscc-radiotherapy-lavurchin": "Same oral SCC, five-day radiotherapy plus Lavurchin/SQAP and Gifu clinic. No dated closing cutoff found."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
+          "current_sha256": "dba8ea7fa553f036c81d8badec97a4735c9db055c53bc621adbcd8d01fb65507",
+          "finding": "One recruiting feline oral SCC research invitation currently listed.",
+          "catalog_impact": {
+            "jp-gifu-feline-oscc-radiotherapy-lavurchin": "Same oral SCC, five-day radiotherapy plus Lavurchin/SQAP and Gifu clinic. No dated closing cutoff found."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+          "current_sha256": "1cc33d9212fed44961ba90721b67c00fa574e6406cd6cfb779361c81f52485b1",
+          "finding": "Exact feline trial enrollment and ordinary owner-paid radiation plus free sensitizer preserved.",
+          "catalog_impact": {
+            "jp-gifu-feline-oscc-radiotherapy-lavurchin": "Same oral SCC, five-day radiotherapy plus Lavurchin/SQAP and Gifu clinic. No dated closing cutoff found."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "usa-case-ethos-epush-clinical-study",
+      "reviewed_at": "2026-12-06T03:25:22.577787-05:00",
+      "finding": "Current CASE hospital protocol is recruiting for suspected ruptured splenic masses at initial splenectomy followed by matched-drug treatment in confirmed canine splenic HSA. Exact AVMA VCT21005266 names Boulder and has study end December 31, 2026. Boulder already has that upper bound; no inferred expansion to other cities.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Source is the single Boulder ePUSH protocol, not the national roster. Exact protocol and associated AVMA identity compared.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        "ethos-epush-hsa"
+      ],
+      "catalog_comparison": {
+        "ethos-epush-hsa": "Current Boulder study matches the established city, diagnosis, eligibility phase and clinical program. Adult canine 5<kg<45 exact AVMA; medical site list discrepancies remain with national sponsor."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+          "current_sha256": "960ae836541bef7f98e823ebbe50c0153b3ad521f16efa4ec875c0f97279a27e",
+          "finding": "Current CASE hospital protocol is recruiting for suspected ruptured splenic masses at initial splenectomy followed by matched-drug treatment in confirmed canine splenic HSA. Exact AVMA VCT21005266 names Boulder and has study end December 31, 2026. Boulder already has that upper bound; no inferred expansion to other cities.",
+          "catalog_impact": {
+            "ethos-epush-hsa": "Current Boulder study matches the established city, diagnosis, eligibility phase and clinical program. Adult canine 5<kg<45 exact AVMA; medical site list discrepancies remain with national sponsor."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "australia-gamgee-cancer-vaccine-trial",
+      "reviewed_at": "2026-12-06T03:25:22.577801-05:00",
+      "finding": "Official owner page currently accepts interest in Australian dogs with mast cell cancer for tumour/normal sequencing and personalised neoantigen vaccine. No current enrollment confirmation for osteosarcoma; referral application alone is not a slot or funding commitment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Reconcile current sponsor FAQ, its owner/regulatory language and the separately linked exact application for osteosarcoma, clinic roster and funding scope."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "au-gamgee-personalized-mrna-vaccine"
+      ],
+      "catalog_comparison": {
+        "au-gamgee-personalized-mrna-vaccine": "Same mast-cell contingent intake; no diagnosis expansion. Paid/covered clinical services and geographic providers not stated on this document."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://www.gamgee.io/trial/",
+          "current_sha256": "3969d13f3d9bb8f6b24ab3a99742f62a60dc695163f95aecdce807fce2d52920",
+          "finding": "Official owner page currently accepts interest in Australian dogs with mast cell cancer for tumour/normal sequencing and personalised neoantigen vaccine. No current enrollment confirmation for osteosarcoma; referral application alone is not a slot or funding commitment.",
+          "catalog_impact": {
+            "au-gamgee-personalized-mrna-vaccine": "Same mast-cell contingent intake; no diagnosis expansion. Paid/covered clinical services and geographic providers not stated on this document."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "usa-tufts-clinical-trials",
+      "reviewed_at": "2026-12-06T03:25:22.577979-05:00",
+      "finding": "Native current master and four exact oncology protocols read. BG34-200 is suspended; Z-007, FAP CAR T and metastatic OSA vaccine currently recruit. 11 kg vs 22 lb ambiguous only as printed at Tufts; UC Davis exact registered cohort uses 11 kg, which does not on its own alter the Tufts site.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Read still-available Tufts COTC034, actionable targets and HSA project, and compare exact trial list all row statuses. Assess held SBRT with separately permitted registry evidence."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "tufts-bg34-melanoma",
+        "tufts-z007-broad-solid-2026",
+        "tufts-sts-fap-car-t",
+        "tufts-met-osa-vaccine-tme"
+      ],
+      "catalog_comparison": {
+        "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+        "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+        "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+        "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://vet.tufts.edu/clinical-trials",
+          "current_sha256": "f83aa02d8d7c7623b1461f01aa4ddc81fac188308c0f041e0b8b751e77fbd202",
+          "finding": "Master snapshot: multiple oncology cohorts linked; do not use master status over detailed pages.",
+          "catalog_impact": {
+            "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+            "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+            "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+            "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma",
+          "current_sha256": "b6139729eac37a69fb8bff16def2f3a17da79778c1fd4c9b3c52fef4aafbf9cf",
+          "finding": "Exact suspended label; do not reopen.",
+          "catalog_impact": {
+            "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+            "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+            "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+            "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://vet.tufts.edu/clinical-trials/evaluation-tlr-agonist-z-007-dogs-cancer",
+          "current_sha256": "7f594cd0b81ef9d7e81ab060366df52f00f51b1e3d9bc574fde425dc077a484b",
+          "finding": "Recruiting, current 2–7 cm and histology wording boundaries documented.",
+          "catalog_impact": {
+            "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+            "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+            "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+            "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
+          "current_sha256": "90332e120c618fbca61adaddfa7e5d8c87f89c4f7bd575608acbed9f44a51bde",
+          "finding": "Recruiting; representation of weight and sites under review.",
+          "catalog_impact": {
+            "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+            "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+            "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+            "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
+          "current_sha256": "84ca7d19f048a60b36e180418668eda77d31d5673a6aaa2e09fe5e26c608ec5f",
+          "finding": "Recruiting; funded drugs with owner exclusions confirmed.",
+          "catalog_impact": {
+            "tufts-bg34-melanoma": "Exact protocol read; see individual finding.",
+            "tufts-z007-broad-solid-2026": "Exact protocol read; see individual finding.",
+            "tufts-sts-fap-car-t": "Exact protocol read; see individual finding.",
+            "tufts-met-osa-vaccine-tme": "Exact protocol read; see individual finding."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "usa-virginia-tech-current-studies",
+      "reviewed_at": "2026-12-06T03:25:22.578090-05:00",
+      "finding": "Native current index and exact liver, thyroid, verteporfin brain and anti-PD1 osteosarcoma documents separately evaluated. Distinguish January future histotripsy cohort from older cohorts with the same URL. Equine melanoma not in species scope.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Reconcile the exact CED glioma route, the funding footnote conflict, and any further published owner sheets."
+      ],
+      "completion_basis": false,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "vt-liver-laseit-pdt",
+        "vt-thyroid-histotripsy",
+        "vt-brain-verteporfin-pdt",
+        "vt-osa-histotripsy-anti-pd1-2027"
+      ],
+      "catalog_comparison": {
+        "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+        "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+        "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+        "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+      },
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies.html",
+          "current_sha256": "482135a337bc4cfa9097e284b27e073603ee01a98c328a444449656ac452d43d",
+          "finding": "Six oncology project links including an equine link; differentiates two brain protocols.",
+          "catalog_impact": {
+            "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+            "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html",
+          "current_sha256": "324875864d6c9a1da128a4211ed6c703bffe9aa8954d3bed97e87ffbc4208539",
+          "finding": "Localized preoperative liver PDT; correct enrollment and $2,000 credit.",
+          "catalog_impact": {
+            "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+            "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-thyroid-tumors.html",
+          "current_sha256": "68ff4bee617e03e9b7cab13bfe83f3f110ebb67f3abda0c85f6a5a94a3d00fb6",
+          "finding": "Main $3,000 thyroid surgical credit vs separate footnote conflicts.",
+          "catalog_impact": {
+            "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+            "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies/new-therapy-for-canine-brain-tumors.html",
+          "current_sha256": "92fe824aa337834f199ba411d5a6017358cbfbe05b178a9c67a69dc186cfba3f",
+          "finding": "Verteporfin plus resection, not CED; site and travel costs kept separate.",
+          "catalog_impact": {
+            "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+            "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+          }
+        },
+        {
+          "current_evidence": "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+          "current_sha256": "8720c6bc5a6b25717ac1f09940fe1ced0196c1fddc628abb15804be4cc3a3c59",
+          "finding": "Future January cohort; same URL previously represented distinct canine osteosarcoma cohorts; no old cohort carried forward.",
+          "catalog_impact": {
+            "vt-liver-laseit-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-thyroid-histotripsy": "Exact clinical source independently read; see individual source evidence.",
+            "vt-brain-verteporfin-pdt": "Exact clinical source independently read; see individual source evidence.",
+            "vt-osa-histotripsy-anti-pd1-2027": "Exact clinical source independently read; see individual source evidence."
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "usa-bluepearl-science-clinical-studies",
+      "reviewed_at": "2026-12-06T03:25:22.578113-05:00",
+      "finding": "Saved exact hold applies to BluePearl clinical master and separately to exact splenic HSA official study page. No direct request or roster claim. Distinct permitted investigator/AVMA or sponsor trial pages remain eligible.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "remaining_available_steps": [
+        "Finish allowed sponsor/registry comparison of named BluePearl oncology projects; do not use alternative fetch for the held pages."
+      ],
+      "completion_basis": false,
+      "current_official_content": false,
+      "roster_complete": false,
+      "protocols": [],
+      "catalog_comparison": {
+        "status": "Current BluePearl master roster unresolved; exact limitation preserved."
+      },
+      "roster_evidence_refs": [],
+      "change_reviews": []
+    }
+  ],
   "issue_updates": [
     {
       "issue_id": "full_protocol:ethos-mimic-osa-lung",
@@ -577,12 +933,517 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
       ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "UC Davis FAP CAR T FAP CAR-T Study canine sarcoma VCT26005984 CSU Tufts official enrollment London Regan 2026 clinical trials",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Colorado State VCT25005860 Clinical Testing of Canine T cells Engineered Target Osteosarcoma Soft Tissue Sarcoma Oral Immunotherapy 11 kg Regan FAP official",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Ethos SOLID VCT25005880 untreated lymphoma biopsy free standard CHOP Ethos Discovery CARE Akron SAGE animal lymphoma",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "COSMyc-IT OMO-103 veterinary Colorado Animal Specialty Ethos recruitment completed dog VCT25005887 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Johns Hopkins CIGAT Actinium 225Ac-3F8 osteosarcoma dog clinical enrollment radiotherapy 2026 VCT25005901 funding",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "NC State now enrolling canine liver INSPIRE IACUC cohort date July 2027 30 lbs study website clinical research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "North Carolina State now enrolling dogs invasive bladder cancer VCT26005951 September 2026 September 2028 intravesical IL-12 exact enrollment",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Fort Worth VCT26005971 doxorubicin temozolomide with or without propranolol dogs hemangiosarcoma The PARC Texas clinical study 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "South Asia",
+      "country": "India",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "TANUVAS GADVASU IVRI animal oncology patient trial recruitment referral dog tumour treat intratumoral veterinary hospital research enrol India",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "South Asia",
+      "country": "Pakistan",
+      "language": "ur",
+      "pass": "current_undated",
+      "query": "پاکستان ویٹرنری یونیورسٹی کتے بلی سرطان ٹیومر علاج کلینیکل ٹرائل جانوروں ہسپتال تحقیق",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "South Asia",
+      "country": "Bangladesh",
+      "language": "bn",
+      "pass": "current_undated",
+      "query": "বাংলাদেশ ভেটেরিনারি কুকুর বিড়াল ক্যান্সার টিউমার চিকিৎসা ক্লিনিক্যাল ট্রায়াল বিশ্ববিদ্যালয়",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Southeast Asia",
+      "country": "Indonesia",
+      "language": "id",
+      "pass": "current_undated",
+      "query": "rekrutmen uji klinis kanker tumor anjing kucing penelitian terapi rumah sakit hewan IPB UGM Indonesia pasien",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Southeast Asia",
+      "country": "Vietnam",
+      "language": "vi",
+      "pass": "current_undated",
+      "query": "tuyển bệnh chó mèo ung thư u bướu thử nghiệm lâm sàng điều trị bệnh viện thú y đại học",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Southeast Asia",
+      "country": "Thailand",
+      "language": "th",
+      "pass": "current_undated",
+      "query": "เนื้องอก สุนัข เคมีบำบัด สมัคร โครงการ คลินิกวิจัยสัตว์เล็ก จุฬาลงกรณ์ มะเร็ง เจ้าของ",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Middle East",
+      "country": "United Arab Emirates",
+      "language": "ar",
+      "pass": "current_undated",
+      "query": "الإمارات تجربة سريرية بيطرية الكلاب القطط علاج السرطان الأورام تسجيل دراسة جامعة مستشفى",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "North Africa",
+      "country": "Tunisia",
+      "language": "fr",
+      "pass": "current_undated",
+      "query": "Tunisie Sidi Thabet recrutement essai clinique cancer chien chat traitement vétérinaire tumeur",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "VCA clinical trials current clinical studies oncology dog cats VCA veterinary cancer patient enrollment study US VCA trial protocols",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "BluePearl veterinary clinical trials currently participating canine feline oncology recruiting trial protocol US BluePearl Science entinostat 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Ethos Discovery participating hospital current oncology clinical trial dog cat ePUSH SOLID relapse owner eligibility 2026 Akron SAGE WVRC",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Belgium",
+      "language": "fr",
+      "pass": "current_undated",
+      "query": "Belgique essai clinique cancer chien chat traitement recrutement clinique universitaire Liège Oncowaf études",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Switzerland",
+      "language": "de",
+      "pass": "current_undated",
+      "query": "Hund Katze Tumor Onkologie klinische Studie Schweiz Bern Zürich Basel aktuelle Patienten gesucht Strahlentherapie",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Denmark",
+      "language": "da",
+      "pass": "current_undated",
+      "query": "klinisk forsøg hund kat kræft tumor behandling forsøgsdyr rekruttering universitet dyrehospital Danmark",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Italy",
+      "language": "it",
+      "pass": "current_undated",
+      "query": "cane gatto tumore sperimentazione clinica veterinaria reclutamento trattamento studio oncologia università veterinaria Italia",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "country": "New Zealand",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "veterinary treatment trial recruitment dogs cats cancer osteosarcoma lymphoma KodeVet9 Massey New Zealand NZ",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Argentina",
+      "language": "es",
+      "pass": "current_undated",
+      "query": "estudio ensayo clínico reclutamiento perros gatos cáncer tratamiento veterinaria oncología universidad Buenos Aires Argentina",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Chile",
+      "language": "es",
+      "pass": "current_undated",
+      "query": "ensayo clínico paciente perro gato tumor cáncer tratamiento reclutamiento hospital veterinario universidad Chile veterinaria",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "North Africa",
+      "country": "Algeria",
+      "language": "fr",
+      "pass": "current_undated",
+      "query": "recrutement chien chat cancer tumeur protocole essai clinique traitement clinique vétérinaire école Algérie",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "sub-Saharan Africa",
+      "country": "Nigeria",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Nigeria Ibadan Nsukka canine feline cancer tumour treatment veterinary clinical research recruitment dog owners hospital",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "sub-Saharan Africa",
+      "country": "Ghana",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "Ghana university veterinary cancer dog cat tumor treatment clinical trial recruitment Accra Kumasi clinical study owners",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Middle East",
+      "country": "Saudi Arabia",
+      "language": "ar",
+      "pass": "current_undated",
+      "query": "دراسة سريرية بيطرية علاج أورام السرطان الكلاب القطط التجنيد تسجيل السعودية كلية الطب البيطري",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "site:vcahospitals.com \"clinical trial\" \"enrolling\" dogs cancer VCA oncology study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "site:vcahospitals.com \"clinical studies\" cancer dog study eligibility oncology trial VCA",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "site:ethosdiscovery.org \"SOLID\" \"lymphoma\" clinical study untreated dogs Ethos",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "\"Radiotherapy Trial for Metastatic Bone Cancer in Dogs\" Actinium dogs Johns Hopkins 3F8 enrollment",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Australia New Zealand",
+      "country": "Australia",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "\"Gamgee\" \"cost\" mast cell cancer dogs personalized vaccine gamgee.io trial FAQ Australia",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "country": "South Korea",
+      "language": "ko",
+      "pass": "current_undated",
+      "query": "site:vmth.snu.ac.kr 임상 모집 반려견 종양 항암 치료 개 비만세포종 연구 환자",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "\"625639\" \"4631 Citylake\" Veterinary Specialists of North Texas hemangiosarcoma clinical trial owner costs date Noto Black",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "\"Evaluation of a combination of three drugs in dogs with hemangiosarcoma\" \"539715\" Veterinary Oncology Southwestern 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "site:vetmedbiosci.colostate.edu \"FAP CAR\" \"sarcoma\" Regan Colorado 737440 clinical trial recruiting",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "USA",
+      "country": "United States",
+      "language": "en",
+      "pass": "current_undated",
+      "query": "site:vcahospitals.com feline canine study recruiting cancer oncology clinical trial currently enrolling VCA West Los Angeles Aurora animal hospital",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "country": "Japan",
+      "language": "ja",
+      "pass": "current_undated",
+      "query": "岐阜大学 犬 脳腫瘍 カルムスチン 脳内留置剤 募集 共同 2026 臨床 東京 神経 症例",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "East Asia",
+      "country": "Taiwan",
+      "language": "zh-TW",
+      "pass": "current_undated",
+      "query": "台灣 犬貓 腫瘤 癌症 治療 臨床試驗 招募 肉瘤 口腔 黑色素瘤 動物醫院 台大 台灣",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Spain",
+      "language": "es",
+      "pass": "current_undated",
+      "query": "ensayo clínico veterinario cáncer perros gatos reclutamiento oncología tratamiento convocatoria hospital universidad España",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Portugal",
+      "language": "pt",
+      "pass": "current_undated",
+      "query": "ensaio clínico oncologia veterinária cães gatos recrutamento tratamento tumores Lisboa Porto UTAD",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Poland",
+      "language": "pl",
+      "pass": "current_undated",
+      "query": "badanie kliniczne weterynaryjne rekrutacja pies kot nowotwór leczenie onkologia zwierzęta uniwersytet",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "continental Europe",
+      "country": "Sweden",
+      "language": "sv",
+      "pass": "current_undated",
+      "query": "klinisk studie hund katt cancer rekrytering behandling djur universitet SLU tumör",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "Latin America Caribbean",
+      "country": "Colombia",
+      "language": "es",
+      "pass": "current_undated",
+      "query": "Colombia estudio clínico oncología veterinaria perro gato cáncer tratamiento reclutamiento Facultad universidad",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "sub-Saharan Africa",
+      "country": "South Africa",
+      "language": "af",
+      "pass": "current_undated",
+      "query": "kliniese navorsing honde katte kanker behandeling proef werwing diere universiteit Pretoria Onderstepoort",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
+    },
+    {
+      "region": "North Africa",
+      "country": "Morocco",
+      "language": "ar",
+      "pass": "current_undated",
+      "query": "المغرب علاج أورام القطط والكلاب تجربة سريرية بيطرية تجنيد أمراض السرطان معهد الحسن الثاني",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/worldwide-query-register.json"
+      ]
     }
   ],
   "discovered_urls": [
     "https://www.ugent.be/di/khd/nl/onderzoek/studie-katten_met_borstkanker.html",
     "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
-    "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen"
+    "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen",
+    "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
+    "https://www.veterinarystudiesregistry.co.uk/studies",
+    "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+    "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
+    "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+    "https://www.gamgee.io/trial/",
+    "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
+    "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+    "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery"
   ],
   "leads": [
     {
@@ -623,6 +1484,193 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261206T030407-0500/institution-protocol-evidence-01.json"
       ]
+    },
+    {
+      "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Exact page explicitly labels this listing AI-generated demonstration, not a real recruitment listing.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ]
+    },
+    {
+      "url": "https://www.veterinarystudiesregistry.co.uk/studies",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Four live entries; one veterinary oncology listing checked at study level and is demonstrative only.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+      ],
+      "protocol_links_examined": [
+        "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001"
+      ]
+    },
+    {
+      "url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Current university recruitment page and exact patient protocol read.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "primary_url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+      "canonical_ids": [
+        "jp-gifu-feline-oscc-radiotherapy-lavurchin"
+      ],
+      "identity_comparison": "Same feline oral SCC cohort, five-day radiation + SQAP, three follow-up windows, and Gifu University."
+    },
+    {
+      "url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Current native index shows a single oncology invitation; exact clinical description read and mapped.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "protocol_links_examined": [
+        "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html"
+      ]
+    },
+    {
+      "url": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Boulder offers matching two-stage ePUSH; AVMA exact VCT21005266 lists CASE at the same site.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "primary_url": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+      "canonical_ids": [
+        "ethos-epush-hsa"
+      ],
+      "identity_comparison": "Dogs with hemoabdomen suspected from ruptured splenic tumor enter presurgery. Stage 2 is confirmed splenic HSA with genomically matched regimen; named Boulder hospital agrees."
+    },
+    {
+      "url": "https://www.gamgee.io/trial/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Official current mast-cell landing page matches existing pre-screened pathway; no eligibility expansion.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "primary_url": "https://www.gamgee.io/trial/",
+      "canonical_ids": [
+        "au-gamgee-personalized-mrna-vaccine"
+      ],
+      "identity_comparison": "Same Australian sponsor, dog tumour and blood sequencing for personalised mRNA neoantigen vaccine; canonical record is mast cell cancer only."
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "January 2026 formal end, no additional patients; same feline oral SCC anti-EGFR nanobody PDT watch, not Zurich FLASH or Gifu SQAP.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "primary_url": "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/"
+    },
+    {
+      "url": "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "June 2024 public message says cohort filled and dogs cannot register at present; PEG L-asparaginase canine malignant lymphoma. Exact external reopening has not been confirmed.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json"
+      ],
+      "primary_url": "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/"
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+      "canonical_ids": [
+        "ncsu-liver-inspire"
+      ],
+      "identity_comparison": "Same Raleigh center, INSPIRE nsPEF across clinical cohorts with liver tumors; published site has stricter July 1 intake date and wider size than AVMA snippets."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
+      "canonical_ids": [
+        "csu-brain-cart-verdinexor"
+      ],
+      "identity_comparison": "Same CSU center, canine MRI-suggested glioma, CAR T plus oral verdinexor and identical 2028-12-31 study end."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+      "canonical_ids": [
+        "csu-aml-trametinib"
+      ],
+      "identity_comparison": "Same CSU clinical hematopathology confirmed AML, anticancer study of oral trametinib with protocol treatment and local oncologist route; site schedule and distinct date require arbitration."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
+      "canonical_ids": [
+        "tufts-sts-fap-car-t"
+      ],
+      "identity_comparison": "Existing Davis site exact StudyPages public ID 621016; VCT26005984 lists Davis, FAP CAR T and named canine sarcoma cohort. Local date 2027-05-31 already persisted; no new site."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+      "canonical_ids": [
+        "case-cosmyc-it"
+      ],
+      "identity_comparison": "Same sponsor/CASE, recently diagnosed canine cancer, short course OMO-103 dosing for tolerability and target engagement. Not a qualifying treatment pathway under the existing rule. Not a separate new protocol."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+      "canonical_ids": [
+        "jhu-metastatic-osa-actinium"
+      ],
+      "identity_comparison": "Same named Hopkins CIGAT site, appendicular canine OSA after amputation plus chemotherapy with metastasis, IV 225Ac-3F8 and subsequent imaging. Need authorized independently current center intake; exact Hopkins master restricted."
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Exact same cohort reconciled; this status records identity, not new enrollment.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261206T030407-0500/source-substantive-evidence-01.json",
+        "research/audit-runs/daily-20261206T030407-0500/avma-roster-current.json"
+      ],
+      "primary_url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery",
+      "canonical_ids": [
+        "ncsu-canine-ucc-il12"
+      ],
+      "identity_comparison": "Same Raleigh NC State bladder chemo-immune study: intravesical IL-12, 8-day clinical monitoring and muscle-invasive canine UC. Clinic explicitly lists September 30, 2026 intake end; exact AVMA page public study-end label September 30, 2028 does not supersede that."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261206T030407-0500/deadline-review.json",
