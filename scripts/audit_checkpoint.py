@@ -161,6 +161,21 @@ def verify(directory):
     return manifest
 
 
+def read_late_handoff(root, pointer, segment, manifest_name):
+    name = pointer.get("actual_final_summary")
+    if not name:
+        return {}
+    if (root / name).parent != segment.parent:
+        raise ValueError("late handoff is outside the checkpoint run")
+    handoff = load_json(read_input(root, name))
+    if (handoff.get("run_id") != pointer["run_id"]
+            or handoff.get("linked_remote_checkpoint", {}).get("path") != manifest_name):
+        raise ValueError("late handoff belongs to another checkpoint")
+    return {
+        "path": name,
+        "observations": handoff.get("after_remote_checkpoint", []),
+    }
+
 
 def continuation_plan(root):
     """Read the durable handoff without importing any prior audit decisions."""
@@ -201,13 +216,21 @@ def continuation_plan(root):
     leads = {item["url"]: item for item in review["leads"]}
     coverage = {(item["region"], item["pass"]) for item in review["discovery_queries"]}
     pending_sources = source_ids - source_reviews.keys()
+    late_handoff = read_late_handoff(root, pointer, segment, manifest_name)
+    late_source_ids = {item["source_id"] for item in late_handoff.get("observations", [])}
     earlier_priorities = []
     if "continuation-plan.json" in manifest["files"]:
         earlier = load_json(read_input(segment, "continuation-plan.json"))
         if earlier.get("status") == "HANDOFF_ONLY":
             earlier_priorities = [
-                sid for sid in earlier.get("sources_without_decision", []) if sid in pending_sources
+                sid for sid in earlier.get("sources_without_decision", [])
+                if sid in pending_sources - late_source_ids
             ]
+    source_order = [
+        *earlier_priorities,
+        *sorted(pending_sources - late_source_ids - set(earlier_priorities)),
+        *sorted(pending_sources & late_source_ids),
+    ]
     return {
         "status": "HANDOFF_ONLY",
         "prior_run_id": manifest["run_id"],
@@ -216,7 +239,8 @@ def continuation_plan(root):
         "report": str((segment / "report.md").relative_to(root)),
         "prior_metrics": manifest["metrics"],
         "previously_unreviewed_sources_first": earlier_priorities,
-        "sources_without_decision": sorted(pending_sources),
+        "sources_without_decision": source_order,
+        "late_handoff": late_handoff or None,
         "source_reviews_to_finish": [
             {"source_id": sid, "next_steps": item.get("remaining_available_steps", [])}
             for sid, item in sorted(source_reviews.items())

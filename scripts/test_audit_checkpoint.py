@@ -110,6 +110,26 @@ class CheckpointTest(unittest.TestCase):
             {"issue_id": "open", "next_action": "Read the protocol"},
         ])
         self.assertEqual(self.queue.read_text(), "unchanged")
+        pointer = json.loads(state.read_text())
+        handoff = "runtime-final-publication-handoff.json"
+        pointer["last_incomplete_checkpoint"]["actual_final_summary"] = str(
+            (self.run / handoff).relative_to(self.root)
+        )
+        state.write_text(json.dumps(pointer))
+        late = {
+            "run_id": self.run.name,
+            "linked_remote_checkpoint": {"path": plan["checkpoint"]},
+            "after_remote_checkpoint": [{"source_id": "b", "finding": "Earlier observation"}],
+        }
+        self.write(handoff, late)
+        continued = continuation_plan(self.root)
+        self.assertEqual(continued["sources_without_decision"], ["b"])
+        self.assertEqual(continued["previously_unreviewed_sources_first"], [])
+        self.assertEqual(continued["late_handoff"]["observations"], late["after_remote_checkpoint"])
+        self.write(handoff, {**late, "linked_remote_checkpoint": {"path": "another/segment"}})
+        with self.assertRaisesRegex(ValueError, "belongs to another checkpoint"):
+            continuation_plan(self.root)
+        self.write(handoff, late)
         (segment / "execution-review.json").write_text("{}")
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             continuation_plan(self.root)
