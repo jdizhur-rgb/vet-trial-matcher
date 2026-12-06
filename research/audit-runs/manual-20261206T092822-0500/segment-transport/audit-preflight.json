@@ -1,0 +1,66 @@
+{
+  "status": "PASS_WITH_INCONCLUSIVE",
+  "safe_to_continue": true,
+  "checks": [
+    {
+      "name": "audit-checkpoint-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nOK"
+    },
+    {
+      "name": "audit-execution-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": "................................\n----------------------------------------------------------------------\nRan 32 tests in 0.025s\n\nOK"
+    },
+    {
+      "name": "audit-gap-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK"
+    },
+    {
+      "name": "audit-route-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+    },
+    {
+      "name": "audit-studypage-capture-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK"
+    },
+    {
+      "name": "catalog",
+      "ok": true,
+      "returncode": 0,
+      "output": "TRIAL_CATALOG_VALIDATION_OK records=339 unique_ids=339 active=164 required_active_fields=11"
+    },
+    {
+      "name": "sources",
+      "ok": true,
+      "returncode": 0,
+      "output": "SOURCE_INVENTORY_VALIDATION_OK sources=182 digest=9560b98a3baa"
+    },
+    {
+      "name": "hygiene",
+      "ok": true,
+      "returncode": 0,
+      "output": "REPOSITORY_HYGIENE_OK"
+    },
+    {
+      "name": "matcher-selection",
+      "ok": true,
+      "returncode": 0,
+      "output": "MATCHER_SELECTION_PARITY_OK public=164 disease_checks=19680\nTUFTS_OSA_COHORT_PARITY_OK cases=17\nPRIMARY_SITE_LINEAGE_PHASE_PARITY_OK"
+    },
+    {
+      "name": "streamlit",
+      "ok": false,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/472761a1c0dc/vet-trial-matcher/scripts/test_streamlit_pages.py\", line 5, in <module>\n    from streamlit.testing.v1 import AppTest\nModuleNotFoundError: No module named 'streamlit'"
+    }
+  ]
+}
