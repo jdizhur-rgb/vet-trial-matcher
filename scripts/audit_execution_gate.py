@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 from zoneinfo import ZoneInfo
@@ -121,7 +122,7 @@ def current_source_sufficient(source, review, root, start, end):
     if not at or not start <= at <= end:
         return False
     actual = {a.get("evidence_file") for a in source.get("attempted_urls", [])
-              if a.get("method") != "restriction_review_no_request"
+              if usable_roster_response(a)
               and timestamp(a.get("completed_at"))
               and start <= timestamp(a["completed_at"]) <= end}
     roster_refs = review.get("roster_evidence_refs", [])
@@ -135,6 +136,19 @@ def current_source_sufficient(source, review, root, start, end):
                 and review.get("finding") and review.get("catalog_comparison")
                 and exists_refs(roster_refs, root) and set(roster_refs) <= actual
                 and None not in changed and changed <= examined)
+
+
+def usable_roster_response(attempt):
+    digest = attempt.get("sha256")
+    if (attempt.get("error") or attempt.get("barrier")
+            or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            or attempt.get("method") == "restriction_review_no_request"):
+        return False
+    status = attempt.get("http_status", attempt.get("status"))
+    successful = type(status) is int and 200 <= status < 300
+    if attempt.get("method") == "web_open":
+        return attempt.get("web_result") == "usable_primary_content" and (status is None or successful)
+    return successful
 
 
 def seed_queue(root, catalog, public, now):

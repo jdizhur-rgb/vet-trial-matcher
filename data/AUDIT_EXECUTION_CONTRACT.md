@@ -88,6 +88,13 @@ page. The receipt's per-source `content_sufficient` and total must agree with
 the derivation. Paths refer to nonempty saved files relative to the repo (or
 resolved local paths); bare URLs/prose are not saved evidence.
 
+Each roster evidence path must identify an actual current successful retrieval
+with a captured digest. For a native request record the 2xx HTTP status. For a
+rendered official Web page record `method: web_open` and
+`web_result: usable_primary_content` with the extraction digest. Exact access
+holds, failed requests, access challenges and search snippets cannot establish a
+roster.
+
 Discovery/news/pipeline pages need actual link/lead reconciliation, not an
 invented clinical roster. Their available processing can finish while clinical
 roster sufficiency remains false. For restrictions record the exact prior

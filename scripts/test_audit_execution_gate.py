@@ -32,6 +32,7 @@ class ExecutionTests(unittest.TestCase):
         self.end = datetime(2026, 11, 2, 4, tzinfo=timezone.utc)
         self.source = {"source_id": "s", "content_sufficient": True, "processing_complete": True,
                        "attempted_urls": [{"method": "shell_curl", "completed_at": self.end.isoformat(),
+                                           "http_status": 200, "sha256": "a" * 64,
                                            "evidence_file": "evidence.json"}]}
         self.decision = {"source_id": "s", "reviewed_at": self.end.isoformat(),
                          "current_official_content": True, "roster_complete": True,
@@ -170,6 +171,22 @@ class ExecutionTests(unittest.TestCase):
                 source = copy.deepcopy(self.source)
                 source["attempted_urls"][0].update(change)
                 self.assertFalse(current_source_sufficient(source, self.decision, self.root, self.start, self.end))
+
+    def test_failed_empty_and_blocked_fetches_cannot_prove_roster(self):
+        for change in ({"http_status": 403}, {"http_status": 503},
+                       {"http_status": None, "error": "timed out"},
+                       {"barrier": "interactive_challenge"}, {"sha256": None}, {"sha256": "not-a-digest"},
+                       {"method": "web_open", "web_result": "usable_primary_content", "http_status": 403},
+                       {"method": "web_open", "web_result": "search_snippet_only"}):
+            with self.subTest(change=change):
+                attempted = {**self.source["attempted_urls"][0], **change}
+                self.receipt["sources"] = [{**self.source, "attempted_urls": [attempted]}]
+                self.assertIn("s: content_sufficient differs from current evidence", self.check()[0])
+
+    def test_usable_rendered_official_roster_does_not_need_native_http_status(self):
+        self.source["attempted_urls"][0].update(method="web_open", http_status=None,
+                                              web_result="usable_primary_content")
+        self.assertEqual(self.check()[0], [])
 
     def test_copying_queue_without_current_decision_is_rejected(self):
         self.baseline["issues"] = [{"issue_id": "full_protocol:trial", "trial_id": "trial", "kind": "full_protocol"}]

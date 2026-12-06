@@ -1048,4 +1048,6 @@ Use the final-response rule at the top of `data/DAILY_AUDIT_TASK.md`. Before end
 
 The continuation plan now reads the late summary linked to the verified checkpoint, when present. Sources with late observations remain pending when their individual decision is missing from the checkpoint. Start with pending sources that lack those observations. Begin preparing final checks 30 minutes before the deadline and start finalization 20 minutes before it.
 
+The execution gate requires successful captured content before accepting roster evidence. Save the native HTTP status or the explicit usable Web open result, the current capture digest and any access barrier. A failed or blocked fetch remains transport evidence. The 60 sufficient-source claims in the December 6 morning checkpoint were checked against this stricter rule and all passed.
+
 Daily startup accepts both the legacy protocol receipt's trial_id and the per-record protocol ledger's record_id. The latter's partial, blocked, owner and unverified decisions seed retained work; FULL_CURRENT_REVIEW does not seed new work solely by appearing in that ledger. Existing resolved identities keep the established 28-day rules. Conflicting or duplicate identities fail closed. The original startup raised KeyError on the valid December 5 ledger, independently of GitHub and executor availability.
