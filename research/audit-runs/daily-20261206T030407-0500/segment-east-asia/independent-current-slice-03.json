@@ -1,0 +1,498 @@
+{
+  "run_id": "daily-20261206T030407-0500",
+  "checked_at": "2026-12-06T09:11:31.041Z",
+  "basis": [
+    "institution-protocol-evidence-02.json",
+    "source-substantive-evidence-06.json",
+    "avma-roster-current.json"
+  ],
+  "rows": [
+    {
+      "record_id": "taiwan-evergreen-il15-melanoma-osa",
+      "source_reason": "Evergreen exact IL15 trial requires confirmed disease and measurable lung metastasis >1cm; no metastasis explicitly excludes and unknown remains screening.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "metastasis": "Confirmed metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required measurable lung metastases",
+              "required lung metastatic lesion strictly above (cm): 1"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required measurable lung metastases",
+              "required lung metastatic lesion strictly above (cm): 1",
+              "pathology/cytology confirmation of the diagnosis"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "taiwan-protect-pt001-oral-melanoma",
+      "source_reason": "PT001 current randomized oral melanoma vaccine requires stage II–III and no previous radiation. Unknown stage is a screening item.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required oral melanoma at stage II or III",
+              "required suspension of other anticancer treatments",
+              "minimum age of 1 years"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "radiation": "Previously received",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Taiwan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required oral melanoma at stage II or III",
+              "required suspension of other anticancer treatments",
+              "pathology/cytology confirmation of the diagnosis",
+              "minimum age of 1 years"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "jp-nihon-mutation-positive-lung-cancer",
+      "source_reason": "Nihon exact lung protocol: 4 kg minimum, lesion still present, mutation match at prescreen.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Primary lung tumor",
+            "weight_known": true,
+            "weight_lb": 8.8184904872,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required Nihon diagnosis and a qualifying positive tumor-mutation test",
+              "Nihon University must confirm a qualifying tumor mutation and that lung-tumor surgery is unsuitable or declined. Dogs with no remaining lesion after surgery cannot enroll; visits are weekly for three weeks."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Primary lung tumor",
+            "weight_known": true,
+            "weight_lb": 8.7,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Primary lung tumor",
+            "weight_known": false,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required Nihon diagnosis and a qualifying positive tumor-mutation test",
+              "minimum weight of 8.8 lb",
+              "Nihon University must confirm a qualifying tumor mutation and that lung-tumor surgery is unsuitable or declined. Dogs with no remaining lesion after surgery cannot enroll; visits are weekly for three weeks."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+      "source_reason": "Tokyo and JVCS-CT002 both say noncuratively treatable solid tumors and no hematological cancers, with active lesion.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Other solid tumor",
+            "standard_therapy_unavailable": "Yes",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required min expected survival weeks: 3",
+              "required chemo washout days: 14",
+              "required radiation washout days: 14",
+              "required targeted therapy washout (days): 14"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Other solid tumor",
+            "standard_therapy_unavailable": "No",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Other solid tumor",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required min expected survival weeks: 3",
+              "required chemo washout days: 14",
+              "required radiation washout days: 14",
+              "required targeted therapy washout (days): 14"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "jp-vsec-ucc-mogamulizumab-radiation",
+      "source_reason": "VSEC clinical protocol requires radiation in both arms, specifically lower urinary UCC, and excludes affected dogs already treated.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Radiation",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: prior radiation",
+              "exclusion: severe systemic disease",
+              "required study radiation has not yet been confirmed"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: prior radiation",
+              "exclusion: severe systemic disease",
+              "required study radiation has not yet been confirmed"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "jp-nvlu-survivin-peptide-vaccine-2026",
+      "source_reason": "NVLU exact survivin research permits adjuvant vaccine after removing original tumor as well as palliative measurable disease; feline remains excluded.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "No evidence of disease (NED)",
+            "cancer": "Histiocytic sarcoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "required survivin expression or the specified postmortem-consent pathway",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "required survivin expression or the specified postmortem-consent pathway",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
