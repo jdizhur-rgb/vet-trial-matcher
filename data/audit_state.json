@@ -294,6 +294,21 @@
   "last_incomplete_checkpoint": {
     "run_id": "daily-20261206T030407-0500",
     "status": "INCOMPLETE",
+    "phase": "TIME_LIMIT",
+    "captured_at": "2026-12-06T05:57:57.883969-05:00",
+    "receipt": "research/audit-runs/daily-20261206T030407-0500/segment-ucdavis-exact-final/receipt-working.json",
+    "execution_review": "research/audit-runs/daily-20261206T030407-0500/segment-ucdavis-exact-final/execution-review.json",
+    "manifest": "research/audit-runs/daily-20261206T030407-0500/segment-ucdavis-exact-final/checkpoint.json",
+    "report": "research/audit-runs/daily-20261206T030407-0500/segment-ucdavis-exact-final/report.md",
+    "queue_updated": false,
+    "reason": "Morning time limit reached. Final local validation ran; executor disconnected afterward during publication. Recover from the latest intact remote snapshot and recorded late handoff.",
+    "actual_final_summary": "research/audit-runs/daily-20261206T030407-0500/runtime-final-publication-handoff.json",
+    "production_readback": "research/audit-runs/daily-20261206T030407-0500/production-final-readback.json",
+    "published_data_commit": "abe568e0291870c7c939bb76e335d22756c8141d"
+  },
+  "previous_incomplete_checkpoint": {
+    "run_id": "daily-20261206T030407-0500",
+    "status": "INCOMPLETE",
     "phase": "ACTIVE_CHECKPOINT",
     "captured_at": "2026-12-06T05:49:19.515602-05:00",
     "receipt": "research/audit-runs/daily-20261206T030407-0500/segment-dvg-countries/receipt-working.json",
@@ -303,18 +318,13 @@
     "queue_updated": false,
     "reason": "DVG individual PDFs, separate localized follow-up and additional independent cases. Available work remains."
   },
-  "previous_incomplete_checkpoint": {
-    "run_id": "manual-20261205T143841-0500",
-    "status": "INCOMPLETE",
-    "phase": "ACTIVE_CHECKPOINT",
-    "captured_at": "2026-12-05T17:31:56.868165-05:00",
-    "receipt": "research/audit-runs/manual-20261205T143841-0500/segment-final-window/receipt-working.json",
-    "execution_review": "research/audit-runs/manual-20261205T143841-0500/segment-final-window/execution-review.json",
-    "manifest": "research/audit-runs/manual-20261205T143841-0500/segment-final-window/checkpoint.json",
-    "report": "research/audit-runs/manual-20261205T143841-0500/segment-final-window/report.md",
-    "queue_updated": false,
-    "reason": "74 current independent clinical reviews and 57 sufficient sources, with verified production and time-limit sequence continuing.",
-    "production_readback": "research/audit-runs/manual-20261205T143841-0500/production-final-readback.json",
-    "published_data_commit": "d1e98282c9aeec9e55448db7ebef7e6b16a12b68"
+  "last_incremental_publication_handoff": {
+    "run_id": "daily-20261206T030407-0500",
+    "state": "INCOMPLETE",
+    "local_stopped_at": "2026-12-06T06:00:19.396191-05:00",
+    "latest_remote_snapshot": "research/audit-runs/daily-20261206T030407-0500/segment-ucdavis-exact-final/checkpoint.json",
+    "late_final_handoff": "research/audit-runs/daily-20261206T030407-0500/runtime-final-publication-handoff.json",
+    "report": "research/audit-runs/daily-20261206T030407-0500/report.md",
+    "queue_updated": false
   }
 }
