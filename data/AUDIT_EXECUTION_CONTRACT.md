@@ -79,7 +79,7 @@ fallback, not permission to turn historical evidence into today's visits.
 | `current_official_content`, `roster_complete` | True only after reviewing the actual current official roster |
 | `protocols`, `catalog_comparison` | Current enumerated identities and individual catalog dispositions; an empty roster must be explicitly evidenced |
 | `roster_evidence_refs` | Current retrieved roster artifacts from actual receipt attempts; restriction reviews are not visits |
-| `change_reviews` | One `{current_evidence, finding, catalog_impact}` for every changed compared page |
+| `change_reviews` | One `{document, current_evidence, finding, catalog_impact}` for every changed compared page. Use the same exact document URL in the receipt comparison and review when pages share an evidence file. |
 
 Sufficiency is derived from these CURRENT fields, never yesterday's sufficient
 flag. A previous partial source may become sufficient. A previous complete

@@ -164,6 +164,19 @@ class ExecutionTests(unittest.TestCase):
             "finding": "Only page navigation changed", "catalog_impact": "No protocol facts changed"}]
         self.assertEqual(self.check()[0], [])
 
+    def test_two_changed_documents_in_same_capture_need_two_reviews(self):
+        documents = ["https://example.org/roster", "https://example.org/trial"]
+        self.source["current_content_comparison"] = [
+            {"whole_text_equal": False, "document": url, "current_evidence": "evidence.json"}
+            for url in documents
+        ]
+        self.decision["change_reviews"] = [{"document": documents[0], "current_evidence": "evidence.json",
+            "finding": "The roster was revised", "catalog_impact": "Current listed study identified"}]
+        self.assertIn("s: content_sufficient differs from current evidence", self.check()[0])
+        self.decision["change_reviews"].append({"document": documents[1], "current_evidence": "evidence.json",
+            "finding": "The trial updated its intake hours", "catalog_impact": "Contacts rechecked"})
+        self.assertEqual(self.check()[0], [])
+
     def test_old_evidence_timestamp_and_restriction_review_are_not_current_visit(self):
         for change in [{"completed_at": "2026-11-01T03:00:00+00:00"},
                        {"method": "restriction_review_no_request"}]:

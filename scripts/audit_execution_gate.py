@@ -126,16 +126,18 @@ def current_source_sufficient(source, review, root, start, end):
               and timestamp(a.get("completed_at"))
               and start <= timestamp(a["completed_at"]) <= end}
     roster_refs = review.get("roster_evidence_refs", [])
-    changed = {c.get("current_evidence") for c in source.get("current_content_comparison", [])
-               if c.get("whole_text_equal") is False}
-    examined = {c.get("current_evidence") for c in review.get("change_reviews", [])
+    changed = [(c.get("current_evidence"), c.get("document"))
+               for c in source.get("current_content_comparison", [])
+               if c.get("whole_text_equal") is False]
+    examined = {(c.get("current_evidence"), c.get("document")) for c in review.get("change_reviews", [])
                 if c.get("finding") and c.get("catalog_impact")}
     return bool(review.get("current_official_content") is True
                 and review.get("roster_complete") is True
                 and isinstance(review.get("protocols"), list)
                 and review.get("finding") and review.get("catalog_comparison")
                 and exists_refs(roster_refs, root) and set(roster_refs) <= actual
-                and None not in changed and changed <= examined)
+                and all(ref for ref, _ in changed)
+                and len(set(changed)) == len(changed) and set(changed) <= examined)
 
 
 def usable_roster_response(attempt):
