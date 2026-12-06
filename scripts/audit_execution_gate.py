@@ -149,12 +149,20 @@ def seed_queue(root, catalog, public, now):
         prior_decisions = read(prior_path)
         if isinstance(prior_decisions, dict):
             prior_decisions = prior_decisions.get("rows", [])
-        decisions = {x["trial_id"]: x for x in prior_decisions}
+        decisions = {}
+        for row in prior_decisions:
+            trial_id = row.get("trial_id") or row.get("record_id")
+            if not trial_id or (row.get("trial_id") and row.get("record_id") and row["trial_id"] != row["record_id"]):
+                raise ValueError(f"invalid trial identity in protocol review receipt: {prior_path}")
+            if trial_id in decisions:
+                raise ValueError(f"duplicate trial identity in protocol review receipt: {trial_id}")
+            decisions[trial_id] = row
     else:
         decisions = {}
     cases = {x["trial_id"] for x in read(root / "data/protocol_selection_cases.json")["reviews"]}
     pending = {tid for tid, row in decisions.items()
-               if row.get("status") == "current_full_protocol_not_verified"}
+               if row.get("status") == "current_full_protocol_not_verified"
+               or (row.get("record_id") and row.get("status") != "FULL_CURRENT_REVIEW")}
     # Also preserve the latest public full-review ledger, including inherited files.
     receipt_path = root / "data/audit_source_coverage.json"
     previous_run = read(receipt_path).get("run_id") if receipt_path.exists() else None

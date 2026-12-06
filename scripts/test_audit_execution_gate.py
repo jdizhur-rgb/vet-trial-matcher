@@ -281,6 +281,23 @@ class ExecutionTests(unittest.TestCase):
         kinds = {x["kind"] for x in seed_queue(self.root, [trial], [trial], self.end)["issues"]}
         self.assertEqual(kinds, {"full_protocol", "independent_selection"})
 
+    def test_seed_queue_preserves_pending_current_protocol_ledger_rows(self):
+        self.seed_files([])
+        (self.root / "progress.json").write_text(json.dumps({"rows": [
+            {"record_id": "trial", "status": "PRIMARY_EVIDENCE_AVAILABLE_FOR_CLINICAL_COMPARISON"}
+        ]}))
+        trial = {"id": "trial", "url": "https://example.org/trial", "verified": "2026-11-01"}
+        self.assertEqual(seed_queue(self.root, [trial], [trial], self.end)["issues"][0]["due_reason"],
+                         "retained_pending")
+
+    def test_current_protocol_ledger_full_review_does_not_seed_pending_work(self):
+        self.seed_files([])
+        (self.root / "progress.json").write_text(json.dumps({"rows": [
+            {"record_id": "trial", "status": "FULL_CURRENT_REVIEW"}
+        ]}))
+        trial = {"id": "trial", "url": "https://example.org/trial", "verified": "2026-11-01"}
+        self.assertEqual(seed_queue(self.root, [trial], [trial], self.end)["issues"], [])
+
     def policy_fixture(self, rule):
         item = self.issue("POLICY_RESOLVED")
         self.baseline["issues"][0]["state"] = "OWNER_DECISION"
