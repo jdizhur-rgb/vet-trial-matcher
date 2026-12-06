@@ -1,0 +1,822 @@
+{
+  "run_id": "daily-20261206T030407-0500",
+  "checked_at": "2026-12-06T09:05:15.834Z",
+  "basis": [
+    "institution-protocol-evidence-02.json",
+    "source-substantive-evidence-05.json",
+    "avma-roster-current.json"
+  ],
+  "rows": [
+    {
+      "record_id": "ca-ovc-osa-hifu",
+      "source_reason": "Exact OVC page limits to distal radial disease, does not permit prior OSA resection/radiation or metastases, and permits review for prior chemotherapy case by case.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "radiation": "Never",
+            "chemo": "Previously received",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required osteosarcoma of the distal radius",
+              "exclusion: previous surgery for this osteosarcoma",
+              "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required appendicular location",
+              "required osteosarcoma of the distal radius",
+              "exclusion: previous surgery for this osteosarcoma",
+              "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "ca-ovc-oral-melanoma-palladia",
+      "source_reason": "Exact OVC page requires measurable biopsied canine oral melanoma; prior chemotherapy excludes and prior melanoma vaccination is allowed.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "chemo": "Previously received",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "Canada",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "I don't know",
+            "cancer": "Oral melanoma",
+            "chemo": "I don't know",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "whether an active treatment target is present",
+              "whether prior chemotherapy is excluded",
+              "whether measurable disease is present"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "ucd-oral-margin",
+      "source_reason": "Current UC Davis VCCT-26-008 in its own active study permits oral SCC or melanoma, with confirmation and a current tumor for biopsy; distant nonoral label is not in that cohort.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 4,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia eligible"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Nasal tumor",
+            "age_known": true,
+            "age": 4,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 4,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia eligible",
+              "pathology/cytology confirmation of the diagnosis"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "ucd-care-canine-glioma",
+      "source_reason": "Exactly CARE 353022 uses RT as standard backbone with BAQ-13; declining radiation cannot fit despite interest in experimental drugs.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Radiation",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required radiation therapy",
+              "required brain tumor biopsy",
+              "required study radiation has not yet been confirmed"
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required radiation therapy",
+              "required brain tumor biopsy",
+              "required study radiation has not yet been confirmed"
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "illinois-osa-sbrt-dc-homing-hydrogel",
+      "source_reason": "Exact Illinois hydrogel PDF: nonmetastatic canine appendicular OSA, age strictly over one year, weight at least 5 kg, no mandatory amputation.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "age_known": true,
+            "age": 3,
+            "metastasis": "No known metastases",
+            "surgery": "No",
+            "weight_known": true,
+            "weight_lb": 11.023113109,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia candidate",
+              "required steroid washout days: 14",
+              "required study radiation has not yet been confirmed",
+              "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "age_known": true,
+            "age": 3,
+            "metastasis": "No known metastases",
+            "surgery": "No",
+            "weight_known": true,
+            "weight_lb": 10.9,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "age_known": true,
+            "age": 3,
+            "metastasis": "No known metastases",
+            "surgery": "No",
+            "weight_known": false,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia candidate",
+              "required steroid washout days: 14",
+              "required study radiation has not yet been confirmed",
+              "minimum weight of 11.0 lb",
+              "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "ill-osa-il12-rt-current",
+      "source_reason": "Illinois JEN-101 PDF requires appendicular disease without metastases, no prior RT/chemotherapy/immunotherapy, planned RT followed by amputation.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required study surgery/amputation has not yet been confirmed",
+              "required study radiation has not yet been confirmed",
+              "Radiation followed by intratumoral JEN-101 and mandatory amputation at Illinois four weeks later. Cytology/histology with alkaline phosphatase support, staging without metastasis and adequate organ function for sedation are required; the team must review all previous immune-modifying drugs."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "radiation": "Previously received",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "required study surgery/amputation has not yet been confirmed",
+              "required study radiation has not yet been confirmed",
+              "Radiation followed by intratumoral JEN-101 and mandatory amputation at Illinois four weeks later. Cytology/histology with alkaline phosphatase support, staging without metastasis and adequate organ function for sedation are required; the team must review all previous immune-modifying drugs."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
+      "source_reason": "November protocol requires mandatory RT and cats older than one, plus confirmation and anesthesia suitability. Different regimen from historical bexarotene.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 9,
+            "radiation_affordability": "Would consider radiation",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia candidate",
+              "exclusion: anesthesia contraindicated",
+              "exclusion: significant comorbidity",
+              "required study radiation has not yet been confirmed",
+              "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 9,
+            "radiation_affordability": "Would not consider radiation",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 9,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia candidate",
+              "exclusion: anesthesia contraindicated",
+              "exclusion: significant comorbidity",
+              "pathology/cytology confirmation of the diagnosis",
+              "required study radiation has not yet been confirmed",
+              "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "illinois-daunomustine-multicentric-lymphoma",
+      "source_reason": "Exact October PDF excludes prior systemic steroid or chemotherapy and verifies multicentric subtype, not a generic lymphoma catchall.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required multicentric lymphoma diagnosed from a peripheral lymph node",
+              "exclusion: indolent lymphoma",
+              "exclusion: small cell lymphoma",
+              "minimum age of 1 years",
+              "minimum weight of 8.8 lb",
+              "required lymphoma response to treatment",
+              "Peripheral-node multicentric lymphoma only; indolent and small-cell lymphoma are excluded. No previous chemotherapy or systemic steroid therapy; steroid-containing topical products are allowed. Organ function, blood counts and cardiac eligibility require study-team review."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "steroids": "Previously took",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required multicentric lymphoma diagnosed from a peripheral lymph node",
+              "exclusion: indolent lymphoma",
+              "exclusion: small cell lymphoma",
+              "pathology/cytology confirmation of the diagnosis",
+              "minimum age of 1 years",
+              "minimum weight of 8.8 lb",
+              "required lymphoma response to treatment",
+              "Peripheral-node multicentric lymphoma only; indolent and small-cell lymphoma are excluded. No previous chemotherapy or systemic steroid therapy; steroid-containing topical products are allowed. Organ function, blood counts and cardiac eligibility require study-team review."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "record_id": "vt-canine-glioma-ced",
+      "source_reason": "Exact VT CED page and AVMA VCT16000005: severe and prior radiation excluded. Use 18 kg safely interior, avoid adjudicating ambiguous local boundary.",
+      "cases": [
+        {
+          "expected": "review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes",
+            "weight_known": true,
+            "weight_lb": 39.6832,
+            "radiation": "Never",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required study chemotherapy",
+              "required minimum tumor size (cm): 1",
+              "required a single glioma outside ventricles and brainstem",
+              "required chemo washout days: 42",
+              "required surgery washout (days): 42",
+              "required immunotherapy washout (months): 6",
+              "exclusion: significant systemic disease",
+              "MRI review and neurologic prescreening are required; single glioma-like mass ≥1 cm, no previous radiation, six-week chemotherapy/surgery interval and six-month immunotherapy interval."
+            ]
+          }
+        },
+        {
+          "expected": "exclude",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes",
+            "weight_known": true,
+            "weight_lb": 39.6832,
+            "radiation": "Previously received",
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": null
+        },
+        {
+          "expected": "screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "brain_present": "Yes",
+            "weight_known": false,
+            "weight_lb": 39.6832,
+            "prefs": [
+              "Surgery",
+              "Radiation",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "passed": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required study chemotherapy",
+              "required minimum tumor size (cm): 1",
+              "required a single glioma outside ventricles and brainstem",
+              "required chemo washout days: 42",
+              "required surgery washout (days): 42",
+              "required immunotherapy washout (months): 6",
+              "exclusion: significant systemic disease",
+              "minimum weight of 6.6 lb",
+              "maximum weight of 99.2 lb",
+              "MRI review and neurologic prescreening are required; single glioma-like mass ≥1 cm, no previous radiation, six-week chemotherapy/surgery interval and six-month immunotherapy interval."
+            ]
+          }
+        }
+      ],
+      "passed": true
+    }
+  ]
+}
