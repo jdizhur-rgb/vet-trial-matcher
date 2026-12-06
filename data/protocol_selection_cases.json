@@ -19585,6 +19585,135 @@
       "primary_evidence_ref": "research/audit-runs/daily-20261206T030407-0500/guelph-canine-porphysome-hold.json",
       "previous_reviewed_at": "2026-12-05T15:27:33.710642-05:00",
       "status_only_scope": "Current OVC canine recruitment hold. Earlier source-derived criteria and cases are retained for any verified future reopening."
+    },
+    {
+      "trial_id": "ethos-solid-first-line-chop-access",
+      "source_url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs/",
+      "reviewed_at": "2026-12-06T04:34:14.802338-05:00",
+      "criteria": "Separate funded standard-care access, VCT25005880. Newly diagnosed untreated canine multicentric nodal lymphoma, a node suitable for biopsy, no previous cancer treatment including oral/systemic steroids; standard CHOP. Clinical subtype and additional medical criteria need prescreen. Funding confirmation and two confirmed sites recorded separately.",
+      "primary_evidence_key": "research/audit-runs/daily-20261206T030407-0500/ethos-solid-first-line-access-evidence.json",
+      "cases": [
+        {
+          "name": "untreated nodal lymphoma can receive funded CHOP",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "steroids": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "previous systemic steroids contradict exact intake",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "steroids": "Previously took",
+            "lymphoma_response": "Newly diagnosed / untreated",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "a prior CHOP or relapse is not first-line SOLID",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Previously received",
+            "steroids": "Never",
+            "lymphoma_response": "First relapse after remission",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "declining chemotherapy excludes this access pathway",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "steroids": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "uncertain lymphoma and treatment history require prescreen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "I don't know",
+            "steroids": "I don't know",
+            "lymphoma_response": "I don't know",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "cutaneous lymphoma does not match a nodal cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Cutaneous epitheliotropic lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "steroids": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "feline lymphoma is outside this canine study",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "steroids": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ],
+      "selection_sha256": "f543b7a53bb391f56c75421d4db4a14a651375d1d840a9d02704d6287cd19560"
     }
   ]
 }
