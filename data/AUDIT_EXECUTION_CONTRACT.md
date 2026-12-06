@@ -24,7 +24,8 @@ issues in the handoff so an obsolete historical pending list cannot reopen them;
 an actually due/new issue still requires a new review.
 Omit `--scheduled` for an off-schedule run (180 minutes from actual start).
 Initialization freezes the real execution deadline; finalization cannot replace
-it with an arbitrary earlier cutoff.
+it with an arbitrary earlier cutoff. The three hours are elapsed time across
+clock changes. The final gate checks the reported end against the actual clock.
 
 Complete the fields below from actual evidence, then run before final accounting:
 

@@ -224,7 +224,10 @@ def initialize(directory, root, now, scheduled=False):
     public = current_public(catalog)
     inventory = read(root / "data/source_inventory.json")["sources"]
     queue = seed_queue(root, catalog, public, now)
-    deadline = now.replace(hour=6, minute=0, second=0, microsecond=0) if scheduled else now + timedelta(minutes=180)
+    if scheduled:
+        deadline = now.replace(hour=6, minute=0, second=0, microsecond=0)
+    else:
+        deadline = (now.astimezone(timezone.utc) + timedelta(minutes=180)).astimezone(now.tzinfo)
     if deadline <= now:
         raise ValueError("scheduled initialization must precede the morning 06:00 boundary")
     baseline = {"schema_version": 1, "run_id": directory.name, "started_at": now.isoformat(),
@@ -253,6 +256,8 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     end = timestamp(checkpoint_at.isoformat() if interim else review.get("ended_at"))
     if not start or not end or end < start:
         return ["valid timezone-aware start/end required"], {"status": "FAIL"}, []
+    if not interim and end > datetime.now(timezone.utc):
+        return ["execution end is later than the current time"], {"status": "FAIL"}, []
     if baseline.get("run_id") != review.get("run_id") or receipt.get("run_id") != baseline.get("run_id"):
         errors.append("run IDs must match")
     def keyed(rows, key, label):

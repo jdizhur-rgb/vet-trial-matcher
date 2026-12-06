@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Regressions for the November 1 status/queue/discovery completion failure."""
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
-from audit_execution_gate import current_source_sufficient, validate, REGIONS, PASSES, seed_queue, write
+from audit_execution_gate import current_source_sufficient, initialize, validate, REGIONS, PASSES, seed_queue, write
 
 
 class ExecutionTests(unittest.TestCase):
@@ -224,6 +225,15 @@ class ExecutionTests(unittest.TestCase):
         self.issue("OPEN_AVAILABLE")
         self.assertTrue(any("permitted tasks remain" in e for e in self.check()[0]))
 
+    def test_future_end_cannot_claim_time_limit_reached(self):
+        future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+        self.baseline["execution_deadline"] = future
+        self.review["ended_at"] = future
+        self.review["stop"] = {"reason": "time_limit", "deadline": future, "detail": "Clock limit"}
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, ["execution end is later than the current time"])
+        self.assertEqual(summary["status"], "FAIL")
+
     def test_fake_early_timeout_rejected_real_deadline_retains_work(self):
         self.issue("OPEN_AVAILABLE")
         self.review["stop"] = {"reason": "time_limit", "detail": "Run boundary reached",
@@ -284,6 +294,16 @@ class ExecutionTests(unittest.TestCase):
         (data / "protocol_selection_cases.json").write_text(json.dumps({"reviews": [{"trial_id": "trial"}]}))
         (data / "audit_execution_queue.json").write_text(json.dumps({"issues": prior}))
         (self.root / "progress.json").write_text(json.dumps([{"trial_id": "trial", "status": "current_full_protocol_not_verified"}]))
+
+    def test_manual_budget_is_elapsed_time_across_fall_clock_change(self):
+        self.seed_files([])
+        (self.root / "data/trials_base.json").write_text("[]")
+        (self.root / "data/source_inventory.json").write_text('{"sources": []}')
+        start = datetime(2026, 11, 1, 0, 45, tzinfo=ZoneInfo("America/New_York"))
+        baseline = initialize(self.root / "clock-test", self.root, start)
+        deadline = datetime.fromisoformat(baseline["execution_deadline"])
+        self.assertEqual(deadline - start.astimezone(timezone.utc), timedelta(hours=3))
+        self.assertEqual(deadline.isoformat(), "2026-11-01T02:45:00-05:00")
 
     def test_resolved_work_is_not_reopened_by_obsolete_pending_list(self):
         self.seed_files([{"issue_id": "full_protocol:trial", "trial_id": "trial", "kind": "full_protocol", "state": "RESOLVED"}])
