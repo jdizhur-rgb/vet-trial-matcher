@@ -3119,8 +3119,8 @@
       "fingerprint_routes": [
         "https://pettrials.com.au/trials/"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "На текущем публичном экране счётчик «7 Trials listed», но доступное в двух отображениях содержание возвращает отсутствие карточек совпадения без списка протоколов. Отдельные исходящие AVMA/VIN ссылки ведут к общим реестрам, не к семи точным австралийским записям.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json"
     },
     {
       "id": "australia-sash-clinical-research",
@@ -3516,12 +3516,33 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-07",
-      "last_checked_at": "2026-12-07T03:08:56.421348-05:00",
+      "last_checked_at": "2026-12-07T04:27:43.929561-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:4541815ec799127a39bc3467ba3348c9eae3b8caac7edcb98e671306ffe7ebfa",
+      "content_fingerprint": "sha256:6c7fd24adf20dbf8b8bcf5106af443348174191e13f8f72ad74775cc0932bbd2",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
       "last_attempts": [
+        {
+          "url": "https://www.ccralliance.org/post/missouri-u-clinical-trial-canine-soft-tissue-sarcoma",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:33.206528-05:00",
+          "completed_at": "2026-12-07T04:27:38.916267-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "daf828e74156fd6b4c8eea143758a89f7d48ddd69ae7dbf4106e130cac95d5ce",
+          "bytes": 1137550,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://www.ccralliance.org/post/il-12-based-immunotherapy-for-dogs-with-soft-tissue-sarcoma",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:38.917469-05:00",
+          "completed_at": "2026-12-07T04:27:43.929561-05:00",
+          "method": "curl official URL",
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://www.ccralliance.org/research-projects",
           "kind": "REQUEST",
@@ -3545,18 +3566,19 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "last_route_used": "https://www.ccralliance.org/research-projects",
+      "last_route_used": "https://www.ccralliance.org/post/missouri-u-clinical-trial-canine-soft-tissue-sarcoma",
       "notes": "Current Canine Cancer Alliance independently records ten sites, same owner clinical pathway and EGFR/HER2, all site-specific details already associated with medvet-egfr-her2-vaccine-2026. Contemporary Santa Fe exact route is a held CAPTCHA, prior negative retained, no new addition. Fairfax city vs MedVet Cincinnati branding retained. Bellevue not listed. Current projects index also carries historical 2022 Illinois CAR-T owner flyer, date-ended 2022–2024 Missouri STS, sponsor case study and uncorroborated NCSU-pilot references. Individual primary current study cover for last cases not published. Reviewed sponsor as secondary.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Canine Cancer Alliance research and study-status pages: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Research | Canine Cancer Alliance top of page Give in Honor & Memorial Donate Projects Canine Cancer Alliance accelerates the discovery of safer and much more effective treatments for dogs with cancer. ​ By funding resea 10 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
+        "https://www.ccralliance.org/post/missouri-u-clinical-trial-canine-soft-tissue-sarcoma",
         "https://www.ccralliance.org/research-projects",
         "https://www.ccralliance.org/yale-status"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Фонд отдельно упоминает EGFR/HER2 и IL‑12 STS; это разные исследования. Названный статус EGFR/HER2 включает общую матрицу мест, но не подменяет условия и активный статус каждого MedVet. Отдельное объявление сопровождения Missouri/Northwestern опубликовано 21 июня 2023 с обновлением 3 июля 2023. Ссылка ведёт на нынешний Missouri список с другими клиническими проектами; в текущем списке соответствующий high-grade STS не подтверждён. Дата текущей индексации фонда не переносится на исходное приглашение. Связанный разбор IL‑12 также относится к исторической инициативе, первичный актуальный бланк набора не найден. Текущий точный Missouri клинический список не предъявляет того же STS набора в опубликованном содержании.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json"
     },
     {
       "id": "usa-vrcco-clinical-trials",
@@ -4834,8 +4856,8 @@
       "fingerprint_routes": [
         "https://www.evvivax.com/clinical-trials.html"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Спонсор публикует четыре отдельных старых AAHSD номера: 000080 Tel‑eVax; 000081 canine OSA; 000082 feline mammary; 000085 canine urinary cancer. Нет текущих разрешённых локальных записей или даты; старая общая ссылка AVMA не подтверждает наличие четырёх новых trial. В названии feline mammary есть несогласованная пометка bone cancer.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json"
     },
     {
       "id": "sponsor-curelab-veterinary-research",
@@ -5256,11 +5278,22 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-07",
       "last_checked_at": "2026-12-07T03:09:45.817622-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:4815b53b3a608a325e0a2e4f8d62ca031fea5173fd82ed3f304885dd18ecd288",
+      "content_fingerprint": "sha256:6c7c2ec816d87e27c773af899853fc0c10e25d7426e8fe8384edb43be4101e64",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
       "last_attempts": [
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T03:09:32.196973-05:00",
+          "completed_at": "2026-12-07T03:09:36.030753-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "d2b3589883015d18564656889bc9199ce074a02cafc1b13f31533a482eefd2e4",
+          "bytes": 139979,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/",
           "kind": "REQUEST",
@@ -5273,17 +5306,19 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "last_route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/",
+      "last_route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
       "notes": "UF current neurology roster explicitly calls the exact Boxer glioma vaccine Recruiting both in heading and linked primary; historic narrative also uses past tense, which is not a new dated closure. Same MRI-suspected untreated Boxer glioma with biopsy and vaccine at Gainesville, study procedures partly funded at specified terms. Other linked NaV1.7 inhibitor is for nonneoplastic neurologic disease.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Florida Neurology Clinical Trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Neurology » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida Skip to main content Skip to main menu UF Health University of Florida Veterinary Research and Graduate Studie 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
-        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/"
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Из двух строк списка одна относится к онкологии: Boxer glioma, отдельно прочитана. Обе точные страницы Florida показывают название исследования опухолевой вакцины у боксёров с предполагаемой злокачественной глиомой по MRI, без прежнего лечения и иных угрожающих состояний. Предлагаемое лечение и план клинических визитов даны в отдельной карточке. Другая строка — Chiari/syringomyelia, не опухоль.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json",
+      "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
       "id": "sponsor-leah-labs-clinical-trial",
@@ -5646,11 +5681,22 @@
       ],
       "last_checked": "2026-12-07",
       "last_checked_at": "2026-12-07T03:10:38.687701-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:2d345584ddfda160b237458ab6fbc60acd1e562e28c8fcf9b6bfb050f824499a",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
       "last_attempts": [
+        {
+          "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T03:10:00.363876-05:00",
+          "completed_at": "2026-12-07T03:10:05.483811-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "562fe5cbb2f034c645b177fb567b991b525895cd5cec3b60418ed9eac769ac7c",
+          "bytes": 34397,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://studypages.com/marsveterinaryclinicaltrials/home/",
           "kind": "REQUEST",
@@ -5674,18 +5720,19 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "last_route_used": "https://studypages.com/marsveterinaryclinicaltrials/home/",
+      "last_route_used": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
       "notes": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
-      "content_sufficient": false,
+      "content_sufficient": true,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Mars Veterinary Health Clinical Trials Gallery: 4 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: BluePearl Science Clinical Studies - BluePearl Pet Hospital Skip to the content Join the BluePearl Family! We're hiring. Find a Hospital Search the site Search Search the site Search Resources for Pet Owners Why BluePear 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://studypages.com/marsveterinaryclinicaltrials/home/",
         "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Официальный Mars gallery, оглавление. Текущий публичный список содержит 12 исследований; из них только Advancing Non-Invasive Care for Dogs with Lymphoma — лечебное опухолевое. Биобанк и прочие 10 записей не назначают лечение рака. Точная карточка Mars CT-0033 / VCSC-2026-A007 подтверждает лечебный HIFU по одному узлу и спонсорское покрытие обследований и пяти сеансов химиотерапии. В открытой карточке нет самостоятельного списка мест, дедлайна или контакта. Идентичность существующей записи подтверждена; сегодняшняя локальная ёмкость VCA Dallas не следует из активной карточки сети.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json",
+      "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
       "id": "uk-valirx-animal-health",
@@ -7137,8 +7184,8 @@
         "https://cve.edu.au/Common/Uploaded%20files/CT/Canine%20Cancer%20Vaccine%20CnT%206027%20June%202024.pdf",
         "https://dogoncologygroup.com.au/"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Текущий Dog Oncology Group даёт доступ через участвующих ветеринаров к продукту CANCV и описывает прежний опыт по нескольким диагнозам, но не называет единый опубликованный современный набор. Материал июня 2024 отдельно описывает исследования 2016–2018 и начавшуюся в 2020 группу лимфомы, не новый набор 2026 и не подтверждение нового участка Sydney HSA.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json"
     },
     {
       "id": "usa-midwestern-animal-clinical-studies",
@@ -7466,12 +7513,23 @@
       ],
       "source_role": "Official trial/research discovery source; not a care location directory. Clinical access requires separate protocol-level qualification.",
       "last_checked": "2026-12-07",
-      "last_checked_at": "2026-12-07T03:11:58.532820-05:00",
+      "last_checked_at": "2026-12-07T04:27:38.845987-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:1de9d9c67144482df4cf68b6abd0272a94352affb8ddd8b889c732ea96b244c2",
+      "content_fingerprint": "sha256:c871a234a1142d09c342c38e552254a5e4a5049740136597a4ed5a6c203684ed",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
       "last_attempts": [
+        {
+          "url": "https://mizutakuvet.com/pd-1trial/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:33.207282-05:00",
+          "completed_at": "2026-12-07T04:27:38.845987-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "21736f1818082079c905e0295916c6a4248dd753d48ec68ea148bf95ba1ecb22",
+          "bytes": 117060,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://mizutakuvet.com/service-2-3/",
           "kind": "REQUEST",
@@ -7495,7 +7553,7 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "last_route_used": "https://mizutakuvet.com/service-2-3/",
+      "last_route_used": "https://mizutakuvet.com/pd-1trial/",
       "notes": "Official named Yamaguchi hospital panels: canine lab anti-CD20 for lymphoma/leukemia same canonical; broad canine physician anti-PD-1 distinct from 2026 corporate multicenter oral melanoma by published cohort design and sponsor, yet only the associated lab roster update in 2024 explicitly supplies continuation. Two older canine studies shown finished (reovirus and unnamed antineoplastic); blood-only diagnostic and immune-disease stem cells out. Hospital does not disclose current broad anti-PD-1 cohort eligibility, enrollment cutoff or financing; the lab protocol article published 2020/updated 2024 is not current owner financing.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
       "content_sufficient": false,
@@ -7503,6 +7561,7 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Yamaguchi Mizuno laboratory — clinical trial index: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: 臨床試験案内 | 山口大学共同獣医学部臨床病理学分野 コンテンツへスキップ ナビゲーションに移動 HOME 研究室案内 Service 研究内容 診療活動 アクセス メンバー紹介 Recruit 教授 水野拓也 TAKUYA MIZUNO 助教 伊賀瀬雅也 MASAYA IGASE 業績・学会発表・報道等 犬のがんについての情報 臨床試験案内 みずたくブログ（獣医大学教授の独り言） Information 大学院生募集 English  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://mizutakuvet.com/",
+        "https://mizutakuvet.com/pd-1trial/",
         "https://mizutakuvet.com/service-2-3/"
       ],
       "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
@@ -7685,8 +7744,8 @@
       "fingerprint_routes": [
         "https://jasmine-vet.co.jp/ref/study/"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "JASMINE называет отдельное направление лучевого лечения аденокарциномы носа собак через Azabu и Nihon; собственного локального набора, кода или условий не даёт. Вторая строка прямо помечает B-cell DLBCL JVCOG как приостановленный приём. Нельзя объединять с Gifu кошачьим OSCC или старым DNA vaccine из одного упоминания JVCOG.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json"
     },
     {
       "id": "tw-gongwin-animal-oncology",
@@ -8283,7 +8342,7 @@
       ],
       "last_checked": "2026-12-07",
       "last_checked_at": "2026-12-07T03:10:39.575698-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:64d9d7e3f84c7423a00c0550b641fe85115b21438d8a1902d0298e7f5545666e",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
@@ -8314,14 +8373,15 @@
       "last_route_used": "https://www.vaxcell-bio.com/en/",
       "notes": "Vaxcell Bio animal immuno-oncology platform: reviewed 2 configured current routes; readable=2, exact restrictions preserved=0. Returned content exposed 2 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Vaxcell Bio animal immuno-oncology platform: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Vaxcell Bio LINKEDIN FACEBOOK ISNTAGRAM YOUTUBE TELEGRAM HOME LANDSCAPE PRODUCT NEWS WE MAKE A BETTER LIFE WITH ANTI-CANCER IMMUNOTHERAPY Scroll Down LANDSCAPE OF VAXCELLBIO Anti-Cancer Immunotherapies NK Platform Liver  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.vaxcell-bio.com/en/"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Официальная страница публикует Vaxleukin‑15 в продуктовой линейке и отдельно исследовательские новости CAR для иных показаний; нового владельческого протокола собак или кошек по коммерческому продукту не опубликовано.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json",
+      "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
       "id": "directory-dogcancertcc-clinical-trials",
@@ -8677,12 +8737,23 @@
       ],
       "source_role": "Official oncology clinical/research source; processing is distinct from current owner-intake/roster sufficiency.",
       "last_checked": "2026-12-07",
-      "last_checked_at": "2026-12-07T03:12:11.456742-05:00",
+      "last_checked_at": "2026-12-07T04:29:05.652965-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:297b89bdd2637d768c4a1a1115c0b692394356ba1d00e390c6e3a0051a73a98b",
+      "content_fingerprint": "sha256:728a6db555885d50f9d2c512b16e634ee2499f880aa3c6551d165bf4eb70f3eb",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
       "last_attempts": [
+        {
+          "url": "https://www.vetmeduni.ac.at/cleverdoglab/studienteilnahme",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:28:59.820129-05:00",
+          "completed_at": "2026-12-07T04:29:05.652965-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "5213bac8b711163da2baeffac5ab656e63109d1b17b0618d680dc2a0582d8813",
+          "bytes": 93772,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
           "kind": "REQUEST",
@@ -8706,13 +8777,14 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "last_route_used": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+      "last_route_used": "https://www.vetmeduni.ac.at/cleverdoglab/studienteilnahme",
       "notes": "Vienna 2016 named invitation and 2020 coverage are historical now. Current Vetmeduni page says diagnostics research completed/fundraising completed, not a current intake notice. It is not proof of explicit closure of every therapeutic project. No exact new clinical opportunity shown in permitted sources.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Vetmeduni Vienna — feline alimentary lymphoma clinical invitation: 4 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
+        "https://www.vetmeduni.ac.at/cleverdoglab/studienteilnahme",
         "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
         "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf"
       ],
@@ -8733,7 +8805,7 @@
       "source_role": "Official oncology clinical/research source; processing is distinct from current owner-intake/roster sufficiency.",
       "last_checked": "2026-12-07",
       "last_checked_at": "2026-12-07T03:12:15.612010-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:cbe04d726b6bb01b9c3771da6a030be1ab53d4b9e3f74ed353c91dd9f5f4bef0",
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
@@ -8775,16 +8847,17 @@
       "last_route_used": "https://hifasvet.com/id/",
       "notes": "Hifas exact sponsor R&D page is a separate source from March 2025 product PDF and products page. Feline nasal SCC individual story follows standard electrochemotherapy, not an open intervention; canine HIFAS ONCO PET feasibility is 30 subjects randomized after mammary surgery grade III/stage IV with two-year follow-up, advertised by Surbatán/CV Mediterráneo with no current spot/date or price. Its product leaflet markets supportive care. Neither commercial product nor isolated case supports new eligibility. No forced synonym with UCM canine/feline mammary immunotherapy.",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Hifas Vet — oncology adjunct clinical research: 4 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: I+D | Hifas Vet Seguir Seguir Seguir Quienes somos Misión, visión y valores Equipo Gestión ASG Micoterapia animal Producción natural Profesional I+D Productos Noticias Puntos de venta Contacto  I+D en HifasVet investiga 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://hifasvet.com/id/",
         "https://hifasvet.com/productos/#oncopet",
         "https://hifasvet.com/wp-content/uploads/2025/03/Hifas_Onco_Pet_6.pdf"
       ],
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Текущий раздел I+D перечисляет исследования состава, переносимости и поддерживающих эффектов у животных, включая неонкологические виды. Официальная продуктовая страница называет OncoPet дополнительным питанием, а не открытым лечебным протоколом. Брошюра марта 2025 описывает пищевую добавку и изучение качества жизни вместе с обычными методами; нового набора для лечения опухоли не заявляет.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json",
+      "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
       "id": "no-immuvera-nebumet-development",
@@ -9697,22 +9770,94 @@
       "notes": "Public treating university owner trials — separate from protected OnGo interventional research index. Dated patient-level updates exposed.",
       "required_cadence": "daily",
       "last_checked": "2026-12-07",
-      "last_result": "partial",
-      "content_fingerprint": "sha256:28aafd6458b1fef2a94568d48c6a676e0180d9cdea2471284368581b6594983d",
+      "last_result": "reachable",
+      "content_fingerprint": "sha256:fa45bfa2e07dcb26e83b715a16221a936f55679c730fdb543f9442ad2b6bd995",
       "fallback_urls": [
         "https://diergeneeskunde.nl/onderzoek/page/2/",
         "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/"
       ],
-      "last_checked_at": "2026-12-07T03:12:39.317950-05:00",
+      "last_checked_at": "2026-12-07T04:27:56.937937-05:00",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
       "last_http_status": 200,
       "fingerprint_routes": [
         "https://diergeneeskunde.nl/onderzoek/",
+        "https://diergeneeskunde.nl/onderzoek/3d-implantaten/",
+        "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+        "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
+        "https://diergeneeskunde.nl/onderzoek/hersentumoren/",
         "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
-        "https://diergeneeskunde.nl/onderzoek/page/2/"
+        "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+        "https://diergeneeskunde.nl/onderzoek/page/2/",
+        "https://diergeneeskunde.nl/onderzoek/virustherapie-voor-botkanker-bij-honden/"
       ],
-      "last_route_used": "https://diergeneeskunde.nl/onderzoek/",
+      "last_route_used": "https://diergeneeskunde.nl/onderzoek/virustherapie-voor-botkanker-bij-honden/",
       "last_attempts": [
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/virustherapie-voor-botkanker-bij-honden/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:33.207144-05:00",
+          "completed_at": "2026-12-07T04:27:37.696622-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "bc4515842e6b333d0af7d92e149fc73c23d55d41a012ff57316e9000f3b71df2",
+          "bytes": 56953,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/3d-implantaten/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:37.696769-05:00",
+          "completed_at": "2026-12-07T04:27:42.088285-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "9c8b5acf7cfe76e77ea6f26128f8602638140d464cedc706f74fcdae44105c2a",
+          "bytes": 55271,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:42.088452-05:00",
+          "completed_at": "2026-12-07T04:27:45.928624-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "d6d86cf320f7b20b4d7562fde13ca20ad6530db576ebdaab60c7a952247300fa",
+          "bytes": 52002,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/hersentumoren/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:45.928783-05:00",
+          "completed_at": "2026-12-07T04:27:49.480601-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "a5224ce080c8b4b01ade25f530745fdb509ce1911d46ada8c05f3d6a9503f1bb",
+          "bytes": 52587,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:49.480751-05:00",
+          "completed_at": "2026-12-07T04:27:53.276077-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "d95832f9af33c711c81b525117d0b52af6df90de9e7f85d8376f7477ac106b54",
+          "bytes": 50982,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/flatcoatedretrievertumorproject/",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:27:53.276407-05:00",
+          "completed_at": "2026-12-07T04:27:56.937937-05:00",
+          "method": "curl official URL",
+          "http_status": 200,
+          "sha256": "8c12972ce7b15a936d451f9ad72c99324e907693a411d65e5a9f557f6c71ad9c",
+          "bytes": 50815,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://diergeneeskunde.nl/onderzoek/",
           "kind": "REQUEST",
@@ -9747,11 +9892,12 @@
           "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
         }
       ],
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "fingerprint_method": "Current evidence only: SHA-256 of sorted URL and normalized current HTML/PDF text or canonical JSON hash. No inferred completeness; null when no normalized current representation is saved.",
-      "last_run_source_finding": "Индивидуальный разбор актуального списка ещё не сохранён; зафиксирована только текущая попытка.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+      "last_run_source_finding": "Обе страницы индекса проверены; релевантные исследования прочитаны по отдельным документам. Вторая страница перечисляет отдельно вариант skin sarcoid у лошадей и другие внерамочные работы. Январь 2026: первоначальный набор завершён по числу пациентов. Долгосрочное наблюдение с доступом к лечению отдельно, прежней скидки/компенсации нет, бесплатно только исследуемое средство. Совпадает с уже канонической записью вне подбора. 3D-имплантаты означают завершённую работу при дисплазии тазобедренного сустава, не лечение опухолей. Изменение июнь 2024: лимоузловая работа PEG-L-asparaginase больше не принимает; старый видимый текст приглашения ниже не используется. Изменение сентябрь 2024: intracranial holmium исследование закрыто, старое обращение формы неприменимо. Собираются данные и ткань после обычной операции, тестируют лабораторные модели; не публикуется экспериментальное лекарство в клиническом назначении. Материал для исследования генетики гистиоцитарной саркомы у flat-coat и старых здоровых собак, не лечебный trial. Изменение январь 2026: кошачий SCC нанотаргетной PDT завершён, альтернативные услуги не возобновляют набор.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/execution-review.json",
+      "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
       "id": "china-zhejiang-zijingang-vjt301-recruitment",
@@ -9868,12 +10014,34 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-07",
       "last_result": "reachable",
-      "last_checked_at": "2026-12-07T03:10:59.675693-05:00",
+      "last_checked_at": "2026-12-07T04:29:04.037730-05:00",
       "content_fingerprint": "sha256:ffea4830f9463b7e41eb105f096541dc170bfecd1a9c3b59859aca7a22cd6c66",
       "last_audit_run_id": "daily-20261207T030538-0500-15b55c99",
       "last_route_used": "https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html",
       "last_http_status": 200,
       "last_attempts": [
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/03.html",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T03:29:11.389628-05:00",
+          "completed_at": "2026-12-07T03:29:16.403787-05:00",
+          "method": "curl official URL",
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
+        {
+          "url": "https://readyfor.jp/projects/k9braintumor/announcements/426192",
+          "kind": "REQUEST",
+          "attempted_at": "2026-12-07T04:28:59.820290-05:00",
+          "completed_at": "2026-12-07T04:29:04.037730-05:00",
+          "method": "curl official URL",
+          "http_status": 403,
+          "sha256": "d8541afefcc8402241effe6490a158621311c8448cbca11a93c42dcef02c2799",
+          "bytes": 919,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+        },
         {
           "url": "https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html",
           "kind": "REQUEST",
