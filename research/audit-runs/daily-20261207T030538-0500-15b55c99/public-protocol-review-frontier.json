@@ -1,13 +1,13 @@
 {
-  "recorded_at": "2026-12-07T05:07:55.180315-05:00",
+  "recorded_at": "2026-12-07T05:16:04.481257-05:00",
   "run_id": "daily-20261207T030538-0500-15b55c99",
   "frozen_public_total": 164,
   "full_review_counts": {
-    "INDIVIDUAL_EVIDENCE_PARTIAL": 125,
+    "INDIVIDUAL_EVIDENCE_PARTIAL": 124,
     "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION": 33,
-    "FULL_CURRENT_REVIEW": 6
+    "FULL_CURRENT_REVIEW": 7
   },
-  "independent_current_case_protocols": 14,
+  "independent_current_case_protocols": 18,
   "note": "State per public canonical record. Transport, registry identity, named partial facts, complete clinical review and positive/negative/unknown tests are separate. No old protocol date was advanced based on this ledger.",
   "rows": [
     {
@@ -1912,12 +1912,12 @@
         {
           "issue_id": "full_protocol:ethos-solid-relapse",
           "kind": "full_protocol",
-          "state": "OPEN_AVAILABLE",
-          "finding": "Akron отдельно публикует PUSH с $1000 на операцию и полностью финансируемой второй фазой после допуска. В Akron/Cleveland два заголовка SOLID и SOLID Relapse, но оба описывают рецидив после CHOP; первичную лечебную группу нельзя вывести из такого текста. Три лабораторные строки: Feline LSA, Oncologic Sample, cutaneous epitheliotropic lymphoma. Прочие разделы не онкология.",
-          "reviewed_at": "2026-12-07T04:09:14.582418-05:00",
+          "state": "OWNER_DECISION",
+          "finding": "VCT25005880: текущая карточка первой линии описывает стандартный CHOP для многоцентровой лимфомы, сбор образцов в исходной группе и период 5 марта 2025–1 февраля 2027. Akron указан именно в этом реестре, но локальная клиническая страница имеет несогласованные заголовки для relapse. Не переносить дату или финансирование на рецидив и не добавлять локальную доступность от противоречивых карточек.",
+          "reviewed_at": "2026-12-07T05:12:58.137892-05:00",
           "evidence_refs": [
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/specific-source-reviews-10.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/avma-current-decisions.json"
           ]
         },
         {
@@ -1936,8 +1936,8 @@
       "concrete_actions": [
         {
           "issue_id": "full_protocol:ethos-solid-relapse",
-          "next_action": "Проверить Akron/Cleveland по отдельной разрешённой точной записи VCT25005880; до разрешения конфликта не добавлять площадку в first-line. SOLID-Relapse сопоставить с названными сайтами отдельно.",
-          "state": "OPEN_AVAILABLE"
+          "next_action": "Не переносить статус/срок first-line в relapse; для локального изменения нужен отдельный текущий перечень или решение Юли.",
+          "state": "OWNER_DECISION"
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
@@ -2851,7 +2851,19 @@
       "canonical_status_at_readback": "Actively recruiting — listed on CSU current clinical trials page",
       "original_clinical_date": "2026-12-05",
       "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "independent_cases": [
+        {
+          "participation_source": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-21.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
@@ -2897,7 +2909,19 @@
       "canonical_status_at_readback": "Actively recruiting — listed on CSU current clinical trials page",
       "original_clinical_date": "2026-11-17",
       "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "independent_cases": [
+        {
+          "participation_source": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-21.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
@@ -2921,11 +2945,10 @@
           "issue_id": "full_protocol:csu-osa-3d-limb-spare",
           "kind": "full_protocol",
           "state": "OWNER_DECISION",
-          "finding": "CSU 558225/IACUC 6218: PET-CT для проектирования импланта, сохраняющая конечность операция и шесть циклов химиотерапии; основное лечение/наблюдение включено, осложнения покрываются до $5,825; начальная диагностика перечислена отдельно. Ровно 40 кг и giant breed не разрешены текущей видимой карточкой.",
-          "reviewed_at": "2026-12-07T03:39:58.744522-05:00",
+          "finding": "CSU IACUC 6218 допускает как альтернативу giant breed OR ≥40 кг; AVMA VCT26005937 в явных исключениях ставит <40 кг. Оба точных источника перечитаны. 31 декабря 2027 подтверждено реестром; его не считать подтверждением записи с меньшим весом.",
+          "reviewed_at": "2026-12-07T10:14:34.346Z",
           "evidence_refs": [
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json"
           ]
         },
         {
@@ -2944,7 +2967,7 @@
       "concrete_actions": [
         {
           "issue_id": "full_protocol:csu-osa-3d-limb-spare",
-          "next_action": "Сохранить локальный прескрининг; искать однозначный опубликованный бланк для этой когорты.",
+          "next_action": "Сохранить редакционное решение для Юли, технический предел по одному из двух противоречивых источников не менять.",
           "state": "OWNER_DECISION"
         }
       ],
@@ -3527,12 +3550,12 @@
         {
           "issue_id": "full_protocol:auburn-palbociclib-solid-cancers",
           "kind": "full_protocol",
-          "state": "OPEN_AVAILABLE",
-          "finding": "Точная карточка Auburn включает пять диагнозов, в том числе гистиоцитарную саркому, требование измеримости и прогрессирования; прежнее лечение возможно. Владелец оплачивает первичный осмотр, дальнейшие исследования и терапия финансируются до двух месяцев. В текущем тексте не опубликован порог 3 см; его отсутствие не отменяет прежний документ; конец набора на этой странице не указан.",
-          "reviewed_at": "2026-12-07T03:35:30.433136-05:00",
+          "state": "OWNER_DECISION",
+          "finding": "Auburn VCT24005818 перечисляет четыре диагноза и подтверждает активное прогрессирование при включении, допускает предыдущее лечение; местный собственный официальный лист также называет гистиоцитарную саркому. Листы связаны точной ссылкой из реестра, но область гистиоцитарной расширенной группы требует решения. Период VCT до 1 августа 2027, протокольное лекарство предоставляется на опубликованных условиях.",
+          "reviewed_at": "2026-12-07T05:12:58.137892-05:00",
           "evidence_refs": [
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/priority-protocol-decisions-06.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/avma-current-decisions.json"
           ]
         },
         {
@@ -3561,8 +3584,8 @@
       "concrete_actions": [
         {
           "issue_id": "full_protocol:auburn-palbociclib-solid-cancers",
-          "next_action": "Сверить связанный текущий PDF и точную карточку AVMA VCT24005818; до явной сверки не перемещать ограничение между cohort.",
-          "state": "OPEN_AVAILABLE"
+          "next_action": "Оставить канонические данные без медицинского расширения/сужения. Не считать регистрацию гарантией места.",
+          "state": "OWNER_DECISION"
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
@@ -3670,7 +3693,19 @@
       "canonical_status_at_readback": "Current Penn Vet clinical trial",
       "original_clinical_date": "2026-09-05",
       "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "independent_cases": [
+        {
+          "participation_source": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-21.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
@@ -3701,20 +3736,20 @@
         {
           "issue_id": "full_protocol:penn-psma-theranostic-prostate",
           "kind": "full_protocol",
-          "state": "OPEN_AVAILABLE",
-          "finding": "Текущий AVMA master подтверждает Recruiting для VCT25005866. Точная registry Web карточка — JS shell; Penn master/протокол имеет точный запрет, его результат исключён из рассмотрения.",
-          "reviewed_at": "2026-12-07T04:03:14.790599-05:00",
+          "state": "BLOCKED",
+          "finding": "VCT25005866 и район Ryan: проверены опубликованные сроки, проведение назначенных процедур и оплата исследованием терапии, госпитализации, предусмотренного контроля и нужной седации. Точный текущий регистр не подтвердил отдельную стоимость исходного прескрининга и персональное local участие координатора. Срок 3 февраля 2028 совпал.",
+          "reviewed_at": "2026-12-07T05:12:58.137892-05:00",
           "evidence_refs": [
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-deadline-scope-09.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/avma-current-decisions.json"
           ]
         }
       ],
       "concrete_actions": [
         {
           "issue_id": "full_protocol:penn-psma-theranostic-prostate",
-          "next_action": "Проверить текущий разрешённый регистровый документ или независимый источник протокола, сохранить старые даты и условия до сверки.",
-          "state": "OPEN_AVAILABLE"
+          "next_action": "Не объявлять все скрининговые расходы бесплатными; самостоятельная institutional карточка остаётся требованием для этих полей.",
+          "state": "BLOCKED"
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
@@ -5766,8 +5801,20 @@
       "primary_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
       "canonical_status_at_readback": "Actively recruiting — Texas A&M oncology",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "full_protocol_account": "FULL_CURRENT_REVIEW",
+      "independent_cases": [
+        {
+          "participation_source": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-21.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
@@ -5782,12 +5829,12 @@
         {
           "issue_id": "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
           "kind": "full_protocol",
-          "state": "OPEN_AVAILABLE",
-          "finding": "Точный TAMU 358215 — самостоятельный протокол WART при feline small-cell GI lymphoma. В текущем публичном документе отдельны расходы на диагностические панели до набора и финансирование процедур после него, ночное пребывание может стоить отдельно. Семидневный интервал после прежней терапии непосредственно не подтверждён.",
-          "reviewed_at": "2026-12-07T03:39:58.744522-05:00",
+          "state": "RESOLVED",
+          "finding": "Точное текущее Texas A&M IACUC-связанное WART в публичной галерее: кошки с биопсийно подтверждённой малоклеточной GI лимфомой, недавно диагностированной при трудностях с лекарствами или рецидивной после химиотерапии; предскрининг здоровья, перерыв химиотерапии/стероидов, доступность College Station, анестезия. После включения покрываются исследовательские расходы; исходные анализы и возможное пребывание на ночь оплачиваются владельцем. Действует контакт института. Есть start 1 августа 2025, конец не опубликовали.",
+          "reviewed_at": "2026-12-07T05:12:58.137892-05:00",
           "evidence_refs": [
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/avma-current-decisions.json"
           ]
         },
         {
@@ -5806,14 +5853,42 @@
       "concrete_actions": [
         {
           "issue_id": "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
-          "next_action": "Найти отдельный разрешённый TAMU consent/flyer; не подменять сравнением с CSU 8528 или WART large-cell Missouri.",
-          "state": "OPEN_AVAILABLE"
+          "next_action": "Оставить отдельную задачу нового срока или статуса при изменении опубликованных данных.",
+          "state": "RESOLVED"
         }
       ],
-      "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "unperformed_full_step": "Retain scope as reviewed; keep mismatch or other open issues separately.",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
-      "current_full_protocol_evidence": null
+      "current_full_protocol_evidence": {
+        "record_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+        "current_public_protocol_review": "FULL_CURRENT_REVIEW",
+        "identity": "public study 358215",
+        "recruitment_and_sites": "College Station, собственный текущий исследовательский список; начало 1 августа 2025, конец отсутствует.",
+        "eligibility": "Рецидивная после химиотерапии или трудно лечимая вновь подтверждённая биопсией малоклеточная GI лимфома; предварительные анализы, перерыв лекарств, расстояние и допуск анестезии.",
+        "funding": "screening and possible overnight housing excluded",
+        "contacts": "Texas A&M Clinical Trials Office на точной карточке.",
+        "difference_vs_frozen": {
+          "fields": [],
+          "scope": "Нового катового протокола или изменений доступности нет."
+        },
+        "evidence_refs": [
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/rendered-status-and-identity-21.json"
+        ],
+        "observations": [
+          {
+            "record_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+            "observed_at": "2026-12-07T10:10:33.828Z",
+            "url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+            "record_code": "public study 358215",
+            "comparison": "Точное текущее Texas A&M IACUC-связанное WART в публичной галерее: кошки с биопсийно подтверждённой малоклеточной GI лимфомой, недавно диагностированной при трудностях с лекарствами или рецидивной после химиотерапии; предскрининг здоровья, перерыв химиотерапии/стероидов, доступность College Station, анестезия. После включения покрываются исследовательские расходы; исходные анализы и возможное пребывание на ночь оплачиваются владельцем. Действует контакт института. Есть start 1 августа 2025, конец не опубликовали.",
+            "locations": [
+              "Texas A&M Small Animal Teaching Hospital, College Station"
+            ],
+            "source_funding_scope": "screening and possible overnight housing excluded"
+          }
+        ]
+      }
     },
     {
       "record_id": "spain-puchol-reachglio-2026",
