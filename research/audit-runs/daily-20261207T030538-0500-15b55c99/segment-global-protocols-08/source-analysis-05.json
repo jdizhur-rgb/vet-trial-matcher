@@ -1,0 +1,233 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "reviewed_at": "2026-12-07T03:30:29.382018-05:00",
+  "records": [
+    {
+      "source_id": "registry-uk-vcsr",
+      "documents": [
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/studies",
+          "sha256": "3070d500de3f38097e07ac90eefdd54142ce3f94dd29c8a05f269832d64eec3e",
+          "observed_at": "2026-12-07T03:08:30.360633-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Список показывает четыре записи: одна про лошадиные аллергии, две демонстрационные про болезни ЖКТ/почек вне онкологии и демонстрационная собачья лимфома. Официальная карточка UK-VCSR-2026-00001 отдельно подтверждает, что она не реальный набор. В представленном списке нет действительного онкологического протокола собак/кошек.",
+      "comparison": "Сверены все четыре строки текущего списка и основание не заводить протокол. В каноне не требуется изменение.",
+      "protocols": [],
+      "remaining_available_steps": []
+    },
+    {
+      "source_id": "usa-missouri-oncology-clinical-trials",
+      "documents": [
+        {
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "sha256": "e483e23224bd3303112efa2bcec2c762f312934053f9dcf2914412936dffdb1a",
+          "observed_at": "2026-12-07T03:09:50.125443-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Страница Missouri содержит отдельные протокольные блоки BI705564, COTC033, WART, Gilvetmab, LEAH и исследование ткани; клинический статус старых архивных cohort отдельно. В COTC033 напечатан набор, но тот же VCT24005785 в сегодняшней выгрузке Completed. WART требует ранее не леченную химиотерапией подтверждённую высокозлокачественную GI лимфому кошек, ограниченную брюшной полостью, без FeLV/FIV; WART покрывается, отдельный кредит $1,000 в VHC. Контакт текущего блока — служба испытаний Missouri.",
+      "comparison": "Подтверждена идентичность COTC033 и точная граница с клиническими экспериментами других видов GI лимфомы. LEAH и BI705564 требуют отдельной site/cost сверки.",
+      "protocols": [
+        [
+          "mizzou-bcell-btk-bi705564",
+          "BI705564 — первичный B-клеточный cohort"
+        ],
+        [
+          "csu-cotc033-vaccine-immunity",
+          "COTC033 — текущий конфликт местного объявления с точным Completed в AVMA"
+        ],
+        [
+          "mizzou-feline-highgrade-lymphoma-wart",
+          "WART + COP/dox при спонтанной крупноклеточной GI лимфоме кошек"
+        ],
+        [
+          "mizzou-pulmonary-carcinoma-gilvetmab",
+          "Gilvetmab при первичной лёгочной карциноме"
+        ],
+        [
+          "leah-bcell-cart-2026",
+          "LEAH ксеногенная CAR-T"
+        ],
+        [
+          "mizzou-thyroid-nis",
+          "сбор ткани щитовидной железы; не новое лечение"
+        ]
+      ],
+      "remaining_available_steps": [
+        "Проверить отдельные локальные листы LEAH и критерии BI705564; сравнить все объекты списка со списком ранее проверенных точных cohort."
+      ]
+    },
+    {
+      "source_id": "usa-case-ethos-epush-clinical-study",
+      "documents": [
+        {
+          "url": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+          "sha256": "4139489de56aee195cd187fe1c5dfea9990b1b1be533ddf3995803548065ba32",
+          "observed_at": "2026-12-07T03:12:08.268144-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Именованная страница CASE явно пишет Currently enrolling. Для входа — разрыв опухоли селезёнки, план спленэктомии, нет признаков метастазов и строго >5 и <45 кг. $1,000 на операцию, покрытие связанных побочных эффектов до $3,000; отдельная финансируемая фаза только при подтверждённом неметастатическом HSA. Текущая локальная страница не печатает дату закрытия; отдельная дата 31.12.2026 из точного реестра проверена в журнале, относится к площадке.",
+      "comparison": "Тот же двухфазный протокол в CASE; локальные условия и помощь сверены со строкой действующего ePUSH. Больницы других регионов не выведены из CASE.",
+      "protocols": [
+        [
+          "ethos-epush-hsa",
+          "CASE Boulder, локальный ePUSH, фазы 1/2"
+        ]
+      ],
+      "remaining_available_steps": []
+    },
+    {
+      "source_id": "sponsor-aci-biosciences-open-studies",
+      "documents": [
+        {
+          "url": "https://www.acibiosciences.com/open-studies",
+          "sha256": "fb9d800d88dc4bcdd4adfc43ab1159b394c58810a7ed02ad61fe376c859d86af",
+          "observed_at": "2026-12-07T03:08:29.028568-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "В перечне шесть направлений; пять не онкологические (диабет, CKD, энтеропатия, идиопатическая эпилепсия, послеоперационная боль TPLO). Единственный собачий онкологический протокол oral melanoma помечен закрытым, не предложение набора.",
+      "comparison": "По главной странице нет кандидата на добавление. Нужно независимо проверить вложенный протокол, название препарата и прежний канонический ID.",
+      "protocols": [],
+      "remaining_available_steps": [
+        "Прочитать официальный /oral-melanoma и установить имя точного закрытого исследования."
+      ]
+    },
+    {
+      "source_id": "japan-nvlu-vmc-clinical-research",
+      "documents": [
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
+          "sha256": "e01037bb248c97751f037fb3b927f653a223af38e8009d6bbefe64ad5aec4f88",
+          "observed_at": "2026-12-07T03:07:54.063197-05:00",
+          "kind": "html"
+        },
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+          "sha256": "db9eec68860443b87c996a6927f779a1cd5c47476590fac761f137dcac177aea",
+          "observed_at": "2026-12-07T03:07:57.814868-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Семь направлений, два онкологических. Survivin: период 01.09.2021–31.03.2027; точный протокол допускает измеренное выражение, отдельно обсуждает неизвестное выражение при недоступном материале и согласии на посмертное исследование. Нельзя делать положительный вывод при известном отсутствии survivin. BCNU указан отдельным исследованием с завершением периода 31.03.2026.",
+      "comparison": "Survivin имеет канонический ID, текущий период не тождественен подтверждённому открытому месту. Для BCNU нужна точная карточка и решение без автоматического открытия.",
+      "protocols": [
+        [
+          "jp-nvlu-survivin-peptide-vaccine-2026",
+          "Пептидная вакцина при survivin, Токио"
+        ],
+        [
+          null,
+          "BCNU glioma, срок периода 31.03.2026"
+        ]
+      ],
+      "remaining_available_steps": [
+        "Разобрать вложенную карточку 03.html по BCNU и отдельный PDF 05.html; отделить закрытый набор и неуказанные расходы."
+      ]
+    },
+    {
+      "source_id": "japan-tokyo-maeda-clinical-research",
+      "documents": [
+        {
+          "url": "https://www.maedalab.com/",
+          "sha256": "dccdb0dd66b05b423d7eb028ba532faa5767be175302bacf585ca577affe1158",
+          "observed_at": "2026-12-07T03:08:02.575916-05:00",
+          "kind": "html"
+        },
+        {
+          "url": "https://www.maedalab.com/post/clinical_trial_completed",
+          "sha256": "4f3e288be1fcc0656db6998edcc0cc0b26df75b535d8c9a21f0ff193cd11afc0",
+          "observed_at": "2026-12-07T03:14:03.992731-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "На главной Maeda остаётся общий текст о клинической работе и принятое в сентябре 2026 исследование результатов sorafenib. Точный пост руководителя закрывает набор собачьего sorafenib 01.12.2021 после достижения цели; лечение за свой счёт не является нахождением в испытании. Текущий OCR для связанного старого poster_TCC ещё не получен.",
+      "comparison": "Не смешивать закрытый sorafenib с открытым эпаккадостатом JVCS-CT001 и не выставлять новую дату доступа.",
+      "protocols": [],
+      "remaining_available_steps": [
+        "Разобрать изображение постера как отдельное доказательство и сверить, объявлена ли новая площадка/версия."
+      ]
+    },
+    {
+      "source_id": "germany-lmu-small-animal-research",
+      "documents": [
+        {
+          "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/",
+          "sha256": "e0eee877f0252732456ed5e6934dfd806ba5f254c473023fc6045c076018f8f0",
+          "observed_at": "2026-12-07T03:11:37.263965-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Официальный список LMU: отдельная работа о действии Palladia на функцию щитовидной железы у собак с неоплазией и отдельная работа о паллиативной блокаде нервов при боли от остеосаркомы. Наличие Palladia в заголовке не означает доступ к противоопухолевой терапии.",
+      "comparison": "Сопоставление пока только по тематике двух отдельных клинических карточек, не объединять.",
+      "protocols": [],
+      "remaining_available_steps": [
+        "Открыть каждую именованную карточку, определить наличие набора и лечебное либо симптоматическое назначение."
+      ]
+    },
+    {
+      "source_id": "sponsor-vmd-sciences-clinical-studies",
+      "documents": [
+        {
+          "url": "https://www.vmdsciences.com/trials",
+          "sha256": "3ba08d2e89be3ba31b4df96e36ac5d27ade81d995e8e540d2edb08e42d14ad0c",
+          "observed_at": "2026-12-07T03:08:40.723497-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Официальный URL описывает управление исследованиями и совместную работу с практиками. Нет названных препаратов, протоколов, ветспециализированных критериев набора или списка открытых cohort.",
+      "comparison": "Тип — источник поиска и организация исследований, а не реестр открытых протоколов; без кандидатов.",
+      "protocols": [],
+      "remaining_available_steps": []
+    },
+    {
+      "source_id": "australia-sash-clinical-research",
+      "documents": [
+        {
+          "url": "https://sashvets.com/services/sash-research/",
+          "sha256": "c2eff9b279da8b1c97f5813a978ccaf9baf260f99c86cb5ce9620467737ff957",
+          "observed_at": "2026-12-07T03:07:52.922608-05:00",
+          "kind": "html"
+        },
+        {
+          "url": "https://sashvets.com/resource-category/clinical-research/",
+          "sha256": "f7008084ceb951228f3cfa8d7f37d74a596c3de00e608d91d4cb7ac55b6e1b1c",
+          "observed_at": "2026-12-07T03:14:03.741558-05:00",
+          "kind": "html"
+        }
+      ],
+      "finding": "Главная приводит ранее делавшуюся работу о двух химиопрепаратах при мастоцитомах как пример, без названий и набора. Связанная категория Clinical Research в текущем HTML содержит название и поиск, но не отображает конкретных протоколов. Точный поисковый проход дал те же общие сведения; Gamgee не отождествляем с этим примером.",
+      "comparison": "В опубликованных документах не установлен код, набор и первичная карточка для примера SASH.",
+      "protocols": [],
+      "remaining_available_steps": [
+        "Проверить отрисованную официальную категорию на Web или найти первичную публикацию по точному двухкомпонентному протоколу."
+      ]
+    },
+    {
+      "source_id": "canivax-clinical-development",
+      "documents": [
+        {
+          "url": "https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/",
+          "sha256": "094931505380a0b7ffa0d9301fa459a7fbf438d409758b00dbdb105c21d12f08",
+          "observed_at": "2026-12-07T03:07:52.714031-05:00",
+          "kind": "html"
+        },
+        {
+          "url": "https://canivax.com/wp-content/uploads/2026/11/CaniVax-in-Clinical-Studies-for-Dogs-with-Advanced-Cancers.pdf",
+          "sha256": "e8a20e4f2fecbf047c98e41a93dcf4a9ae6a5f9fd69c265311129945360179dc",
+          "observed_at": "2026-12-07T03:14:02.932511-05:00",
+          "kind": "pdf"
+        }
+      ],
+      "finding": "Прочитан отдельный PDF от 3 ноября 2026: подтверждает начало клинического применения CaniVive при поздних метастатических опухолях собак без альтернатив; не публикует участвующие центры, идентификатор и открытый приём. Отдельные страницы интереса и pipeline не являются набором. Точный поиск не нашёл контакта клинической площадки.",
+      "comparison": "По одному пресс-релизу не добавлять открытую карточку. Разрешённая точечная проверка не дала подтверждения доступности.",
+      "protocols": [],
+      "remaining_available_steps": [
+        "Искать по точному названию CaniVive в университетском списке UK и опубликованных исследовательских карточках, отдельно от формы интереса."
+      ]
+    }
+  ]
+}
