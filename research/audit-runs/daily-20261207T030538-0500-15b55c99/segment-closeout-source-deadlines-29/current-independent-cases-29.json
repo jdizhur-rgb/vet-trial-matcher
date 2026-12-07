@@ -1,0 +1,150 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T10:48:23.846Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "uf-oral-melanoma-vaccine-pd1",
+      "source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+      "basis": "Current UF owner protocol, retained history of a measurable recently diagnosed oral melanoma with no previous oral tumor excision. Do not preempt clinician review of resectability or histories the form cannot fully represent.",
+      "fixture": {
+        "cancer": "Oral melanoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Dog with confirmed oral melanoma still present and no past surgery",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required oral melanoma has not been surgically excised (diagnostic biopsy is a separate procedure)",
+            "whether disease is resectable/minimal as required"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Oral tumor was removed with clean margins",
+          "override": {
+            "tumor_status": "Completely removed — clean margins",
+            "surgery": "Yes"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Cat with reported oral melanoma",
+          "override": {
+            "species": "Cat"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Histopathology and excision history uncertain",
+          "override": {
+            "diagnosis_status": "I don't know",
+            "surgery": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required oral melanoma has not been surgically excised (diagnostic biopsy is a separate procedure)",
+            "pathology/cytology confirmation of the diagnosis",
+            "whether disease is resectable/minimal as required"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ch-zurich-sts-fluorescence-guided-surgery",
+      "source": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "basis": "Current UZH ZH026/2023 permits dogs or cats with confirmed soft tissue sarcoma and planned resection, including re-resection after incomplete first surgery.",
+      "fixture": {
+        "country": "Switzerland",
+        "cancer": "Soft tissue sarcoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Dog with confirmed local STS and plans for a resection",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "Confirmed soft tissue sarcoma requiring surgery, or an incompletely removed tumor needing re-excision; gross tumor is not required in every case. Zurich must confirm histology, surgical suitability and anesthesia risk. Mild, controlled heart/kidney disease is not an automatic exclusion."
+          ],
+          "pass": true
+        },
+        {
+          "type": "positive",
+          "name": "Cat selected for re-resection of an incompletely excised STS",
+          "override": {
+            "species": "Cat",
+            "surgery": "Yes",
+            "tumor_status": "Removed — incomplete/dirty margins"
+          },
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "whether an active treatment target is present",
+            "required study surgery/amputation has not yet been confirmed",
+            "Confirmed soft tissue sarcoma requiring surgery, or an incompletely removed tumor needing re-excision; gross tumor is not required in every case. Zurich must confirm histology, surgical suitability and anesthesia risk. Mild, controlled heart/kidney disease is not an automatic exclusion."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Planned surgery is declined",
+          "override": {
+            "prefs": [
+              "Chemotherapy",
+              "Radiation",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Confirmation and surgical workup pending",
+          "override": {
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "whether an active treatment target is present",
+            "required study surgery/amputation has not yet been confirmed",
+            "Confirmed soft tissue sarcoma requiring surgery, or an incompletely removed tumor needing re-excision; gross tumor is not required in every case. Zurich must confirm histology, surgical suitability and anesthesia risk. Mild, controlled heart/kidney disease is not an automatic exclusion."
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

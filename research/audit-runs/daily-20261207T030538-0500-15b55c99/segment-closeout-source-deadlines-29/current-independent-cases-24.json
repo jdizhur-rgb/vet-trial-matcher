@@ -1,0 +1,173 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T10:28:01.311Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "uf-osa-mrna",
+      "source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+      "basis": "UF requires a dog with histologically confirmed appendicular OSA, a tissue sample before required radiation and agreement to radiation. It is not the post-amputation protocol.",
+      "fixture": {
+        "cancer": "Osteosarcoma",
+        "osa_location": "Appendicular — limb bone",
+        "radiation_affordability": "Will consider radiation"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Confirmed limb OSA, ready for pre-radiation biopsy and indicated radiation",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study radiation has not yet been confirmed",
+            "pretreatment biopsy requirement",
+            "Histopathologically confirmed limb osteosarcoma; UF core biopsy for tumor-cell collection before required radiation therapy. Zoledronic acid is prohibited, other restricted medications require UF confirmation, and concurrent enrollment in another osteosarcoma study is prohibited. Mild metastasis is considered only at investigator discretion."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Owner would not consider required radiation",
+          "override": {
+            "radiation_affordability": "Would not consider radiation"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Primary is in jaw, no limb osteosarcoma",
+          "override": {
+            "osa_location": "Axial — skull, jaw, spine, or ribs"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Pathology pending",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed",
+            "pretreatment biopsy requirement",
+            "Histopathologically confirmed limb osteosarcoma; UF core biopsy for tumor-cell collection before required radiation therapy. Zoledronic acid is prohibited, other restricted medications require UF confirmation, and concurrent enrollment in another osteosarcoma study is prohibited. Mild metastasis is considered only at investigator discretion."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "uf-feline-oscc",
+      "source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+      "basis": "UF uses confirmed feline oral SCC without advanced or metastatic disease; eligibility requires clinical evaluation and comorbidity review.",
+      "fixture": {
+        "species": "Cat",
+        "cancer": "Oral squamous cell carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Cat with confirmed oral SCC, no known metastasis, still measurable",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "exclusion: advanced disease",
+            "exclusion: major systemic comorbidity"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Dog with the same oral diagnosis",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Confirmed distant metastases",
+          "override": {
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Imaging and biopsy confirmation pending",
+          "override": {
+            "diagnosis_status": "I don't know",
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "exclusion: advanced disease",
+            "exclusion: major systemic comorbidity",
+            "pathology/cytology confirmation of the diagnosis",
+            "whether staging confirms no metastasis"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "uf-appendicular-osa-cementoplasty-after-sbrt",
+      "source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+      "basis": "The named procedure supports care after separately arranged SBRT, the protocol leaf and roster conflict on recruitment, and this record is not exposed in treatment search.",
+      "fixture": {
+        "cancer": "Osteosarcoma",
+        "osa_location": "Appendicular — limb bone"
+      },
+      "results": [
+        {
+          "type": "negative",
+          "name": "Even a dog with confirmed appendicular OSA cannot see this record in treatment search",
+          "override": {},
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Not searchable when readiness and diagnosis are unknown",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
