@@ -1,13 +1,13 @@
 {
-  "recorded_at": "2026-12-07T05:25:14.752107-05:00",
+  "recorded_at": "2026-12-07T05:28:50.295161-05:00",
   "run_id": "daily-20261207T030538-0500-15b55c99",
   "frozen_public_total": 164,
   "full_review_counts": {
-    "INDIVIDUAL_EVIDENCE_PARTIAL": 124,
-    "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION": 33,
+    "INDIVIDUAL_EVIDENCE_PARTIAL": 125,
+    "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION": 32,
     "FULL_CURRENT_REVIEW": 7
   },
-  "independent_current_case_protocols": 18,
+  "independent_current_case_protocols": 20,
   "note": "State per public canonical record. Transport, registry identity, named partial facts, complete clinical review and positive/negative/unknown tests are separate. No old protocol date was advanced based on this ledger.",
   "rows": [
     {
@@ -164,11 +164,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:48:57-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/named-roster-decisions-07.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json"
           ]
         }
       ],
@@ -180,7 +184,7 @@
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -324,10 +328,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:44:35.387017-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/institutional-rosters-07b.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/uf-cementoplasty-status-conflict-24.json"
           ]
         }
       ],
@@ -344,7 +353,19 @@
       "canonical_status_at_readback": "Currently enrolling",
       "original_clinical_date": "2026-12-05",
       "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "independent_cases": [
+        {
+          "participation_source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
@@ -361,16 +382,21 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:44:35.387017-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/institutional-rosters-07b.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/uf-cementoplasty-status-conflict-24.json"
           ]
         }
       ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -406,10 +432,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:44:35.387017-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/institutional-rosters-07b.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/uf-cementoplasty-status-conflict-24.json"
           ]
         }
       ],
@@ -451,10 +482,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:44:35.387017-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/institutional-rosters-07b.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/uf-cementoplasty-status-conflict-24.json"
           ]
         }
       ],
@@ -470,8 +506,20 @@
       "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
       "canonical_status_at_readback": "Currently enrolling / limited enrollment",
       "original_clinical_date": "2026-12-06",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
+      "independent_cases": [
+        {
+          "participation_source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
@@ -482,10 +530,27 @@
           "completed_at": "2026-12-07T03:09:31.758700-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "UF по отдельной карточке приглашает кошек с гистологически подтверждённым оральным SCC после стадирования и оценки онкологом; исключены местно распространённая/метастатическая болезнь и системные сопутствующие состояния. Протокольные визиты и наблюдение покрываются, первичная оценка/стандартная терапия оплачиваются владельцем. Gainesville, через собственную форму интереса. Даты прекращения набора не опубликовано.",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -4105,11 +4170,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:48:57-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/named-roster-decisions-07.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json"
           ]
         }
       ],
@@ -4269,11 +4338,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:48:57-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/named-roster-decisions-07.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json"
           ]
         }
       ],
@@ -4323,11 +4396,15 @@
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
           "finding": null,
-          "reviewed_at": "2026-12-07T03:48:57-05:00",
+          "reviewed_at": "2026-12-07T05:28:49.631546-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/named-roster-decisions-07.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
-            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json"
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/web-current-protocols-08.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/selected-daily-deadlines-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-enrollment-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-clinical-lists-24.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-24.json"
           ]
         }
       ],
