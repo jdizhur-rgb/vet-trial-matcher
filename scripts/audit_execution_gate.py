@@ -411,6 +411,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     if not isinstance(expected_leads, list) or set(expected_leads) != set(lead_ids) or len(lead_ids) != len(set(lead_ids)):
         errors.append("all discovered URLs must receive one disposition")
     ref = review.get("deadline_review_ref")
+    deadline_remaining = []
     if interim and not ref:
         pending["deadline_ledger"] = True
     elif not ref or not exists_refs([ref], root):
@@ -420,13 +421,26 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         ids = [r.get("record_id") for r in ledger.get("rows", [])]
         if len(ids) != len(set(ids)) or set(ids) != set(baseline["catalog_ids"]):
             errors.append("deadline ledger must cover every frozen canonical ID")
+        for row in ledger.get("rows", []):
+            study = row.get("study") or {}
+            # A structurally present row can still explicitly record that
+            # the daily evidence check was not done. Do not count external
+            # blockers or disputed dates as actionable from their label alone.
+            if (study.get("evidence_status") != "no_canonical_date_current_check_incomplete"
+                    and row.get("processing_assessment") != "executor_unfinished"):
+                continue
+            steps = row.get("unperformed_steps") or [
+                "Complete today's protocol-level deadline review or document the exact remaining blocker."
+            ]
+            deadline_remaining.append({"record_id": row.get("record_id"), "next_steps": steps})
 
     if interim:
         return errors, {"status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
                         "finalized": False, "queue_updated": False, "checked_at": end.isoformat(),
                         "source_sufficient": sufficient, "source_total": len(sources),
                         "issues_before": len(old), "current_issue_decisions": len(updates),
-                        "pending": pending, "available_remaining": available}, []
+                        "pending": pending, "available_remaining": available,
+                        "deadline_available_remaining": deadline_remaining}, []
 
     stop = review.get("stop", {})
     reason = stop.get("reason")
@@ -435,7 +449,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     unfinished_sources = sorted(
         sid for sid, row in sources.items() if not row.get("processing_complete")
     )
-    if reason == "completed_available_work" and (available or unfinished_sources):
+    if reason == "completed_available_work" and (available or unfinished_sources or deadline_remaining):
         errors.append("cannot finish available work while permitted tasks remain")
     if reason == "time_limit":
         limit = timestamp(stop.get("deadline"))
@@ -450,6 +464,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "issues_resolved": sum(x.get("state") in RESOLVED_STATES for x in updates.values()),
         "policy_questions_resolved": sum(x.get("state") == "POLICY_RESOLVED" for x in updates.values()),
         "issues_remaining": len(next_queue), "available_remaining": available,
+        "deadline_available_remaining": deadline_remaining,
         "issue_states": dict(Counter(x.get("state") for x in updates.values())),
         "stop_reason": reason,
         "unfinished_sources": unfinished_sources,

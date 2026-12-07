@@ -76,6 +76,38 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(summary["unfinished_sources"], ["s"])
         self.assertEqual(summary["execution"], "INCOMPLETE")
 
+    def test_unfinished_deadline_prevents_completion_despite_a_full_ledger(self):
+        write(self.root / "deadline.json", {"rows": [{
+            "record_id": "trial",
+            "study": {"evidence_status": "no_canonical_date_current_check_incomplete"},
+            "unperformed_steps": ["Review exact study screening cutoff"],
+        }]})
+        errors, summary, _ = self.check()
+        self.assertIn("cannot finish available work while permitted tasks remain", errors)
+        self.assertEqual(summary["available_remaining"], [])
+        self.assertEqual(summary["unfinished_sources"], [])
+        self.assertEqual(summary["deadline_available_remaining"], [{
+            "record_id": "trial", "next_steps": ["Review exact study screening cutoff"],
+        }])
+        errors, preview, handoff = validate(
+            self.baseline, self.review, self.receipt, self.root, checkpoint_at=self.end
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(preview["deadline_available_remaining"], summary["deadline_available_remaining"])
+        self.assertEqual(handoff, [])
+
+    def test_deadline_blocker_does_not_become_an_automatic_executable_step(self):
+        write(self.root / "deadline.json", {"rows": [{
+            "record_id": "trial",
+            "study": {"evidence_status": "exact_published_date_not_revalidated"},
+            "processing_assessment": "external_blocker",
+            "unperformed_steps": ["Recheck when the exact restriction is lifted"],
+            "evidence_refs": ["evidence.json"],
+        }]})
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["deadline_available_remaining"], [])
+
     def test_unfinished_checkpoint_has_pending_items_and_returns_no_queue(self):
         issue = self.issue("OPEN_AVAILABLE")
         self.review.update(ended_at=None, source_reviews=[], issue_updates=[],

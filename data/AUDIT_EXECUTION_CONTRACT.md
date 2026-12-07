@@ -57,6 +57,13 @@ final PASS, and cannot update the durable queue. If it fails, include the actual
 error and correct it within the active audit; today's unfinished work is not an
 error by itself. Finish with the full `check` and strict validators above.
 
+A row in the daily deadline ledger establishes that the record was counted,
+not that its deadline was reviewed. Read `deadline_available_remaining`
+alongside `available_remaining`. Incomplete daily checks explicitly marked
+`no_canonical_date_current_check_incomplete` or `executor_unfinished` prevent
+`completed_available_work`. An uncertain date or restricted route does not
+by itself establish that a permitted next step is available.
+
 Use `--stage initialized` without a receipt for the first checkpoint.
 Repeat `--artifact` for the small, current ledgers or evidence needed to
 recover the segment. Artifacts must be inside that run directory and must

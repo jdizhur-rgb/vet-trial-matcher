@@ -1,0 +1,256 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T08:32:04.611Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "ncsu-liver-inspire",
+      "source": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+      "basis": "Cytology, 1–2 hepatic masses 1–8 cm, at least 30 lb, no metastases.",
+      "fixture": {
+        "cancer": "Hepatocellular carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Diagnosed hepatic tumor, fit weight, no metastases",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required minimum tumor size (cm): 1",
+            "required maximum tumor size (cm): 8"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Confirmed metastatic disease",
+          "override": {
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "29 lb below minimum",
+          "override": {
+            "weight_lb": 29
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Unknown weight / incomplete staging",
+          "override": {
+            "weight_known": false,
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required minimum tumor size (cm): 1",
+            "required maximum tumor size (cm): 8",
+            "whether staging confirms no metastasis",
+            "minimum weight of 30.0 lb"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ethos-epush-hsa",
+      "source": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+      "basis": "CASE entry before splenectomy for ruptured splenic mass, no metastases; strict >5kg and <45kg. HSA confirmation is a separate treatment phase.",
+      "fixture": {
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Ruptured spleen tumor before planned surgery; intact case evaluation",
+          "override": {},
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Exactly 45 kg",
+          "override": {
+            "weight_lb": 99.208017981
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Already underwent splenectomy",
+          "override": {
+            "surgery": "Yes",
+            "prior_procedure": "Splenectomy"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Weight not known and staging incomplete",
+          "override": {
+            "weight_known": false,
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "weight strictly above 5 kg",
+            "weight strictly below 45 kg",
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+      "source": "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT002_DrNakagawaDrKato.pdf",
+      "basis": "Dogs or cats with measurable solid tumor and no curative standard; investigational therapy guided by the assay. Lymphoma not in solid-tumor group.",
+      "fixture": {
+        "country": "Japan",
+        "cancer": "Soft tissue sarcoma",
+        "standard_therapy_unavailable": "Yes"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Measurable STS and lack of curative standard",
+          "override": {},
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Potential broad-treatment trial — prescreening required",
+          "unknown": [
+            "required min expected survival weeks: 3",
+            "required chemo washout days: 14",
+            "required radiation washout days: 14",
+            "required targeted therapy washout (days): 14",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "B-cell lymphoma",
+          "override": {
+            "cancer": "B-cell lymphoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Curative standard available",
+          "override": {
+            "standard_therapy_unavailable": "No"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Curative standard eligibility not established",
+          "override": {
+            "standard_therapy_unavailable": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Potential broad-treatment trial — prescreening required",
+          "unknown": [
+            "required min expected survival weeks: 3",
+            "required chemo washout days: 14",
+            "required radiation washout days: 14",
+            "required targeted therapy washout (days): 14",
+            "whether standard anticancer treatment is no longer appropriate or feasible",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ncsu-canine-ucc-il12",
+      "source": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+      "basis": "Direct date explicitly passed; registry study end does not override. Clinical fixture otherwise potential invasive UCC at Raleigh.",
+      "fixture": {
+        "country": "USA",
+        "cancer": "Urothelial / transitional cell carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Would have warranted clinical review while open",
+          "override": {},
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Feline bladder cancer",
+          "override": {
+            "species": "Cat"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Uncertain diagnostic basis after published cutoff",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
