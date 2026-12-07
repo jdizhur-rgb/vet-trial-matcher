@@ -1,0 +1,17 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "recorded_at": "2026-12-07T04:03:14.790599-05:00",
+  "action": "Web open batch called on Dec 7 around 03:56 EST before individual ref-to-URL check; local native scheduler had blocked the same exact URLs. No site access beyond search connector’s returned indexed content inferred.",
+  "restricted_exact_refs": {
+    "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/": "turn211825951view1",
+    "https://www.vet.upenn.edu/clinical-trial/cell-therapy-for-metastatic-osteosarcoma/": "turn211825951view2",
+    "https://www.vet.upenn.edu/clinical-trial/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer/": "turn211825951view3"
+  },
+  "downstream_connector_results_quarantined": [
+    "https://www.vet.upenn.edu/wp-content/uploads/2026/05/Neoadjuvant-OSA-Flyer.pdf",
+    "https://www.vet.upenn.edu/wp-content/uploads/2025/07/Metastatic-Osteosarcoma-Trial-Flyer.pdf",
+    "https://veterinaryclinicaltrials.org/study/VCT24005853"
+  ],
+  "only_allowed_basis": "Independent AVMA current dataset, independent Greyhound report / PDF, and already established exact current allowed routes. Do not use quarantined representations for scientific, operational or date validation.",
+  "guard_correction": "Resolve Web search reference to an exact URL, normalize through scripts.audit_route_preflight.route_key, compare both saved and current denial list before any open/find/click, and preflight the destination independently. Discovery snippets on held URLs are not assessed as opened official material. No reruns of held or quarantined URLs."
+}
