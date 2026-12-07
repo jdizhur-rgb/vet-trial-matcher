@@ -1,0 +1,278 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T10:15:46.522Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "tamu-feline-small-cell-gi-lymphoma-wart",
+      "source": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+      "basis": "Texas A&M 358215 applies to a cat with biopsy-confirmed small-cell GI lymphoma and planned abdominal irradiation, with a prescreen on prior therapy and travel.",
+      "fixture": {
+        "species": "Cat",
+        "cancer": "Lymphoma — other"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Biopsy-confirmed small-cell GI lymphoma with radiation accepted",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required chemo washout days: 7",
+            "required steroid washout days: 7",
+            "required biopsy-confirmed small-cell gastrointestinal lymphoma",
+            "required residence within a six-hour drive of College Station",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Same reported diagnosis in a dog",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Owner would not consider required radiation",
+          "override": {
+            "radiation_affordability": "Would not consider radiation"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Biopsy status and lymphoma subtype unresolved",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required chemo washout days: 7",
+            "required steroid washout days: 7",
+            "required biopsy-confirmed small-cell gastrointestinal lymphoma",
+            "required residence within a six-hour drive of College Station",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "csu-feline-oscc-immunotherapy",
+      "source": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+      "basis": "AVMA VCT26005965 identifies feline oral squamous cell carcinoma; no use of the unrelated equine indication.",
+      "fixture": {
+        "species": "Cat",
+        "cancer": "Oral squamous cell carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Cat with confirmed oral squamous cell carcinoma",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required tumor safely accessible for intratumoral injections",
+            "exclusion: cancer spread beyond nearby lymph nodes",
+            "Oral SCC in gums, tongue, lips or jaw; tumor safely accessible for injections; no spread beyond regional lymph nodes; repeated anesthesia and adequate organ function required."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "A dog with oral SCC",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "A cat with mammary carcinoma instead",
+          "override": {
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Awaiting diagnostic confirmation",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required tumor safely accessible for intratumoral injections",
+            "exclusion: cancer spread beyond nearby lymph nodes",
+            "pathology/cytology confirmation of the diagnosis",
+            "Oral SCC in gums, tongue, lips or jaw; tumor safely accessible for injections; no spread beyond regional lymph nodes; repeated anesthesia and adequate organ function required."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "csu-osa-3d-limb-spare",
+      "source": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
+      "basis": "The paired CSU/AVMA records agree on distal radius, absence of known metastases, and planned limb-sparing surgery. The lower weight rule conflicts and is unresolved, so this test does not assert it.",
+      "fixture": {
+        "cancer": "Osteosarcoma",
+        "osa_location": "Appendicular — limb bone",
+        "weight_lb": 96
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Suitable known distal-radius OSA, no metastases, 96 pounds",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required primary bone tumor",
+            "required osteosarcoma specifically in the distal radius",
+            "required giant breed or body weight at least 40 kg",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "Distal-radius OSA suitable for limb-sparing surgery; giant breed OR weight ≥40 kg. Study team must assess this alternative breed/weight criterion and surgical suitability."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Known metastases",
+          "override": {
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Jaw primary rather than limb",
+          "override": {
+            "osa_location": "Axial — skull, jaw, spine, or ribs"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Imaging not finished for spread",
+          "override": {
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required primary bone tumor",
+            "required osteosarcoma specifically in the distal radius",
+            "required giant breed or body weight at least 40 kg",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "Distal-radius OSA suitable for limb-sparing surgery; giant breed OR weight ≥40 kg. Study team must assess this alternative breed/weight criterion and surgical suitability."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "penn-psma-theranostic-prostate",
+      "source": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+      "basis": "Penn VCT25005866 treats prostate cancer dogs; other urinary cancers are not the same diagnosis.",
+      "fixture": {
+        "cancer": "Prostate cancer"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Dog with diagnosed prostate cancer",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required prostatic cancer",
+            "required prostatic carcinoma diagnosis confirmed by study screening"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "B-cell lymphoma diagnosis instead",
+          "override": {
+            "cancer": "B-cell lymphoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Species incorrect",
+          "override": {
+            "species": "Cat"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Prostate cancer confirmation unavailable",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required prostatic cancer",
+            "required prostatic carcinoma diagnosis confirmed by study screening"
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
