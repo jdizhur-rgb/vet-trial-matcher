@@ -1,13 +1,13 @@
 {
-  "recorded_at": "2026-12-07T04:32:33.938837-05:00",
+  "recorded_at": "2026-12-07T05:07:55.180315-05:00",
   "run_id": "daily-20261207T030538-0500-15b55c99",
   "frozen_public_total": 164,
   "full_review_counts": {
-    "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION": 81,
-    "INDIVIDUAL_EVIDENCE_PARTIAL": 80,
-    "FULL_CURRENT_REVIEW": 3
+    "INDIVIDUAL_EVIDENCE_PARTIAL": 125,
+    "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION": 33,
+    "FULL_CURRENT_REVIEW": 6
   },
-  "independent_current_case_protocols": 8,
+  "independent_current_case_protocols": 14,
   "note": "State per public canonical record. Transport, registry identity, named partial facts, complete clinical review and positive/negative/unknown tests are separate. No old protocol date was advanced based on this ledger.",
   "rows": [
     {
@@ -16,7 +16,7 @@
       "primary_url": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
       "canonical_status_at_readback": "Current clinical study listed by CHV AniCura Armonia",
       "original_clinical_date": "2026-10-13",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -28,8 +28,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:eu-fr-hifu-urothelial",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Текущие ESVONC и Oncowaf называют одну лечебную группу HIFU и Gabriel Chamel, Vaulx-Milieu. Проверено условие: стандартное лечение отказано, неприменимо или уже не помогло; требуется цитологическое/гистологическое подтверждение. Индивидуальные операции, гарантия мест и itemized расходы не опубликованы в этих доступных реестрах.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:eu-fr-hifu-urothelial",
+          "next_action": "Искать отдельное разрешённое согласие Armonia либо новую локальную карточку по тому же вмешательству; не переносить сроки чужого реестра.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -171,7 +190,7 @@
       "primary_url": "https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs",
       "canonical_status_at_readback": "Ongoing — listed in the current ESVONC monthly oncology trial overview",
       "original_clinical_date": "2026-09-18",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -183,8 +202,37 @@
           "completed_at": "2026-12-07T03:09:06.610171-05:00"
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+          "kind": "full_protocol",
+          "state": "OWNER_DECISION",
+          "finding": "Старый прямой анонс университетских новостей не открылся через разрешённый Web. Текущая страница программы, опубликованная 2 сентября 2024, содержит общую информацию и не называет тигиланол, набор или сроки.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Старый прямой анонс университетских новостей не открылся через разрешённый Web. Текущая страница программы, опубликованная 2 сентября 2024, содержит общую информацию и не называет тигиланол, набор или сроки.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+          "next_action": "Решение Юли при отсутствии отдельного точного источника; не выводить текущий набор из программы или учебного объявления.",
+          "state": "OWNER_DECISION"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -196,7 +244,7 @@
       "primary_url": "https://www.liverpool.ac.uk/people/tim-bentley",
       "canonical_status_at_readback": "Current translational canine clinical trial",
       "original_clinical_date": "2026-09-18",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -208,8 +256,37 @@
           "completed_at": "2026-12-07T03:09:07.253868-05:00"
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+          "kind": "full_protocol",
+          "state": "OPEN_AVAILABLE",
+          "finding": "Руководитель прямо называет DOG-FIGhT текущим и описывает лечение до операции и послеоперационную лучевую терапию. Полной формы включения, открытых слотов, услуг за счёт владельца, цены и дедлайна нет.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Руководитель прямо называет DOG-FIGhT текущим и описывает лечение до операции и послеоперационную лучевую терапию. Полной формы включения, открытых слотов, услуг за счёт владельца, цены и дедлайна нет.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+          "next_action": "Проверить отдельный Liverpool протокол DOG-FIGhT и официальный реестр; если их там нет, сохранить ограничения публичного доказательства.",
+          "state": "OPEN_AVAILABLE"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -418,7 +495,7 @@
       "primary_url": "https://www.vet.upenn.edu/clinical-trial/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas/",
       "canonical_status_at_readback": "Active - Recruiting",
       "original_clinical_date": "2026-10-08",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -438,8 +515,39 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:penn-feline-oscc",
+          "kind": "full_protocol",
+          "state": "OWNER_DECISION",
+          "finding": "Официальный AVMA в этом запуске связал palliative frunevetmab и meloxicam с точным VCT24005817. Современного открытого источника для радиационной составляющей/оплаты нет; точный Penn URL удерживается.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/avma-current-decisions.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Palliative radiation + frunevetmab for feline bone-invasive oral SCC",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:penn-feline-oscc",
+          "next_action": "Решение Юли до редакционного изменения; для дозы или оплаты источник не экстраполировать.",
+          "state": "OWNER_DECISION"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -451,7 +559,7 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/optimizing-integration-veterinary-clinical-research-findings-human-health-systems-improve-strategies-early-detection-and",
       "canonical_status_at_readback": "Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -463,7 +571,20 @@
           "completed_at": "2026-12-07T03:09:11.624441-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Liquid-biopsy guided treatment study for splenic hemangiosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -660,6 +781,18 @@
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-registry-metadata-12.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "INSPIRE therapy for canine liver tumors",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [],
@@ -736,6 +869,18 @@
           "reviewed_at": "2026-12-07T03:35:30.433136-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/priority-protocol-decisions-06.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "INSPIRE therapy for canine mammary carcinoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
@@ -832,7 +977,7 @@
       "primary_url": "https://vet.uga.edu/clinical-trial/dogs-diagnosed-with-b-cell-lymphoma/",
       "canonical_status_at_readback": "Open",
       "original_clinical_date": "2026-09-01",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -844,8 +989,26 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:uga-bcell-ivp",
+          "kind": "full_protocol",
+          "state": "OPEN_AVAILABLE",
+          "finding": "Локальная карточка существует, но текущий прямой Web запрос не вернул полный текст. Результат поиска предметно описывает исследовательский продукт и B-клеточную лимфому, отдельный точный первичный текст ещё нужен.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:uga-bcell-ivp",
+          "next_action": "Разрешённый индекс UGA от 7 октября 2026 и прямая форма, если её можно прочитать; не выводить идентичность с Ethos.",
+          "state": "OPEN_AVAILABLE"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -961,6 +1124,30 @@
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-registry-metadata-12.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "CAR T cell immunotherapy for treatment of metastatic osteosarcoma in dogs",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "CAR T cell immunotherapy for treatment of metastatic osteosarcoma in dogs",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -981,7 +1168,7 @@
       "primary_url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/",
       "canonical_status_at_readback": "Recruiting — new UW cohort posted September 1, 2026",
       "original_clinical_date": "2026-11-09",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -993,8 +1180,26 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:wisc-lymphoma-half-body-rt-chop",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Индивидуальный University of Wisconsin roster и сентябрьский точный бланк остаются exact hold. Разрешённый поиск дал внешнюю научную работу об исходах half-body/CHOP и про другое FLASH OSA, но не независимый текущий Wisconsin набор.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:wisc-lymphoma-half-body-rt-chop",
+          "next_action": "Сохранить блоки и не заимствовать ни зарубежные параметры CHOP, ни бесплатность Wisconsin OSA.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1039,7 +1244,7 @@
       "primary_url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/10/FLASH-flyer-editable.docx",
       "canonical_status_at_readback": "Recruiting — listed on the current UW Veterinary Care oncology studies page",
       "original_clinical_date": "2026-11-03",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1051,8 +1256,26 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:wisc-osa-flash-radiotherapy",
+          "kind": "full_protocol",
+          "state": "OPEN_AVAILABLE",
+          "finding": "Официальное сообщение Wisconsin подтверждает рандомизацию двух подходов лучевой терапии при остеосаркоме конечности и бесплатность лечения в исследовании; грант 03400-A действует до 31 января 2027, что является датой финансирования. Не даёт дату закрытия набора, полный скрининг или все расходы владельца.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:wisc-osa-flash-radiotherapy",
+          "next_action": "Прочитать разрешённый актуальный индивидуальный лист Wisconsin; не переносить 31 января 2027 в cutoff и не переносить FLASH-протокол Penn.",
+          "state": "OPEN_AVAILABLE"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1064,7 +1287,7 @@
       "primary_url": "https://www.ethosvet.com/clinical-study/melanoma-treatment-study/",
       "canonical_status_at_readback": "Now enrolling patients",
       "original_clinical_date": "2026-10-12",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1076,8 +1299,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:ethos-gilvetmab-melanoma",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Разрешённый поиск выводит исходную удерживаемую карточку Ethos и отдельно Florida oral melanoma с другим сочетанием. Нет нового самостоятельного доказательства условий Ethos и бесплатности препарата либо других затрат.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:ethos-gilvetmab-melanoma",
+          "next_action": "Сопоставить только официальный текущий самостоятельный документ местной клиники, не использовать Florida или другие комбинации.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1089,7 +1331,7 @@
       "primary_url": "https://www.ethosvet.com/clinical-study/canine-b-cell-lymphoma-study/",
       "canonical_status_at_readback": "Now enrolling",
       "original_clinical_date": "2026-09-02",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1109,8 +1351,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:ethos-bcell-oral",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Поиск по точному заголовку и двум официальным доменам приводит к удерживаемой странице Ethos. Сходное текущее UGA B-cell IVP не идентифицирует препарат Ethos и не даёт перенести лечение до включения. SOLID и CASTR сверены как другие исследования.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:ethos-bcell-oral",
+          "next_action": "Требуется отдельно разрешённая точная клиническая карточка Ethos или действующее объявление конкретного госпиталя.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1122,7 +1383,7 @@
       "primary_url": "https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/",
       "canonical_status_at_readback": "Active - Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1134,10 +1395,23 @@
           "completed_at": "2026-12-07T03:09:15.902117-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "CAALM: UCD-PDL1 immunotherapy for oral melanoma metastatic to lung",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -1183,7 +1457,7 @@
       "primary_url": "https://vmc.vet.osu.edu/clinical-trials/use-ai-enhanced-patient-specific-biomechanical-modeling-identify-dogs-appendicular",
       "canonical_status_at_readback": "Current enrolling clinical trial — July 2026 list",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1195,10 +1469,23 @@
           "completed_at": "2026-12-07T03:09:26.828485-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "AI-guided biomechanical modeling and minimally invasive stabilization with SBRT for appendicular osteosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -1282,7 +1569,7 @@
       "primary_url": "https://vetmed.tamu.edu/gilab/research/studies/",
       "canonical_status_at_readback": "Currently enrolling",
       "original_clinical_date": "2026-09-01",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1294,8 +1581,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:tamu-mct-acid-suppressant",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Официальная Texas A&M новость 23.05.2024 подтверждает исходное исследование кожной мастоцитомы и симптоматическую задачу. Она не является новым приглашением. Точный текущий GI-лабораторный маршрут удерживается.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:tamu-mct-acid-suppressant",
+          "next_action": "Не выдавать новости 2024 за актуальность; требуется другой официальный протокол.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1307,7 +1613,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/immunotherapy-car-t-treatment-for-canine-glioma-tumors-780192/?ref=gallery",
       "canonical_status_at_readback": "Active - Recruiting",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1319,7 +1625,20 @@
           "completed_at": "2026-12-07T03:08:14.772264-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "CAR T-cell immunotherapy plus verdinexor for canine glioma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
@@ -1332,7 +1651,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
       "canonical_status_at_readback": "Active - Recruiting — CSU public study 969849",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1344,7 +1663,20 @@
           "completed_at": "2026-12-07T03:08:18.715954-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Expedited carboplatin for canine osteosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -1371,6 +1703,17 @@
       ],
       "current_individual_evidence": [
         {
+          "issue_id": "full_protocol:barc-gold-nanoparticle-photothermal-2026",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Точная прочитанная карточка BARC сохраняет Active Enrollment и несколько разных критериев размеров для собак и кошек. Раздел этой строки не публикует финансовые условия; соседние бесплатные исследования другие.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json"
+          ]
+        },
+        {
           "issue_id": null,
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
@@ -1382,7 +1725,13 @@
           ]
         }
       ],
-      "concrete_actions": [],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:barc-gold-nanoparticle-photothermal-2026",
+          "next_action": "При появлении опубликованной памятки читать именно по gold/Edmonds, не переносить стоимость прежней фазы.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1894,7 +2243,7 @@
       "primary_url": "https://www.ndsr.co.uk/information-sheets/osteosarcoma-2/",
       "canonical_status_at_readback": "Current clinical trial advertised by NDSR",
       "original_clinical_date": "2026-10-12",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1906,8 +2255,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:uk-ndsr-osa-rfil2-watch",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Отдельный целевой поиск точного rFIL-2+NDSR ведёт к нашему вторичному описанию и прежнему докладу ESVONC без опубликованной новой формы родной клиники. Текущая доступность при операции/химиотерапии и финансирование не доказаны.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:uk-ndsr-osa-rfil2-watch",
+          "next_action": "Сохранить watch; требуется датированная карточка с этапами и местом.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1919,7 +2287,7 @@
       "primary_url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
       "canonical_status_at_readback": "Owner-facing Phase I-II clinical study page remains live; contact study team to confirm an open slot",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1931,10 +2299,23 @@
           "completed_at": "2026-12-07T03:09:51.659227-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "OncoFAP-MMAE targeted chemotherapy for advanced FAP-positive canine solid tumors",
+          "reviewed_at": "2026-12-07T04:46:24.670111-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-evidence-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -1944,7 +2325,7 @@
       "primary_url": "https://www.ndsr.co.uk/insights/canine-mammary-cancer/",
       "canonical_status_at_readback": "Current clinical trial advertised by NDSR",
       "original_clinical_date": "2026-09-03",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -1956,8 +2337,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:eu-uk-ndsr-high-grade-mammary-current",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Повторный целевой поиск дал удерживаемую карточку NDSR и описания других маммарных проектов, в том числе Мадрид, Ghent и Portugal. Ни один из отдельно читаемых документов не устанавливает действующий реквизит, срок и стоимость этой NDSR когорты.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:eu-uk-ndsr-high-grade-mammary-current",
+          "next_action": "Не менять рекрутинг/оплату по старому приглашению; нужна отдельная текущая публикация с названием и стадиями.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -1990,6 +2390,18 @@
           "reviewed_at": "2026-12-07T03:39:58.744522-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Evaluation of TLR agonist Z-007 in dogs with cancer",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
@@ -2083,6 +2495,42 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/institutional-scope-decisions-14.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-network-search-14.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Experimental EGFR/HER2 tumor vaccine",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Experimental EGFR/HER2 tumor vaccine",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Experimental EGFR/HER2 tumor vaccine",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
       ],
@@ -2266,7 +2714,7 @@
       ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -2305,6 +2753,18 @@
           "reviewed_at": "2026-12-07T03:35:30.433136-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/priority-protocol-decisions-06.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Radiation therapy plus XCSgel immunotherapy for canine soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
@@ -2358,6 +2818,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/priority-protocol-decisions-06.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "PIVOT-C intratumoral FVRCP vaccine therapy for feline oral tumors",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -2378,7 +2850,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-126320/",
       "canonical_status_at_readback": "Actively recruiting — listed on CSU current clinical trials page",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -2398,10 +2870,23 @@
           "completed_at": "2026-12-07T03:08:23.195320-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Novel immunotherapy for cats with oral squamous cell carcinoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -2442,6 +2927,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "3D-printed implant limb-sparing treatment for giant-breed dogs with primary bone tumors",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -2452,7 +2949,7 @@
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -2493,6 +2990,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Lapatinib plus fractionated radiation therapy for canine transitional cell carcinoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -2513,7 +3022,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-soft-tissue-sarcoma-with-oral-immunotherapy-511687/",
       "canonical_status_at_readback": "Actively recruiting — listed on CSU current clinical trials page",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -2525,7 +3034,20 @@
           "completed_at": "2026-12-07T03:08:30.551306-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Engineered canine T cells with oral immunotherapy for soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -2538,7 +3060,7 @@
       "primary_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/olaparib",
       "canonical_status_at_readback": "Open and enrolling",
       "original_clinical_date": "2026-09-09",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -2550,8 +3072,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:umn-feline-mammary-olaparib-meloxicam",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Отдельный тематический поиск нашёл только удерживаемый университетский протокол и ограниченный профиль результатов. Свежего разрешённого документа с оплатой, критериями измеримой болезни и действующим набором для этого кошачьего сочетания нет. Ghent и OSU относятся к другим протоколам.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:umn-feline-mammary-olaparib-meloxicam",
+          "next_action": "Читать самостоятельно опубликованный точный протокол, когда доступен; не приравнивать опубликованный единичный результат к закрытию или открытию всей когорты.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -2564,7 +3105,19 @@
       "canonical_status_at_readback": "Actively recruiting — confirmed on the institution’s current clinical-trials page",
       "original_clinical_date": "2026-11-15",
       "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
-      "independent_cases": [],
+      "independent_cases": [
+        {
+          "participation_source": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
@@ -2584,6 +3137,30 @@
           "reviewed_at": "2026-12-07T03:39:58.744522-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "FAP CAR-T cell therapy for canine soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "FAP CAR-T cell therapy for canine soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
@@ -2606,8 +3183,20 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
       "canonical_status_at_readback": "Actively recruiting — confirmed on the institution’s current clinical-trials page",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "FULL_CURRENT_REVIEW",
+      "independent_cases": [
+        {
+          "participation_source": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 5
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
@@ -2618,12 +3207,47 @@
           "completed_at": "2026-12-07T03:09:23.849299-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Tumor-microenvironment modification plus allogeneic vaccine for metastatic canine osteosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
-      "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "unperformed_full_step": "Retain scope as reviewed; keep mismatch or other open issues separately.",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
-      "current_full_protocol_evidence": null
+      "current_full_protocol_evidence": {
+        "record_id": "tufts-met-osa-vaccine-tme",
+        "current_public_protocol_review": "FULL_CURRENT_REVIEW",
+        "identity": "Tufts metastasis OSA с вакциной и oral study regimen; отдельно от COTC034 и разных лёгочных SBRT.",
+        "recruitment_and_sites": "North Grafton, активная локальная страница, без указанного конца набора.",
+        "eligibility": "Собаки с лёгочными метастазами после ампутации и химиотерапии, без серьёзного заболевания печени, почек или сердца.",
+        "funding": "Исследуемое лечение и большинство посещений покрываются; три указанных анализа крови и часть симптоматических лекарств оплачивает владелец, обычные несвязанные расходы не компенсируются.",
+        "contacts": "Clinical Trials Office Tufts указан на точной карточке.",
+        "difference_vs_frozen": {
+          "fields": [],
+          "scope": "Перепроверены опубликованные сведения; дозы и неуказанные критерии не выводились."
+        },
+        "evidence_refs": [
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json"
+        ],
+        "observations": [
+          {
+            "url": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
+            "web_reference": "turn471693778view0"
+          }
+        ]
+      }
     },
     {
       "record_id": "osu-sts-mic-nk",
@@ -2631,9 +3255,29 @@
       "primary_url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
       "canonical_status_at_readback": "Actively recruiting — confirmed on the institution’s current clinical-trials page",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "FULL_CURRENT_REVIEW",
+      "independent_cases": [
+        {
+          "participation_source": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+          "role": "current_named_protocol",
+          "kind": "REQUEST",
+          "status": 200,
+          "access_reason": null,
+          "completed_at": "2026-12-07T03:09:32.447753-05:00"
+        },
         {
           "url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
           "role": "current_exact_public_protocol",
@@ -2643,12 +3287,47 @@
           "completed_at": "2026-12-07T03:09:32.447753-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Anti-MIC antibody plus adoptive NK-cell therapy for canine soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
-      "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "unperformed_full_step": "Retain scope as reviewed; keep mismatch or other open issues separately.",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
-      "current_full_protocol_evidence": null
+      "current_full_protocol_evidence": {
+        "record_id": "osu-sts-mic-nk",
+        "current_public_protocol_review": "FULL_CURRENT_REVIEW",
+        "identity": "Институциональная карточка Ohio State anti-MIC/NK, в текущем списке отдельно от двух наблюдательных STS.",
+        "recruitment_and_sites": "Columbus; прямое приглашение владельцам на точной странице, явного срока нет.",
+        "eligibility": "Собака с подтверждённой локализованной STS; исключены необходимость лекарственной иммуносупрессии, иммунодефицит и прежнее местное облучение. Требуется оценка общего здоровья.",
+        "funding": "Описанные процедуры после включения покрываются, $700 после завершения. Первичные расходы вне публикации не считаются покрытыми.",
+        "contacts": "Shay Bracha и Clinical Trials Office опубликованы на точной карточке.",
+        "difference_vs_frozen": {
+          "fields": [],
+          "scope": "Перепроверены опубликованные сведения; дозы и неуказанные критерии не выводились."
+        },
+        "evidence_refs": [
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json"
+        ],
+        "observations": [
+          {
+            "url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+            "web_reference": "turn506144585view0"
+          }
+        ]
+      }
     },
     {
       "record_id": "illinois-oral-melanoma-il12-il15",
@@ -2887,7 +3566,7 @@
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -2934,7 +3613,7 @@
       "primary_url": "https://www.vet.upenn.edu/clinical-trial/evaluation-of-proton-flash-rt-in-naturally-occurring-canine-extremity-sarcoma/",
       "canonical_status_at_readback": "Current Penn Vet clinical trial",
       "original_clinical_date": "2026-10-12",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -2946,8 +3625,39 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:penn-flash-rt-extremity-sts",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Точное доступное Penn FLASH для метастатической OSA относится к поражению лёгких и иной клинический подход. Это не периферическая мягкотканная саркома. Независимого текущего первичного документа для локального протокола после поиска не найдено.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Proton FLASH radiation therapy for canine extremity soft tissue sarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:penn-flash-rt-extremity-sts",
+          "next_action": "Найти самостоятельную клиническую памятку именно Penn extremity STS; не переносить метастазы или оплату из OSA.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3008,7 +3718,7 @@
         }
       ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -3109,7 +3819,7 @@
       "primary_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/new-vaccine",
       "canonical_status_at_readback": "Open and enrolling",
       "original_clinical_date": "2026-09-09",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3121,8 +3831,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:umn-canine-oral-melanoma-aav-vaccine",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Точный AAV лист удерживается; разрешённый список Modiano подтверждает, что ORBIT — B-клеточная лимфома, не этот протокол. Современная независимая клиническая карточка с места, оплатой и актуальным набором AAV не найдена.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:umn-canine-oral-melanoma-aav-vaccine",
+          "next_action": "Искать собственный точный документ другого учреждения либо действующее согласие Minnesota, не переносить Ohio State oral melanoma.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3169,7 +3898,7 @@
       ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -3214,7 +3943,7 @@
       ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "exact_published_date_not_revalidated",
+      "deadline_evidence_status": "current_named_date",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -3275,6 +4004,17 @@
       ],
       "current_individual_evidence": [
         {
+          "issue_id": "full_protocol:utsw-vroc-compassionate-advanced-unresectable",
+          "kind": "full_protocol",
+          "state": "OWNER_DECISION",
+          "finding": "Нативный текущий список UTSW сохраняет общий заголовок собак и кошек, тогда как точная собственная памятка study 5 имеет собачью формулировку, а разрешённый новый альтернативный адрес не открыл полный материал. Нет нового сопоставимого листа кошек.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json"
+          ]
+        },
+        {
           "issue_id": null,
           "kind": "source_roster_scope_only",
           "state": "CURRENT_PARTIAL",
@@ -3286,7 +4026,13 @@
           ]
         }
       ],
-      "concrete_actions": [],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:utsw-vroc-compassionate-advanced-unresectable",
+          "next_action": "Решение Юли по редакционной широте; финансы или классы кошек не переносить из общей строки.",
+          "state": "OWNER_DECISION"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3377,8 +4123,20 @@
       "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
       "canonical_status_at_readback": "Recruiting — current Ghent University owner and veterinarian information page",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "FULL_CURRENT_REVIEW",
+      "independent_cases": [
+        {
+          "participation_source": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
@@ -3389,12 +4147,52 @@
           "completed_at": "2026-12-07T03:10:17.519735-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "GCN2 inhibitor around surgery for feline mammary carcinoma",
+          "reviewed_at": "2026-12-07T04:46:24.670111-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-evidence-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
-      "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "unperformed_full_step": "Retain scope as reviewed; keep mismatch or other open issues separately.",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
-      "current_full_protocol_evidence": null
+      "current_full_protocol_evidence": {
+        "record_id": "be-ghent-feline-mammary-gcn2-inhibitor",
+        "current_public_protocol_review": "FULL_CURRENT_REVIEW",
+        "identity": "Ghent GCN2-IN-6 с хирургией при маммарной опухоли у кошки; отдельная ветвь для лучевой/оптической оценки не этот протокол.",
+        "recruitment_and_sites": "Индекс и две точные карточки приглашают по месту Merelbeke-Melle; сроки и квоты не указаны.",
+        "eligibility": "Кошка с маммарной опухолью, подходящая для плановой операции, индивидуальный скрининг.",
+        "funding": "Исследуемый препарат предоставляется без дополнительных расходов; стоимость обычной операции не заявлена как покрытая.",
+        "contacts": "Ada Krupa и Hilde de Rooster, университетский телефон и отдельная памятка.",
+        "difference_vs_frozen": {
+          "fields": [],
+          "scope": "Перепроверены опубликованные сведения; дозы и неуказанные критерии не выводились."
+        },
+        "evidence_refs": [
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json"
+        ],
+        "observations": [
+          {
+            "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+            "web_reference": "turn496288084view0"
+          },
+          {
+            "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
+            "web_reference": "turn428947957view0"
+          }
+        ]
+      }
     },
     {
       "record_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
@@ -3510,7 +4308,7 @@
       "primary_url": "https://www.anicura.ch/standorte/aoi/onkologie/weitere-therapien/",
       "canonical_status_at_readback": "Recruiting / participation invited on current AniCura AOI clinical-study page",
       "original_clinical_date": "2026-09-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3522,8 +4320,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:ch-anicura-aoi-superficial-tumor-immunocytokines",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Доступная поисковая выдача ведёт к университетскому архивному приложению AOI; прямое открытие не вернуло читаемого документа. Независимого полного, датированного текущего листа со стоимостью не найдено. Удерживается точный первичный путь AniCura, не организация в целом.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:ch-anicura-aoi-superficial-tumor-immunocytokines",
+          "next_action": "Разобрать отдельно опубликованное текущее согласие AOI либо официальный датированный лист при его появлении.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3535,7 +4352,7 @@
       "primary_url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
       "canonical_status_at_readback": "Recruiting/current project — University of Copenhagen lists patients for the 2020–2027 FLASH radiotherapy project",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3547,7 +4364,20 @@
           "completed_at": "2026-12-07T03:10:17.870045-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "FLASH radiotherapy for canine superficial malignant tumors",
+          "reviewed_at": "2026-12-07T04:46:24.670111-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-evidence-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -3560,8 +4390,20 @@
       "primary_url": "https://studypages.com/s/novel-drug-combined-with-radiation-therapy-for-dogs-with-brain-tumors-glioma-353022/",
       "canonical_status_at_readback": "Actively recruiting — UC Davis recruitment announcement published September 3, 2026",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
+      "independent_cases": [
+        {
+          "participation_source": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://studypages.com/s/novel-drug-combined-with-radiation-therapy-for-dogs-with-brain-tumors-glioma-353022/",
@@ -3580,7 +4422,20 @@
           "completed_at": "2026-12-07T03:09:38.726886-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "CARE trial: autophagy inhibition plus radiation for canine glioma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
@@ -3805,7 +4660,7 @@
       "primary_url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
       "canonical_status_at_readback": "Recruiting — limited enrollment",
       "original_clinical_date": "2026-10-14",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3817,8 +4672,38 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:china-petcura-personalized-mrna-iit-2026",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Три разрешённых документа спонсора подтверждают девять городов, 12 партнёров и различие оплаты, но не предоставляют именованный набор на каждой площадке. Из них нельзя вывести 12 активных отдельных мест.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Три разрешённых документа спонсора подтверждают девять городов, 12 партнёров и различие оплаты, но не предоставляют именованный набор на каждой площадке. Из них нельзя вывести 12 активных отдельных мест.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:china-petcura-personalized-mrna-iit-2026",
+          "next_action": "Проверить собственные публичные карточки названных больниц, когда они опубликованы; исходный exact hold не обходить.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3899,7 +4784,7 @@
       "primary_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
       "canonical_status_at_readback": "Open and enrolling — current Johns Hopkins CIGAT clinical-trials page",
       "original_clinical_date": "2026-09-07",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3911,8 +4796,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:jhu-cigat-brain-rt-tmz-2026",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Точный поиск снова даёт ограниченный Johns Hopkins CIGAT, а другие открытые страницы — UC Davis BAQ-13 или UT Southwestern ferumoxytol; они не подтверждают RT/TMZ CIGAT, период и расходы. Никаких данных с удерживаемого маршрута не использовано.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:jhu-cigat-brain-rt-tmz-2026",
+          "next_action": "Искать отдельно опубликованное датированное объявление CIGAT для собак с подозрением на глиому, не смешивать RT/TMZ с другими лекарствами.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -3924,7 +4828,7 @@
       "primary_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
       "canonical_status_at_readback": "Now recruiting — Phase IB trial listed on the current Johns Hopkins CIGAT clinical-trials page",
       "original_clinical_date": "2026-10-14",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -3936,8 +4840,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+          "kind": "full_protocol",
+          "state": "OPEN_AVAILABLE",
+          "finding": "Независимо опубликованный одностраничный бланк команды Kubanda Mammary Cancer Trial подтверждает именно криоабляцию с последующим удалением гистологически верифицированной маммарной опухоли у собак. Пациенту оплачиваются криотерапия, удаление и описанный контроль; стадирование остаётся за владельцем. Бланк публикует контакт команды. В бланке нет даты публикации, набора или подтверждения места сегодня; исходная Hopkins ссылка открыта не была.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+          "next_action": "Найти современный exact документ CIGAT либо отдельный текущий сайт команды с клинической датой; не использовать исследование липом.",
+          "state": "OPEN_AVAILABLE"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -4007,6 +4930,18 @@
           "reviewed_at": "2026-12-07T03:30:29.382018-05:00",
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-analysis-05.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Fully funded CAR-T cell therapy trial for canine B-cell lymphoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
         }
@@ -4150,7 +5085,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
       "canonical_status_at_readback": "Actively recruiting — listed on CSU current clinical trials page",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4170,7 +5105,20 @@
           "completed_at": "2026-12-07T03:08:34.719685-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Pilot clinical trial of trametinib treatment in dogs with acute myeloid leukemia (AML)",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
@@ -4213,6 +5161,18 @@
           "evidence_refs": [
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/verified-registry-metadata-12.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Immunotherapy for canine oral melanoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [],
@@ -4227,7 +5187,7 @@
       "primary_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
       "canonical_status_at_readback": "Open and enrolling — Phase 2 VSV plus anti-PD-1",
       "original_clinical_date": "2026-09-19",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4247,8 +5207,26 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:umn-orbit-lymphoma",
+          "kind": "full_protocol",
+          "state": "OPEN_AVAILABLE",
+          "finding": "Modiano Lab подтверждает, что в его открытом списке есть точный ORBIT для B-клеточной лимфомы собак. Общий список направляет за набором в CIC и не задаёт стоимость или все ограничения терапии.",
+          "reviewed_at": "2026-12-07T04:40:20.103354-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/individual-clinical-reconciliation-15.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/alternative-clinical-docs-15.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:umn-orbit-lymphoma",
+          "next_action": "Проверить exact URL через guard и искать отдельный клинический лист; не использовать сведения другой фазы или другого препарата.",
+          "state": "OPEN_AVAILABLE"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -4435,7 +5413,7 @@
       "primary_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
       "canonical_status_at_readback": "Open to limited enrollment — confirmed by investigator on 2026-09-29; study consent under revision",
       "original_clinical_date": "2026-09-29",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4447,8 +5425,27 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:penn-atherton-steap1-car-t-hs",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Поиск exact STEAP1, histiocytic sarcoma и Atherton вернул прежде всего удерживаемый профиль и статьи сообщества; нет отдельно опубликованного свежего владельческого исследования с номером, измеримой болезнью или совместимой химиотерапией. Исторический ответ сентября не превращён в текущий.",
+          "reviewed_at": "2026-12-07T05:06:51.483971-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-protocol-decisions-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/inherited-issues-document-search-20.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:penn-atherton-steap1-car-t-hs",
+          "next_action": "Требуется отдельный датированный первичный протокол или подтверждённое клиническое согласие, без outreach.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -4610,8 +5607,20 @@
       "primary_url": "https://uqvets.com.au/about/clinical-research-trials",
       "canonical_status_at_readback": "Recruiting — listed on current UQ VETS and School of Veterinary Science trial pages",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
-      "independent_cases": [],
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
+      "independent_cases": [
+        {
+          "participation_source": "https://veterinary-science.uq.edu.au/community/clinical-trials",
+          "evidence": "research/audit-runs/daily-20261207T030538-0500-15b55c99/current-independent-cases-20.json",
+          "passed": true,
+          "covered_case_types": [
+            "negative",
+            "positive",
+            "unknown"
+          ],
+          "cases": 4
+        }
+      ],
       "actual_bound_transport": [
         {
           "url": "https://uqvets.com.au/about/clinical-research-trials",
@@ -4622,10 +5631,23 @@
           "completed_at": "2026-12-07T03:10:43.286988-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Postoperative experimental vaccine for dogs with appendicular osteosarcoma",
+          "reviewed_at": "2026-12-07T04:46:24.670111-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-evidence-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -4767,6 +5789,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Whole-abdomen radiation therapy for relapsed feline small-cell gastrointestinal lymphoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -4787,7 +5821,7 @@
       "primary_url": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/",
       "canonical_status_at_readback": "Recruiting — enrollment began September 1, 2026",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4799,10 +5833,23 @@
           "completed_at": "2026-12-07T03:10:47.584317-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "ReachGlio: SNGR-TNF plus temozolomide for canine high-grade glioma",
+          "reviewed_at": "2026-12-07T04:46:24.670111-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-decisions-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/world-and-regional-evidence-16.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
-      "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
+      "deadline_evidence_status": "current_explicit_no_cutoff",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
       "current_full_protocol_evidence": null
     },
@@ -4812,7 +5859,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/non-surgical-chemotherapy-treatment-for-canine-brain-tumors-836628/?ref=gallery",
       "canonical_status_at_readback": "Active - Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4824,7 +5871,20 @@
           "completed_at": "2026-12-07T03:08:38.295578-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Oral verdinexor chemotherapy for canine brain tumors",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -4837,7 +5897,7 @@
       "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-709721/?ref=gallery",
       "canonical_status_at_readback": "Active - Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4857,7 +5917,20 @@
           "completed_at": "2026-12-07T03:08:42.443524-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Single-fraction radiation therapy for canine transmissible venereal tumor",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
@@ -4870,7 +5943,7 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/defining-actionable-targets-osteosarcoma",
       "canonical_status_at_readback": "Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -4882,7 +5955,20 @@
           "completed_at": "2026-12-07T03:09:28.863306-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Actionable targeted therapies after amputation or for metastatic canine osteosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -5125,7 +6211,7 @@
       "primary_url": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
       "canonical_status_at_readback": "Recruiting — corporate registration trial opened August 2026",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -5137,7 +6223,32 @@
           "completed_at": "2026-12-07T03:10:50.613993-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Caninized anti-PD-1 antibody for canine oral malignant melanoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Caninized anti-PD-1 antibody for canine oral malignant melanoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -5174,6 +6285,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/follow-up-query-evidence-11.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Canine anti-CD20 antibody therapy for lymphoid tumors",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -5194,7 +6317,7 @@
       "primary_url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
       "canonical_status_at_readback": "Recruiting on the official current clinical-trials page; the trial began in August 2025",
       "original_clinical_date": "2026-10-01",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -5206,8 +6329,50 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
-      "concrete_actions": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": "full_protocol:jp-jsamc-feline-anti-pd1",
+          "kind": "full_protocol",
+          "state": "BLOCKED",
+          "finding": "Текущая главная iCAT датирует обсуждение кошачьего anti-PD1 28 февраля 2026 и ссылается на клинический список JSAMC с exact hold. Исследовательский раздел перечисляет направления без новых пациентских сроков и условий. Рабочий публичный протокол по кошкам не показан.",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Feline-specific anti-PD-1 antibody for cats with cancer",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Feline-specific anti-PD-1 antibody for cats with cancer",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
+      "concrete_actions": [
+        {
+          "issue_id": "full_protocol:jp-jsamc-feline-anti-pd1",
+          "next_action": "Нужен самостоятельно опубликованный документ; собачья регистрационная когорта не используется в качестве доказательства.",
+          "state": "BLOCKED"
+        }
+      ],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
       "primary_exact_reading_ref": "research/audit-runs/daily-20261207T030538-0500-15b55c99/deadline-review.json",
@@ -5219,7 +6384,7 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/stereotactic-ablative-radiotherapy-sabr-lung-metastases",
       "canonical_status_at_readback": "Recruiting",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -5231,7 +6396,20 @@
           "completed_at": "2026-12-07T03:09:33.336320-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Single-fraction SABR for progressive canine lung metastases",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -5697,7 +6875,7 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study",
       "canonical_status_at_readback": "Recruiting — official Tufts individual protocol",
       "original_clinical_date": "2026-11-17",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -5709,7 +6887,20 @@
           "completed_at": null
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "SBRT for canine primary pulmonary carcinoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -5802,7 +6993,7 @@
       "primary_url": "https://familiartx.com/studies/fam-010",
       "canonical_status_at_readback": "Recruiting at the University of Illinois in Urbana. The first dose must be given within 21 days of splenectomy. Contact the study team while pathology is pending and confirm whether a dose group can start in time.",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -5822,7 +7013,20 @@
           "completed_at": "2026-12-07T03:10:57.760776-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "FAM-010 chemotherapy for canine splenic hemangiosarcoma",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "current_named_date",
@@ -6094,7 +7298,7 @@
       "primary_url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
       "canonical_status_at_readback": "Active study — Midwestern University invites inquiries about participation",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -6106,7 +7310,20 @@
           "completed_at": "2026-12-07T03:11:04.721830-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Canine cancer chemotherapy study",
+          "reviewed_at": "2026-12-07T04:58:35.699190-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/source-and-identity-decisions-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/clinical-public-documents-18.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -6150,6 +7367,18 @@
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/us-individual-protocols-06.json",
             "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
           ]
+        },
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Low-dose gastrointestinal radiation for untreated feline small-cell lymphoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
         }
       ],
       "concrete_actions": [
@@ -6170,7 +7399,7 @@
       "primary_url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
       "canonical_status_at_readback": "Recruiting — posted November 17, 2026",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -6182,7 +7411,20 @@
           "completed_at": "2026-12-07T03:09:00.951779-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Proton FLASH radiation plus gilvetmab for canine metastatic osteosarcoma",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",
@@ -6228,7 +7470,7 @@
       "primary_url": "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034",
       "canonical_status_at_readback": "Recruiting — current official Tufts protocol",
       "original_clinical_date": "2026-12-05",
-      "full_protocol_account": "TRANSPORT_ONLY_NO_CLINICAL_CONCLUSION",
+      "full_protocol_account": "INDIVIDUAL_EVIDENCE_PARTIAL",
       "independent_cases": [],
       "actual_bound_transport": [
         {
@@ -6240,7 +7482,20 @@
           "completed_at": "2026-12-07T03:09:37.019357-05:00"
         }
       ],
-      "current_individual_evidence": [],
+      "current_individual_evidence": [
+        {
+          "issue_id": null,
+          "kind": "source_roster_scope_only",
+          "state": "CURRENT_PARTIAL",
+          "finding": "Funded amputation and monitoring for canine appendicular osteosarcoma (COTC034)",
+          "reviewed_at": "2026-12-07T05:02:08.889564-05:00",
+          "evidence_refs": [
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-decisions-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/main-index-leaves-19.json",
+            "research/audit-runs/daily-20261207T030538-0500-15b55c99/requests-current.json"
+          ]
+        }
+      ],
       "concrete_actions": [],
       "unperformed_full_step": "Read named primary protocol, including owner eligibility, actual sites, cost and contact; do not advance clinical date from transport.",
       "deadline_evidence_status": "no_canonical_date_current_check_incomplete",

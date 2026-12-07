@@ -1,0 +1,188 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T09:07:34.489Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "auburn-palbociclib-solid-cancers",
+      "source": "https://www.vetmed.auburn.edu/research/clinical-trials/mammary-carcinoma-squamous-cell-carcinoma-agasaca-and-melanoma-clinical-trial/",
+      "basis": "Current primary specifies progressive measurable selected tumors. Initial tests not funded; do not infer progression from confirmation.",
+      "fixture": {
+        "cancer": "Mammary carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Mammary carcinoma with visible measurable progression",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "whether disease is progressive"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "B-cell lymphoma not part of the listed group",
+          "override": {
+            "cancer": "B-cell lymphoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "No confirmed progressive lesion left after surgery",
+          "override": {
+            "tumor_status": "Tumor removed / no measurable disease"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Patient does not know current progression",
+          "override": {},
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "whether disease is progressive"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
+      "source": "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/",
+      "basis": "Exact named melanoma subgroup requires lung metastasis; matcher currently asks about metastasis generally. Site remains a manual prescreen consideration.",
+      "fixture": {
+        "country": "Japan",
+        "cancer": "Oral melanoma",
+        "metastasis": "Confirmed metastases"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Lung metastatic oral melanoma; same country",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "No known metastasis",
+          "override": {
+            "metastasis": "No known metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Melanoma outside oral site",
+          "override": {
+            "cancer": "Melanoma — other"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Lung staging incomplete",
+          "override": {
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "whether metastasis is confirmed"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ca-ovc-feline-oscc-porphysome-pdt",
+      "source": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+      "basis": "Feline confirmed oral SCC; separate canine protocol suspended. Association with treatment not verification of funding or cutoff.",
+      "fixture": {
+        "species": "Cat",
+        "country": "Canada",
+        "cancer": "Oral squamous cell carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Cat with confirmed present oral SCC",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "Cats require confirmed naturally occurring oral squamous cell carcinoma and chest radiographs before participation. The team screens for anemia, prior chemotherapy for this oral tumor, liver dysfunction, iodine or lipid-drug reactions and other active illness. Confirm which costs are covered before arranging testing."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Dog with oral SCC belongs to another protocol",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Cat with mammary carcinoma",
+          "override": {
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Feline oral SCC suspected without pathology",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "Cats require confirmed naturally occurring oral squamous cell carcinoma and chest radiographs before participation. The team screens for anemia, prior chemotherapy for this oral tumor, liver dysfunction, iodine or lipid-drug reactions and other active illness. Confirm which costs are covered before arranging testing."
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T09:32:06.560Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "source": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
+      "basis": "Known Boxer with suspicious MRI and no prior tumor treatment may enter screening; breed and MRI subtype must be verified outside matcher.",
+      "fixture": {
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Boxer with suspicious MRI and no listed prior treatment",
+          "override": {},
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required Boxer breed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Prior tumor radiotherapy",
+          "override": {
+            "radiation": "Previously received"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Cat with brain tumour",
+          "override": {
+            "species": "Cat"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "No prior-treatment history and no confirmed pathology",
+          "override": {
+            "chemo": "I don't know",
+            "radiation": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required Boxer breed",
+            "whether prior radiation is excluded",
+            "whether prior chemotherapy is excluded"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "jp-gifu-feline-oscc-radiotherapy-lavurchin",
+      "source": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+      "basis": "The enrolled group is cats with confirmed oral SCC and treatment entails planned radiation; no other SCC site.",
+      "fixture": {
+        "country": "Japan",
+        "species": "Cat",
+        "cancer": "Oral squamous cell carcinoma",
+        "radiation": "Planned"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Cat with confirmed oral SCC and radiation option",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Canine SCC",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Feline SCC in a non-oral site",
+          "override": {
+            "cancer": "Squamous cell carcinoma — other"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Unconfirmed feline oral SCC",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

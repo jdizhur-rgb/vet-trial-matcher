@@ -1,0 +1,421 @@
+{
+  "run_id": "daily-20261207T030538-0500-15b55c99",
+  "tested_at": "2026-12-07T10:04:46.229Z",
+  "test_scope": "Current independently derived fixtures; do not infer full clinical verification, costs or actual availability from this test.",
+  "cases": [
+    {
+      "id": "osu-sts-mic-nk",
+      "source": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+      "basis": "Localized pathology-confirmed canine soft tissue sarcoma. Prior local irradiation and immunosuppressive medication are explicitly excluded; unknown localized status requires prescreen.",
+      "fixture": {
+        "cancer": "Soft tissue sarcoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Confirmed localized active canine STS",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Prior local irradiation of the primary STS",
+          "override": {
+            "radiation": "Previously received"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Requires immunosuppressive treatment",
+          "override": {
+            "immunosuppressive": "Yes"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Not sure if tumor is localized",
+          "override": {
+            "localized": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "whether the disease is localized",
+            "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "tufts-met-osa-vaccine-tme",
+      "source": "https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination",
+      "basis": "Eligible clinical profile includes lung spread after amputation and chemotherapy. Absence of metastasis or never receiving chemotherapy excludes.",
+      "fixture": {
+        "cancer": "Osteosarcoma",
+        "surgery": "Yes",
+        "prior_procedure": "Amputation",
+        "chemo": "Previously received",
+        "metastasis": "Confirmed metastases",
+        "localized": "No"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Known lung metastases after amputation and chemotherapy",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required primary removed",
+            "required measurable lung metastases",
+            "Lung spread of osteosarcoma after amputation and chemotherapy is required. The study team must confirm lung involvement, timing of prior treatments, general condition and organ function; significant liver, kidney or heart disease excludes enrollment."
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "No current metastases",
+          "override": {
+            "metastasis": "No known metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "No prior chemotherapy",
+          "override": {
+            "chemo": "Never"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Limb preservation instead of amputation",
+          "override": {
+            "prior_procedure": "Limb-sparing surgery"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Incomplete staging, lung status not confirmed",
+          "override": {
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required primary removed",
+            "required measurable lung metastases",
+            "whether metastasis is confirmed",
+            "Lung spread of osteosarcoma after amputation and chemotherapy is required. The study team must confirm lung involvement, timing of prior treatments, general condition and organ function; significant liver, kidney or heart disease excludes enrollment."
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "be-ghent-feline-mammary-gcn2-inhibitor",
+      "source": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+      "basis": "Feline mammary tumor with planned mastectomy; investigational therapy supplements routine surgery.",
+      "fixture": {
+        "country": "Belgium",
+        "species": "Cat",
+        "cancer": "Mammary carcinoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "A cat with confirmed mammary tumor and willing to consider surgery",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Dog with mammary tumor",
+          "override": {
+            "species": "Dog"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Owner declines standard surgery",
+          "override": {
+            "prefs": [
+              "Immunotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Histology and surgery eligibility not yet confirmed",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "au-uq-appendicular-osteosarcoma-vaccine",
+      "source": "https://veterinary-science.uq.edu.au/community/clinical-trials",
+      "basis": "UQ requires appendicular long-bone OSA without detected metastases and proceeding to tumor surgery.",
+      "fixture": {
+        "country": "Australia",
+        "cancer": "Osteosarcoma",
+        "osa_location": "Appendicular — limb bone"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Recently diagnosed limb OSA with no known spread and open to surgery",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Confirmed spread",
+          "override": {
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Primary lesion in the jaw",
+          "override": {
+            "osa_location": "Axial — skull, jaw, spine, or ribs"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Staging still in progress",
+          "override": {
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ucd-care-canine-glioma",
+      "source": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+      "basis": "Current 353022/IACUC 24515 tests BAQ-13 with required radiation in canine glioma, with clinical and biopsy screening.",
+      "fixture": {
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "Canine MRI-suspected glioma; radiation and biopsy might be possible",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required suspected or confirmed glioma",
+            "required radiation therapy",
+            "required brain tumor biopsy",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "No radiation considered",
+          "override": {
+            "prefs": [
+              "Immunotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Cat with glioma",
+          "override": {
+            "species": "Cat"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Unsure if diagnostic biopsy and radiation can be done",
+          "override": {
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required suspected or confirmed glioma",
+            "required radiation therapy",
+            "required brain tumor biopsy",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "tufts-sts-fap-car-t",
+      "source": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
+      "basis": "Tufts named clinical arm requires weight of at least 11 kg; reports a two-site relationship with exact UC Davis documentation. Do not transfer eligibility or costs between sites.",
+      "fixture": {
+        "cancer": "Soft tissue sarcoma"
+      },
+      "results": [
+        {
+          "type": "positive",
+          "name": "A 48 lb dog with untreated, biopsy-accessible localized STS",
+          "override": {},
+          "expected": "shown",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required minimum tumor size (cm): 2",
+            "required chemo washout days: 14",
+            "required tumor size strictly below (cm): 8",
+            "exclusion: pregnant or lactating",
+            "exclusion: autoimmune disease",
+            "exclusion: prior checkpoint inhibitor"
+          ],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "A 17 lb dog at Tufts",
+          "override": {
+            "weight_lb": 17
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "negative",
+          "name": "Primary diagnosis is osteosarcoma",
+          "override": {
+            "cancer": "Osteosarcoma"
+          },
+          "expected": "excluded",
+          "actual": "excluded",
+          "confidence": null,
+          "unknown": [],
+          "pass": true
+        },
+        {
+          "type": "unknown",
+          "name": "Weight not reported",
+          "override": {
+            "weight_known": false,
+            "weight_lb": null
+          },
+          "expected": "possible",
+          "actual": "possible",
+          "confidence": "Possible match",
+          "unknown": [
+            "required minimum tumor size (cm): 2",
+            "required chemo washout days: 14",
+            "required tumor size strictly below (cm): 8",
+            "exclusion: pregnant or lactating",
+            "exclusion: autoimmune disease",
+            "exclusion: prior checkpoint inhibitor",
+            "minimum weight of 24.3 lb"
+          ],
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
