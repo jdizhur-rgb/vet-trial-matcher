@@ -9840,7 +9840,7 @@
       "trial_id": "vt-canine-glioma-ced",
       "source_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/molecular-combinatorial-therapy.html",
       "reviewed_at": "2026-12-03T05:34:37.277930-05:00",
-      "criteria": "Roanoke Virginia Tech Dr John Rossmeisl, direct and AVMA VCT16000005. Dog 3–45 kg with mild/moderate neurologic signs and single MRI-suggestive eligible glioma at least 1 cm; excludes specified anatomic sites, prior radiation and exact chemo/surgery six-week and immune six-month restriction. Direct CNS drug delivery. Exact protocol funds treatment, admission and study follow-up after diagnosis; initial diagnostic MRI, travel and seizure-control costs not covered. Registry same June 5, 2027 local study endpoint.",
+      "criteria": "Blacksburg Virginia Tech Dr John Rossmeisl, direct and AVMA VCT16000005. Dog strictly over 3 kg and under 45 kg with mild/moderate neurologic signs and single MRI-suggestive eligible glioma at least 1 cm; excludes specified anatomic sites, prior radiation and exact chemo/surgery six-week and immune six-month restriction. Direct CNS drug delivery. Exact protocol funds treatment, admission and study follow-up after diagnosis; initial diagnostic MRI, travel and seizure-control costs not covered. Registry same June 5, 2027 local study endpoint.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -9930,9 +9930,68 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Published lower weight boundary excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": true,
+            "weight_lb": 6.6138678654
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Published upper weight boundary excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": true,
+            "weight_lb": 99.208017981
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Just inside the lower weight boundary",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": true,
+            "weight_lb": 6.635914091618
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Just inside the upper weight boundary",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": true,
+            "weight_lb": 99.185971754782
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Unknown weight needs prescreening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": false
+          },
+          "expected": "screen"
         }
       ],
-      "selection_sha256": "23aed39fcb904c55b10fcc61d08be469ef269ae6dff1273e7aaac6367f8618b0",
+      "selection_sha256": "e641634412b00794065fa963beeb4cb40fcd3ffb2d224221a0d971315f7fd69e",
       "full_protocol_reverified": true,
       "primary_evidence_review_run": "daily-20261203T025830-0500",
       "source_visit_refreshed_this_run": true,
@@ -9942,7 +10001,14 @@
       "source_evidence_file": "research/audit-runs/daily-20261203T025830-0500/later-five-current-protocol-reviews.json",
       "primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/later-five-current-protocol-reviews.json",
       "current_primary_evidence": "research/audit-runs/daily-20261203T025830-0500/later-five-current-protocol-reviews.json",
-      "primary_evidence_key": "vt-canine-glioma-ced"
+      "primary_evidence_key": "vt-canine-glioma-ced",
+      "weight_boundary_evidence": {
+        "reviewed_at": "2026-12-08T12:23:09.056511+00:00",
+        "source_read_at": "2026-12-08T12:22:02.521073+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-a-targeted-chemotherapy-drug-delivered-by-a-catheter-to-treat-dogs-with-glioma-brain-tumors-763280/?ref=gallery",
+        "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/segment-recovery-current-rosters-25/recovery-protocol-evidence.json",
+        "primary_evidence_key": "vt-canine-glioma-ced"
+      }
     },
     {
       "trial_id": "wisc-ptcl-90y-nm600-rpt",
