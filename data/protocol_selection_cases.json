@@ -8600,8 +8600,8 @@
     {
       "trial_id": "utsw-hsa-temozolomide-propranolol",
       "source_url": "https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/",
-      "reviewed_at": "2026-12-05T16:42:44.044487-05:00",
-      "criteria": "Exact Dallas VCT25005913 AVMA 539715 open, recruiting until current policy cutoff January 8, 2028. Biopsy-confirmed HSA, expected survival beyond two weeks and no major organ failure. Both prior doxorubicin and carboplatin exclude; one prior agent leaves consideration for the other arm. Antioxidant supplements must stop. AVMA unfunded, no separate itemized fees. Exact VROC address and recruiting path. Fort Worth 625639 remains unrelated for this review.",
+      "reviewed_at": "2026-12-08T03:35:46.516992-05:00",
+      "criteria": "Primary, exact VCT25005913: dogs with biopsy-confirmed HSA; anticipated survival strictly over two weeks and no major organ failure. Both prior doxorubicin and carboplatin exclude, one prior drug requires investigator to choose different arm. Screening required for antioxidant supplements and renal/liver condition. Access: Dallas VROC, unfunded, current fees not itemized. Verified official sponsor contact Paige Neumann / VROC.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -8655,18 +8655,62 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-08 Dallas exact treatment candidate",
+          "patient": {
+            "species": "Dog",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-08 Dallas does not accept cats",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 Dallas mandatory chemotherapy declined",
+          "patient": {
+            "species": "Dog",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 Dallas unknown must remain study-team screen",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "review of prior doxorubicin and carboplatin"
+          ]
         }
       ],
       "selection_sha256": "30b27a06f5f96c387c8b306be0a226898f04292cfd1878c9e3315bfcbc90d4c6",
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
+      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "previous_reviewed_at": "2026-11-09T09:09:41.486581-05:00",
+      "previous_reviewed_at": "2026-12-05T16:42:44.044487-05:00",
       "full_protocol_reverified": true,
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
+      "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/independent-current-clinical-evidence.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/independent-current-clinical-evidence.json",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
-      "source_read_at": "2026-12-05T19:41:57.682000+00:00"
+      "source_read_at": "2026-12-08T03:11:25.746575-05:00"
     },
     {
       "trial_id": "penn-bcell-car-t-registry",
@@ -12126,8 +12170,8 @@
     {
       "trial_id": "be-ghent-feline-mammary-gcn2-inhibitor",
       "source_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
-      "reviewed_at": "2026-12-05T16:42:44.044487-05:00",
-      "criteria": "Ghent University owner and veterinarian protocol pages match surgical candidate cats with mammary tumors, experimental oral GCN2-IN-6 around mastectomy, clinic follow-up and investigator contact. The drug is supplied without extra cost; surgery and other routine services are not announced as covered. The protocol itself gives the Salisburylaan 133 teaching hospital address.",
+      "reviewed_at": "2026-12-08T03:35:46.516992-05:00",
+      "criteria": "Both University Ghent primary pages today: cat with mammary tumor eligible for mastectomy. Perioperative experimental oral GCN2-IN-6 on top of standard surgery. Investigational drug provided at no additional cost; surgery is not stated to be free. Contacts Ada Krupa / Hilde de Rooster / veterinary hospital. Not the feline/dog fluorescence cohort, no stage/age/prior-treatment boundary published; screen unknowns.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -12279,19 +12323,47 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-08 Ghent feline mammary surgical referral",
+          "patient": {
+            "species": "Cat",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-08 canine mammary disease is outside Ghent cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 missing surgical history stays prescreening",
+          "patient": {
+            "species": "Cat",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma",
+            "surgery": "I don't know"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "14b009c49f873752f85ead4efb2915e486d94d7b83a8cffc74bbb0579890eedb",
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
+      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "previous_reviewed_at": "2026-12-03T05:34:37.277930-05:00",
+      "previous_reviewed_at": "2026-12-05T16:42:44.044487-05:00",
       "full_protocol_reverified": true,
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
       "primary_evidence_key": "be-ghent-feline-mammary-gcn2-inhibitor",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
-      "source_read_at": "2026-12-05T19:43:21.669845+00:00",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/dallas-ghent-and-related-protocol-reconciliation.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/independent-current-clinical-evidence.json",
+      "source_read_at": "2026-12-08T03:02:29.348694-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/independent-current-clinical-evidence.json",
       "previous_primary_evidence_ref": "research/audit-runs/daily-20261203T025830-0500/later-five-current-protocol-reviews.json"
     },
     {
