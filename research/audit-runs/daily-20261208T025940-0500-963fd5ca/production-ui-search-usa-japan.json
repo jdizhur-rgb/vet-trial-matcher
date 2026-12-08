@@ -359,5 +359,63 @@
   "result": "PASS",
   "http_live_script_sha256": "031c720a344fc3ecba47a86725f0b79ea2b5c2d7bf300d1d27bde34024da995b",
   "live_script_bytes_match": true,
-  "http_script_checked_at": "2026-12-08T05:17:38.549456-05:00"
+  "http_script_checked_at": "2026-12-08T05:17:38.549456-05:00",
+  "second_production_release": {
+    "captured_at": "2026-12-08T10:32:03.135Z",
+    "main_commit": "aa63819ab024a62845fedbb214e5c5b589706aec",
+    "live_data_reference": "./trials.json?v=8de19f3e01460740",
+    "controls": [
+      "Dog",
+      "Cancer — any type",
+      "I don't know",
+      "age/weight/ZIP blank",
+      "Any approach",
+      "all six treatment preferences"
+    ],
+    "browser_result_title_count": {
+      "USA": 106,
+      "Japan": 14
+    },
+    "browser_ordered_title_fingerprints": {
+      "USA": [
+        2379924402,
+        3429517010
+      ],
+      "Japan": [
+        1540450465,
+        3430540777
+      ]
+    },
+    "matches_full_saved_ordered_lists": true,
+    "initial_browser_retry": {
+      "http_status": 503,
+      "evidence": "upstream connect error or disconnect/reset before headers. reset reason: connection termination",
+      "outcome": "one reload succeeded"
+    }
+  },
+  "third_production_release": {
+    "result": "PASS",
+    "data_asset": "./trials.json?v=9ee5e067b90f49ac",
+    "main_commit": "7bab58389529c6dc5dcd6a9a90fdb0f8d9bb0742",
+    "filter": "Dog; Cancer — any type; diagnosis unknown; no age, weight or ZIP; all treatment options; any approach",
+    "usa": {
+      "observed_at": "2026-12-08T10:44:05.601Z",
+      "count": 106,
+      "ordered_result_title_digest": [
+        2379924402,
+        3429517010
+      ],
+      "virginia_tech_updated_text_rendered": true
+    },
+    "japan": {
+      "observed_at": "2026-12-08T10:44:06.552Z",
+      "count": 14,
+      "ordered_result_title_digest": [
+        1540450465,
+        3430540777
+      ]
+    },
+    "both_title_digests_match_local_reference": true,
+    "ui_issue_resolution": "On reload the visible placeholder for cancer looked selected while the required form field actually had an empty value. Choosing Cancer — any type enabled submission; both searches returned results. No change to the interface was made."
+  }
 }
