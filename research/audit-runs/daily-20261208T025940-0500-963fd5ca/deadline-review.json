@@ -55,16 +55,16 @@
         "date_rule": null,
         "clock_comparison": "not_applicable",
         "compared_site_date": null,
-        "evidence_status": "current_explicit_no_cutoff",
+        "evidence_status": "duration_without_calendar_start",
         "frozen_baseline_canonical_date": null,
         "current_primary": {
-          "url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
-          "observed_at": "2026-12-08T03:05:40.413365-05:00",
-          "sha256": "57cba3f182127ec3fff950a7bc89dac6a16fab73a98c1e6ab6bb39139b3b96ce",
-          "source_id": "fr-vetagro-cicv-current-studies",
-          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/europe-and-yamaguchi-exact-review.json"
+          "url": "https://www.findimmune.com/woof-01",
+          "observed_at": "2026-12-08T04:11:08.260000-05:00",
+          "sha256": "c8b53d82cc11d92492e92f27dbcdea11d1435db51b96a10f5ccd8ae39b184f52",
+          "source_id": "clinical:findimmune-woof01",
+          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/dated-us-and-tottori-protocols.json"
         },
-        "note": "Два активных институциональных индекса и поимённая карточка Lyon VetAgro/FINDIMMUNE: единственная текущая онкологическая карточка в этих списках; собаки с оральной меланомой/плоскоклеточным раком, местное введение, исследовательское лечение и медицинское наблюдение оплачены. Нет опубликованного строго календарного cutoff. Сверен exact canonical ID, дубль не добавлен."
+        "note": "Точный спонсор WOOF-01, Dr Laura Barrett: 20 собак >5 кг, оральная меланома/SCC, стадия I (T >1 см)–III, ECOG 0/1. Набор 12 месяцев без даты старта (footer ©2024 не дата). VetAgro покрывает экспериментальное лечение/наблюдение, цена предварительной диагностики не указана."
       },
       "sites": [],
       "matching_before": true,
@@ -81,8 +81,10 @@
           "sha256": "57cba3f182127ec3fff950a7bc89dac6a16fab73a98c1e6ab6bb39139b3b96ce"
         }
       ],
-      "processing_assessment": "current_decision",
-      "unperformed_steps": []
+      "processing_assessment": "executor_unfinished",
+      "unperformed_steps": [
+        "Подтвердить календарное начало набора WOOF-01; не подставлять ©2024"
+      ]
     },
     {
       "record_id": "eu-pt-hepatic-thermoablation",
@@ -858,7 +860,7 @@
       "record_id": "penn-feline-oscc",
       "study": {
         "canonical_date": "2028-04-01",
-        "scope": "the named protocol at the published registry site only",
+        "scope": "Penn Vet Philadelphia only; AVMA exact active cohort.",
         "original_wording": "April 1, 2028",
         "original_read_at": "2026-11-17T03:24:48.754613-05:00",
         "original_evidence_refs": [
@@ -874,11 +876,13 @@
         "evidence_status": "current_named_date",
         "current_date": "2028-04-01",
         "current_wording": "April 1, 2028",
-        "current_date_rule": "published_study_end_applied_by_owner_rule",
+        "current_date_rule": "named active AVMA same-protocol study end, owner policy where applicable",
         "current_primary": {
-          "url": "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/?ref=gallery",
-          "observed_at": "2026-12-08T03:10:50.313171-05:00",
-          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/deadline-current-evidence.json"
+          "url": "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/",
+          "observed_at": "2026-12-08T03:10:50.263446-05:00",
+          "sha256": "a48966ebd0609f5a1b7b91ac896796ffcf841a4854057a3f209dd2ff85d30b79",
+          "source_id": "protocol:penn-feline-oscc",
+          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/dated-us-and-tottori-protocols.json"
         },
         "extension_decision": null,
         "frozen_baseline_canonical_date": "2028-04-01"
@@ -1482,7 +1486,7 @@
       "record_id": "wsu-sts-local-immunotherapy",
       "study": {
         "canonical_date": "2027-07-30",
-        "scope": "same published protocol/cohort; no site activation inferred",
+        "scope": "One named VRCCO Bend site only; Pullman not verified.",
         "original_wording": null,
         "original_read_at": "2026-11-03T03:18:39.611498-05:00",
         "original_evidence_refs": [
@@ -1497,11 +1501,13 @@
         "evidence_status": "current_named_date",
         "current_date": "2027-07-30",
         "current_wording": "July 30, 2027",
-        "current_date_rule": "published_study_end_applied_by_owner_rule",
+        "current_date_rule": "named active AVMA same-protocol study end, owner policy where applicable",
         "current_primary": {
           "url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
           "observed_at": "2026-12-08T03:11:16.475079-05:00",
-          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/deadline-current-evidence.json"
+          "sha256": "7f4b9bc450ca6ae1bfb0cab586053f01292a7fc2a41f1b6ca120d08c03f1b01e",
+          "source_id": "protocol:wsu-sts-local-immunotherapy",
+          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/dated-us-and-tottori-protocols.json"
         },
         "extension_decision": null,
         "frozen_baseline_canonical_date": "2027-07-30"
@@ -1780,18 +1786,28 @@
       "record_id": "csu-agasaca-node-map",
       "study": {
         "canonical_date": null,
-        "scope": null,
+        "scope": "CSU Fort Collins non-matching diagnostic navigation only, no earlier cutoff on exact hospital page.",
         "original_wording": null,
         "original_read_at": null,
         "original_evidence_refs": [],
         "primary_url": null,
-        "timezone": null,
+        "timezone": "America/Denver",
         "timezone_basis": null,
         "date_rule": null,
-        "clock_comparison": "not_applicable",
-        "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete",
-        "frozen_baseline_canonical_date": null
+        "clock_comparison": "future",
+        "compared_site_date": "2026-12-08",
+        "evidence_status": "current_named_date",
+        "frozen_baseline_canonical_date": null,
+        "current_date": "2027-12-31",
+        "current_wording": "Dec. 31, 2027",
+        "current_date_rule": "named active AVMA same-protocol study end, owner policy where applicable",
+        "current_primary": {
+          "url": "https://veterinaryclinicaltrials.org/s/finding-draining-lymph-nodes-for-anal-gland-tumors-in-dogs-using-minimally-invasive-surgery-489499/?ref=gallery",
+          "observed_at": "2026-12-08T03:21:35.918503-05:00",
+          "sha256": "5f818d33f12dabf1eb4643875e004476733a6be2e5e75dbb8ccff6987a286952",
+          "source_id": "registry-primary:VCT25005929",
+          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/dated-us-and-tottori-protocols.json"
+        }
       },
       "sites": [],
       "matching_before": false,
@@ -1808,10 +1824,8 @@
           "sha256": "4e7055100e6bc45db598534e55d09f7576ddde7b37e986e93367ad07adda1e2f"
         }
       ],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-agasaca-node-map: сверить дату отсечения и её вид/площадку по точному первичному документу: https://clinicaltrials.csuveterinaryhealth.org/s/minimally-invasive-sentinel-lymph-node-mapping-for-dogs-with-anal-sac-adenocarcinoma-agasaca-722225/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-mct-cryo",
@@ -7566,7 +7580,7 @@
       "record_id": "csu-osa-3d-limb-spare",
       "study": {
         "canonical_date": "2027-12-31",
-        "scope": "the named protocol at the published registry site only",
+        "scope": "Fort Collins, CSU IACUC 6218; same current AVMA dates.",
         "original_wording": "From Feb 09, 2026 to Dec 31, 2027",
         "original_read_at": "2026-12-07T09:49:16.427Z",
         "original_evidence_refs": [
@@ -7581,11 +7595,13 @@
         "evidence_status": "current_named_date",
         "current_date": "2027-12-31",
         "current_wording": "Dec. 31, 2027",
-        "current_date_rule": "published_study_end_applied_by_owner_rule",
+        "current_date_rule": "named active AVMA same-protocol study end, owner policy where applicable",
         "current_primary": {
           "url": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
           "observed_at": "2026-12-08T03:10:55.916682-05:00",
-          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/deadline-current-evidence.json"
+          "sha256": "b3c2fe2ec1d622b45d33b41392c65a1919005d7a426731cc22a8045ba5921c36",
+          "source_id": "protocol:csu-osa-3d-limb-spare",
+          "evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/dated-us-and-tottori-protocols.json"
         },
         "extension_decision": null,
         "frozen_baseline_canonical_date": "2027-12-31"
