@@ -7759,8 +7759,8 @@
     {
       "trial_id": "csu-ucc-lapatinib-rt",
       "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/combination-of-lapatinib-and-fractionated-radiation-therapy-for-dogs-with-transitional-cell-carcinoma-598674/",
-      "reviewed_at": "2026-11-09T09:41:53.719038-05:00",
-      "criteria": "Dog with biopsy-proven bladder TCC, fit for repeat anesthesia and NSAID, no RT in last six weeks/chemo in last two.",
+      "reviewed_at": "2026-12-08T03:40:40.136822-05:00",
+      "criteria": "Current primary AVMA VCT25005925: confirmed bladder TCC dogs age ≥1 year and weight strictly over 6 kg. Required radiation and lapatinib, no radiation in last 6 weeks and no chemo in last 14 days. Age/weight unknown remains prescreen. CSU funding confirmed; fraction timing unresolved.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -7810,13 +7810,83 @@
             "cancer": "Urothelial carcinoma"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-08 at age one and above six kg stays for screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "age_known": true,
+            "age": 1,
+            "weight_known": true,
+            "weight_lb": 13.249781957018
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-08 below age one excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "age_known": true,
+            "age": 0.9,
+            "weight_known": true,
+            "weight_lb": 19.8416035962
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 exactly six kg excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "age_known": true,
+            "age": 2,
+            "weight_known": true,
+            "weight_lb": 13.2277357308
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 unknown age and weight need screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial carcinoma",
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "age_known": false,
+            "weight_known": false
+          },
+          "expected": "screen"
         }
       ],
-      "selection_sha256": "7dedb57697bb1c5ce1224e3072cc6dd41a661dc760c4c83eb789f4b5071f8bae",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "continue-20261109T075757-0500",
+      "selection_sha256": "81c9cf8df03e17d7c376ea9195394db79ca4d820ae801eb0760ede050de19440",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
       "source_visit_refreshed_this_run": false,
-      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now"
+      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
+      "previous_reviewed_at": "2026-11-09T09:41:53.719038-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/csu-selection-and-deadline-evidence.json",
+      "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/csu-selection-and-deadline-evidence.json",
+      "source_read_at": "2026-12-08T03:11:58.328226-05:00"
     },
     {
       "trial_id": "csu-sarcoma-engineered-tcells",

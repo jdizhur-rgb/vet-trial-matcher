@@ -1,0 +1,31 @@
+{
+  "run_id": "daily-20261208T025940-0500-963fd5ca",
+  "current_denials_persisted": [
+    {
+      "url": "https://research-portal.uu.nl/files/139762397/1_s2.0_S1090023322000697_main.pdf",
+      "do_not_retry": true,
+      "observed_at": "2026-12-08T03:39:39.332337-05:00",
+      "http_status": 403,
+      "record_ids": [],
+      "origin": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/transport.json",
+      "barrier": "explicit_http_denial"
+    }
+  ],
+  "scope_deviation": [
+    {
+      "url": "https://www.ksvhc.org/services/specialty-services/oncology/",
+      "observation": "Generic oncology-service destination was fetched after a clinical-source redirect, contrary to research scope. Two attempts, no clinical credit and no care data updates. Do not fetch again for this daily audit."
+    }
+  ],
+  "automatic_review": [
+    {
+      "target": "exact Ethos Discovery protected clinical route within grouped protocol batch",
+      "result": "automatic review stopped the batch; unaffected primary retrievals continued after filtering"
+    },
+    {
+      "target": "exact Ethos Veterinary Health protected clinical route within grouped protocol batch",
+      "result": "automatic review stopped the batch; no requests to the implicated routes through alternate tools. Independently permitted AVMA and CASE evidence were read."
+    }
+  ],
+  "exact_restrictions_only": true
+}
