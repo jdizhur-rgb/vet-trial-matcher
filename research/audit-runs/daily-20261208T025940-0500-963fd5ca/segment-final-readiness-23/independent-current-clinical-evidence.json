@@ -1,0 +1,110 @@
+{
+  "run_id": "daily-20261208T025940-0500-963fd5ca",
+  "reviewed_at": "2026-12-08T03:35:46.516992-05:00",
+  "programs": {
+    "utsw-hsa-temozolomide-propranolol": {
+      "scope": "AVMA VCT25005913/539715, Dallas only; official Recruiting and Study End Jan. 8, 2028, uninvolved in Fort Worth alternate arms.",
+      "criteria": "Primary, exact VCT25005913: dogs with biopsy-confirmed HSA; anticipated survival strictly over two weeks and no major organ failure. Both prior doxorubicin and carboplatin exclude, one prior drug requires investigator to choose different arm. Screening required for antioxidant supplements and renal/liver condition. Access: Dallas VROC, unfunded, current fees not itemized. Verified official sponsor contact Paige Neumann / VROC.",
+      "current_attempts": [
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/",
+          "observed_at": "2026-12-08T03:11:25.746575-05:00",
+          "sha256": "d828f6da77034d0d75c17e29f13b87b2cbaab87ecca9d14fd812399a07b40cd0"
+        }
+      ],
+      "tests": [
+        {
+          "name": "2026-12-08 Dallas exact treatment candidate",
+          "patient": {
+            "species": "Dog",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-08 Dallas does not accept cats",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 Dallas mandatory chemotherapy declined",
+          "patient": {
+            "species": "Dog",
+            "cancer": "Hemangiosarcoma",
+            "country": "USA",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 Dallas unknown must remain study-team screen",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "review of prior doxorubicin and carboplatin"
+          ]
+        }
+      ]
+    },
+    "be-ghent-feline-mammary-gcn2-inhibitor": {
+      "scope": "Ghent University, Merelbeke-Melle, perioperative feline mammary GCN2-IN-6; current owner and referring-veterinarian pages. No date cutoff or other site.",
+      "criteria": "Both University Ghent primary pages today: cat with mammary tumor eligible for mastectomy. Perioperative experimental oral GCN2-IN-6 on top of standard surgery. Investigational drug provided at no additional cost; surgery is not stated to be free. Contacts Ada Krupa / Hilde de Rooster / veterinary hospital. Not the feline/dog fluorescence cohort, no stage/age/prior-treatment boundary published; screen unknowns.",
+      "current_attempts": [
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+          "observed_at": "2026-12-08T03:02:29.348694-05:00",
+          "sha256": "829b6658b8f1cfd6cbe1dbb219af145368b3f569e0bc530d44bb4d6fed049463"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
+          "observed_at": "2026-12-08T03:02:36.917352-05:00",
+          "sha256": "3d844f498fb3b7b03cbff21f94f5d23989a87d36bff1325a7b22a3fe770c5b7d"
+        }
+      ],
+      "tests": [
+        {
+          "name": "2026-12-08 Ghent feline mammary surgical referral",
+          "patient": {
+            "species": "Cat",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-08 canine mammary disease is outside Ghent cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-08 missing surgical history stays prescreening",
+          "patient": {
+            "species": "Cat",
+            "country": "Belgium",
+            "cancer": "Mammary carcinoma",
+            "surgery": "I don't know"
+          },
+          "expected": "screen"
+        }
+      ]
+    }
+  },
+  "note": "Actual currently read full primary protocols; documented owner price gaps are distinct from funding known. Full medical decisions are limited to published protocols; no contacting or enrollment."
+}
