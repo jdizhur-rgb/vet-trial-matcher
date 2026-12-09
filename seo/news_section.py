@@ -13,6 +13,11 @@ from site_config import SITE
 from site_shell import wrap_html
 
 NEWS_URL = f"{SITE}/news/"
+VIRGINIA_TECH_STS_SLUG = "virginia-tech-soft-tissue-sarcoma-histotripsy"
+VIRGINIA_TECH_STS_URL = f"{NEWS_URL}{VIRGINIA_TECH_STS_SLUG}/"
+VIRGINIA_TECH_STS_TITLE = "Virginia Tech recruits dogs for a soft tissue sarcoma histotripsy trial"
+VIRGINIA_TECH_STS_COVER = f"{VIRGINIA_TECH_STS_SLUG}.jpg"
+VIRGINIA_TECH_STS_OFFICIAL = "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-soft-tissue-sarco.html"
 MIDWESTERN_SLUG = "midwestern-canine-cancer-chemotherapy"
 CSU_GI_SLUG = "colorado-state-feline-small-cell-gi-lymphoma-radiation"
 MIDWESTERN_URL = f"{NEWS_URL}{MIDWESTERN_SLUG}/"
@@ -105,12 +110,13 @@ def generate_news_section(root: Path) -> None:
     shutil.copy2(source_assets / "missouri-feline-gi-lymphoma.jpg", built_assets / "missouri-feline-gi-lymphoma.jpg")
     for name in ("aurelius-t-cell-lymphoma.jpg", "cancan-feline-tissue-core.jpg", "cancan-k9-liquidx.png", "purdue-ablation-1200x630.jpg", "purdue-ablation-story-1080x1920.jpg", "barc-dog-cat-cancer-trials.jpg", "barc-dog-cat-cancer-trials-square-safe.jpg", "penn-car-t-histiocytic-sarcoma-1200x630.jpg"):
         shutil.copy2(source_assets / name, built_assets / name)
-    for name in (MIDWESTERN_COVER, CSU_GI_COVER):
+    for name in (VIRGINIA_TECH_STS_COVER, MIDWESTERN_COVER, CSU_GI_COVER):
         shutil.copy2(source_assets / name, built_assets / name)
     index_body = f'''<div class="registry-page news-index">
 <h1>Veterinary oncology news</h1>
 <p class="lead">Newly opened treatment trials, meaningful recruitment changes and other developments that may matter to owners looking for cancer treatment options.</p>
 <div class="directory-grid">
+<a class="directory-card" href="{VIRGINIA_TECH_STS_URL}"><strong>{VIRGINIA_TECH_STS_TITLE}</strong><span>December 9, 2026. The study covers histotripsy and protocol CT scans and contributes $2,000 toward surgery.</span></a>
 <a class="directory-card" href="{CSU_GI_URL}"><strong>{CSU_GI_TITLE}</strong><span>November 9, 2026. Three radiation sessions over three days for cats that have not had chemotherapy for their lymphoma.</span></a>
 <a class="directory-card" href="{MIDWESTERN_URL}"><strong>{MIDWESTERN_TITLE}</strong><span>November 9, 2026. Midwestern covers chemotherapy, bloodwork and the physical exam. Previous treatment can rule a dog out.</span></a>
 <a class="directory-card" href="{AURELIUS_URL}"><strong>T-cell therapy for canine B-cell lymphoma: results from 82 dogs</strong><span>October 27, 2026. How the treatment uses a dog’s own immune cells, what the study found, and how owners can discuss access through their veterinarian.</span></a>
@@ -133,6 +139,24 @@ def generate_news_section(root: Path) -> None:
     index_dir.mkdir(parents=True, exist_ok=True)
     index_page = g.page("Veterinary Oncology News | Vet Cancer Care Finder", "New veterinary cancer treatment trials, recruitment changes and other oncology developments for dogs and cats.", index_body, NEWS_URL)
     (index_dir / "index.html").write_text(wrap_html(index_page), encoding="utf-8")
+
+    virginia_tech_sts_image = f"{SITE}/assets/social/{VIRGINIA_TECH_STS_COVER}"
+    virginia_tech_sts_body = f'''<p class="eyebrow">Canine treatment trial</p>
+<h1>{VIRGINIA_TECH_STS_TITLE}</h1>
+<figure><img src="{virginia_tech_sts_image}" alt="Illustration of a dog resting on a navy blanket" width="1200" height="630" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption>AI-generated illustration.</figcaption></figure>
+<p>Virginia Tech is recruiting dogs with confirmed soft tissue sarcoma whose owners have chosen surgery. The study adds an experimental treatment called histotripsy, which uses focused ultrasound to break up tumor tissue. Dogs receive histotripsy under general anesthesia and return the next day for a CT scan and surgical removal of the tumor. The study is evaluating the safety and effectiveness of histotripsy for this type of cancer.</p>
+<h2>Who may qualify</h2>
+<p>Dogs must have a confirmed diagnosis and be fit for surgery and anesthesia. Previous local or systemic treatment for the tumor is an exclusion. The study team determines eligibility at the screening visit.</p>
+<h2>What the study covers</h2>
+<p>Owners pay for the initial screening. For dogs accepted into the study, Virginia Tech covers the CT scans required by the protocol and the histotripsy procedure, and contributes $2,000 toward surgery. The trial coordinator is Robyn Fox, LVT, at <a href="mailto:robynfox@vt.edu">robynfox@vt.edu</a>.</p>
+<div class="article-cta"><a href="{VIRGINIA_TECH_STS_OFFICIAL}" target="_blank" rel="noopener">Read the official Virginia Tech trial page</a><a href="{SITE}/north-america/dogs/soft-tissue-sarcoma/">Browse soft tissue sarcoma trials in Vet Trial Finder</a></div>'''
+    write_article(
+        root, VIRGINIA_TECH_STS_SLUG, VIRGINIA_TECH_STS_TITLE,
+        "Virginia Tech is studying histotripsy before surgery in dogs with soft tissue sarcoma. The trial covers CT scans and treatment and contributes $2,000 toward surgery.",
+        virginia_tech_sts_body, "Virginia Tech Veterinary Clinical Research Office",
+        "December 9, 2026", "2026-12-09", virginia_tech_sts_image,
+    )
+    add_to_sitemap(root, (VIRGINIA_TECH_STS_URL,))
 
     published = "November 9, 2026"
     published_iso = "2026-11-09"
