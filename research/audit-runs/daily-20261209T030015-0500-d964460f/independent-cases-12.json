@@ -1,0 +1,391 @@
+{
+  "test_scope": "Cases derived from exact current source reviews; tested deployed matcher JS/data code path. Candidate does not prove clinical acceptance.",
+  "records": [
+    {
+      "id": "ca-ovc-oral-melanoma-palladia",
+      "source_key": "b68b182c64367b248206",
+      "facts": "Biopsy-confirmed and measurable canine oral melanoma. Prior chemotherapy excluded; prior vaccine may be considered. OVC in Guelph. Initial imaging/testing and Palladia with dispensing/administration covered. No public date-only limit.",
+      "cases": [
+        {
+          "label": "Canine oral melanoma, still measurable, no prior chemotherapy, prior vaccine disclosed",
+          "state": "candidate",
+          "input": {
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "immunotherapy_history": "Previously received"
+          },
+          "observed": "conditional",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Same dog after chemotherapy",
+          "state": "exclude",
+          "input": {
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "chemo": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Oral melanoma with previous chemotherapy and pathology both uncertain",
+          "state": "conditional",
+          "input": {
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "chemo": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "whether prior chemotherapy is excluded"
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+      "source_read_at": "2026-12-09T04:00:47.178872-05:00",
+      "source_sha256": "b0e7c6a497013806a2565f98e80a9e27789138901c9c92f7e296042de85c7558",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-32-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "ca-ovc-osa-hifu",
+      "source_key": "7bf01e8801d228bc70bc",
+      "facts": "Confirmed distal radius OSA, no metastasis or OSA surgery/RT. Prior chemotherapy/bisphosphonates need case review. SickKids Toronto plus Ontario Veterinary College Guelph. MRI, HIFU, anesthesia and research biopsies covered; no cutoff declared.",
+      "cases": [
+        {
+          "label": "Clinically distal-radius candidate — the generic limb answer still needs protocol review",
+          "state": "conditional",
+          "input": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required osteosarcoma of the distal radius",
+            "exclusion: previous surgery for this osteosarcoma",
+            "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Localized distal-limb candidate with prior radiation",
+          "state": "exclude",
+          "input": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "radiation": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Owner has no exact limb location or scan result",
+          "state": "conditional",
+          "input": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "metastasis": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required appendicular location",
+            "required osteosarcoma of the distal radius",
+            "exclusion: previous surgery for this osteosarcoma",
+            "whether staging confirms no metastasis",
+            "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+      "source_read_at": "2026-12-09T04:00:47.219985-05:00",
+      "source_sha256": "539a79162bb1f1791f48a4555c6e89a6526b523ea3afb4b83b1aa2c288fe909f",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-32-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "uf-oral-melanoma-vaccine-pd1",
+      "source_key": "b1b2f7829a7deb01fbd4",
+      "facts": "Gainesville canine malignant oral melanoma, fresh and resectable/minimal, prior excision excluded. UF covers trial anti-PD1 and trial biopsy; remaining care owner-paid. Required oncology referral, no date published.",
+      "cases": [
+        {
+          "label": "Canine unresected recent oral melanoma, no competing known exclusion",
+          "state": "candidate",
+          "input": {
+            "cancer": "Oral melanoma",
+            "target_tumor_prior_surgery": "No"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required oral melanoma has not been surgically excised (diagnostic biopsy is a separate procedure)",
+            "whether disease is resectable/minimal as required"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Canine oral melanoma already removed on this target",
+          "state": "exclude",
+          "input": {
+            "cancer": "Oral melanoma",
+            "target_tumor_prior_surgery": "Yes",
+            "surgery": "Yes",
+            "tumor_status": "Completely removed — clean margins"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Whether that specific tumour was removed is unknown",
+          "state": "conditional",
+          "input": {
+            "cancer": "Oral melanoma",
+            "target_tumor_prior_surgery": "I don't know",
+            "surgery": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required oral melanoma has not been surgically excised (diagnostic biopsy is a separate procedure)",
+            "whether an active treatment target is present",
+            "whether disease is resectable/minimal as required"
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+      "source_read_at": "2026-12-09T04:11:35.459363-05:00",
+      "source_sha256": "735fdc4b7c3168d684755674500abdb6fa8f914d853c20232e405b759e51dbd7",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-04-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "uf-osa-mrna",
+      "source_key": "91b18f981ec46ffeffb2",
+      "facts": "UF canine appendicular biopsy-confirmed OSA with required radiation and no concurrent OSA trial or zoledronate. Protocol costs partly covered; routine diagnosis and care generally owner-paid; some radiation costs conditional.",
+      "cases": [
+        {
+          "label": "Biopsy-confirmed appendicular OSA with radiation acceptable",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study radiation has not yet been confirmed",
+            "pretreatment biopsy requirement",
+            "Histopathologically confirmed limb osteosarcoma; UF core biopsy for tumor-cell collection before required radiation therapy. Zoledronic acid is prohibited, other restricted medications require UF confirmation, and concurrent enrollment in another osteosarcoma study is prohibited. Mild metastasis is considered only at investigator discretion."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Confirmed axial OSA is outside the study",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Unknown anatomy and uncertain biopsy must be screened",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "I don't know",
+            "osa_location": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required appendicular location",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed",
+            "pretreatment biopsy requirement",
+            "Histopathologically confirmed limb osteosarcoma; UF core biopsy for tumor-cell collection before required radiation therapy. Zoledronic acid is prohibited, other restricted medications require UF confirmation, and concurrent enrollment in another osteosarcoma study is prohibited. Mild metastasis is considered only at investigator discretion."
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+      "source_read_at": "2026-12-09T04:11:35.355782-05:00",
+      "source_sha256": "faa7551fc7ac01a2c556dfc147d414fc09e737e4e25a0d6abe87bb5f79113b20",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-04-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "tufts-sabr-pulmonary-metastases-2026",
+      "source_key": "6d8cec4007b7cb4bc687",
+      "facts": "Tufts canine 2–10 progressive pulmonary metastases, controlled primary/other disease; no malignant pleural effusion. Current local recruiting; radiation and specific covered follow-up post-enrollment, owner pays initial testing/planning. Relative clinical intervals are not cutoff.",
+      "cases": [
+        {
+          "label": "Canine metastatic soft tissue sarcoma with lung-directed treatment sought",
+          "state": "candidate",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required measurable lung metastases",
+            "required study radiation has not yet been confirmed",
+            "The Tufts team must confirm 2–10 lung nodules with documented progression over at least 6–8 weeks, control of the primary tumor and any disease outside the lungs, and that all progressing nodules of 5 mm or larger can be safely treated. Dogs with malignant pleural effusion are ineligible.",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        },
+        {
+          "label": "No metastatic disease — not eligible",
+          "state": "exclude",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "No known metastases"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Owner does not know if lung nodules are metastatic or whether they progressed",
+          "state": "conditional",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required measurable lung metastases",
+            "required study radiation has not yet been confirmed",
+            "whether metastasis is confirmed",
+            "The Tufts team must confirm 2–10 lung nodules with documented progression over at least 6–8 weeks, control of the primary tumor and any disease outside the lungs, and that all progressing nodules of 5 mm or larger can be safely treated. Dogs with malignant pleural effusion are ineligible.",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://vet.tufts.edu/clinical-trials/stereotactic-ablative-radiotherapy-sabr-lung-metastases",
+      "source_read_at": "2026-12-09T04:11:39.587650-05:00",
+      "source_sha256": "f9388ab9fdfdb2617161a2297865430e3821bf25410f44e2fcb287c7e59a3836",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-05-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "source_key": "70c9a83b69d478c2e4af",
+      "facts": "Gainesville suspected malignant glioma by MRI in an untreated Boxer. Trial covers biopsy/research assessments and follow-up MRI. Prior diagnostic costs and several pre-screen criteria need local confirmation.",
+      "cases": [
+        {
+          "label": "Untreated dog with suspected glioma — Boxer/MRI needs confirmation",
+          "state": "conditional",
+          "input": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required Boxer breed"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Prior brain-tumour radiation makes Boxer ineligible",
+          "state": "exclude",
+          "input": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "radiation": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Brain tumour suspected but MRI/breed unconfirmed",
+          "state": "conditional",
+          "input": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required Boxer breed"
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
+      "source_read_at": "2026-12-09T04:09:06.055208-05:00",
+      "source_sha256": "e0dc2b81dd7f2c7453e16f56e079b33b5da9c4544ff8305e3480f0b3741b0303",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    },
+    {
+      "id": "csu-osa-expedited-carboplatin",
+      "source_key": "9b3d05c938e40ee7edd9",
+      "facts": "Fort Collins same IACUC 5721 cohort in institutional and AVMA. Appendicular OSA, planned amputation and carboplatin next day; owner pays routine treatment, screening support only. Latest AVMA upper bound 31 December 2027 inclusive local time, no UI claim.",
+      "cases": [
+        {
+          "label": "Biopsy-confirmed appendicular OSA and planned amputation plus chemotherapy permitted",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "required study chemotherapy/doxorubicin has not yet been confirmed",
+            "Limb osteosarcoma with planned amputation and carboplatin within 24 hours. All study visits at CSU; the study team confirms suitability."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Axial osteosarcoma cannot have the named limb procedure",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Biopsy and exact OSA site unknown; study-team pre-screen required",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "I don't know",
+            "osa_location": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required appendicular location",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study surgery/amputation has not yet been confirmed",
+            "required study chemotherapy/doxorubicin has not yet been confirmed",
+            "Limb osteosarcoma with planned amputation and carboplatin within 24 hours. All study visits at CSU; the study team confirms suitability."
+          ],
+          "pass": true
+        }
+      ],
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
+      "source_read_at": "2026-12-09T04:00:59.773630-05:00",
+      "source_sha256": "5e06bfb4d18047271da69c384674327bb78130e7976e6387953c07ea313e072c",
+      "source_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-34-d9-transport.json",
+      "scope": "Exact source clinical criterion and three current independent matcher probes; not an assertion of available appointment or updated site roster."
+    }
+  ]
+}
