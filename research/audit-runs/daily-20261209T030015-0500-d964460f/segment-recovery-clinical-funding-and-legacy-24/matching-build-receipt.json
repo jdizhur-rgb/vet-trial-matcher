@@ -1,0 +1,55 @@
+{
+  "canonical_count": 341,
+  "public_matcher_count": 166,
+  "local_matcher_sha256": "64085e26d30dc1920add6b6d6c663f5b0a2b647727019981155d1b59d3751ef7",
+  "changed_record": "vt-brain-verteporfin-pdt",
+  "date_fields": [
+    "verified",
+    "funding_verified"
+  ],
+  "checks": {
+    "trial-catalog": [
+      "TRIAL_CATALOG_VALIDATION_OK records=341 unique_ids=341 active=166 required_active_fields=11"
+    ],
+    "inventory": [
+      "SOURCE_INVENTORY_VALIDATION_OK sources=186 digest=80d6036987ce"
+    ],
+    "independent-case": [
+      "SOURCE_DERIVED_SELECTION_OK public_reviewed=166/166 pending=0 retained_reviews=184 cases=1651"
+    ],
+    "matcher-build": [
+      "MATCHER_SELECTION_PARITY_OK public=166 disease_checks=19920",
+      "TUFTS_OSA_COHORT_PARITY_OK cases=17",
+      "PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK"
+    ],
+    "static": [
+      "NETWORK_CARE_OK one network route; no branch clones, office address, phone invention or physical identity merge",
+      "EUROPE_CONTROLLER_IDENTITIES_OK 61 independently preserved cards",
+      "EUROPE_RECOVERY_OK six-country fail-closed gate; 680 NEW; 53 UPDATE identities/79 fields; baseline hashes and 78 exact identity pairs preserved",
+      "NO_TRACKING_OK",
+      "PUBLIC_PAGE_SHELL_OK 223"
+    ],
+    "production-sync": [
+      "PRODUCTION_SYNC_OK total=166 treatment=160 access=6 matcher_ids=166 internal_links=7210"
+    ]
+  },
+  "public_link_scan": {
+    "status": "FAIL_EXISTING_LINK",
+    "catalog_diff_fields": [
+      "verified",
+      "funding_verified"
+    ],
+    "summary": [
+      "ACTIVE_RECORDS 166",
+      "LINKS_OK 150",
+      "LINKS_UNCERTAIN 3",
+      "LINKS_DEAD 1",
+      "LINKS_RESTRICTED_NOT_REQUESTED 42",
+      "ACTIVE_RECORDS_WITHOUT_ANY_LINK 0",
+      "RESTRICTED\teu-fr-hifu-urothelial\turl\tno request: exact route marked do_not_retry\thttps://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+      "DEAD\teu-fr-oral-intratumoral-immunotherapy\turl\tHTTP 404\thttps://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
+      "OK\teu-ch-large-tumor-lattice-sbrt\turl\tHTTP 200 -> https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/\thttps://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/"
+    ],
+    "next_action": "Verify and resolve VetAgro Sup URL independently; link was unchanged by the Virginia Tech update."
+  }
+}
