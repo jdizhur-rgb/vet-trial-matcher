@@ -1,0 +1,338 @@
+{
+  "test_scope": "Cases derived from exact current source reviews; tested deployed matcher JS/data code path. Candidate does not prove clinical acceptance.",
+  "records": [
+    {
+      "id": "vt-liver-laseit-pdt",
+      "source_key": "5b5b8aff9a962ecbb63e",
+      "facts": "Virginia Tech: recently diagnosed resectable canine liver tumor, surgery elected. No participation with other life-threatening disease or unresectability. Baseline diagnosis not covered; enrolled study PDT, scheduled reassessment CT and stated study hospitalization covered.",
+      "cases": [
+        {
+          "label": "Resectable HCC, proceeding to surgical workup",
+          "state": "candidate",
+          "input": {
+            "cancer": "Hepatocellular carcinoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required liver tumor",
+            "required resectable",
+            "exclusion: unresectable tumor",
+            "exclusion: other life threatening disease",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Dog with a nonhepatic cancer",
+          "state": "exclude",
+          "input": {
+            "cancer": "Lymphoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Operability and confirmed liver subtype not yet established",
+          "state": "conditional",
+          "input": {
+            "cancer": "Liver tumor",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required liver tumor",
+            "required resectable",
+            "exclusion: unresectable tumor",
+            "exclusion: other life threatening disease",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html",
+      "completed_at": "2026-12-09T05:07:22.541339-05:00",
+      "sha256": "743ca153a0291dd630a85e5c1927f5f7c7745e8e217960908ab394830e2dc6ba",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/public15-2-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    },
+    {
+      "id": "illinois-osa-sbrt-dc-homing-hydrogel",
+      "source_key": "e2cb88f2bdeddf9c7ddc",
+      "facts": "Illinois exact client handout requires strictly older than one year, minimum 5 kg, pathology/cytology positive localized appendicular osteosarcoma, no prior anticancer treatment and specified washout. Screening paid before eligibility; specified treatment/imaging after entry covered.",
+      "cases": [
+        {
+          "label": "Older than one year and no evidence of spreading limb osteosarcoma",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "age": 6
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia candidate",
+            "required steroid washout days: 14",
+            "required study radiation has not yet been confirmed",
+            "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Exactly one year, strict lower limit excludes",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "age": 1
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Weight or extent not established",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "weight_known": false
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia candidate",
+            "required steroid washout days: 14",
+            "required study radiation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "minimum weight of 11.0 lb",
+            "Strictly age >1 year and weight ≥5 kg; nonmetastatic appendicular OSA. No prior radiation, chemo or immunotherapy; 14-day washout for Apoquel/steroids/immune modulators. Team must confirm anesthetic fitness, organ disease, autoimmune history and staging. Amputation is not a mandatory part of this separate SBRT/hydrogel protocol."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/09/Canine-Osteosarcoma-SBRT_trial.pdf",
+      "completed_at": "2026-12-09T04:01:26.535933-05:00",
+      "sha256": "989a39fbb5f24c6171f1f86ea645ae3c3de472fcb659ef51d712669bb2b939f1",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-39-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    },
+    {
+      "id": "tufts-cotc034-osa-funded-amputation-2026",
+      "source_key": "7f90c026b4bb08088792",
+      "facts": "Tufts exact Recruiting, appendicular long bone but excludes carpus, tarsus/digits and distal small bones, untreated with no metastases, amputation and monitoring funded. Native weight sign renders a private-use glyph at 25 kg; no boundary case at 25 is treated as source-verified.",
+      "cases": [
+        {
+          "label": "At 32 kg with localized newly diagnosed long-bone osteosarcoma",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "weight_lb": 70.55
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "Tufts must review cytology or histology for a qualifying long-bone tumor, or compatible radiographs if biopsy is not clinically indicated or was nondiagnostic. The study team also reviews staging, planned amputation, medications and laboratory results."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Confirmed lung metastases fail no-metastasis requirement",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Staging and estimated weight pending",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "weight_known": false
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "minimum weight of 55.1 lb",
+            "Tufts must review cytology or histology for a qualifying long-bone tumor, or compatible radiographs if biopsy is not clinically indicated or was nondiagnostic. The study team also reviews staging, planned amputation, medications and laboratory results."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034",
+      "completed_at": "2026-12-09T04:11:21.256853-05:00",
+      "sha256": "1f1cfec6efeca6687db000cea98267d99cbbd7a5618cbcfe879b7bf2c8a8ddd1",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    },
+    {
+      "id": "jp-tokyo-histiocytic-sarcoma-anti-pd1-2026",
+      "source_key": "95715f34dbafaf5693ff",
+      "facts": "Exact Tokyo HS requires study-center biopsy confirming dog HS and residual detectability, excludes prior immunotherapy or immunosuppressants; availability for repeat visits. July 2026 is approval not enrollment cutoff; no numerical weight stated, funding detail absent.",
+      "cases": [
+        {
+          "label": "Histologically confirmed HS with residual detectable lesion and no pretreatment",
+          "state": "candidate",
+          "input": {
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "Tokyo biopsy confirmation with detectable histiocytic sarcoma remaining after biopsy; regular two-weekly visits. No previous immunotherapy or immunosuppressive medication. Large-dog eligibility has no published numerical threshold and requires center review."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Previously received immunotherapy",
+          "state": "exclude",
+          "input": {
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma",
+            "immunotherapy_history": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Center biopsy and whether any measurable lesion remains unknown",
+          "state": "conditional",
+          "input": {
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "whether an active treatment target is present",
+            "Tokyo biopsy confirmation with detectable histiocytic sarcoma remaining after biopsy; regular two-weekly visits. No previous immunotherapy or immunosuppressive medication. Large-dog eligibility has no published numerical threshold and requires center review."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "completed_at": "2026-12-09T03:50:19.271367-05:00",
+      "sha256": "c6332eb84d42dded0d8fe8d9d15fe955e97f530d4a4ecbc9df0c25774bc3bffb",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/issues-primary-02-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    },
+    {
+      "id": "eu-it-unimi-oncofap-mmae",
+      "source_key": "f3137e4b8c3e6b7c86f7",
+      "facts": "Lodi official detailed source: canine spontaneous qualifying FAP-positive tumour with limited standard options, suitability and testing required. Public details on trial funding include participating assessments; no dated close, separate 2023 announcement is launch evidence only.",
+      "cases": [
+        {
+          "label": "Confirmed active advanced solid tumor after ordinary therapy options exhausted",
+          "state": "candidate",
+          "input": {
+            "country": "Italy",
+            "cancer": "Other solid tumor",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "FAP expression must be confirmed on tumor histology/immunohistochemistry. The study team must establish that appropriate standard treatment is unavailable and that surgery is unsuitable because of morbidity/risk or symptomatic advanced disease. Renal, cardiac, liver and blood-count requirements need clinical review."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Standard effective treatment still available",
+          "state": "exclude",
+          "input": {
+            "country": "Italy",
+            "cancer": "Other solid tumor",
+            "standard_therapy_unavailable": "No"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Whether the proposed standard treatment is still an option unknown",
+          "state": "conditional",
+          "input": {
+            "country": "Italy",
+            "cancer": "Other solid tumor",
+            "standard_therapy_unavailable": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "whether standard anticancer treatment is no longer appropriate or feasible",
+            "FAP expression must be confirmed on tumor histology/immunohistochemistry. The study team must establish that appropriate standard treatment is unavailable and that surgery is unsuitable because of morbidity/risk or symptomatic advanced disease. Renal, cardiac, liver and blood-count requirements need clinical review."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
+      "completed_at": "2026-12-09T04:01:09.430355-05:00",
+      "sha256": "582b87b6ea491e880be2375facbf70c04b3c5f57a9a12f8cd198b368f94e84f8",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-36-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    },
+    {
+      "id": "penn-oral-scc-nir-margin-2026",
+      "source_key": "e645da6e07fd5412af32",
+      "facts": "Penn exact oral SCC recognized, surgery planned, no previous/current treatment for target, no immediate life-threatening comorbidity. Investigational part imaging with study contribution toward resection, without a separate anticancer intervention.",
+      "cases": [
+        {
+          "label": "Untreated oral SCC, planned surgery and owner considers study imaging",
+          "state": "candidate",
+          "input": {
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required previously untreated",
+            "required study surgery/amputation has not yet been confirmed",
+            "Confirmed oral SCC suitable for surgical excision; no prior or current surgery, radiation or chemotherapy for this cancer; travel to Penn Vet in Philadelphia is required."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Prior radiation for this oral SCC",
+          "state": "exclude",
+          "input": {
+            "cancer": "Oral squamous cell carcinoma",
+            "radiation": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Diagnosis confirmation not yet available",
+          "state": "conditional",
+          "input": {
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required previously untreated",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study surgery/amputation has not yet been confirmed",
+            "Confirmed oral SCC suitable for surgical excision; no prior or current surgery, radiation or chemotherapy for this cancer; travel to Penn Vet in Philadelphia is required."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.vet.upenn.edu/clinical-trial/intraoperative-detection-of-oral-squamous-cell-carcinoma-margins-in-dogs-using-cathepsin-activated-near-infrared-nir-imaging/",
+      "completed_at": "2026-12-09T04:11:29.260224-05:00",
+      "sha256": "dffcaf16726ce61ce1eb201140dc47ac61860039b63dbfd7a826eba87820d074",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-03-d9-transport.json",
+      "scope": "Current eligibility comparison; present intake not inferred; verified case gate is separate from whole clinical protocol review."
+    }
+  ]
+}
