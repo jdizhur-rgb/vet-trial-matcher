@@ -1,0 +1,344 @@
+{
+  "test_scope": "Cases derived from exact current source reviews; tested deployed matcher JS/data code path. Candidate does not prove clinical acceptance.",
+  "records": [
+    {
+      "id": "purdue-osa-functional-imaging-treatment-access",
+      "source_key": "be844b1dc21c536253fc",
+      "facts": "Purdue West Lafayette, Functional Imaging of OSA prior to amputation; enrollment explicitly active for this section. Histology/cytology confirmation and limb long-bone location, fit for anesthesia and surgery, no known metastasis, no prior OSA therapy, ordinary analgesia permitted, specified immunosuppression is excluded. Imaging and anesthesia costs covered plus $2,000 hospital credit; PI Michael Childress and same exact trial nurse contacts published. COTC pause on same page is a distinct section.",
+      "cases": [
+        {
+          "label": "Dog with confirmed limb OSA, no spread, amputation acceptable",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia fit",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Dog with confirmed spread on clinical staging",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Consider limb surgery, anatomic and staging details unknown",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "metastasis": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required appendicular osteosarcoma",
+            "required anesthesia fit",
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "completed_at": "2026-12-09T04:11:21.391226-05:00",
+      "sha256": "5ca93611a208f3cd5ecf30bf32daedbea8140cc8d1d3d9166eb70d3f8f7b987c",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    },
+    {
+      "id": "purdue-osa-biodynamic-imaging-treatment-access",
+      "source_key": "be844b1dc21c536253fc",
+      "facts": "Purdue West Lafayette, Biodynamic Imaging + standard carboplatin after amputation; explicitly active separate section. Long-bone OSA, no metastasis, willing to accept amputation/follow-up and standard carboplatin. Equivocal biopsy after imaging may enter individual assessment. Prior OSA therapy excluded; analgesia allowed. $1,000 hospital credit, no assertion that standard care is fully paid. Same clinic PI/contact, not the $2,000 Functional Imaging cohort.",
+      "cases": [
+        {
+          "label": "Dog with limb OSA seeking amputation and standard chemotherapy",
+          "state": "candidate",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia fit",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Dog with non-limb primary lesion",
+          "state": "exclude",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Diagnosis uncertain after inconclusive workup: preserve individual case review",
+          "state": "conditional",
+          "input": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia fit",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "completed_at": "2026-12-09T04:11:21.391226-05:00",
+      "sha256": "5ca93611a208f3cd5ecf30bf32daedbea8140cc8d1d3d9166eb70d3f8f7b987c",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    },
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "source_key": "f5b7ae90dfd2446848af",
+      "facts": "Midwestern University Glendale canine cancer chemotherapy, active owner route in clinical index. Dogs ≥12 months and validated one of the named malignant cancers; prior corticosteroids, chemotherapy, immunotherapy or radiation ineligible; no planned anesthetic procedure during study; assess concurrent disease. Exam, bloodwork and chemotherapy covered, other costs unpublished. Contacts Dr. Kara Thomas and Dr. Natacha Montalvo are on the exact page. No calendar cutoff.",
+      "cases": [
+        {
+          "label": "Validated untreated canine soft tissue sarcoma at earliest published age",
+          "state": "candidate",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "age": 1
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Juvenile dog with same diagnosis below 12 months",
+          "state": "exclude",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "age": 0.9
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Uncertain age and prior steroid exposure: study-team screening",
+          "state": "conditional",
+          "input": {
+            "cancer": "Soft tissue sarcoma",
+            "age_known": false,
+            "steroids": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "whether previous systemic steroid treatment is excluded (topical-only use needs study-team review)",
+            "minimum age of 1 years",
+            "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+      "completed_at": "2026-12-09T04:09:06.174881-05:00",
+      "sha256": "51776d881a00fa938b944b38214d1e06e29daaf721340ad487c6a7974bb6258f",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    },
+    {
+      "id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
+      "source_key": "3721773296fec518bb72",
+      "facts": "Current exact Illinois PDF, feline bulky oral SCC, may be biopsied/irradiated, strict >1 year, confirm cytology/histology, diabetes/untreated comorbidity/anesthetic risk and specified renal disease are exclusions. Screen and exam charges separate from covered radiation, feeding tube, scheduled studies and medication. Trial desk Urbana, recheck/eligibility visits local; no exact cutoff. No substitution with former bexagliflozin protocol.",
+      "cases": [
+        {
+          "label": "Adult cat with confirmed oral SCC and radiation accepted",
+          "state": "candidate",
+          "input": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 2
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia candidate",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: significant comorbidity",
+            "required study radiation has not yet been confirmed",
+            "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+          ],
+          "pass": true
+        },
+        {
+          "label": "A cat exactly one year old does not meet >1 year",
+          "state": "exclude",
+          "input": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 1
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Age and diagnosis not yet confirmed",
+          "state": "conditional",
+          "input": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": false,
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "age strictly above 1 years",
+            "required anesthesia candidate",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: significant comorbidity",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed",
+            "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/11/OSCC-RT-Olap-and-Metformin-Trial.pdf",
+      "completed_at": "2026-12-09T04:10:33.473862-05:00",
+      "sha256": "02471e4e098cfa1d14046a53005b40470cb8b173606b6c25d67d5ecdddeb7aea",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-03-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    },
+    {
+      "id": "au-peninsula-distal-sts-synchrotron",
+      "source_key": "35fb05107abbd9ef75ce",
+      "facts": "Peninsula Mornington Australian Synchrotron trial, 12 planned candidates (capacity, not available slots). Only distal limb STS with impending amputation, fit for anesthesia, disease-free outside the local tumour, before therapeutic surgery. Study expenses unpublished. Separate clinical site/referral and treatment facility. No exact cutoff.",
+      "cases": [
+        {
+          "label": "Australian untreated clinically eligible distal-limb dog with STS",
+          "state": "candidate",
+          "input": {
+            "country": "Australia",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia candidate",
+            "The study team must confirm that the sarcoma is below the elbow or stifle and that there is no known systemic disease."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Known extra-local metastases exclude the candidate",
+          "state": "exclude",
+          "input": {
+            "country": "Australia",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Unconfirmed anatomy and distant disease remain screening factors",
+          "state": "conditional",
+          "input": {
+            "country": "Australia",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required anesthesia candidate",
+            "pathology/cytology confirmation of the diagnosis",
+            "whether staging confirms no metastasis",
+            "The study team must confirm that the sarcoma is below the elbow or stifle and that there is no known systemic disease."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+      "completed_at": "2026-12-09T04:11:24.057888-05:00",
+      "sha256": "815fe4369054dd98b05a32949a7be401b25f3dde6dab361a153703f05327bf73",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    },
+    {
+      "id": "eu-ch-large-tumor-lattice-sbrt",
+      "source_key": "eb445189d008fad25753",
+      "facts": "Текущая Zurich страница разрешает участие и подтверждает рандомизацию Lattice / SBRT, пять последовательных дней, собак с большой неоперабельной опухолью или выбором RT вместо операции. Дата 26 октября — редакция, не закрытие набора. Платежи на странице не раскрыты; отдельная брошюра проверяется.",
+      "cases": [
+        {
+          "label": "Switzerland dog with validated large inoperable solid tumour",
+          "state": "candidate",
+          "input": {
+            "country": "Switzerland",
+            "cancer": "Soft tissue sarcoma",
+            "large_inoperable_or_rt_preferred": "Yes"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study radiation has not yet been confirmed",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Tumour neither large/inoperable nor needing radiotherapy preferentially",
+          "state": "exclude",
+          "input": {
+            "country": "Switzerland",
+            "cancer": "Soft tissue sarcoma",
+            "large_inoperable_or_rt_preferred": "No"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Whether the mass is suitable and radiotherapy preferred has not been confirmed",
+          "state": "conditional",
+          "input": {
+            "country": "Switzerland",
+            "cancer": "Soft tissue sarcoma",
+            "large_inoperable_or_rt_preferred": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "whether the tumor is large/inoperable or radiotherapy is preferred to surgery",
+            "required study radiation has not yet been confirmed",
+            "investigator must confirm diagnosis-specific eligibility"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "completed_at": "2026-12-09T04:10:34.140168-05:00",
+      "sha256": "35a45cc295b38328c1ef3af49a5355c7509b18b1cf047f15e0f8cb6f25aa3305",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-03-d9-transport.json",
+      "scope": "Current exact protocol for eligibility case split, not a statement of available slots."
+    }
+  ]
+}
