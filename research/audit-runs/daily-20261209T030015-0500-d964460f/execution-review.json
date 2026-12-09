@@ -360,20 +360,40 @@
     },
     {
       "source_id": "usa-metropolitan-vet-current-trials",
-      "reviewed_at": "2026-12-09T03:15:26.879575-05:00",
-      "finding": "Текущий местный перечень содержит PUSH Akron, два диагностических предложения и сбор образцов при эпителиотропной лимфоме. Оба местных названия SOLID описывают рецидив после CHOP; один и тот же лечебный тип нельзя выдавать за подтверждение first-line CHOP.",
-      "catalog_comparison": "Точные текущие IDs из сопоставления: ethos-solid-relapse",
+      "reviewed_at": "2026-12-09T05:36:41.735284-05:00",
+      "finding": "Visible oncology roster reconciled: exact PUSH Akron, both SOLID labels express the same relapse after CHOP, plus Volition, oncology and epitheliotropic biospecimens. First-line separate older flyer does not change this local assessment.",
+      "catalog_comparison": "The actual local named programs were matched individually; site availability outside present documents was not inferred.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/reconciliation-02.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/fifth-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
       ],
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": null,
-      "change_reviews": [],
-      "remaining_available_steps": [
-        "Сверить точные текущие разрешённые местные карточки отдельно по PUSH и SOLID, границы Akron/Cleveland и условия набора."
+      "roster_complete": true,
+      "protocols": [
+        "ethos-epush-hsa",
+        "ethos-solid-relapse"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://www.metropolitanvet.com/current-clinical-trials",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/fifth-d9-transport.json",
+          "finding": "Visible oncology roster reconciled: exact PUSH Akron, both SOLID labels express the same relapse after CHOP, plus Volition, oncology and epitheliotropic biospecimens. First-line separate older flyer does not change this local assessment.",
+          "catalog_impact": "Only this network’s stated protocols; no unrelated condition was propagated."
+        },
+        {
+          "document": "https://www.metropolitanvet.com/pet-owners-clinical-trials",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
+          "finding": "Visible oncology roster reconciled: exact PUSH Akron, both SOLID labels express the same relapse after CHOP, plus Volition, oncology and epitheliotropic biospecimens. First-line separate older flyer does not change this local assessment.",
+          "catalog_impact": "Only this network’s stated protocols; no unrelated condition was propagated."
+        }
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Every cancer trial in the actual published clinic lists has a local program disposition and competing medical questions are tracked separately.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/fifth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json"
       ]
     },
     {
@@ -2399,19 +2419,31 @@
     },
     {
       "source_id": "usa-medvet-clinical-studies",
-      "reviewed_at": "2026-12-09T04:08:08.832093-05:00",
-      "finding": "Действующий список MedVet разделяет Salt Lake City, Cincinnati, Cleveland, Pittsburgh и приостановленный Chicago; Chicago нельзя считать открытым по общей спонсорской строке. Четыре упомянутых активных/ограниченных сайта сверяются по собственным данным.",
-      "catalog_comparison": "Точные рассмотренные IDs: medvet-egfr-her2-vaccine-2026",
+      "reviewed_at": "2026-12-09T05:36:41.735313-05:00",
+      "finding": "Exact currently published cancer program and local MedVet restrictions reconciled; other visible named cohorts are nononcology. Local stated criteria do not apply to whole CCA list.",
+      "catalog_comparison": "The actual local named programs were matched individually; site availability outside present documents was not inferred.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-08.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
       ],
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": null,
-      "change_reviews": [],
-      "remaining_available_steps": [
-        "Сопоставить все эти места с production и не переносить их условия на остальные центры сети."
+      "roster_complete": true,
+      "protocols": [
+        "medvet-egfr-her2-vaccine-2026"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://www.medvet.com/clinical-studies/",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json",
+          "finding": "Exact currently published cancer program and local MedVet restrictions reconciled; other visible named cohorts are nononcology. Local stated criteria do not apply to whole CCA list.",
+          "catalog_impact": "Only this network’s stated protocols; no unrelated condition was propagated."
+        }
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Every cancer trial in the actual published clinic lists has a local program disposition and competing medical questions are tracked separately.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json"
       ]
     },
     {
@@ -3871,51 +3903,57 @@
       "trial_id": "taiwan-evergreen-il15-melanoma-osa",
       "kind": "full_protocol",
       "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-09T03:54:26.099182-05:00",
-      "finding": "Первичное Evergreen объявление 03.09.2025 прочитано сегодня: melanoma/OSA с лёгочным очагом >1,0 см, бесплатное исследовательское лекарство, обследования и сопутствующие медикаменты за счёт владельца. Не опубликована текущая дата окончания или новое подтверждение всех мест.",
+      "reviewed_at": "2026-12-09T05:36:41.715574-05:00",
+      "finding": "Отдельная прочитанная Evergreen клиническая карточка публикует melanoma/OSA с лёгочным очагом строго >1 см. Три независимых случая прошли. Нет подтверждения из NTU отдельного локального слота и крайнего срока.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/primary-date-wave-06.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-public-captures-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issues-primary-03-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/discovery-followup-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/discovery-followup-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-19.json"
       ],
       "question": "Read the full primary protocol and reconcile current published facts.",
-      "next_action": "Сверить отдельные текущие точные места и публикацию календаря, сохранить исходную дату объявления."
+      "next_action": "Сверить отдельный NTU текущий участнический материал и дату; PT001 не замена."
     },
     {
       "issue_id": "full_protocol:taiwan-protect-pt001-oral-melanoma",
       "trial_id": "taiwan-protect-pt001-oral-melanoma",
       "kind": "full_protocol",
       "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-09T03:54:26.099197-05:00",
-      "finding": "Точная текущая спонсорская карточка PT001 от 26.10.2025 по нынешней проверке содержит восемь мест и условия II–III, без поимённых активных мест на сегодня и без общего финансирования.",
+      "reviewed_at": "2026-12-09T05:36:41.715552-05:00",
+      "finding": "Восемь отдельных local queries подтвердили only sponsor list; отдельный Evergreen найденный клинический протокол IL‑15 отличается. Три случая прошли, нет основания переносить цену/дату между местами.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/primary-date-wave-06.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-public-captures-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-07.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/discovery-followup-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/discovery-followup-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-19.json"
       ],
       "question": "Which eight Taiwan clinics currently have capacity and what costs and final intake date are published?",
-      "next_action": "Проверить опубликованные где доступны отдельные клинические карточки; не распространить субсидию Fur Baby на другие места."
+      "next_action": "Сверять появление датированного PT001 объявления каждой клиники и отдельного покрытия через исходные клинические материалы."
     },
     {
       "issue_id": "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
       "trial_id": "nz-kvs-kv9-solid-tumor-pilot",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-09T03:54:26.099210-05:00",
-      "finding": "Официальный живой FAQ прямо называет приём собак и кошек; основная карточка детализирует собачью ветку, клиническое лечение покрыто отдельно от исходной диагностики. Все восемь прежних клиник не подтверждены как имеющие места.",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-09T05:36:41.715580-05:00",
+      "finding": "Точная нынешняя owner карточка и FAQ подтверждают оплату исследования, dogs/cats и требование доступного очага. Три сценария прошли. Публичный wording <5 см, общая каноническая граница 5 см требует отдельной клинической квалификации. По клиникам прямые слоты не подтверждены.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-07.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/primary-date-wave-06.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-public-captures-07.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-07.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-07.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-19.json"
       ],
       "question": "Which of eight historical sites currently have places and is a separately eligible cat cohort actually open?",
-      "next_action": "Найти конкретную ветеринарную текущую активацию мест и подробные отдельно применимые кошачьи критерии."
+      "next_action": "Юле: точная граница 5 см, ветки кошек и контекст отдельной FAQ. Сохранить опубликованные критерии до однозначной первичной границы."
     },
     {
       "issue_id": "full_protocol:vt-osa-histotripsy-anti-pd1-2027",
@@ -3983,15 +4021,17 @@
       "issue_id": "full_protocol:medvet-egfr-her2-vaccine-2026",
       "trial_id": "medvet-egfr-her2-vaccine-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-09T04:08:08.832201-05:00",
-      "finding": "MedVet отмечает Chicago paused, Salt Lake City enrolling, два Ohio только existing patients и Pittsburgh только для Pennsylvania; VCCS отдельно публикует маршрут, собственную оговорку для probable OSA и расходы за визит, бесплатна вакцина.",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-09T05:36:41.715584-05:00",
+      "finding": "Четыре локальных MedVet места и пауза Chicago сопоставлены поимённо с 14 строками CCA и 10 каноническими. Местные ограничения и отсутствие обычных слотов Santa Fe не разрешены в другие центры. Stamford сохраняет разные суммы страницы/согласия.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-08.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-08-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-19.json"
       ],
       "question": "Reconciled same Therajan EGFR/HER2 treatment across 14 named CCA sites: ten catalog sites; Chicago, Richmond and Missouri explicitly not enrolling; Santa Fe list entry conflicts with facility’s own no-enrolling status already preserved. Sponsor common diagnoses differ from BARC site-specific indications; Phoenix has no exact local intake clarification.",
-      "next_action": "Проверить точный diff против canonical site flags и спорных критериев, затем публиковать подтверждённые изменения отдельно."
+      "next_action": "Юле: модель показа известных различий цены Stamford и отсутствие подтверждённого local slot Phoenix/Santa Fe; совместные критерии не расширять."
     },
     {
       "issue_id": "full_protocol:leah-bcell-cart-2026",
@@ -4826,10 +4866,10 @@
       "trial_id": "ethos-solid-relapse",
       "kind": "full_protocol",
       "state": "OPEN_AVAILABLE",
-      "finding": "Официальный текущий локальный Metropolitan реестр подтверждает scope relapse после первого CHOP. Найденный другой официальный PDF с $6000 и ранее не леченными собаками — first-line, не relapse. Шесть сохранённых центров ещё требуют отдельных текущих условий; стоимость между ветками не перенесена.",
-      "next_action": "Сверить оставшиеся пять мест и критерий ожидания 7 дней по самостоятельным клиническим страницам.",
+      "finding": "Прочитаны два нынешних местных объявления Metropolitan Akron/Cleveland; оба явно описывают рецидив после CHOP. Отдельный спонсорский точный маршрут под ограничением. Возвращение первой линии из этих источников не подтверждено.",
+      "next_action": "Нужны отдельные датированные клинические документы других центров и точное локальное 7-дневное условие.",
       "question": "Current SOLID enrollment/site allocation, CHOP-relapse cohort and owner cost terms; preserve current Metropolitan corroboration without assuming all corporate sites.",
-      "reviewed_at": "2026-12-09T04:46:05.356139-05:00",
+      "reviewed_at": "2026-12-09T05:36:41.715588-05:00",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-12.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/companion-route-and-web-evidence-12.json",
@@ -4839,7 +4879,9 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/protocolfocus10-03-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/fallback10-20-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/fifth-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-19.json"
       ]
     },
     {
@@ -6532,6 +6574,116 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/recent-regional-and-focused-search-16.json"
       ],
       "screening_status": "Seven-day overlap with provider filter expanded to ten days; dated and historical results separately screened."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"國立台灣大學附設動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"長青動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"中和杜瑪動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"國立中興大學獸醫教學醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"泡泡動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"吉米哈利動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"沃可動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "Taiwan",
+      "region": "East Asia",
+      "language": "zh-Hant",
+      "query": "\"中興梅西動物醫院\" PT001 犬 口腔黑色素瘤 田間臨床試驗 受試者招募 現在 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "New Zealand",
+      "region": "Oceania",
+      "language": "en",
+      "query": "Kv9 clinical pilot 'CareVets Glen Eden' 'Rappaw Central' New Zealand currently accepting cats treatment clinic costs 2026",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
+    },
+    {
+      "country": "United States",
+      "region": "North America",
+      "language": "en",
+      "query": "Metropolitan Veterinary Hospital Akron Cleveland study Ethos SOLID Relapse eligibility lymphoma 7 days cyclophosphamide funding",
+      "pass": "current_undated",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json"
+      ],
+      "screening_status": "One site or protocol comparison; a directory is not trial-level evidence."
     }
   ],
   "discovered_urls": [
@@ -6644,7 +6796,9 @@
     "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
     "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
     "https://www.barcseattle.com/clinical-trials-index",
-    "https://www.vm.ntu.edu.tw/service_detail/73"
+    "https://www.vm.ntu.edu.tw/service_detail/73",
+    "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+    "https://vmth.nchu.edu.tw/notice"
   ],
   "leads": [
     {
@@ -8341,6 +8495,32 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/canada-barc-and-funding-reconciliation-17.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/national-focal-and-handoff-17.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [],
+      "identity_comparison": null,
+      "reason": "Actual Ethos official separate Volition feline large cell lymphoma research involves biomarker specimens around normal care; no investigation allocating oncology treatment.",
+      "primary_url": "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/target19-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://vmth.nchu.edu.tw/notice",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [],
+      "identity_comparison": null,
+      "reason": "Official NCHU notice index is not a protocol-level independent PT001 activation or date.",
+      "primary_url": "https://vmth.nchu.edu.tw/notice",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/multicenter-provenance-19.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/target19-d9-transport.json"
       ],
       "unperformed_steps": []
     }

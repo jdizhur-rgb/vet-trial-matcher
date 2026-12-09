@@ -1,0 +1,176 @@
+{
+  "test_scope": "Cases derived from exact current source reviews; tested deployed matcher JS/data code path. Candidate does not prove clinical acceptance.",
+  "records": [
+    {
+      "id": "taiwan-protect-pt001-oral-melanoma",
+      "source_key": "11e01421adb7b855f637",
+      "facts": "Official Protect Oct 26 2025 invitation, confirmed canine oral melanoma stage II–III, at least one year, must be able to suspend other tumor therapy, prior radiation excluded; current announcement does not publish site-specific dates or slots.",
+      "cases": [
+        {
+          "label": "Dog one year old with confirmed oral melanoma and no prior radiation; stage to confirm",
+          "state": "candidate",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Oral melanoma",
+            "age": 1
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required oral melanoma at stage II or III",
+            "required suspension of other anticancer treatments"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Prior local radiation to the target oral lesion",
+          "state": "exclude",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Oral melanoma",
+            "radiation": "Previously received"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Unknown certainty and staging for otherwise eligible dog",
+          "state": "conditional",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required oral melanoma at stage II or III",
+            "required suspension of other anticancer treatments",
+            "pathology/cytology confirmation of the diagnosis"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.protectvac.com/news-18.html",
+      "sha256": "fc86bec0f2093482e51b37344e723294237fbd5861c1bab7223dd153fed52324",
+      "completed_at": "2026-12-09T04:02:32.146593-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-06-d9-transport.json",
+      "scope": "Actual source-derived selection cases. Specific clinical slots, diagnoses not included in the prompts, and prices across centers are not validated."
+    },
+    {
+      "id": "taiwan-evergreen-il15-melanoma-osa",
+      "source_key": "e79297d7ab42aa09a51a",
+      "facts": "Taiwan Evergreen primary is independent of PT001. Dogs with confirmed melanoma or OSA and pulmonary metastatic lesion strictly larger than 1cm, not receiving steroids/immunosuppressants; conditional size assessment required. Current public notice is undated for closure.",
+      "cases": [
+        {
+          "label": "Dog with confirmed osteosarcoma and lung metastases greater than 1 cm, prescreening requested",
+          "state": "candidate",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required measurable lung metastases",
+            "required lung metastatic lesion strictly above (cm): 1"
+          ],
+          "pass": true
+        },
+        {
+          "label": "No known metastases cannot enter this pulmonary-metastasis cohort",
+          "state": "exclude",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Lung staging and lesion measurement not available",
+          "state": "conditional",
+          "input": {
+            "country": "Taiwan",
+            "cancer": "Osteosarcoma",
+            "metastasis": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required measurable lung metastases",
+            "required lung metastatic lesion strictly above (cm): 1",
+            "whether metastasis is confirmed"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
+      "sha256": "ff6064d43fb368042e772c0612ab6def6becde06d8d02f0b0389ee8ee3b22816",
+      "completed_at": "2026-12-09T03:50:25.105331-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/issues-primary-03-d9-transport.json",
+      "scope": "Actual source-derived selection cases. Specific clinical slots, diagnoses not included in the prompts, and prices across centers are not validated."
+    },
+    {
+      "id": "nz-kvs-kv9-solid-tumor-pilot",
+      "source_key": "53161e9325dea4fffff3",
+      "facts": "Kv9 current owner protocol requires qualifying injectable residual tumour. FAQ accepts dogs/cats, exact feline histology and local site criteria still need screening. Core support during the study is distinct from routine diagnostic workup.",
+      "cases": [
+        {
+          "label": "Dog with confirmed accessible mast cell tumor, no concurrent chemotherapy",
+          "state": "candidate",
+          "input": {
+            "country": "New Zealand",
+            "cancer": "Mast cell tumor",
+            "kv9_concurrent_drugs_eligible": "Yes"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required tumor safely accessible for intratumoral injections",
+            "required minimum tumor size (cm): 1",
+            "required maximum tumor size (cm): 5",
+            "Pathologist-confirmed cytology or biopsy; accessible tumor approximately 1–5 cm. No concurrent chemotherapy or disallowed immune-modulating medication, but the protocol explicitly permits Apoquel, Cytopoint, Beransa and recent vaccination. Soft tissue sarcoma must not have surface wounds; other tumor types are assessed individually. Residual/recurrent tumors after surgery may qualify if at least 1 × 1 cm remains. Full referral, feline-specific criteria, medication exceptions and site availability require KVS screening."
+          ],
+          "pass": true
+        },
+        {
+          "label": "Current chemotherapy outside qualifying Kv9 pilot",
+          "state": "exclude",
+          "input": {
+            "country": "New Zealand",
+            "cancer": "Mast cell tumor",
+            "chemo": "Currently receiving"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Potential cat with a solid carcinoma; biopsy and drug eligibility unknown",
+          "state": "conditional",
+          "input": {
+            "country": "New Zealand",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required tumor safely accessible for intratumoral injections",
+            "required minimum tumor size (cm): 1",
+            "required maximum tumor size (cm): 5",
+            "required Kv9-compatible concurrent medication (Apoquel, Cytopoint, Beransa and recent vaccination may be allowed)",
+            "pathology/cytology confirmation of the diagnosis",
+            "Pathologist-confirmed cytology or biopsy; accessible tumor approximately 1–5 cm. No concurrent chemotherapy or disallowed immune-modulating medication, but the protocol explicitly permits Apoquel, Cytopoint, Beransa and recent vaccination. Soft tissue sarcoma must not have surface wounds; other tumor types are assessed individually. Residual/recurrent tumors after surgery may qualify if at least 1 × 1 cm remains. Full referral, feline-specific criteria, medication exceptions and site availability require KVS screening."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.kodevet9.com/clinical-trial",
+      "sha256": "b3a186372d4983a6f7c5b02d99b524228c9de6a0512e22dbc2b4b67d8a5df664",
+      "completed_at": "2026-12-09T03:44:07.240884-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/nextpriority-04-d9-transport.json",
+      "scope": "Actual source-derived selection cases. Specific clinical slots, diagnoses not included in the prompts, and prices across centers are not validated."
+    }
+  ]
+}
