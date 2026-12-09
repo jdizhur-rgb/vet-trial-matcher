@@ -1,6 +1,6 @@
 {
   "run_id": "daily-20261209T030015-0500-d964460f",
-  "compared_at": "2026-12-09T05:13:05.164189-05:00",
+  "compared_at": "2026-12-09T05:22:10.883061-05:00",
   "canonical_total": 340,
   "rows": [
     {
@@ -1255,7 +1255,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_document_no_cutoff",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -1277,10 +1279,8 @@
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "isu-osa-radiation: прочитать текущий точный документ для даты/продления и сферы: https://vetmed.iastate.edu/vmc/clinical-trials/canine-osteosarcoma-and-external-beam-radiation/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "wsu-sts-local-immunotherapy",
@@ -1422,16 +1422,33 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "APPL and chemotherapy for canine multicentric lymphoma; exact legacy child returned 404. Independent current university list lacks a dated APPL intake entry."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/asparaginase-procarbazine-prednisone-and-lomustine-appl-for-canine-multicentric-lymphoma-2/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:37.219988-05:00",
+          "completed_at": "2026-12-09T05:14:44.206643-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "b9828d9a72eca3928519",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-01-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-lymphoma-appl: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-bcell-study",
@@ -1445,7 +1462,10 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Legacy named B-cell trial redirects to whole gallery; COTC, M029, and current trials around lymphoma are distinct. No exact controlled B-cell protocol date identified."
       },
       "sites": [],
       "actual_current_attempts": [
@@ -1463,14 +1483,43 @@
           "barrier": null,
           "raw_capture_key": "b85991e61e32652706e0",
           "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-07-d9-transport.json"
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/clinical-study-for-b-cell-lymphoma-in-dogs/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:37.220128-05:00",
+          "completed_at": "2026-12-09T05:14:44.058538-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-01-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:44.058713-05:00",
+          "completed_at": "2026-12-09T05:14:48.481385-05:00",
+          "http_status": 200,
+          "sha256": "9074d63102f272a854541b9f046ab43a62ac563cd6b951c2eb9658b2f1fe7e0f",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "bdd1ea69280a1b3a9013",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-01-d9-transport.json"
         }
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-bcell-study: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-brain-chemo",
@@ -1484,16 +1533,49 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Legacy individual URL now redirects to current gallery; there is a separately verified current brain-chemotherapy card, but similar headings do not prove that the old hidden record shares its date."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/non-surgical-chemotherapy-treatment-for-canine-brain-tumors/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:48.556325-05:00",
+          "completed_at": "2026-12-09T05:14:52.415476-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-02-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:52.415604-05:00",
+          "completed_at": "2026-12-09T05:14:56.085825-05:00",
+          "http_status": 200,
+          "sha256": "ff42a9435ad75af8e7093aabfacd1746e765b7e3eeee71a2c5e78e5d9a173fb9",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "1ac2a85d35a0aa79c31b",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-02-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-brain-chemo: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "oregon-lymphoma-microbiome",
@@ -1530,16 +1612,48 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Original Colorado SOCH child is currently 404; sponsor/flyer literature points to cohort screening not new cancer treatment. Public current Colorado intake date unavailable."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/soch-scout-out-hemangiosarcoma-study/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:48.556503-05:00",
+          "completed_at": "2026-12-09T05:14:53.405039-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "10e9b3ea82d3104231df",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-02-d9-transport.json"
+        },
+        {
+          "url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/09/SOCH-Clinical-Trial-Flyer.pdf",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:16:33.281806-05:00",
+          "completed_at": "2026-12-09T05:16:38.292214-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-altA-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-soch-hsa: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-agasaca-node-map",
@@ -1596,16 +1710,33 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Exact former cryotherapy-only child 404; current CSU roster and name search no exact open cutaneous canine mast cell cryo date. Distinct from published RT+gilvetmab."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/cryotherapy-for-canine-mast-cell-tumors/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:56.141256-05:00",
+          "completed_at": "2026-12-09T05:14:59.856954-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "a3180098a7630fe86b57",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-03-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-mct-cryo: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-mct-rt-gilvetmab",
@@ -1619,16 +1750,63 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_historical_accrual_no_new_cutoff",
+        "today_exact_wording": "May 2024–June 2025 (observed historic recruitment of published cohort)",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-radiation-therapy-and-gilvetmab-for-the-treatment-of-mast-cell-tumors-in-dogs/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:14:56.141492-05:00",
+          "completed_at": "2026-12-09T05:15:00.321392-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-03-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:00.321577-05:00",
+          "completed_at": "2026-12-09T05:15:03.671926-05:00",
+          "http_status": 200,
+          "sha256": "decad100955f5d68663d2938c30f2af9542b8deac4e279ac63df07258f4ab27c",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "85e2500f981351991417",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-03-d9-transport.json"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13745615/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:16:33.280752-05:00",
+          "completed_at": "2026-12-09T05:16:38.292481-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-altA-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-mct-rt-gilvetmab: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-mct-gilvetmab-toceranib",
@@ -1642,16 +1820,49 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Exact old combined systemic treatment URL redirects to new gallery without same arm. Merck grant recipients and different RT+antibody paper do not establish a current site or cutoff."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-therapy-with-gilvetmab-and-toceranib-in-dogs-with-mast-cell-tumors/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:03.740306-05:00",
+          "completed_at": "2026-12-09T05:15:07.805828-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-04-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:07.806026-05:00",
+          "completed_at": "2026-12-09T05:15:11.587423-05:00",
+          "http_status": 200,
+          "sha256": "ce5a3a1cd41bed20937e3145cd731c46798bdff9063a10de143695b916111777",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "5630b51a07d611ecd773",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-04-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-mct-gilvetmab-toceranib: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-cotc031-solid",
@@ -1665,7 +1876,10 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Exact old study child 404. Permitted NCI closed-list path had transport failure and no usable rendered body. Do not infer date based on COTC033 or Minnesota ORBIT."
       },
       "sites": [],
       "actual_current_attempts": [
@@ -1683,14 +1897,42 @@
           "barrier": null,
           "raw_capture_key": "f490fd3ac9c4ad7acd55",
           "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-08-d9-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/cotc031-novel-immune-therapy-for-dogs-with-lymphoma-or-solid-tumors/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:03.740886-05:00",
+          "completed_at": "2026-12-09T05:15:07.813037-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "34234a99fbb32b7153dd",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-04-d9-transport.json"
+        },
+        {
+          "url": "https://ccr.cancer.gov/comparative-oncology-program/closed-trials",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:16:33.280220-05:00",
+          "completed_at": "2026-12-09T05:16:38.290866-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5000 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-altA-d9-transport.json"
         }
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-cotc031-solid: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-feline-oscc-lsd1",
@@ -1704,7 +1946,10 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Former exact feline LSD-1 child 404. Current feline immune cohort and Illinois protocol have distinct interventions; neither applies a date to this one."
       },
       "sites": [],
       "actual_current_attempts": [
@@ -1722,14 +1967,27 @@
           "barrier": null,
           "raw_capture_key": "b4c2baba1ff6ecb8ddf1",
           "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-09-d9-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/novel-therapy-with-lsd-1-inhibitor-for-cats-with-oral-squamous-cell-carcinoma/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:11.669534-05:00",
+          "completed_at": "2026-12-09T05:15:17.080278-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "1671d172c9f6a8822d7e",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-05-d9-transport.json"
         }
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-feline-oscc-lsd1: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-sinonasal-lattice",
@@ -1743,16 +2001,48 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Exact old sinonasal Lattice child 404. Publication search finds case feasibility research but no separately dated current enrollment or safe unambiguous linkage."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.csuanimalcancercenter.org/lattice-radiation-therapys-effect-on-the-immune-response-in-canine-sinonasal-carcinoma/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:11.669697-05:00",
+          "completed_at": "2026-12-09T05:15:17.015604-05:00",
+          "http_status": 404,
+          "sha256": "b6ffb899c6bbe5ed496163b96f8dca0af539155cd94da363478b11a0733527eb",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 69555,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "efabda6bfd88acdf581a",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-05-d9-transport.json"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41074083/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:16:33.281064-05:00",
+          "completed_at": "2026-12-09T05:16:38.295203-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-altA-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-sinonasal-lattice: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-osa-car-t-met",
@@ -1831,16 +2121,49 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Exact two-drug canine mucosal melanoma legacy URL redirects to gallery; targeted search mainly human, no current distinct canine cohort date."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-trametinib-and-sapanisertib-clinical-trial-pilot-study-for-canine-mucosal-melanoma/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:17.165278-05:00",
+          "completed_at": "2026-12-09T05:15:20.961636-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-06-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:20.961835-05:00",
+          "completed_at": "2026-12-09T05:15:24.839500-05:00",
+          "http_status": 200,
+          "sha256": "93d1c65c7300f6f16c9d7d35e7785f692ff0dcd3e311aca2fa2714483abc897a",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "27e02337b8a9faeb81b7",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-06-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-malignant-tram-sapan: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "wisc-rpt-metastatic",
@@ -2688,7 +3011,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_non_treatment",
+        "today_exact_wording": "March 31, 2027",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -2710,10 +3035,8 @@
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "osu-sts-microscopic-extension: прочитать текущий точный документ для даты/продления и сферы: https://vmc.vet.osu.edu/clinical-trials/characterization-soft-tissue-sarcoma-microscopic-extension"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "osu-feline-margin-oct",
@@ -2984,7 +3307,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_document_no_cutoff",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -3006,10 +3331,8 @@
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "ill-osa-car-t-current: прочитать текущий точный документ для даты/продления и сферы: https://vetmed.illinois.edu/2026/07/30/microscopic-metastatic-disease-appendicular-osteosarcoma-dogs/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "ill-osa-il12-rt-current",
@@ -3258,7 +3581,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_lab_page_no_active_intake_date",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -3276,14 +3601,58 @@
           "barrier": null,
           "raw_capture_key": "56adf51ed5a0a5ae0889",
           "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-09-d9-transport.json"
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/stress-protein-inhibitor-spi-for-glioma-treatment/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:17.165430-05:00",
+          "completed_at": "2026-12-09T05:15:21.243161-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-06-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:21.243268-05:00",
+          "completed_at": "2026-12-09T05:15:25.035529-05:00",
+          "http_status": 200,
+          "sha256": "56ed7463cc825fec2f10a410cff97783f8c9f401c0ae38dac66243b0607896a3",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "763b44b2e49e498692d4",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-06-d9-transport.json"
+        },
+        {
+          "url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/pharmacologic-intervention-using-a-stress-protein-inhibitor-spi-cbt300-to-treat-gliomas-in-companion-dogs/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:16:33.280010-05:00",
+          "completed_at": "2026-12-09T05:16:38.291947-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-altA-d9-transport.json"
         }
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-glioma-spi: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/glioma-tumor/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-brain-cart-verdinexor",
@@ -3499,16 +3868,49 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_legacy_route_unavailable_or_replaced",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Legacy exact observation link redirects to generic current gallery. No exact current date after cancer/observational title search; no inference from standard therapy."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/dogs-scheduled-to-receive-doxorubicin-chemotherapy/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:25.097380-05:00",
+          "completed_at": "2026-12-09T05:15:29.074985-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://csuveterinaryhealth.org/clinical-trials/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-07-d9-transport.json"
+        },
+        {
+          "url": "https://csuveterinaryhealth.org/clinical-trials/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:29.075235-05:00",
+          "completed_at": "2026-12-09T05:15:32.946714-05:00",
+          "http_status": 200,
+          "sha256": "80dfe6404eeda63c00dc10c523dbbfc30ec65a0ea2ca3b4826cd498a9f773117",
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112768,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "7ffb0fca066cb2e718e2",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-07-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-doxorubicin-observational: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-targeted-agent-pk",
@@ -4123,16 +4525,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_nominal_feline_scope_unpublished",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Master and exact published VROC #6 and #7 describe canine glioma. No distinct exact feline arm or recruitment date was identified. Do not apply canine deadlines to cats."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "utsw-feline-brain-cancer-current: прочитать текущий точный документ для даты/продления и сферы: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-barc-feline-brain",
@@ -4288,16 +4691,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_other_site_do_not_transfer",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "VOS feline Tel-e-Vax not same as any already proven current VOS ECT study."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "evvivax-vos-televax-cat: прочитать текущий точный документ для даты/продления и сферы: https://www.evvivax.com/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "barc-gold-nanoparticle-photothermal-2026",
@@ -4697,16 +5101,48 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_non_treatment_ledger",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/observational-study-of-a-novel-canine-cancer-diet/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:25.097719-05:00",
+          "completed_at": "2026-12-09T05:15:29.848467-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://clinicaltrials.csuveterinaryhealth.org/s/observational-study-of-a-novel-canine-cancer-diet-249224/?ref=gallery",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-07-d9-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/s/observational-study-of-a-novel-canine-cancer-diet-249224/?ref=gallery",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:15:29.848788-05:00",
+          "completed_at": "2026-12-09T05:15:37.770838-05:00",
+          "http_status": 200,
+          "sha256": "a9232e393570cd803547ea2fad9870babd9f24c69a5e0a8c8d66e79e4b031d59",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 35861,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "4f13d2625e51a2aa05d9",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/csu16-07-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "csu-cancer-diet-observational: прочитать текущий точный документ для даты/продления и сферы: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "mizzou-epitheliotropic-laverdia",
@@ -4938,7 +5374,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_tolerability",
+        "today_exact_wording": "Aug. 1, 2027",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -4960,10 +5398,8 @@
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "case-cosmyc-it: прочитать текущий точный документ для даты/продления и сферы: https://www.coloradoanimalspecialty.com/clinical-studies/COSMyc-IT"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "case-bones-osa",
@@ -5262,7 +5698,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_document_no_cutoff",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -5284,10 +5722,8 @@
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "ethos-del-hsa: прочитать текущий точный документ для даты/продления и сферы: https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "elias-eci-novel-adjuvant-osa",
@@ -5721,16 +6157,32 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "historic_pilot_window_not_new_recruitment",
+        "today_exact_wording": "Jan 2023–Dec 2025 (research project period)",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:18:36.823297-05:00",
+          "completed_at": "2026-12-09T05:18:41.837824-05:00",
+          "http_status": 0,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "barrier": null,
+          "raw_capture_key": null,
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/intl16-direct-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "se-slu-oxc101-lymphoma-hsa-watch: прочитать текущий точный документ для даты/продления и сферы: https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-it-unimi-oncofap-mmae",
@@ -5937,16 +6389,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_other_site_do_not_transfer",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Tel-e-Vax cats/dogs lists broad collaboration; no exact Pisa study calendar."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-it-evvivax-televax-pisa-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.evvivax.com/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-it-evvivax-erbevax-osa-pisa-contactable",
@@ -5960,16 +6413,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_other_site_do_not_transfer",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Canine osteosarcoma Erb-e-Vax named, no individual current calendar or Pisa confirmation."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-it-evvivax-erbevax-osa-pisa-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.evvivax.com/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-it-evvivax-erbevax-tcc-pisa-contactable",
@@ -5983,16 +6437,33 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_other_site_do_not_transfer",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Archived registry PDF lists only Brewster/New York and a 2019–2021 calendar; no date extrapolation to Pisa."
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://static1.squarespace.com/static/5f2dd3919ef16d51c382ef18/t/5f7f8e1c8ecd9933dd0a118e/1602194972788/Her2%2BVaccine.pdf",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:18:36.823455-05:00",
+          "completed_at": "2026-12-09T05:18:42.479170-05:00",
+          "http_status": 200,
+          "sha256": "4866bf896a952031134ce1482839043bd11443e7389f9883df0213581565183e",
+          "content_type": "application/pdf",
+          "bytes": 58582,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "a243e947375a4710af01",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/intl16-direct-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-it-evvivax-erbevax-tcc-pisa-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.evvivax.com/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-it-evvivax-erbevax-feline-mammary-pisa-contactable",
@@ -6006,16 +6477,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_other_site_do_not_transfer",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Feline mammary Erb-e-Vax named, no individual Pisa enrollment evidence or date."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-it-evvivax-erbevax-feline-mammary-pisa-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.evvivax.com/clinical-trials.html"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-sp-immuvera-nebumet-registration-contactable",
@@ -6029,16 +6501,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_country_specific",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Spain: individual local-language search found no confirmed named recruiting veterinary site. Primary sponsor has a confirmatory development program and partner news, not a country-specific intake. No regulatory prediction used as recruitment deadline."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-sp-immuvera-nebumet-registration-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.immuvera.com/our-solution"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-po-immuvera-nebumet-registration-contactable",
@@ -6052,16 +6525,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_country_specific",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Portugal: individual local-language search found no confirmed named recruiting veterinary site. Primary sponsor has a confirmatory development program and partner news, not a country-specific intake. No regulatory prediction used as recruitment deadline."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-po-immuvera-nebumet-registration-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.immuvera.com/our-solution"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-it-immuvera-nebumet-registration-contactable",
@@ -6075,16 +6549,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_country_specific",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Italy: individual local-language search found no confirmed named recruiting veterinary site. Primary sponsor has a confirmatory development program and partner news, not a country-specific intake. No regulatory prediction used as recruitment deadline."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-it-immuvera-nebumet-registration-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.immuvera.com/our-solution"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-ge-immuvera-nebumet-registration-contactable",
@@ -6098,16 +6573,17 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "date_unpublished_country_specific",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json",
+        "expected_evidence_gap": "Germany: individual local-language search found no confirmed named recruiting veterinary site. Primary sponsor has a confirmatory development program and partner news, not a country-specific intake. No regulatory prediction used as recruitment deadline."
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-ge-immuvera-nebumet-registration-contactable: прочитать текущий точный документ для даты/продления и сферы: https://www.immuvera.com/our-solution"
-      ]
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-nl-versican-vaccine-invuc-contactable",
@@ -6206,7 +6682,9 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_document_no_cutoff",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [
@@ -6224,14 +6702,43 @@
           "barrier": null,
           "raw_capture_key": "f8bb2ac0c10342c04b71",
           "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-09-d9-transport.json"
+        },
+        {
+          "url": "https://www.unic.ac.cy/vet/2025/10/27/study-explores-non-invasive-cancer-treatment-for-dogs-and-cats/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:18:36.823861-05:00",
+          "completed_at": "2026-12-09T05:18:41.717326-05:00",
+          "http_status": 301,
+          "sha256": null,
+          "content_type": "",
+          "bytes": 0,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": null,
+          "advertised_redirect": "https://www.unic.ac.cy/study-explores-non-invasive-cancer-treatment-for-dogs-and-cats/",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/intl16-direct-d9-transport.json"
+        },
+        {
+          "url": "https://www.unic.ac.cy/study-explores-non-invasive-cancer-treatment-for-dogs-and-cats/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:18:41.717500-05:00",
+          "completed_at": "2026-12-09T05:18:45.926603-05:00",
+          "http_status": 200,
+          "sha256": "e50ce25109a62739db1ce4d79e81d8f20cf5ba550738dcd6bf219aac1d3f50a0",
+          "content_type": "text/html",
+          "bytes": 92648,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "156ec9bda900d69ede04",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/intl16-direct-d9-transport.json"
         }
       ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "eu-cy-fusvet-tumor-ablation-watch: прочитать текущий точный документ для даты/продления и сферы: https://www.unic.ac.cy/study-explores-non-invasive-cancer-treatment-for-dogs-and-cats/"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-uk-ndsr-high-grade-mammary-current",
@@ -7624,16 +8131,16 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_ocr_no_explicit_deadline",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "utsw-solid-cpmv: прочитать текущий точный документ для даты/продления и сферы: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "purdue-ucc-aks701d",
@@ -8034,16 +8541,16 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_closed_unchanged",
+        "today_exact_wording": "May 15, 2026 (AVMA study end; finished recruitment)",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "utsw-vroc-rt-histotripsy-solid-tumors: прочитать текущий точный документ для даты/продления и сферы: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-melanoma-crtnp-hifu-pdl1",
@@ -8057,16 +8564,16 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_ocr_no_explicit_deadline",
+        "today_exact_wording": null,
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
       "actual_current_attempts": [],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "utsw-vroc-melanoma-crtnp-hifu-pdl1: прочитать текущий точный документ для даты/продления и сферы: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-melanoma-carboplatin-hifu",
@@ -10081,16 +10588,32 @@
         "timezone": null,
         "clock_comparison": "no_structured_date",
         "compared_site_date": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_exact_closed_unchanged",
+        "today_exact_wording": "May 15, 2026 (AVMA study end; finished recruitment)",
+        "today_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/individual-deadlines-16.json"
       },
       "sites": [],
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/evaluation-of-combined-radiation-and-high-frequency-ultrasound-in-dogs-with-soft-tissue-sarcoma-953038/",
+          "kind": "REQUEST",
+          "method": "native_curl",
+          "attempted_at": "2026-12-09T05:19:06.498245-05:00",
+          "completed_at": "2026-12-09T05:19:11.179715-05:00",
+          "http_status": 200,
+          "sha256": "6a8cb3d08314bc73d2f0ed33b224c4a248462ab2bc90f7a42ea70b14127dd0b3",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 39532,
+          "error": null,
+          "barrier": null,
+          "raw_capture_key": "b62b425201bd519b43d0",
+          "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/exact16-d9-transport.json"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "vroc-rt-histotripsy: прочитать текущий точный документ для даты/продления и сферы: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
-      ]
+      "processing_assessment": "current_decision",
+      "unperformed_steps": []
     },
     {
       "record_id": "penn-bcell-car-t-registry",
