@@ -1,0 +1,261 @@
+{
+  "test_scope": "Cases derived from exact current source reviews; tested deployed matcher JS/data code path. Candidate does not prove clinical acceptance.",
+  "records": [
+    {
+      "id": "vt-thyroid-histotripsy",
+      "source_key": "d3252a87ed830781a004",
+      "facts": "Virginia Tech dogs only, thyroid tumour and elected surgery; stable for general anesthesia; unresectable tumour excluded. The same page has conflicting compensation figures; these cases do not assert a reimbursement amount or site address.",
+      "cases": [
+        {
+          "label": "Dog with resectable thyroid tumor considers scheduled surgery",
+          "state": "candidate",
+          "input": {
+            "cancer": "Thyroid carcinoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required thyroid tumor",
+            "exclusion: unresectable tumor",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: other life threatening disease",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Cat with thyroid cancer does not meet dog-only protocol",
+          "state": "exclude",
+          "input": {
+            "species": "Cat",
+            "cancer": "Thyroid carcinoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Clinical workup and detailed operability not yet established",
+          "state": "conditional",
+          "input": {
+            "cancer": "Thyroid tumor",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required thyroid tumor",
+            "exclusion: unresectable tumor",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: other life threatening disease",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-thyroid-tumors.html",
+      "sha256": "f5bf6884d34a3497f068117127f9b35e50b3ae86433156355cb5f748d4fab194",
+      "completed_at": "2026-12-09T05:24:43.186596-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/target17A-d9-transport.json",
+      "scope": "Current exact published clinical population; results do not establish appointment, full eligibility or funding beyond the source."
+    },
+    {
+      "id": "barc-gold-nanoparticle-photothermal-2026",
+      "source_key": "586fe29fc4716ac302b8",
+      "facts": "Current BARC own clinical list specifies active superficial disease, different criteria by species; canine oral melanoma only 2–3 cm, cats oral SCC without bone involvement. Local anatomical checks and costs not validated by matcher.",
+      "cases": [
+        {
+          "label": "Cat with active oral SCC and no confirmed bone extension must be prescreened",
+          "state": "candidate",
+          "input": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 9
+          },
+          "observed": "conditional",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Dog with oral SCC is not a BARC gold listed cancer cohort",
+          "state": "exclude",
+          "input": {
+            "species": "Dog",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Dog with oral melanoma, dimension and accessibility unknown",
+          "state": "conditional",
+          "input": {
+            "species": "Dog",
+            "cancer": "Oral melanoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [],
+          "pass": true
+        }
+      ],
+      "url": "https://www.barcseattle.com/clinical-trials-index",
+      "sha256": "f81719a96c0109149db88d889718ccc627dbdd280f2681737bf5a9b61eb455c7",
+      "completed_at": "2026-12-09T04:00:47.995881-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-32-d9-transport.json",
+      "scope": "Current exact published clinical population; results do not establish appointment, full eligibility or funding beyond the source."
+    },
+    {
+      "id": "eu-fr-oral-intratumoral-immunotherapy",
+      "source_key": "eb0c49408398b47df3d1",
+      "facts": "VetAgro Sup title and owner details for malignant oral melanoma or SCC in dogs, exact local route, prescribed repeat visits, coverage for treatment/follow-up. Initial selection appointment charge unpublished.",
+      "cases": [
+        {
+          "label": "Dog with measurable oral melanoma being considered by CICV",
+          "state": "candidate",
+          "input": {
+            "country": "France",
+            "cancer": "Oral melanoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Dog with lymphoma has a different malignant diagnosis",
+          "state": "exclude",
+          "input": {
+            "country": "France",
+            "cancer": "Lymphoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Oral cancer subtype pending pathology",
+          "state": "conditional",
+          "input": {
+            "country": "France",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "pathology/cytology confirmation of the diagnosis"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
+      "sha256": "80df660f25efde4f449ebb875970c4695d1f036b7955758217bbdbdb1abb1aab",
+      "completed_at": "2026-12-09T04:01:10.201011-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-36-d9-transport.json",
+      "scope": "Current exact published clinical population; results do not establish appointment, full eligibility or funding beyond the source."
+    },
+    {
+      "id": "ch-zurich-heart-base-sbrt-monitoring-2026",
+      "source_key": "4a664f588f9628b6d07a",
+      "facts": "Official Zurich study is monitoring following scheduled SBRT for heart-base tumour. Cardiac examinations covered; standard radiation costs not stated. Selection exercise checks indicated population independently of decision whether the study belongs in treatment or access.",
+      "cases": [
+        {
+          "label": "Dog with known chemodectoma and planned radiation",
+          "state": "candidate",
+          "input": {
+            "country": "Switzerland",
+            "cancer": "Chemodectoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        },
+        {
+          "label": "Cat with same presumed diagnosis is outside the published study",
+          "state": "exclude",
+          "input": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Chemodectoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Dog referred for presumed chemodectoma and confirmation pending",
+          "state": "conditional",
+          "input": {
+            "country": "Switzerland",
+            "cancer": "Chemodectoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed"
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+      "sha256": "d7dd399400fa55ed0bd40ccaf10c685d128223e300dfd20631af568ef4c56d6f",
+      "completed_at": "2026-12-09T04:00:59.499622-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-34-d9-transport.json",
+      "scope": "Current exact published clinical population; results do not establish appointment, full eligibility or funding beyond the source."
+    },
+    {
+      "id": "ca-ovc-feline-oscc-porphysome-pdt",
+      "source_key": "79fdbe90d3102b97aa05",
+      "facts": "Exact separate OVC feline oncology section and matching AVMA 263209, cat with confirmed oral SCC. Does not inherit canine hold or canine size/weight caveats.",
+      "cases": [
+        {
+          "label": "Cat with confirmed oral SCC in Ontario",
+          "state": "candidate",
+          "input": {
+            "country": "Canada",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "Cats require confirmed naturally occurring oral squamous cell carcinoma and chest radiographs before participation. The team screens for anemia, prior chemotherapy for this oral tumor, liver dysfunction, iodine or lipid-drug reactions and other active illness. Confirm which costs are covered before arranging testing."
+          ],
+          "pass": true
+        },
+        {
+          "label": "A dog does not enter the feline PDT cohort",
+          "state": "exclude",
+          "input": {
+            "country": "Canada",
+            "species": "Dog",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "observed": "exclude",
+          "observed_unknown": [],
+          "pass": true
+        },
+        {
+          "label": "Possible feline oral SCC with pathology still pending",
+          "state": "conditional",
+          "input": {
+            "country": "Canada",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "observed": "conditional",
+          "observed_unknown": [
+            "pathology/cytology confirmation of the diagnosis",
+            "Cats require confirmed naturally occurring oral squamous cell carcinoma and chest radiographs before participation. The team screens for anemia, prior chemotherapy for this oral tumor, liver dysfunction, iodine or lipid-drug reactions and other active illness. Confirm which costs are covered before arranging testing."
+          ],
+          "pass": true
+        }
+      ],
+      "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+      "sha256": "33c2206a0d5c61e52998b05816d81c6cc2b73fdfd72bcf820c5adc8bb0201aef",
+      "completed_at": "2026-12-09T04:21:04.794561-05:00",
+      "evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/fallback10-11-d9-transport.json",
+      "scope": "Current exact published clinical population; results do not establish appointment, full eligibility or funding beyond the source."
+    }
+  ]
+}
