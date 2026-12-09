@@ -20097,6 +20097,124 @@
       "source_visit_refreshed_this_run": true,
       "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/fort-worth-vct26005971-evidence.json",
       "source_read_at": "2026-12-08T03:10:42.773545-05:00"
+    },
+    {
+      "trial_id": "vt-sts-histotripsy-before-resection-2026",
+      "source_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-soft-tissue-sarco.html",
+      "reviewed_at": "2026-12-09T03:29:31.119109-05:00",
+      "full_protocol_reverified": true,
+      "criteria": "The current Virginia Tech protocol requires confirmed canine soft tissue sarcoma, imaging/prescreen and planned standard surgical resection. Prior local or systemic tumor therapy and inability to undergo anesthesia/surgery are excluded. Prescreen remains required. The university's dated run evidence distinguishes this clinically live listing from other studies using the same technique.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/virginia-sts-verified-addition.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/nineth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/eleventh-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/twelfth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/twelfth-d9-transport.json"
+      ],
+      "selection_sha256": "1ab37ab7bee7e3890898b64c167a1c2784c29b08a0d951a78b027d23a1c6682e",
+      "cases": [
+        {
+          "name": "confirmed untreated STS with active target — surgery and imaging need confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "required study surgery",
+            "ct screening"
+          ]
+        },
+        {
+          "name": "surgery declined despite otherwise fitting STS",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy",
+              "Radiation",
+              "Immunotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "past radiation to this tumor is prior local therapy",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "past systemic chemotherapy is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "suspected STS without confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "osteosarcoma is a different Virginia Tech cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        }
+      ]
     }
   ]
 }

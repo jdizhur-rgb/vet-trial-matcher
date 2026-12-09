@@ -66,8 +66,10 @@ def main() -> None:
             if not site.get("address"):
                 site.pop("address", None)
 
-        if not row.get("sites") and not row.get("address"):
+        if (not row.get("sites") and not row.get("address")
+                and not row.get("suppress_center_address_fallback")):
             row["address"] = address_for(row.get("center", ""))
+        row.pop("suppress_center_address_fallback", None)
         if not row.get("address"):
             row.pop("address", None)
         row.pop("available_for_matching", None)
