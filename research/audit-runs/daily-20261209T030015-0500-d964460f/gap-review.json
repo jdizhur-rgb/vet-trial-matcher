@@ -3,30 +3,33 @@
   "rows": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://veterinaryclinicaltrials.org/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Открыты master, фильтр Recruiting Oncology и две JSON страницы. 864 уникальные записи из 864, видимая выборка 56 recruiting oncology. Регистрационные кандидаты проверяются по отдельным ID; в реестре есть доступ, диагностика и несовпадение статуса со страницей учреждения.",
+      "next_action": "Полностью сверить все 56 рекрутинговых строк, в т.ч. отсутствующие прямые совпадения, с текущими точными источниками.",
       "question": "Какой текущий лечебный roster публикует AVMA Veterinary Clinical Trials Registry?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://veterinaryclinicaltrials.org/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Полностью сверить все 56 рекрутинговых строк, в т.ч. отсутствующие прямые совпадения, с текущими точными источниками."
       ],
       "evidence": {
         "source_id": "registry-avma-veterinary-clinical-trials",
         "attempted_urls": [
+          "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
+          "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
           "https://veterinaryclinicaltrials.org/"
         ]
       }
     },
     {
       "source_id": "registry-uk-vcsr",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.veterinarystudiesregistry.co.uk/studies (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Страница Browse studies в текущей видимой выдаче содержит четыре записи. Единственная похожая на терапевтическую онкологию UK-VCSR-2026-00001 прямо помечена Sample study (AI-generated); не добавлена как настоящий trial.",
+      "next_action": "Проверить отдельный URL и официальную версию реестра, прежде чем объявлять полный охват UK исследовательских программ.",
       "question": "Какой текущий лечебный roster публикует UK Veterinary Clinical Studies Registry?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.veterinarystudiesregistry.co.uk/studies (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить отдельный URL и официальную версию реестра, прежде чем объявлять полный охват UK исследовательских программ."
       ],
       "evidence": {
         "source_id": "registry-uk-vcsr",
@@ -83,19 +86,26 @@
         "source_id": "usa-colorado-state-vth-clinical-trials",
         "attempted_urls": [
           "https://csuveterinaryhealth.org/clinical-trials/",
+          "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
+          "https://www.csuanimalcancercenter.org/current-clinical-trials/",
+          "https://www.csuanimalcancercenter.org/clinical-trial/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy/",
+          "https://clinicaltrials.csuveterinaryhealth.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-with-oral-immunotherapy-511687/?ref=gallery",
+          "https://clinicaltrials.csuveterinaryhealth.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-soft-tissue-sarcoma-with-oral-immunotherapy-511687/?ref=gallery",
+          "https://clinicaltrials.csuveterinaryhealth.org/csuvet/studies/search/json/?skip=0&take=500",
+          "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
           "https://csuveterinaryhealth.org/clinical-trials/"
         ]
       }
     },
     {
       "source_id": "usa-cornell-vet-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.cornell.edu/hospitals/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Общая текущая страница Cornell показывает раздельные Smart-Start B-cell и другие исследования; прямая COOL карточка относится к отдельной oral SCC работе. Мастер не служит подтверждением каждой дочерней строки.",
+      "next_action": "Сверить самостоятельные Cornell протоколы и различить собственные тексты по заболеваниям.",
       "question": "Какой текущий лечебный roster публикует Cornell University College of Veterinary Medicine?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.cornell.edu/hospitals/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить самостоятельные Cornell протоколы и различить собственные тексты по заболеваниям."
       ],
       "evidence": {
         "source_id": "usa-cornell-vet-clinical-trials",
@@ -106,13 +116,13 @@
     },
     {
       "source_id": "usa-iowa-state-vmc-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vetmed.iastate.edu/vmc/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Современный опубликованный Iowa State список в видимой части выделяет cerumen screening lymphoma как исследовательский тест, не лечение. Это не доказательство активного набора ранее перечислявшихся лечебных веток.",
+      "next_action": "Проверить отдельно точные карточки CAER и Iowa клинических исследований, если есть актуальный набирающий протокол.",
       "question": "Какой текущий лечебный roster публикует Iowa State University Veterinary Medical Center?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vetmed.iastate.edu/vmc/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить отдельно точные карточки CAER и Iowa клинических исследований, если есть актуальный набирающий протокол."
       ],
       "evidence": {
         "source_id": "usa-iowa-state-vmc-clinical-trials",
@@ -159,13 +169,13 @@
     },
     {
       "source_id": "usa-michigan-state-oncology-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный сайт MSU oncology не запрашивался. Прямые AVMA подтверждают разные исследовательские когорты; это не наличие всех MSU мест.",
+      "next_action": "Сверить по отдельным протоколам перечень диагнозов и мест через разрешённые источники.",
       "question": "Какой текущий лечебный roster публикует Michigan State University Veterinary Medical Center Oncology?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить по отдельным протоколам перечень диагнозов и мест через разрешённые источники."
       ],
       "evidence": {
         "source_id": "usa-michigan-state-oncology-trials",
@@ -262,13 +272,13 @@
     },
     {
       "source_id": "usa-penn-vet-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.upenn.edu/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Сохранённый общий точный URL Penn под ограничением. У отдельной разрешённой AVMA 417438 есть актуальная карточка Phase FLASH, она не заменяет Penn master.",
+      "next_action": "Проверить дальнейшие отдельные клинические карточки, включая разные FLASH по опухолям.",
       "question": "Какой текущий лечебный roster публикует University of Pennsylvania School of Veterinary Medicine?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.upenn.edu/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить дальнейшие отдельные клинические карточки, включая разные FLASH по опухолям."
       ],
       "evidence": {
         "source_id": "usa-penn-vet-clinical-trials",
@@ -279,13 +289,13 @@
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.purdue.edu/wcorc/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный основной Purdue URL удержан. Разрешённая дочерняя functional imaging карточка прочитана отдельно; из одного исследования не выводится полная активность института.",
+      "next_action": "Сверить biodynamic и functional отделённо, в том числе терапию и владельческий доступ.",
       "question": "Какой текущий лечебный roster публикует Purdue Werling Comparative Oncology Research Center?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.purdue.edu/wcorc/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить biodynamic и functional отделённо, в том числе терапию и владельческий доступ."
       ],
       "evidence": {
         "source_id": "usa-purdue-wcorc-clinical-trials",
@@ -314,13 +324,13 @@
     },
     {
       "source_id": "usa-tufts-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vet.tufts.edu/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Официальный текущий Tufts список содержит онкологические и неонкологические ветки, в том числе разные OSA и опухолевые программы; вес в FAP документе противоречив в самом источнике.",
+      "next_action": "Проверить отдельные Tufts страницы COTC034 и Z007, не переносить условия FAP между несвязанными исследованиями.",
       "question": "Какой текущий лечебный roster публикует Tufts Cummings School of Veterinary Medicine?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vet.tufts.edu/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить отдельные Tufts страницы COTC034 и Z007, не переносить условия FAP между несвязанными исследованиями."
       ],
       "evidence": {
         "source_id": "usa-tufts-clinical-trials",
@@ -331,13 +341,13 @@
     },
     {
       "source_id": "usa-uc-davis-vcct",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://clinicaltrials.vetmed.ucdavis.edu/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный VCCT master под сохранённым запретом. Самостоятельные разрешённые StudyPages и реестровые записи не равнозначны полному UC Davis roster.",
+      "next_action": "Сверить по каждому доступному индивидуальному UC Davis протоколу и проверить открытые реестровые пути без обхода.",
       "question": "Какой текущий лечебный roster публикует UC Davis Veterinary Center for Clinical Trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://clinicaltrials.vetmed.ucdavis.edu/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить по каждому доступному индивидуальному UC Davis протоколу и проверить открытые реестровые пути без обхода."
       ],
       "evidence": {
         "source_id": "usa-uc-davis-vcct",
@@ -348,13 +358,13 @@
     },
     {
       "source_id": "usa-florida-oncology-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Нативный прямой UF URL не вернул пригодного тела. Отдельные дочерние страницы feline oral SCC и Boxer glioma получены и разобраны отдельно, не доказательство полного списка oncology.",
+      "next_action": "Проверить точные допустимые варианты UF current all-animals и отдельные клинические объявления.",
       "question": "Какой текущий лечебный roster публикует University of Florida canine oncology clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить точные допустимые варианты UF current all-animals и отдельные клинические объявления."
       ],
       "evidence": {
         "source_id": "usa-florida-oncology-trials",
@@ -376,6 +386,7 @@
       "evidence": {
         "source_id": "usa-florida-feline-oncology-trials",
         "attempted_urls": [
+          "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
           "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/"
         ]
       }
@@ -399,17 +410,23 @@
     },
     {
       "source_id": "usa-illinois-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vetmed.illinois.edu/research/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Сегодняшний официальный перечень связывает декабрьский aldoxorubicin, oral SCC SBRT/olaparib/metformin, другие OSA/STS/urothelial документы. Отдельный MRI glioma PDF связан с образованием/визуализацией, а не заявкой на лечение опухоли.",
+      "next_action": "Сверить все документы по одному, в первую очередь конфликт финансирования FAM‑010 и ёмкость дозовых групп.",
       "question": "Какой текущий лечебный roster публикует University of Illinois College of Veterinary Medicine?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vetmed.illinois.edu/research/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить все документы по одному, в первую очередь конфликт финансирования FAM‑010 и ёмкость дозовых групп."
       ],
       "evidence": {
         "source_id": "usa-illinois-clinical-trials",
         "attempted_urls": [
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/08/MRI-Glioma-study.pdf",
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Aldoxo-for-splenic-HSA-Trial-Dec-2026.pdf",
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/10/Daunomustine-LSA-3.0-RDVM-Trial-Announcement-for-Website-June-2026.pdf",
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/11/OSCC-RT-Olap-and-Metformin-Trial.pdf",
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
+          "https://vetmed.illinois.edu/wp-content/uploads/2026/10/Canine-Osteosarcoma-pulmonary-metastases.pdf",
           "https://vetmed.illinois.edu/research/clinical-trials/"
         ]
       }
@@ -474,17 +491,25 @@
     },
     {
       "source_id": "usa-utsw-vroc-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Получены и отдельно распознаны все восемь официальных PDF: master, CAR-neutrophils #6, ferumoxytol #7, CPMV #1, RT/histotripsy #2, CRT-melanoma #3, carboplatin/HIFU #4, compassionate #5. Старые листовки CPMV и CRT не опровергают ранее зафиксированное закрытие точного реестрового набора. #2 не относится к Virginia Tech.",
+      "next_action": "Разрешить актуальный статус каждого спорного Dallas протокола по точной AVMA/доказуемому текущему объявлению; master PDF не считать отдельной новой лечебной заявкой.",
       "question": "Какой текущий лечебный roster публикует UT Southwestern Veterinary Research and Oncology Clinic?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Разрешить актуальный статус каждого спорного Dallas протокола по точной AVMA/доказуемому текущему объявлению; master PDF не считать отдельной новой лечебной заявкой."
       ],
       "evidence": {
         "source_id": "usa-utsw-vroc-clinical-trials",
         "attempted_urls": [
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%206.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%207.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Brochure%20Master%20Trial.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%201.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%202.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%203.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
+          "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%205.pdf",
           "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
         ]
       }
@@ -649,23 +674,6 @@
       }
     },
     {
-      "source_id": "switzerland-zurich-clinical-studies",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
-      "question": "Какой текущий лечебный roster публикует University of Zurich Veterinary Hospital oncology studies?",
-      "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
-      ],
-      "evidence": {
-        "source_id": "switzerland-zurich-clinical-studies",
-        "attempted_urls": [
-          "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/"
-        ]
-      }
-    },
-    {
       "source_id": "italy-milan-veterinary-studies",
       "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
@@ -712,6 +720,7 @@
       "evidence": {
         "source_id": "usa-kansas-state-vhc-oncology",
         "attempted_urls": [
+          "https://www.ksvhc.org/services/clinical-trials/",
           "https://www.ksvhc.org/services/specialty-services/oncology/"
         ]
       }
@@ -752,13 +761,13 @@
     },
     {
       "source_id": "usa-penn-comparative-immunotherapy-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный сохранённый Penn central path не запрашивался. CAR-iNKT для впервые диагностированной OSA и отдельный протокол для других стадий не объединяются по учреждению.",
+      "next_action": "Раздельно сверить разрешённые точные AVMA и официальные подтверждения для каждой ветки.",
       "question": "Какой текущий лечебный roster публикует Penn Vet Comparative Immunotherapy Program Clinical Trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Раздельно сверить разрешённые точные AVMA и официальные подтверждения для каждой ветки."
       ],
       "evidence": {
         "source_id": "usa-penn-comparative-immunotherapy-trials",
@@ -769,17 +778,18 @@
     },
     {
       "source_id": "australia-uq-school-veterinary-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://veterinary-science.uq.edu.au/community/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Нынешний UQ индекс перечисляет dog bone cancer vaccine trial. Архивная новость 2023 ответила HTTP 503, список не доказывает нынешний срок доз. Другого нового подтверждения Enzistat нет.",
+      "next_action": "Проверить собственную точную страницу UQ VETS; архивную ссылку не считать новым лечением.",
       "question": "Какой текущий лечебный roster публикует University of Queensland School of Veterinary Science clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://veterinary-science.uq.edu.au/community/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить собственную точную страницу UQ VETS; архивную ссылку не считать новым лечением."
       ],
       "evidence": {
         "source_id": "australia-uq-school-veterinary-clinical-trials",
         "attempted_urls": [
+          "https://www.uq.edu.au/news/article/2023/06/uq-launches-vaccine-trial-dogs-bone-cancer-0",
           "https://veterinary-science.uq.edu.au/community/clinical-trials"
         ]
       }
@@ -924,13 +934,13 @@
     },
     {
       "source_id": "usa-barc-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.barcseattle.com/clinical-trials-index (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Действующий BARC раздел отдельно перечисляет gold nanoparticle + laser для поверхностных опухолей у собак/кошек и Yale/TheraJan. Это независимые подходы и критерии, не подтверждение любого системного протокола на BARC.",
+      "next_action": "Сверить точные дочерние программы по видам, размерам, финансированию и сети; не переносить общую цену или status.",
       "question": "Какой текущий лечебный roster публикует Bridge Animal Referral Center clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.barcseattle.com/clinical-trials-index (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить точные дочерние программы по видам, размерам, финансированию и сети; не переносить общую цену или status."
       ],
       "evidence": {
         "source_id": "usa-barc-clinical-trials",
@@ -960,13 +970,13 @@
     },
     {
       "source_id": "usa-penn-atherton-laboratory",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Сохранённая точная лабораторная страница под запретом; запрос не выполнялся. Не выводить нынешнюю доступность HS исследования из других Penn CAR-T работ.",
+      "next_action": "Искать точный разрешённый документ STEAP1 и опубликованное клиническое участие.",
       "question": "Какой текущий лечебный roster публикует Penn Vet Atherton Laboratory clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать точный разрешённый документ STEAP1 и опубликованное клиническое участие."
       ],
       "evidence": {
         "source_id": "usa-penn-atherton-laboratory",
@@ -1014,13 +1024,13 @@
     },
     {
       "source_id": "usa-wsu-vth-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://hospital.vetmed.wsu.edu/appointments/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный адрес WSU master не запрашивался. AVMA 534230 относится к конкретной локальной иммунотерапии, не доказывает текущие места всех веток WSU/CASTr.",
+      "next_action": "Сверить точное место Pullman отдельно у реестра/спонсора и разрешённый клинический протокол.",
       "question": "Какой текущий лечебный roster публикует Washington State University Veterinary Teaching Hospital clinical studies?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://hospital.vetmed.wsu.edu/appointments/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить точное место Pullman отдельно у реестра/спонсора и разрешённый клинический протокол."
       ],
       "evidence": {
         "source_id": "usa-wsu-vth-clinical-studies",
@@ -1151,17 +1161,19 @@
     },
     {
       "source_id": "japan-veterinary-cancer-society-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.jvcs.jp/research/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Официальный текущий JVCS каталог и два точных PDF от 09.06.2026 опубликованы владельцами протоколов: CT002 organoid-guided solid tumors и CT001 epacadostat, два разных канонических проекта Tokyo. Подпись документа и перечисление не доказывают текущие позиции/сроки зачисления по всем полям.",
+      "next_action": "Проверить расхождение CT001 по клиническим веткам и условия текущего набора в индивидуальных больничных страницах.",
       "question": "Какой текущий лечебный roster публикует Japan Veterinary Cancer Society clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.jvcs.jp/research/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить расхождение CT001 по клиническим веткам и условия текущего набора в индивидуальных больничных страницах."
       ],
       "evidence": {
         "source_id": "japan-veterinary-cancer-society-clinical-trials",
         "attempted_urls": [
+          "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT002_DrNakagawaDrKato.pdf",
+          "https://www.jvcs.jp/research/wp-content/uploads/2026/08/JVCS-CT001_DrNakagawaDrKato.pdf",
           "https://www.jvcs.jp/research/clinical-trials/"
         ]
       }
@@ -1221,13 +1233,13 @@
     },
     {
       "source_id": "usa-veterinary-cancer-care-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vetcancercare.com/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный Veterinary Cancer Care URL закреплён в ограничениях и не запрашивался. Это не ограничение для всей клиники или спонсоров.",
+      "next_action": "Искать официальные клинические страницы конкретных веток, не повторять ограниченный путь.",
       "question": "Какой текущий лечебный roster публикует Veterinary Cancer Care clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vetcancercare.com/clinical-trials/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать официальные клинические страницы конкретных веток, не повторять ограниченный путь."
       ],
       "evidence": {
         "source_id": "usa-veterinary-cancer-care-clinical-trials",
@@ -1238,13 +1250,13 @@
     },
     {
       "source_id": "japan-jvcog-current-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.jvcog.jp/clinical/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный сохранённый J-VCOG index не запрашивался. Отдельно открытый современный JVCS каталог — другой адрес и организация, включает только свои два документа Tokyo.",
+      "next_action": "Проверить отдельные допустимые точные ссылки исследователей J-VCOG, без повторения индексного запрета.",
       "question": "Какой текущий лечебный roster публикует Japan Veterinary Co-operative Oncology Group current clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.jvcog.jp/clinical/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить отдельные допустимые точные ссылки исследователей J-VCOG, без повторения индексного запрета."
       ],
       "evidence": {
         "source_id": "japan-jvcog-current-clinical-trials",
@@ -1306,13 +1318,13 @@
     },
     {
       "source_id": "brazil-estima-coe-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://estima.com.br/coe/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "У опубликованной страницы COE общие фазы I/II/III и приглашение на консультацию, но ни одного доступного протокола с обозначенными диагнозом, вмешательством и современным набором.",
+      "next_action": "Отдельный португалоязычный поиск названных протоколов Estima/спонсоров, включая объявления Bionovis и университетов.",
       "question": "Какой текущий лечебный roster публикует Centro de Oncologia Estima clinical studies?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://estima.com.br/coe/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Отдельный португалоязычный поиск названных протоколов Estima/спонсоров, включая объявления Bionovis и университетов."
       ],
       "evidence": {
         "source_id": "brazil-estima-coe-clinical-studies",
@@ -1357,13 +1369,13 @@
     },
     {
       "source_id": "france-oniris-biokera-osa-trial",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный открытый Oniris: у крупных/гигантских собак аппендикулярная OSA, диагностический отбор и костный цемент; это отдельная зарегистрированная сегодня опубликованная ветка, первичное объявление приглашает владельцев.",
+      "next_action": "Искать отдельный опубликованный срок при его отсутствии в текущей памятке; не расширять критерии по смежной Oniris ветке.",
       "question": "Какой текущий лечебный roster публикует Oniris canine appendicular osteosarcoma clinical trial?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать отдельный опубликованный срок при его отсутствии в текущей памятке; не расширять критерии по смежной Oniris ветке."
       ],
       "evidence": {
         "source_id": "france-oniris-biokera-osa-trial",
@@ -1459,13 +1471,13 @@
     },
     {
       "source_id": "japan-gifu-oncology-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Индекс Gifu отдельно содержит приглашение на кошачью OSCC от 18.08.2025, а не новую дату публикации. Это канонический feline RT протокол, не собачья Gifu CD20 ветка.",
+      "next_action": "Сохранить оригинальную дату и проверить прямой статус и полный список остального индекса.",
       "question": "Какой текущий лечебный roster публикует Gifu University oncology clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сохранить оригинальную дату и проверить прямой статус и полный список остального индекса."
       ],
       "evidence": {
         "source_id": "japan-gifu-oncology-clinical-trials",
@@ -1528,13 +1540,13 @@
     },
     {
       "source_id": "usa-cornell-cool-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точная действующая страница COOL отмечает Active Trial и бесплатные протокольные процедуры вместе с условной компенсацией после завершения. Пограничный предварительный прескрининг не равен допуску.",
+      "next_action": "Отдельное решение по формулировке согласовать с Юлей; остальные COOL ветки проверять по точным карточкам.",
       "question": "Какой текущий лечебный roster публикует Cornell Comparative Oral Oncology Laboratory (COOL) — Clinical Trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vet.cornell.edu/departments-centers-and-institutes/comparative-oral-oncology-laboratory-cool/cool-clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Отдельное решение по формулировке согласовать с Юлей; остальные COOL ветки проверять по точным карточкам."
       ],
       "evidence": {
         "source_id": "usa-cornell-cool-clinical-trials",
@@ -1556,6 +1568,7 @@
       "evidence": {
         "source_id": "usa-florida-neurology-clinical-trials",
         "attempted_urls": [
+          "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
           "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/"
         ]
       }
@@ -1613,13 +1626,13 @@
     },
     {
       "source_id": "usa-veterinary-oncology-services-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.petcancerinformation.com (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Сохранённый официальный маршрут VOS открывает общую страницу практики, не отдельное объявление. Реальные ECT ветки сверены по точным идентификаторам AVMA отдельно; сайт услуг не считается проверкой протокола.",
+      "next_action": "Перечитать каждый отдельный точный AVMA/клинический документ на статус, даты, места и финансирование.",
       "question": "Какой текущий лечебный roster публикует Veterinary Oncology Services — VCS-listed trial source?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.petcancerinformation.com (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Перечитать каждый отдельный точный AVMA/клинический документ на статус, даты, места и финансирование."
       ],
       "evidence": {
         "source_id": "usa-veterinary-oncology-services-trials",
@@ -1630,13 +1643,13 @@
     },
     {
       "source_id": "usa-mars-veterinary-health-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://studypages.com/marsveterinaryclinicaltrials/home/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Открылась официальная витрина Mars StudyPages без доказанного полного доступного онкологического списка. Вхождение учреждений в Mars не подтверждает, что их собственные VCA/BluePearl карточки открыты.",
+      "next_action": "Искать опубликованные точные trial pages по сетям и сравнивать с независимым реестром; сохранённые ограничения соблюдать точно.",
       "question": "Какой текущий лечебный roster публикует Mars Veterinary Health Clinical Trials Gallery?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://studypages.com/marsveterinaryclinicaltrials/home/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать опубликованные точные trial pages по сетям и сравнивать с независимым реестром; сохранённые ограничения соблюдать точно."
       ],
       "evidence": {
         "source_id": "usa-mars-veterinary-health-clinical-trials",
@@ -1679,6 +1692,8 @@
           "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
           "https://www.ugent.be/plone_portal/di/khd/nl/onderzoek",
           "https://www.ugent.be/di/khd/nl/onderzoek",
+          "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars",
+          "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
           "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
           "https://www.ugent.be/di/khd/nl/onderzoek/studie-katten_met_borstkanker.html",
           "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming"
@@ -1687,13 +1702,13 @@
     },
     {
       "source_id": "japan-nihon-anmec-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Текущий университетский индекс разделяет лимфоидные опухоли собак и кошек, неоперабельный рак лёгкого и электромагнитную терапию. Два точных URL поиска сроков вернули сетевую ошибку, отдельная глиома требует дочернего подтверждения.",
+      "next_action": "Сверить отдельные разрешённые документы по каждому лечению и датам; не присваивать одинаковый статус всем веткам.",
       "question": "Какой текущий лечебный roster публикует Nihon University Animal Medical Center clinical research?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить отдельные разрешённые документы по каждому лечению и датам; не присваивать одинаковый статус всем веткам."
       ],
       "evidence": {
         "source_id": "japan-nihon-anmec-clinical-research",
@@ -1812,13 +1827,13 @@
     },
     {
       "source_id": "fr-vetagro-cicv-current-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Сегодня официальный CICV index открыт; прежние точные направления VetAgro и представленная на странице информация центра не являются одним набором. Заголовок институционального индекса не доказывает актуальность всех отдельных протоколов.",
+      "next_action": "Отдельно подтвердить по точным текущим карточкам, где работодатели/владельцы животных действительно могут податься.",
       "question": "Какой текущий лечебный roster публикует VetAgro Sup CICV current studies?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Отдельно подтвердить по точным текущим карточкам, где работодатели/владельцы животных действительно могут податься."
       ],
       "evidence": {
         "source_id": "fr-vetagro-cicv-current-studies",
@@ -1864,13 +1879,13 @@
     },
     {
       "source_id": "sponsor-aurelius-biotherapies-pilot",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://aureliusbio.com/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Первичный спонсорский материал описывает собственный B-cell lymphoma пилот Lytix/Aurelius. Это не LEAH и не BI705564; общая карточка не доказывает нынешние места.",
+      "next_action": "Открыть точный отдельный screening/eligibility документ, проверить платформу, финансирование и набор по площадкам.",
       "question": "Какой текущий лечебный roster публикует Aurelius Biotherapeutics — funded canine B-cell lymphoma pilot?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://aureliusbio.com/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Открыть точный отдельный screening/eligibility документ, проверить платформу, финансирование и набор по площадкам."
       ],
       "evidence": {
         "source_id": "sponsor-aurelius-biotherapies-pilot",
@@ -1881,13 +1896,13 @@
     },
     {
       "source_id": "malaysia-upm-comparative-oncology",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://research.upm.edu.my/VCO?permalink=vcopengenalan&val=menu&view=page (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "UPM перечисляет сравнительные и преклинические программы и исторические доклинические гранты; сведения о ныне зачисляемых домашних собаках/кошках в конкретное лечение не найдены.",
+      "next_action": "Искать отдельные UPM clinical announcements и страницы больницы с официальной регистрацией.",
       "question": "Какой текущий лечебный roster публикует Universiti Putra Malaysia — comparative oncology research programme?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://research.upm.edu.my/VCO?permalink=vcopengenalan&val=menu&view=page (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать отдельные UPM clinical announcements и страницы больницы с официальной регистрацией."
       ],
       "evidence": {
         "source_id": "malaysia-upm-comparative-oncology",
@@ -1968,13 +1983,13 @@
     },
     {
       "source_id": "sponsor-vmd-sciences-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.vmdsciences.com/trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Действующий VMD раздел объясняет участие и разные клинические сети, в читаемой части нет условий отдельного актуального онкологического вмешательства.",
+      "next_action": "Проверить точные дочерние protocol links, не засчитывать generic intake и старые публикации.",
       "question": "Какой текущий лечебный roster публикует VMD Sciences — clinical studies and managed access?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.vmdsciences.com/trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить точные дочерние protocol links, не засчитывать generic intake и старые публикации."
       ],
       "evidence": {
         "source_id": "sponsor-vmd-sciences-clinical-studies",
@@ -1996,7 +2011,8 @@
       "evidence": {
         "source_id": "sweden-slu-oxc101-canine-oncology",
         "attempted_urls": [
-          "https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund"
+          "https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund",
+          "https://www.slu.se/forskning/forskningskatalog/projekt/o/oxc-101behandling-hos-sallskapshundar-med-lymfom-eller-hemangiosarkom/"
         ]
       }
     },
@@ -2030,19 +2046,20 @@
       "evidence": {
         "source_id": "usa-midwestern-animal-clinical-studies",
         "attempted_urls": [
+          "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
           "https://www.midwestern.edu/research/CRS/clinical-studies-animals"
         ]
       }
     },
     {
       "source_id": "spain-auna-oncology-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Официальный раздел Aúna вернулся, но не подтвердил актуальные условия отдельного терапевтического протокола; общая онкология и case reports не идут в выдачу.",
+      "next_action": "Искать по испанским точным названиям отдельных исследований Aúna, Valencia и UCV.",
       "question": "Какой текущий лечебный roster публикует Aúna — oncology clinical studies?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать по испанским точным названиям отдельных исследований Aúna, Valencia и UCV."
       ],
       "evidence": {
         "source_id": "spain-auna-oncology-clinical-studies",
@@ -2331,17 +2348,18 @@
     },
     {
       "source_id": "usa-familiar-therapeutics-pipeline",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://familiartx.com/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Один набор Urbana, FAM‑010/VCT26005998, 21 день с операции. Нынешняя AVMA содержит срок до 28.02.2027, отсутствие платы за участие и спонсора Familiar. Свежая официальная декабрьская памятка Urbana отдельно пишет, что до зачисления скрининг и спленэктомия за счёт владельца; Familiar явно покрывает скрининг.",
+      "next_action": "Юле: как показать противоречие по скринингу в карточке; продолжать искать официальное согласованное разъяснение.",
       "question": "Какой текущий лечебный roster публикует Familiar Therapeutics pipeline and FAM-010 study?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://familiartx.com/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Юле: как показать противоречие по скринингу в карточке; продолжать искать официальное согласованное разъяснение."
       ],
       "evidence": {
         "source_id": "usa-familiar-therapeutics-pipeline",
         "attempted_urls": [
+          "https://familiartx.com/studies/fam-010",
           "https://familiartx.com/"
         ]
       }
@@ -2365,13 +2383,13 @@
     },
     {
       "source_id": "denmark-copenhagen-veterinary-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Текущий полный по видимым блокам датский список содержит сбор материала при опухолях, скрининг и гистиоцитомы с удалением/наблюдением; последние нельзя считать испытанием онколечения злокачественных опухолей.",
+      "next_action": "Проверить отдельные клинические проектные документы при появлении лечебного варианта; не копировать обычные услуги.",
       "question": "Какой текущий лечебный roster публикует University of Copenhagen companion-animal research projects?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить отдельные клинические проектные документы при появлении лечебного варианта; не копировать обычные услуги."
       ],
       "evidence": {
         "source_id": "denmark-copenhagen-veterinary-research",
@@ -2485,13 +2503,13 @@
     },
     {
       "source_id": "tw-protectvac-pt001-recruitment",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.protectvac.com/news-18.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Официальная карточка PT001 от 26.10.2025 описывает рандомизированное исследование только II–III стадии и поимённые клиники, статус и полная субсидия каждой не подтверждены нынешним просмотром.",
+      "next_action": "Сверить по доступным точным страницам клиник каждую активацию и условия финансирования.",
       "question": "Какой текущий лечебный roster публикует Protect Animal Health — PT001 field-trial recruitment?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.protectvac.com/news-18.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить по доступным точным страницам клиник каждую активацию и условия финансирования."
       ],
       "evidence": {
         "source_id": "tw-protectvac-pt001-recruitment",
@@ -2502,13 +2520,13 @@
     },
     {
       "source_id": "tw-evergreen-ntu-il15-recruitment",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Перечитан исходный тайваньский протокол от 03.09.2025: melanoma/OSA и лёгочный очаг >1 см; лекарство покрыто отдельно от обследований. Дата завершения и текущие локальные места не указаны.",
+      "next_action": "Искать другое актуальное официальное подтверждение сети и даты, сохранить дату исходной публикации.",
       "question": "Какой текущий лечебный roster публикует Evergreen Animal Hospital / NTU — canine IL-15 recruitment?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97 (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Искать другое актуальное официальное подтверждение сети и даты, сохранить дату исходной публикации."
       ],
       "evidence": {
         "source_id": "tw-evergreen-ntu-il15-recruitment",
@@ -2555,13 +2573,13 @@
     },
     {
       "source_id": "es-hifasvet-oncology-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://hifasvet.com/id/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "В испанском индексе Hifas есть описание завершённого кейса после ECT и адъювантная работа по карциноме молочной железы; результаты и коммерческая витрина не показывают актуальный набор.",
+      "next_action": "Проверить дату и список участвующих центров конкретной маммарной работы, держать отдельно от коммерческой добавки.",
       "question": "Какой текущий лечебный roster публикует Hifas Vet — oncology adjunct clinical research?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://hifasvet.com/id/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Проверить дату и список участвующих центров конкретной маммарной работы, держать отдельно от коммерческой добавки."
       ],
       "evidence": {
         "source_id": "es-hifasvet-oncology-research",
@@ -2601,7 +2619,8 @@
         "source_id": "pl-sggw-nanooncology-research",
         "attempted_urls": [
           "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
-          "https://wmw.sggw.edu.pl/"
+          "https://wmw.sggw.edu.pl/",
+          "https://www.gov.pl/web/urpl/badania-kliniczne-weterynaryjne"
         ]
       }
     },
@@ -2635,6 +2654,10 @@
       "evidence": {
         "source_id": "usa-cuvs-stamford-clinical-trials",
         "attempted_urls": [
+          "https://www.cuvs.org/clinical_trials/canine_studies",
+          "https://www.cuvs.org/clinical-trials/",
+          "https://www.cuvs.org/clinical_trials/feline_studies",
+          "https://www.cuvs.org/clinical-trials/",
           "https://www.cuvs.org/clinical_trials",
           "https://www.cuvs.org/clinical-trials/"
         ]
@@ -2642,13 +2665,13 @@
     },
     {
       "source_id": "japan-tottori-vmc-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vth-tottori-u.jp/clinical-research/3571/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Действующий точный Tottori приглашает на оценку PDT для поверхностных, носовых и мочепузырных опухолей собак/кошек. Стадия протокола и клиническое решение остаются индивидуальными; исторический 2018 case report не активный набор.",
+      "next_action": "Отдельно документировать, есть ли даты окончания и другие действующие протоколы Tottori.",
       "question": "Какой текущий лечебный roster публикует Tottori University Veterinary Medical Center clinical research?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vth-tottori-u.jp/clinical-research/3571/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Отдельно документировать, есть ли даты окончания и другие действующие протоколы Tottori."
       ],
       "evidence": {
         "source_id": "japan-tottori-vmc-clinical-research",
@@ -2783,13 +2806,13 @@
     },
     {
       "source_id": "canivax-clinical-development",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный настоящий материал спонсора объявляет старт клинических работ у собак с прогрессирующим раком, но в проверенной карточке не идентифицирует открытые места и критерии отдельных диагнозов.",
+      "next_action": "Получить отдельное объявление клинического партнёра или точный регистрационный номер; не создавать карточку только по релизу.",
       "question": "Какой текущий лечебный roster публикует CaniVax — canine oncology clinical development?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Получить отдельное объявление клинического партнёра или точный регистрационный номер; не создавать карточку только по релизу."
       ],
       "evidence": {
         "source_id": "canivax-clinical-development",
@@ -2817,13 +2840,13 @@
     },
     {
       "source_id": "au-arthur-house-synchrotron-sts",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.drarthurhouse.com.au/saving-dogs-legs (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Авторская действующая карточка точно описывает дистальные STS ниже локтя или скакательного сустава, угрозу ампутации и отдельную хирургическую фазу. Другой тип опухоли или любая локализация сюда не переносятся.",
+      "next_action": "Уточнить опубликованную дату закрытия и независимый текущий статус площадки, если найдётся.",
       "question": "Какой текущий лечебный roster публикует Dr Arthur House / Peninsula Vet clinical trial for distal limb soft tissue sarcoma?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.drarthurhouse.com.au/saving-dogs-legs (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Уточнить опубликованную дату закрытия и независимый текущий статус площадки, если найдётся."
       ],
       "evidence": {
         "source_id": "au-arthur-house-synchrotron-sts",
@@ -2881,7 +2904,9 @@
         "attempted_urls": [
           "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
           "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/",
-          "https://diergeneeskunde.nl/onderzoek/"
+          "https://diergeneeskunde.nl/onderzoek/",
+          "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
+          "https://diergeneeskunde.nl/onderzoek/lymfeklierkanker/"
         ]
       }
     },
@@ -2904,13 +2929,13 @@
     },
     {
       "source_id": "korea-vetclinicals-study-recruitment",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://vetclinicals.org/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Открытая корейская витрина предлагает участие в настоящих исследованиях, но разобранная текущая ветка FIP — сбор выпота, не лечение рака. Нельзя выводить ноль корейских онкопротоколов из одной витрины.",
+      "next_action": "Отдельный корейский поиск oncology recruiting по SNU, Konkuk и независимым клиническим карточкам.",
       "question": "Какой текущий лечебный roster публикует Veterinary clinical research recruitment (Korea)?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://vetclinicals.org/ (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Отдельный корейский поиск oncology recruiting по SNU, Konkuk и независимым клиническим карточкам."
       ],
       "evidence": {
         "source_id": "korea-vetclinicals-study-recruitment",
@@ -2921,13 +2946,13 @@
     },
     {
       "source_id": "usa-uc-davis-toedebusch-lab-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Точный сайт лаборатории удержан. Самостоятельные реестровые 719148 CARE и 715789 PRISM идентифицируют два разных протокола Davis.",
+      "next_action": "Сверить даты, цели и группы в прямых Davis клинических карточках, не повторять лабораторный URL.",
       "question": "Какой текущий лечебный roster публикует UC Davis Toedebusch Laboratory clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Сверить даты, цели и группы в прямых Davis клинических карточках, не повторять лабораторный URL."
       ],
       "evidence": {
         "source_id": "usa-uc-davis-toedebusch-lab-trials",
@@ -2938,13 +2963,13 @@
     },
     {
       "source_id": "japan-gifu-vmc-neurology-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "reason": "В этой точке нет сегодняшнего индивидуального решения.",
-      "next_action": "Проверить текущий официальный маршрут https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов.",
+      "reason": "Текущий Gifu neurology называет совместное запланированное исследование carmustine при собачьей опухоли мозга; отдельные активные строки про эпилепсию не относятся к онкологии. План совместной работы не означает набор.",
+      "next_action": "Найти точный документ с разрешёнными центрами и приглашением на собачью опухоль мозга.",
       "question": "Какой текущий лечебный roster публикует Gifu University veterinary neurology clinical trials?",
       "unperformed_steps": [
-        "Проверить текущий официальный маршрут https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html (сначала проверить сохранённые ограничения), затем разрешённые альтернативы и сравнение протоколов."
+        "Найти точный документ с разрешёнными центрами и приглашением на собачью опухоль мозга."
       ],
       "evidence": {
         "source_id": "japan-gifu-vmc-neurology-clinical-trials",
@@ -3104,6 +3129,8 @@
       "evidence": {
         "source_id": "usa-umn-modiano-lab-clinical-roster",
         "attempted_urls": [
+          "https://z.umn.edu/orbitvet",
+          "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
           "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials"
         ]
       }
