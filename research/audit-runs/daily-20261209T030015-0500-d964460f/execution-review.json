@@ -2618,19 +2618,44 @@
     },
     {
       "source_id": "denmark-copenhagen-veterinary-research",
-      "reviewed_at": "2026-12-09T04:18:38.424223-05:00",
-      "finding": "Текущий полный по видимым блокам датский список содержит сбор материала при опухолях, скрининг и гистиоцитомы с удалением/наблюдением; последние нельзя считать испытанием онколечения злокачественных опухолей.",
-      "catalog_comparison": "Новый canonical ID на основании этого источника не подтверждён.",
+      "reviewed_at": "2026-12-09T05:05:34.982651-05:00",
+      "finding": "Текущий целый Copenhagen master, owner table и диагностическая дочерняя страница разобраны отдельно. Ровно один терапевтический FLASH в опубликованном перечне, покрытие отдельно от расходов на поездку. Hydroxyapatite OSA завершён, исследованы образцы после смерти. Другие перечисленные строки — диагностика, сбор тканей, генетика, неонкологические проекты или доброкачественная регрессия.",
+      "catalog_comparison": "Single verified existing FLASH, no new current canonical treatment on this roster.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-04-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-04-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/copenhagen-roster-reconciliation-14.json"
       ],
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": null,
-      "change_reviews": [],
-      "remaining_available_steps": [
-        "Проверить отдельные клинические проектные документы при появлении лечебного варианта; не копировать обычные услуги."
+      "roster_complete": true,
+      "protocols": [
+        "dk-copenhagen-flash-superficial-tumors"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/dk14-direct-d9-transport.json",
+          "finding": "Full institution project categories and dates, including archived ex vivo bone study.",
+          "catalog_impact": "One ongoing FLASH program; exact date not advertised."
+        },
+        {
+          "document": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/fallback10-17-d9-transport.json",
+          "finding": "Patient table advertises projects beyond current treatment, including an old OSA item.",
+          "catalog_impact": "Old reference does not authorize treatment addition."
+        },
+        {
+          "document": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/knoglekraeft/",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/dk14-direct-d9-transport.json",
+          "finding": "Exact separate BASP diagnostic child, archived.",
+          "catalog_impact": "No treatment allocation."
+        }
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Each current registry block and owner row interpreted; apparent second therapy resolved through separate project material.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dk14-direct-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/fallback10-17-d9-transport.json"
       ]
     },
     {
@@ -3302,20 +3327,22 @@
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
-      "reviewed_at": "2026-12-09T04:18:38.424447-05:00",
-      "finding": "Точный основной Purdue URL удержан. Разрешённая дочерняя functional imaging карточка прочитана отдельно; из одного исследования не выводится полная активность института.",
+      "reviewed_at": "2026-12-09T05:05:34.982743-05:00",
+      "finding": "Разобраны два текущих OSA раздела Purdue и заменившая старый BDI URL отдельная Purdue карточка CHOP; точный мастер Purdue под сохранённым ограничением. Разные протоколы, не один закрытый roster.",
       "catalog_comparison": "Индивидуально сопоставленные IDs: purdue-osa-functional-imaging-treatment-access, purdue-osa-biodynamic-imaging-treatment-access",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-09.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-01-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/primary-conflicts-13.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json"
       ],
       "current_official_content": false,
       "roster_complete": false,
       "protocols": null,
       "change_reviews": [],
       "remaining_available_steps": [
-        "Сверить biodynamic и functional отделённо, в том числе терапию и владельческий доступ."
+        "Найти отдельный разрешённый актуальный документ для старого BDI lymphoma, заменившийся заголовок не закрывает факт старого протокола."
       ]
     },
     {
@@ -3407,23 +3434,113 @@
     },
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
-      "reviewed_at": "2026-12-09T04:18:38.424638-05:00",
-      "finding": "Открыты master, фильтр Recruiting Oncology и две JSON страницы. 864 уникальные записи из 864, видимая выборка 56 recruiting oncology. Регистрационные кандидаты проверяются по отдельным ID; в реестре есть доступ, диагностика и несовпадение статуса со страницей учреждения.",
-      "catalog_comparison": "Новый canonical ID на основании этого источника не подтверждён.",
+      "reviewed_at": "2026-12-09T05:05:34.982689-05:00",
+      "finding": "Сверены начальный поиск, 864 отдельные строки двух текущих страниц данных, 113 с пометкой Recruiting. 56 под фильтром Oncology и ещё 3 точных существующих онкологических вне фильтра, дополнительно проверены два ложных совпадения. Для каждой релевантной текущей строки прочитан точный source и сверена каноника. Несовпадение локальных условий не выдаётся за подтверждение набора.",
+      "catalog_comparison": "See 59 exact registry line dispositions; clinical-site conflicts remain separately owned/durable.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/source-decisions-wave-09.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-01-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-02-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-avma-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": null,
-      "change_reviews": [],
-      "remaining_available_steps": [
-        "Полностью сверить все 56 рекрутинговых строк, в т.ч. отсутствующие прямые совпадения, с текущими точными источниками."
+      "roster_complete": true,
+      "protocols": [
+        "VCT21005266",
+        "VCT21005334",
+        "VCT25005907",
+        "VCT24005804",
+        "VCT24005832",
+        "VCT24005852",
+        "VCT24005857",
+        "VCT25005866",
+        "VCT25005902",
+        "VCT25005903",
+        "VCT25005913",
+        "VCT25005925",
+        "VCT25005928",
+        "VCT25005929",
+        "VCT26005937",
+        "VCT26005953",
+        "VCT26005964",
+        "VCT26005963",
+        "VCT26005983",
+        "VCT26005981",
+        "VCT26005986",
+        "VCT26005993",
+        "VCT24005786",
+        "VCT23005625",
+        "VCT24005817",
+        "VCT24005818",
+        "VCT25005906",
+        "VCT25005905",
+        "VCT24005827",
+        "VCT23005734",
+        "VCT25005860",
+        "VCT24005833",
+        "VCT25005915",
+        "VCT25005872",
+        "VCT25005880",
+        "VCT25005887",
+        "VCT25005901",
+        "VCT26005951",
+        "VCT26005971",
+        "VCT26005960",
+        "VCT26005979",
+        "VCT26005984",
+        "VCT18004609",
+        "VCT24005799",
+        "VCT24005824",
+        "VCT24005837",
+        "VCT24005850",
+        "VCT24005854",
+        "VCT24005858",
+        "VCT26005952",
+        "VCT26005966",
+        "VCT26005957",
+        "VCT26005965",
+        "VCT26005980",
+        "VCT26005992",
+        "VCT26005998",
+        "VCT26005973",
+        "VCT26005972",
+        "VCT16000005"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://veterinaryclinicaltrials.org/",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
+          "finding": "Master explains registry scope and surface indirections.",
+          "catalog_impact": "Exact current registry universe reconciled; no standalone clinical site capacity inferred."
+        },
+        {
+          "document": "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-01-d9-transport.json",
+          "finding": "Actual oncology Recruiting filtered roster; identifies label and selection scope.",
+          "catalog_impact": "Exact current registry universe reconciled; no standalone clinical site capacity inferred."
+        },
+        {
+          "document": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-02-d9-transport.json",
+          "finding": "Current first 500 diverse records and their status taxonomy; screened beyond Oncology label.",
+          "catalog_impact": "Exact current registry universe reconciled; no standalone clinical site capacity inferred."
+        },
+        {
+          "document": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "current_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-01-d9-transport.json",
+          "finding": "Current remaining 364 records, deduplicated by public register ID and screened.",
+          "catalog_impact": "Exact current registry universe reconciled; no standalone clinical site capacity inferred."
+        }
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Actual 864 all-status entries and 113 Recruiting entries screened with exact protocol IDs; institution conflicts are tracked separately.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-01-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-02-d9-transport.json"
       ]
     }
   ],
@@ -3450,11 +3567,13 @@
       "trial_id": "auburn-palbociclib-solid-cancers",
       "kind": "full_protocol",
       "state": "OWNER_DECISION",
-      "reviewed_at": "2026-12-09T03:15:26.879675-05:00",
-      "finding": "Сверены два источника того же пилота. Auburn описывает пять диагнозов, включая гистиоцитарную саркому, и пальпируемую измеримую опухоль; AVMA 381754 всё ещё содержит четыре диагноза и минимум 3 см. Регистрация AVMA публикует 1 августа 2027. Набор в каталоге и спорные критерии не менялись.",
+      "reviewed_at": "2026-12-09T05:05:34.959142-05:00",
+      "finding": "Точный институциональный Auburn документ прочитан: указан histiocytic sarcoma, измеримая прогрессирующая опухоль, initial exam и screening оплачивает владелец, до двух месяцев biopsy/rechecks/bloodwork/химиотерапия покрываются. Отдельный AVMA VCT24005818 не называет HS и имеет 01.08.2027; статусы и списки не расширены.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/reconciliation-02.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/auburn-avma-current.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/auburn-avma-current.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/target14-d9-transport.json"
       ],
       "question": "Как отображать гистиоцитарную саркому и порог видимой опухоли при расхождении Auburn и AVMA 381754?",
       "next_action": "Решение Юли о критериях; сохранить действующую запись и дату AVMA."
@@ -5809,6 +5928,182 @@
       ],
       "screening_status": "Separate local or institutional search; query does not imply absence of regional trials.",
       "pass": "current_undated"
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Finland",
+      "language": "fi",
+      "query": "eläinsairaala koira kissa syöpä kliininen tutkimus haetaan potilaita kasvaimet hoitotutkimus Yliopistollinen eläinsairaala 2026 University Helsinki",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Norway",
+      "language": "no",
+      "query": "klinisk studie hund katt kreft svulst rekrutterer dyresykehuset NMBU onkologi hund 2026 behandling",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Denmark",
+      "language": "da",
+      "query": "forsøg hund kat kræft klinisk studie søger deltagere hunde kræftbehandling universitetshospital universitet København 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Eastern Europe",
+      "pass": "current_undated",
+      "country": "Czechia",
+      "language": "cs",
+      "query": "klinické hodnocení veterinární psi kočky nádor onkologická léčba nábor VETUNI univerzita Brno 2026 pes",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Eastern Europe",
+      "pass": "current_undated",
+      "country": "Slovenia",
+      "language": "sl",
+      "query": "veterinarska fakulteta onkologija psi mačke vabilo klinična raziskava rak tumor zdravljenje Ljubljana 2026 psi",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Eastern Europe",
+      "pass": "current_undated",
+      "country": "Romania",
+      "language": "ro",
+      "query": "studiu clinic recrutare câini pisici tumori tratament cancer veterinar universitate usamv 2026 oncologie",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Central America",
+      "pass": "current_undated",
+      "country": "Costa Rica",
+      "language": "es",
+      "query": "Universidad Nacional Costa Rica estudio clínico veterinario perros gatos cáncer tumor tratamiento reclutamiento 2026 oncología",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Northern South America",
+      "pass": "current_undated",
+      "country": "Colombia",
+      "language": "es",
+      "query": "Universidad Nacional Colombia Universidad Antioquia investigación clínica cáncer perros gatos reclutamiento tumor tratamiento estudio veterinario 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "South America",
+      "pass": "current_undated",
+      "country": "Uruguay",
+      "language": "es",
+      "query": "Universidad República Uruguay Facultad Veterinaria estudio clinico perros cáncer tumor reclutamiento tratamiento hospital veterinaria 2026",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "East Asia",
+      "pass": "current_undated",
+      "country": "Hong Kong",
+      "language": "zh-Hant",
+      "query": "香港 城大 獸醫 狗 貓 癌 腫瘤 臨床試驗 招募 病例 化療 2026 治療",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Southeast Asia",
+      "pass": "current_undated",
+      "country": "Thailand",
+      "language": "th",
+      "query": "สุนัข แมว มะเร็ง เนื้องอก รับสมัคร วิจัยทางคลินิก สัตวแพทย์ จุฬาลงกรณ์ เกษตรศาสตร์ รักษา 2569",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Oceania",
+      "pass": "current_undated",
+      "country": "New Zealand",
+      "language": "en",
+      "query": "Massey clinical research veterinary hospital veterinary dog cat oncology cancer tumour clinical trial owner recruitment trials 2026 New Zealand cancer",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Denmark",
+      "language": "da",
+      "query": "\"hydroxyapatitbaseret\" \"osteosarkom\" behandling Arendt Børresen projekt",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Denmark",
+      "language": "en",
+      "query": "\"hydroxyapatite\" \"Arendt\" \"Børresen\" osteosarcoma dogs clinical chemotherapy Copenhagen locally accrual",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Denmark",
+      "language": "da",
+      "query": "site:dyrehospitalet.ku.dk \"osteosarkom\" hydroxyapatit studiedeltagelse behandling",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
+    },
+    {
+      "region": "Western Europe",
+      "pass": "current_undated",
+      "country": "Denmark",
+      "language": "en",
+      "query": "site:ku.dk dog osteosarcoma trial hydroxyapatite treatment recruitment canine Arendt",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-14.json"
+      ],
+      "screening_status": "Current national query with direct-source limitations recorded separately."
     }
   ],
   "discovered_urls": [
@@ -5867,7 +6162,54 @@
     "https://www.crig.ugent.be/en/vivienne-velic",
     "https://diergeneeskunde.nl/onderzoek/feochromocytoom/",
     "https://www.tierspital.uzh.ch/forschungsprojekte/hormonveraenderungen-nach-strahlentherapie/",
-    "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit"
+    "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit",
+    "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/minimally-invasive-metastasectomy-in-canines-mimic-trial-108296/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-melanoma-138725/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/efficacy-and-safety-of-a-novel-anti-cancer-therapeutic-for-the-treatment-of-metastatic-mammary-carcinoma-in-cats-290584/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+    "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/treating-dogs-with-glioma-using-radiation-and-immunotherapy-294689/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/car-neutrophils-and-radiation-to-treat-glioma-in-the-dog-792158/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/radiation-targeted-therapy-for-bladder-cancer-in-dogs-240431/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/finding-draining-lymph-nodes-for-anal-gland-tumors-in-dogs-using-minimally-invasive-surgery-489499/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/pilot-study-evaluating-palbociclib-in-dogs-with-melanoma-squamous-cell-carcinoma-mammary-carcinoma-or-anal-sac-adenocarcinoma-381754/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/trametinib-for-dogs-with-histiocytic-sarcoma-419867/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy-737440/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/immunotherapy-for-canine-oral-melanoma-240248/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/solid-study-for-lymphoma-in-dogs-812328/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/combination-chemotherapy-doxorubicin-temozolomide-with-or-without-propranolol-in-dogs-with-hemangiosarcoma-625639/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/pilot-study-for-a-new-quasiorganelle-therapy-in-dogs-with-histiocytic-sarcoma-751925/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/exploring-a-nonoparticle-enabled-treatment-of-oral-squamous-cell-carcinoma-in-cats-263209/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-appendicular-osteosarcoma-830974/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/dual-energy-ct-to-assess-bone-mineral-density-in-dogs-with-osteosarcoma-undergoing-stereotactic-body-radiation-therapy-979407/",
+    "https://veterinaryclinicaltrials.org/s/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs-134139/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+    "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-422595/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
+    "https://veterinaryclinicaltrials.org/s/combining-zika-virus-vaccines-and-autologous-tumor-lysates-in-pet-dogs-with-high-grade-gliomas-632775/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/using-nanoparticles-to-deliver-anti-tumor-genes-to-pet-dogs-with-high-grade-gliomas-912003/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/clinical-trial-of-a-targeted-chemotherapy-drug-delivered-by-a-catheter-to-treat-dogs-with-glioma-brain-tumors-763280/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/cryoablation-of-fatty-tumors-in-dogs-906424/?ref=gallery",
+    "https://veterinaryclinicaltrials.org/s/use-of-low-dose-radiation-therapy-to-treat-feline-interstitial-cystitis-855006/?ref=gallery",
+    "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/knoglekraeft/"
   ],
   "leads": [
     {
@@ -6274,31 +6616,35 @@
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/a-clinical-study-for-dogs-with-hemangiosarcoma-of-the-spleen-687539/?ref=gallery",
-      "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/a-clinical-study-for-dogs-with-hemangiosarcoma-of-the-spleen-687539/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
       "canonical_ids": [
         "illinois-fam010-splenic-hemangiosarcoma"
       ],
-      "reason": "Familiar FAM‑010, splenic HSA after splenectomy, Urbana, and bounded 21-day criterion. Registry site identifier VCT26005998 and separate institutional payment claim.",
-      "identity_comparison": "Familiar FAM‑010, splenic HSA after splenectomy, Urbana, and bounded 21-day criterion. Registry site identifier VCT26005998 and separate institutional payment claim.",
+      "identity_comparison": "Urbana exact FAM‑010/687539. Противоречие по оплате скрининга и спленэктомии сохраняется по местной памятке против AVMA.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/a-clinical-study-for-dogs-with-hemangiosarcoma-of-the-spleen-687539/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Urbana exact FAM‑010/687539. Противоречие по оплате скрининга и спленэктомии сохраняется по местной памятке против AVMA.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-01-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-01-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-719148/?ref=gallery",
       "disposition": "PENDING_EVIDENCE",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-719148/?ref=gallery",
       "canonical_ids": [
         "ucd-care-canine-glioma"
       ],
-      "reason": "UC Davis CARE, BAQ-13 plus radiation for canine glioma; not PRISM or the separate CSU CAR-T/other glioma arms. AVMA study end Jan. 3, 2028 is one day before direct institutional Jan. 4, 2028.",
-      "identity_comparison": "UC Davis CARE, BAQ-13 plus radiation for canine glioma; not PRISM or the separate CSU CAR-T/other glioma arms. AVMA study end Jan. 3, 2028 is one day before direct institutional Jan. 4, 2028.",
+      "identity_comparison": "Davis CARE: BAQ-13 плюс RT, отдельно от PRISM; расхождение 3/4 января 2028 учтено и даты не переписаны.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-719148/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Davis CARE: BAQ-13 плюс RT, отдельно от PRISM; расхождение 3/4 января 2028 учтено и даты не переписаны.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-01-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-01-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": [
         "Сверить расхождение точных сроков и места по отдельным клиническим документам."
@@ -6307,45 +6653,51 @@
     {
       "url": "https://veterinaryclinicaltrials.org/s/mammary-tumors-in-cats-679833/?ref=gallery",
       "disposition": "NOT_TREATMENT",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/mammary-tumors-in-cats-679833/?ref=gallery",
       "canonical_ids": [
         "osu-feline-margin-oct"
       ],
-      "reason": "Ohio State Columbus, feline mammary excision with intraoperative optical coherence tomography of margins, not an investigational systemic cancer therapy.",
-      "identity_comparison": "Ohio State Columbus, feline mammary excision with intraoperative optical coherence tomography of margins, not an investigational systemic cancer therapy.",
+      "identity_comparison": "Columbus, визуализация чистоты края после резекции маммарной опухоли у кошек. Legacy URL с injection-site sarcoma не добавляет критерий.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/mammary-tumors-in-cats-679833/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Columbus, визуализация чистоты края после резекции маммарной опухоли у кошек. Legacy URL с injection-site sarcoma не добавляет критерий.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-02-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-02-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
-      "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
       "canonical_ids": [
         "case-cosmyc-it"
       ],
-      "reason": "Same phase and intervention OMO-103/COSMyc-IT, CASE Boulder named in both; registry adds other participating sites, with exact present access still to verify.",
-      "identity_comparison": "Same phase and intervention OMO-103/COSMyc-IT, CASE Boulder named in both; registry adds other participating sites, with exact present access still to verify.",
+      "identity_comparison": "CASE Boulder и точное OMO-103 tolerability совпадают; roster дополнительно называет центры, чья текущая активация не доказана. Новый лечебный показ не создаётся.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "CASE Boulder и точное OMO-103 tolerability совпадают; roster дополнительно называет центры, чья текущая активация не доказана. Новый лечебный показ не создаётся.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-02-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-02-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
       "disposition": "PENDING_EVIDENCE",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
       "canonical_ids": [
         "csu-aml-trametinib"
       ],
-      "reason": "Same canine AML trametinib purpose and CSU investigator; registry site list empty and end Dec. 31, 2027 differs from CSU 860722 March 31, 2028. Cannot choose an earlier cutoff on title alone.",
-      "identity_comparison": "Same canine AML trametinib purpose and CSU investigator; registry site list empty and end Dec. 31, 2027 differs from CSU 860722 March 31, 2028. Cannot choose an earlier cutoff on title alone.",
+      "identity_comparison": "Пилотный canine AML trametinib CSU identity совпадает с 860722; местный конец 31.03.2028 против AVMA 31.12.2027 и отсутствие мест. Конфликт сохраняется.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Пилотный canine AML trametinib CSU identity совпадает с 860722; местный конец 31.03.2028 против AVMA 31.12.2027 и отсутствие мест. Конфликт сохраняется.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-04-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-04-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": [
         "Сверить расхождение точных сроков и места по отдельным клиническим документам."
@@ -6354,76 +6706,86 @@
     {
       "url": "https://veterinaryclinicaltrials.org/s/fast-carboplatin-for-dogs-with-bone-cancer-505975/?ref=gallery",
       "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/fast-carboplatin-for-dogs-with-bone-cancer-505975/?ref=gallery",
       "canonical_ids": [
         "csu-osa-expedited-carboplatin"
       ],
-      "reason": "Same investigator Deanna Worley, CSU Oncology Trials contact, Fort Collins address, limb OSA, carboplatin on the day following limb amputation, comparison to approximately two weeks, and same wound-healing/survival outcomes. Separate from IV carboplatin for analgesia VCT22005582.",
-      "identity_comparison": "Same investigator Deanna Worley, CSU Oncology Trials contact, Fort Collins address, limb OSA, carboplatin on the day following limb amputation, comparison to approximately two weeks, and same wound-healing/survival outcomes. Separate from IV carboplatin for analgesia VCT22005582.",
+      "identity_comparison": "Fort Collins: carboplatin сразу на следующий день после ампутации конечности; точно соответствует 969849/5721. Не pain adjunct.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/fast-carboplatin-for-dogs-with-bone-cancer-505975/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: carboplatin сразу на следующий день после ампутации конечности; точно соответствует 969849/5721. Не pain adjunct.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-04-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/csu-expedited-deadline-10.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/csu-expedited-deadline-10.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
       "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
       "canonical_ids": [
         "csu-brain-cart-verdinexor"
       ],
-      "reason": "CSU Fort Collins, paired canine glioma CAR-T plus verdinexor, separate from 836628 verdinexor alone. Compare local/current IACUC and date.",
-      "identity_comparison": "CSU Fort Collins, paired canine glioma CAR-T plus verdinexor, separate from 836628 verdinexor alone. Compare local/current IACUC and date.",
+      "identity_comparison": "Fort Collins: комбинированная работа по glioma; не verdinexor отдельно и не Illinois/Penn/UF.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-and-verdinexor-therapy-for-treatment-of-glioma-tumors-in-dogs-802549/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: комбинированная работа по glioma; не verdinexor отдельно и не Illinois/Penn/UF.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-05-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-05-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/characterization-of-soft-tissue-sarcoma-microscopic-extension-135983/?ref=gallery",
       "disposition": "NOT_TREATMENT",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/characterization-of-soft-tissue-sarcoma-microscopic-extension-135983/?ref=gallery",
       "canonical_ids": [
         "osu-sts-microscopic-extension"
       ],
-      "reason": "OSU Columbus, same canine STS microscopic-extension wide-excision study. Histology of extension; no experimental treatment allocation.",
-      "identity_comparison": "OSU Columbus, same canine STS microscopic-extension wide-excision study. Histology of extension; no experimental treatment allocation.",
+      "identity_comparison": "Columbus: исследование микроскопического края после плановой широкой резекции STS, процедура исследования не назначает противоопухолевую терапию.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/characterization-of-soft-tissue-sarcoma-microscopic-extension-135983/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Columbus: исследование микроскопического края после плановой широкой резекции STS, процедура исследования не назначает противоопухолевую терапию.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-05-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-05-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
       "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
       "canonical_ids": [
         "tufts-sts-fap-car-t"
       ],
-      "reason": "Matched Davis site only, not Tufts criterion or CSU activation: UC Davis site, FAP CAR-T soft tissue sarcoma and local May 31, 2027 match VCCT-26-017/24677.",
-      "identity_comparison": "Matched Davis site only, not Tufts criterion or CSU activation: UC Davis site, FAP CAR-T soft tissue sarcoma and local May 31, 2027 match VCCT-26-017/24677.",
+      "identity_comparison": "Davis campus указан в этом конкретном registry ID и целевой STS протокол уже сопоставлен. Не переносить на Tufts сроки/доступ.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Davis campus указан в этом конкретном registry ID и целевой STS протокол уже сопоставлен. Не переносить на Tufts сроки/доступ.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-06-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-06-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/prism-trial-precision-research-integrating-symptoms-and-molecular-biology-in-canine-glioma-715789/?ref=gallery",
       "disposition": "VERIFIED_EXISTING",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/prism-trial-precision-research-integrating-symptoms-and-molecular-biology-in-canine-glioma-715789/?ref=gallery",
       "canonical_ids": [
         "ucd-prism-canine-glioma"
       ],
-      "reason": "Same Davis PRISM 788706 intervention scope, diagnoses and August 13, 2031 end. Different from CARE.",
-      "identity_comparison": "Same Davis PRISM 788706 intervention scope, diagnoses and August 13, 2031 end. Different from CARE.",
+      "identity_comparison": "Davis PRISM, exact 788706/715789, исходный 13.08.2031. Не CARE.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/prism-trial-precision-research-integrating-symptoms-and-molecular-biology-in-canine-glioma-715789/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Davis PRISM, exact 788706/715789, исходный 13.08.2031. Не CARE.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-exact-protocols-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-06-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-06-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
@@ -6468,75 +6830,88 @@
     {
       "url": "https://veterinaryclinicaltrials.org/s/developing-a-blood-test-for-early-detection-of-bone-cancer-relapse-163351/?ref=gallery",
       "disposition": "NOT_TREATMENT",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/developing-a-blood-test-for-early-detection-of-bone-cancer-relapse-163351/?ref=gallery",
       "canonical_ids": [],
-      "reason": "Точная AVMA 163351: OVC, ранний лабораторный тест рецидива после стандартной ампутации, не новая терапия.",
       "identity_comparison": null,
+      "primary_url": "https://veterinaryclinicaltrials.org/s/developing-a-blood-test-for-early-detection-of-bone-cancer-relapse-163351/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Guelph: анализ крови для выявления рецидива остеосаркомы после обычной ампутации, не вмешательство для лечения. Отдельно от HIFU и Palladia.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-avma-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-08-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-08-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/using-a-fluorescent-dye-to-identify-bladder-tumors-in-dogs-during-surgery-812447/?ref=gallery",
-      "disposition": "PENDING_EVIDENCE",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [
+        "csu-ucc-icg-surgery"
+      ],
+      "identity_comparison": "Fort Collins, тот же ICG as 403831 для визуализации при плановой урологической операции; оплата части процедур не меняет диагностическую цель.",
       "primary_url": "https://veterinaryclinicaltrials.org/s/using-a-fluorescent-dye-to-identify-bladder-tumors-in-dogs-during-surgery-812447/?ref=gallery",
-      "canonical_ids": [],
-      "reason": "Реестр 56 Oncology Recruiting записей; название не подтверждает точное совпадение с canonical или лечебный текущий набор.",
-      "identity_comparison": null,
+      "missing_primary_reason": null,
+      "reason": "Fort Collins, тот же ICG as 403831 для визуализации при плановой урологической операции; оплата части процедур не меняет диагностическую цель.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-avma-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-03-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-03-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry14-2-d9-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать точную AVMA 812447 и сопоставить с действующим независимым клиническим описанием."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/single-dose-plasma-pharmacokinetic-analysis-of-targeted-anticancer-agents-in-tumor-bearing-dogs-108639/?ref=gallery",
       "disposition": "NOT_TREATMENT",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/single-dose-plasma-pharmacokinetic-analysis-of-targeted-anticancer-agents-in-tumor-bearing-dogs-108639/?ref=gallery",
       "canonical_ids": [
         "csu-targeted-agent-pk"
       ],
-      "reason": "Зарегистрированная однократная фармакокинетическая выборка, существующая CSU PK запись. Точный URL в данной попытке не дал читаемого результата; название реестра не доказывает терапевтическую пользу.",
-      "identity_comparison": "Зарегистрированная однократная фармакокинетическая выборка, существующая CSU PK запись. Точный URL в данной попытке не дал читаемого результата; название реестра не доказывает терапевтическую пользу.",
+      "identity_comparison": "Fort Collins: однократная диагностическая оценка PK; не лечебный курс. Точный current registry ID даёт дату отдельно.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/single-dose-plasma-pharmacokinetic-analysis-of-targeted-anticancer-agents-in-tumor-bearing-dogs-108639/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: однократная диагностическая оценка PK; не лечебный курс. Точный current registry ID даёт дату отдельно.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-avma-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-03-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-03-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry14-2-d9-transport.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-667475/?ref=gallery",
       "disposition": "NOT_TREATMENT",
-      "primary_url": "https://veterinaryclinicaltrials.org/s/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-667475/?ref=gallery",
-      "missing_primary_reason": null,
       "canonical_ids": [
         "uf-mct"
       ],
-      "identity_comparison": "Exact Gainesville title, drug and specimen-based observational endpoints.",
-      "reason": "Тот же протокол по выявлению приобретённой устойчивости к toceranib; набор на анализ образцов, нет нового доступного лечебного места.",
+      "identity_comparison": "Gainesville: парные образцы и устойчивость к toceranib, не новое вмешательство поверх standard care.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-667475/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Gainesville: парные образцы и устойчивость к toceranib, не новое вмешательство поверх standard care.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/individually-reviewed-dates-13.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/individually-reviewed-dates-13.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dateprio13-2-d9-transport.json"
       ],
       "unperformed_steps": []
     },
     {
       "url": "https://veterinaryclinicaltrials.org/s/incidence-of-hypercoagulability-and-thromboembolism-in-dogs-with-surgically-treated-primary-hepatocellular-and-adrenal-neoplasia-638689/?ref=gallery",
-      "disposition": "PENDING_EVIDENCE",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [
+        "osu-hepatic-adrenal-thromboembolism"
+      ],
+      "identity_comparison": "Columbus: hypercoagulation/thromboembolism на фоне плановой резекции первичной HCC или опухоли надпочечника; не другая антиопухолевая процедура.",
       "primary_url": "https://veterinaryclinicaltrials.org/s/incidence-of-hypercoagulability-and-thromboembolism-in-dogs-with-surgically-treated-primary-hepatocellular-and-adrenal-neoplasia-638689/?ref=gallery",
-      "canonical_ids": [],
-      "reason": "Реестр 56 Oncology Recruiting записей; название не подтверждает точное совпадение с canonical или лечебный текущий набор.",
-      "identity_comparison": null,
+      "missing_primary_reason": null,
+      "reason": "Columbus: hypercoagulation/thromboembolism на фоне плановой резекции первичной HCC или опухоли надпочечника; не другая антиопухолевая процедура.",
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/registry-avma-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-07-d9-transport.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registrypages09-07-d9-transport.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry14-3-d9-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать точную AVMA 638689 и сопоставить с действующим независимым клиническим описанием."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/",
@@ -6685,6 +7060,750 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261209T030015-0500-d964460f/global-frontier-13.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/follow13-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "ethos-epush-hsa"
+      ],
+      "identity_comparison": "Спленическая HSA umbrella, точное ePUSH; опубликованное 15-местное перечисление шире двух согласованных клинических площадок, остальные места не удостоверены.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Спленическая HSA umbrella, точное ePUSH; опубликованное 15-местное перечисление шире двух согласованных клинических площадок, остальные места не удостоверены.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dateprio13-1-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/minimally-invasive-metastasectomy-in-canines-mimic-trial-108296/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "ethos-mimic-osa-lung"
+      ],
+      "identity_comparison": "Пульмональная метастазэктомия, San Marcos/Concord/Houston/Ontario. Протокол реестра идентифицирован, связь с отдельной MIMIC‑2 требует решения.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/minimally-invasive-metastasectomy-in-canines-mimic-trial-108296/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Пульмональная метастазэктомия, San Marcos/Concord/Houston/Ontario. Протокол реестра идентифицирован, связь с отдельной MIMIC‑2 требует решения.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-04-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-melanoma-138725/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "uf-melanoma"
+      ],
+      "identity_comparison": "Gainesville, лечение вакциной у собак с меланомой того же протокола. Не UF radiation plus RNA и не OSU.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-melanoma-138725/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Gainesville, лечение вакциной у собак с меланомой того же протокола. Не UF radiation plus RNA и не OSU.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-21-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/efficacy-and-safety-of-a-novel-anti-cancer-therapeutic-for-the-treatment-of-metastatic-mammary-carcinoma-in-cats-290584/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "msu-feline-mammary-met"
+      ],
+      "identity_comparison": "East Lansing, именно метастатическая кошачья маммарная карцинома и оцениваемый препарат, не локальный mammary INSPIRE собак.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/efficacy-and-safety-of-a-novel-anti-cancer-therapeutic-for-the-treatment-of-metastatic-mammary-carcinoma-in-cats-290584/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "East Lansing, именно метастатическая кошачья маммарная карцинома и оцениваемый препарат, не локальный mammary INSPIRE собак.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-10-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "usa-vos-vct24005857-nasal-ect"
+      ],
+      "identity_comparison": "New York VOS, назальная ECT у собак и кошек. Не ECT-B для кости и не ECT с cementoplasty.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+      "missing_primary_reason": null,
+      "reason": "New York VOS, назальная ECT у собак и кошек. Не ECT-B для кости и не ECT с cementoplasty.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "penn-psma-theranostic-prostate"
+      ],
+      "identity_comparison": "Philadelphia Penn, target PSMA и локальный протокол рака простаты собак, не процедуры UC Davis.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Philadelphia Penn, target PSMA и локальный протокол рака простаты собак, не процедуры UC Davis.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-15-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/treating-dogs-with-glioma-using-radiation-and-immunotherapy-294689/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "utsw-vroc-glioma-ferumoxytol-rt"
+      ],
+      "identity_comparison": "Dallas VROC, внутривенный ferumoxytol в дополнение к RT, Ветка #7. Не CAR-neutrophils.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/treating-dogs-with-glioma-using-radiation-and-immunotherapy-294689/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Dallas VROC, внутривенный ferumoxytol в дополнение к RT, Ветка #7. Не CAR-neutrophils.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dateprio13-2-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/car-neutrophils-and-radiation-to-treat-glioma-in-the-dog-792158/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "utsw-vroc-glioma-car-neutrophils-rt"
+      ],
+      "identity_comparison": "Dallas VROC, CAR-neutrophils плюс RT, ветка #6 и иной календарный срок.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/car-neutrophils-and-radiation-to-treat-glioma-in-the-dog-792158/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Dallas VROC, CAR-neutrophils плюс RT, ветка #6 и иной календарный срок.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dateprio13-1-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "utsw-hsa-temozolomide-propranolol"
+      ],
+      "identity_comparison": "Dallas VROC exact VCT25005913, опубликованная запись включает альтернативный carboplatin; различается с Fort Worth VCT26005971. Медицинский вопрос по совпадению программ остаётся.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Dallas VROC exact VCT25005913, опубликованная запись включает альтернативный carboplatin; различается с Fort Worth VCT26005971. Медицинский вопрос по совпадению программ остаётся.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-01-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/radiation-targeted-therapy-for-bladder-cancer-in-dogs-240431/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-ucc-lapatinib-rt"
+      ],
+      "identity_comparison": "Fort Collins, bladder TCC при совместных lapatinib и фракционной RT. Не ICG визуализация или NC State IL-12.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/radiation-targeted-therapy-for-bladder-cancer-in-dogs-240431/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins, bladder TCC при совместных lapatinib и фракционной RT. Не ICG визуализация или NC State IL-12.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-14-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/finding-draining-lymph-nodes-for-anal-gland-tumors-in-dogs-using-minimally-invasive-surgery-489499/?ref=gallery",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [
+        "csu-agasaca-node-map"
+      ],
+      "identity_comparison": "Fort Collins: определение дренирующего узла AGASACA при хирургическом маршруте, исследовательская визуализация, не новый лекарственный arm.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/finding-draining-lymph-nodes-for-anal-gland-tumors-in-dogs-using-minimally-invasive-surgery-489499/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: определение дренирующего узла AGASACA при хирургическом маршруте, исследовательская визуализация, не новый лекарственный arm.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates05-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-osa-3d-limb-spare"
+      ],
+      "identity_comparison": "Fort Collins: индивидуальный 3D-имплант для подходящей гигантской собаки, опухоль конечности. Не более поздний expedited arm.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/3d-printed-implant-that-replaces-bone-for-limb-sparing-in-giant-breed-dogs-with-a-primary-bone-tumor-510762/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: индивидуальный 3D-имплант для подходящей гигантской собаки, опухоль конечности. Не более поздний expedited arm.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-12-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "wisc-ptcl-90y-nm600-rpt"
+      ],
+      "identity_comparison": "Madison exact VCT26005953. Строка говорит Recruiting, технический флаг active false, форма и будущий срок присутствуют; не изменять публичный статус без дополнительного точного основания.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Madison exact VCT26005953. Строка говорит Recruiting, технический флаг active false, форма и будущий срок присутствуют; не изменять публичный статус без дополнительного точного основания.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-16-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "usa-vos-vct26005963-osa-ect-cementoplasty"
+      ],
+      "identity_comparison": "Лечебный ECT с цементопластикой appendicular OSA; непосредственно перечислены New York, Boca Raton и Anchorage. Слоты не выводятся.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Лечебный ECT с цементопластикой appendicular OSA; непосредственно перечислены New York, Boca Raton и Anchorage. Слоты не выводятся.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-03-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "penn-glioma-flash-gilvetmab-2026"
+      ],
+      "identity_comparison": "Philadelphia Ryan: мозговая FLASH ± gilvetmab; не FLASH extremity STS.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Philadelphia Ryan: мозговая FLASH ± gilvetmab; не FLASH extremity STS.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-30-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "msu-tcell-lymphoma"
+      ],
+      "identity_comparison": "MSU first-line PTCL, выбор CHOP versus LOPP. Другие сравнения разных болезней не объединены.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "MSU first-line PTCL, выбор CHOP versus LOPP. Другие сравнения разных болезней не объединены.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "penn-feline-oscc"
+      ],
+      "identity_comparison": "Penn exact feline bone-invasive oral SCC: реестр изучает обезболивание; каноника дополнительно называет палиативную RT. Лечебная роль RT требует отдельного источника, вопрос Юле.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Penn exact feline bone-invasive oral SCC: реестр изучает обезболивание; каноника дополнительно называет палиативную RT. Лечебная роль RT требует отдельного источника, вопрос Юле.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-16-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/pilot-study-evaluating-palbociclib-in-dogs-with-melanoma-squamous-cell-carcinoma-mammary-carcinoma-or-anal-sac-adenocarcinoma-381754/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "auburn-palbociclib-solid-cancers"
+      ],
+      "identity_comparison": "Тот же Auburn palbociclib. Реестр и название институционального источника по гистиоцитарной саркоме расходятся; существующий статус и список сохранены до решения Юли.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/pilot-study-evaluating-palbociclib-in-dogs-with-melanoma-squamous-cell-carcinoma-mammary-carcinoma-or-anal-sac-adenocarcinoma-381754/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Тот же Auburn palbociclib. Реестр и название институционального источника по гистиоцитарной саркоме расходятся; существующий статус и список сохранены до решения Юли.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/sixth-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/trametinib-for-dogs-with-histiocytic-sarcoma-419867/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "uf-hs-trametinib"
+      ],
+      "identity_comparison": "Gainesville: canine histiocytic sarcoma, исследуемое лечение trametinib. Не CSU AML и не Michigan State quasiorganelle.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/trametinib-for-dogs-with-histiocytic-sarcoma-419867/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Gainesville: canine histiocytic sarcoma, исследуемое лечение trametinib. Не CSU AML и не Michigan State quasiorganelle.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-30-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-osa-car-t-met"
+      ],
+      "identity_comparison": "Fort Collins: макроскопически метастатическая OSA, точная CAR T ветка 888207, не предоперационное лечение конечности.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins: макроскопически метастатическая OSA, точная CAR T ветка 888207, не предоперационное лечение конечности.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-12-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy-737440/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "csu-sarcoma-engineered-tcells"
+      ],
+      "identity_comparison": "CSU 511687 и VCT25005860 совпадают по центру и характеру вмешательства; современный заголовок учреждения ограничивается STS, AVMA шире. Не расширять опухолевые критерии автоматически.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy-737440/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "CSU 511687 и VCT25005860 совпадают по центру и характеру вмешательства; современный заголовок учреждения ограничивается STS, AVMA шире. Не расширять опухолевые критерии автоматически.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-13-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "ncsu-liver-inspire"
+      ],
+      "identity_comparison": "Raleigh, INSPIRE при 1–2 печёночных опухолях; не маммарная ветка того же центра.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/canine-liver-tumor-study-971858/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Raleigh, INSPIRE при 1–2 печёночных опухолях; не маммарная ветка того же центра.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry14-1-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "usa-vos-vct25005915-pd1-get"
+      ],
+      "identity_comparison": "Точная метастатическая опухолевая ветка VOS, комбинация PD-1 и локального лечения, отдельно от VOS IL-12 и ECT-B.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Точная метастатическая опухолевая ветка VOS, комбинация PD-1 и локального лечения, отдельно от VOS IL-12 и ECT-B.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-03-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/immunotherapy-for-canine-oral-melanoma-240248/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "osu-oral-melanoma"
+      ],
+      "identity_comparison": "Columbus, оральная меланома у собак и текущая локальная иммунотерапия того же протокола; не UF вакцина. Клиническая классификация без лабораторных подробностей.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/immunotherapy-for-canine-oral-melanoma-240248/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Columbus, оральная меланома у собак и текущая локальная иммунотерапия того же протокола; не UF вакцина. Клиническая классификация без лабораторных подробностей.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-15-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/solid-study-for-lymphoma-in-dogs-812328/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "ethos-solid-first-line-chop-access"
+      ],
+      "identity_comparison": "Реестр Ethos-SOLID и ранняя первая линия; точный locus публикует другой relapse protocol. Нельзя подтвердить текущие места первой линии из перечня реестра.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/solid-study-for-lymphoma-in-dogs-812328/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Реестр Ethos-SOLID и ранняя первая линия; точный locus публикует другой relapse protocol. Нельзя подтвердить текущие места первой линии из перечня реестра.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates04-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "jhu-metastatic-osa-actinium"
+      ],
+      "identity_comparison": "Baltimore JHU, точная ветка метастатической OSA с радиотерапией; не иммунотерапия перед ампутацией 933248.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Baltimore JHU, точная ветка метастатической OSA с радиотерапией; не иммунотерапия перед ампутацией 933248.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-32-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery",
+      "disposition": "CLOSED_CONFIRMED",
+      "canonical_ids": [
+        "ncsu-canine-ucc-il12"
+      ],
+      "identity_comparison": "Точная ветка Raleigh: отдельный официальный локальный срок набора 30.09.2026 прошёл, будущий study-end в AVMA не является продлением. Каноника остаётся скрыта.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Точная ветка Raleigh: отдельный официальный локальный срок набора 30.09.2026 прошёл, будущий study-end в AVMA не является продлением. Каноника остаётся скрыта.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-04-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/combination-chemotherapy-doxorubicin-temozolomide-with-or-without-propranolol-in-dogs-with-hemangiosarcoma-625639/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "usa-vsnt-vct26005971-hsa-combination-chemotherapy"
+      ],
+      "identity_comparison": "Fort Worth VSNT, doxorubicin/temozolomide ± propranolol, не автоматически Dallas VROC. Отдельный протокол в канонике сохранён.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/combination-chemotherapy-doxorubicin-temozolomide-with-or-without-propranolol-in-dogs-with-hemangiosarcoma-625639/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Worth VSNT, doxorubicin/temozolomide ± propranolol, не автоматически Dallas VROC. Отдельный протокол в канонике сохранён.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/?ref=gallery",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [
+        "ucd-oral-margin"
+      ],
+      "identity_comparison": "Davis, флуоресцентная разметка края при плановой хирургической резекции SCC/меланомы, не выделенная противоопухолевая терапия.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Davis, флуоресцентная разметка края при плановой хирургической резекции SCC/меланомы, не выделенная противоопухолевая терапия.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/registry14-1-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/pilot-study-for-a-new-quasiorganelle-therapy-in-dogs-with-histiocytic-sarcoma-751925/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "msu-hs-quasiorganelle"
+      ],
+      "identity_comparison": "East Lansing, пилот HS, соответствует exact VCT26005979. Не UF trametinib.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/pilot-study-for-a-new-quasiorganelle-therapy-in-dogs-with-histiocytic-sarcoma-751925/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "East Lansing, пилот HS, соответствует exact VCT26005979. Не UF trametinib.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-19-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "usa-vos-vct18004609-ect-il12"
+      ],
+      "identity_comparison": "VOS IL-12 плюс ECT; реестр не даёт независимых локальных дат по всем местам.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "VOS IL-12 плюс ECT; реестр не даёт независимых локальных дат по всем местам.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/exploring-a-nonoparticle-enabled-treatment-of-oral-squamous-cell-carcinoma-in-cats-263209/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "ca-ovc-feline-oscc-porphysome-pdt"
+      ],
+      "identity_comparison": "Guelph, кошачий оральный SCC, exact porphysome PDT. Несовпадающая собачья ветка не изменяет статус кошачьей.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/exploring-a-nonoparticle-enabled-treatment-of-oral-squamous-cell-carcinoma-in-cats-263209/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Guelph, кошачий оральный SCC, exact porphysome PDT. Несовпадающая собачья ветка не изменяет статус кошачьей.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates05-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-appendicular-osteosarcoma-830974/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "uf-osa-vaccine"
+      ],
+      "identity_comparison": "Gainesville, canine appendicular OSA, вакцина после ампутации/RT, отдельная от UF RNA combined.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-appendicular-osteosarcoma-830974/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Gainesville, canine appendicular OSA, вакцина после ампутации/RT, отдельная от UF RNA combined.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-21-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/dual-energy-ct-to-assess-bone-mineral-density-in-dogs-with-osteosarcoma-undergoing-stereotactic-body-radiation-therapy-979407/",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [
+        "csu-osa-dual-energy-ct"
+      ],
+      "identity_comparison": "Fort Collins, измерение минеральной плотности/нагрузки и исследовательская визуализация после SBRT на обычном лечебном пути. Отдельно от прямого сравнения вмешательств.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/dual-energy-ct-to-assess-bone-mineral-density-in-dogs-with-osteosarcoma-undergoing-stereotactic-body-radiation-therapy-979407/",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins, измерение минеральной плотности/нагрузки и исследовательская визуализация после SBRT на обычном лечебном пути. Отдельно от прямого сравнения вмешательств.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-31-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs-134139/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "msu-sting-cmp002-solid-tumors"
+      ],
+      "identity_comparison": "MSU study VCT24005850, distinct dose-escalation registry record, не общий исторический MSU news entry.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs-134139/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "MSU study VCT24005850, distinct dose-escalation registry record, не общий исторический MSU news entry.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-31-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "usa-vos-vct24005858-bone-ect"
+      ],
+      "identity_comparison": "VOS ECT-B для костных поражений, собаки и кошки; не узкий cementoplasty canine appendicular.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+      "missing_primary_reason": null,
+      "reason": "VOS ECT-B для костных поражений, собаки и кошки; не узкий cementoplasty canine appendicular.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "jhu-cigat-osa-cryo-immunotherapy-2026"
+      ],
+      "identity_comparison": "Baltimore, локальная иммунотерапия и последующая ампутация/химиотерапия. Отдельно от actinium; первичное evidence не позволяет переносить слово cryo по совпадению показания.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Baltimore, локальная иммунотерапия и последующая ампутация/химиотерапия. Отдельно от actinium; первичное evidence не позволяет переносить слово cryo по совпадению показания.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/due-11-01-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+      "disposition": "PENDING_EVIDENCE",
+      "canonical_ids": [
+        "wsu-sts-local-immunotherapy"
+      ],
+      "identity_comparison": "Активная реестровая площадка Bend, OR. Pullman не включён в это поле; активность WSU отдельно не заявлена.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Активная реестровая площадка Bend, OR. Pullman не включён в это поле; активность WSU отдельно не заявлена.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates04-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-422595/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-tvt-single-radiation-2026"
+      ],
+      "identity_comparison": "Fort Collins, однократная RT для canine TVT, exact local 709721 и AVMA.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-422595/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins, однократная RT для canine TVT, exact local 709721 и AVMA.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-13-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-feline-oscc-immunotherapy"
+      ],
+      "identity_comparison": "Fort Collins, отдельная иммунотерапия кошачьего oral SCC; не соседние Illinois и UF схемы.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-190378/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins, отдельная иммунотерапия кошачьего oral SCC; не соседние Illinois и UF схемы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-11-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "csu-feline-scgl-radiotherapy-iacuc8528"
+      ],
+      "identity_comparison": "Fort Collins exact 710678 и VCT26005992: кошачья GI small-cell lymphoma и RT; не TAMU 358215.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
+      "missing_primary_reason": null,
+      "reason": "Fort Collins exact 710678 и VCT26005992: кошачья GI small-cell lymphoma и RT; не TAMU 358215.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/focused09-02-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/combining-zika-virus-vaccines-and-autologous-tumor-lysates-in-pet-dogs-with-high-grade-gliomas-632775/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "umn-glioma-zika-autologous-vax"
+      ],
+      "identity_comparison": "Minnesota, VCT26005973 exact oncology record omitted by Oncology filter; same study as existing canonical ID. Clinical record identity only.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/combining-zika-virus-vaccines-and-autologous-tumor-lysates-in-pet-dogs-with-high-grade-gliomas-632775/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Minnesota, VCT26005973 exact oncology record omitted by Oncology filter; same study as existing canonical ID. Clinical record identity only.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-17-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/using-nanoparticles-to-deliver-anti-tumor-genes-to-pet-dogs-with-high-grade-gliomas-912003/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "umn-glioma-nanoparticle-gene"
+      ],
+      "identity_comparison": "Minnesota, VCT26005972 exact separately registered protocol omitted by Oncology filter. Same as existing canonical ID, not the separate Minnesota vaccine study.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/using-nanoparticles-to-deliver-anti-tumor-genes-to-pet-dogs-with-high-grade-gliomas-912003/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Minnesota, VCT26005972 exact separately registered protocol omitted by Oncology filter. Same as existing canonical ID, not the separate Minnesota vaccine study.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/calc-dates-17-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-a-targeted-chemotherapy-drug-delivered-by-a-catheter-to-treat-dogs-with-glioma-brain-tumors-763280/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "canonical_ids": [
+        "vt-canine-glioma-ced"
+      ],
+      "identity_comparison": "Virginia Tech Blacksburg, exact VCT16000005 targeted glioma treatment; outside Oncology filter but already mapped and date-checked.",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-a-targeted-chemotherapy-drug-delivered-by-a-catheter-to-treat-dogs-with-glioma-brain-tumors-763280/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Virginia Tech Blacksburg, exact VCT16000005 targeted glioma treatment; outside Oncology filter but already mapped and date-checked.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dates03-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/cryoablation-of-fatty-tumors-in-dogs-906424/?ref=gallery",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [],
+      "identity_comparison": null,
+      "primary_url": "https://veterinaryclinicaltrials.org/s/cryoablation-of-fatty-tumors-in-dogs-906424/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Точная VCT25005919 описывает доброкачественные липомы, за пределами онкологического лечебного каталога.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma14-class-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/use-of-low-dose-radiation-therapy-to-treat-feline-interstitial-cystitis-855006/?ref=gallery",
+      "disposition": "NOT_TREATMENT",
+      "canonical_ids": [],
+      "identity_comparison": null,
+      "primary_url": "https://veterinaryclinicaltrials.org/s/use-of-low-dose-radiation-therapy-to-treat-feline-interstitial-cystitis-855006/?ref=gallery",
+      "missing_primary_reason": null,
+      "reason": "Точная VCT26005967 называет feline idiopathic interstitial cystitis; причинный диагноз не опухоль, несмотря на применение радиотерапии.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/avma14-class-d9-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/knoglekraeft/",
+      "disposition": "NOT_TREATMENT",
+      "primary_url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/knoglekraeft/",
+      "canonical_ids": [],
+      "reason": "Точный Copenhagen diagnostic BASP, не лечебный protocol; hydroxyapatite — отдельная завершённая посмертная работа.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/copenhagen-roster-reconciliation-14.json",
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/dk14-direct-d9-transport.json"
       ],
       "unperformed_steps": []
     }
