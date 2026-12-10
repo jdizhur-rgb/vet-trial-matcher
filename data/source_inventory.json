@@ -4831,14 +4831,105 @@
           "method": "curl",
           "sha256": null,
           "evidence_file": "research/audit-runs/daily-20261206T030407-0500/source-attempts-current.json"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+          "record_ids": [
+            "uk-rvc-cic-master"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+            "do_not_retry": true,
+            "origin": "explicit_prior_master_denial_narrative",
+            "source_id": "uk-rvc-clinical-investigation-centre"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/research/projects/toceranib-phosphate-therapy",
+          "record_ids": [
+            "uk-rvc-insulinoma-exact"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.rvc.ac.uk/research/projects/toceranib-phosphate-therapy",
+            "do_not_retry": true,
+            "observed_at": "2026-11-18T12:41:27.704398+00:00",
+            "http_status": 403,
+            "record_ids": [
+              "uk-rvc-insulinoma-toceranib"
+            ],
+            "origin": "research/audit-runs/resume-20261118T072940-0500/deadline-fetch.jsonl"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://rvc-repository.worktribe.com/OutputFile/1623883",
+          "record_ids": [
+            "uk-rvc-insulinoma-publication"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://rvc-repository.worktribe.com/OutputFile/1623883",
+            "do_not_retry": true,
+            "origin": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-oncowaf-and-production-42/recovery-evidence.json",
+            "source_id": "uk-rvc-clinical-investigation-centre",
+            "observed_at": "2026-12-10T06:53:54.608824-05:00",
+            "http_status": 403,
+            "restriction_kind": "explicit_http_denial",
+            "new_source_visit": true,
+            "reason": "Отдельный точный нативный URL ответил HTTP 403. Не обходить ограничение; независимые первичные источники остаются допустимыми."
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/Media/Default/Clinical%20Investigation%20Centre/Documents/WebsiteflyermetronomictherapytrialKMAL08042014.pdf",
+          "record_ids": [
+            "uk-rvc-metronomic-archive"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.rvc.ac.uk/Media/Default/Clinical%20Investigation%20Centre/Documents/WebsiteflyermetronomictherapytrialKMAL08042014.pdf",
+            "do_not_retry": true,
+            "observed_at": "2026-11-02T04:57:28.182429-05:00",
+            "http_status": 403,
+            "record_ids": [],
+            "origin": "research/audit-runs/daily-20261102T030506-0500/web-28.json",
+            "reason": "Same official primary PDF returned Web403 after bounded shell connection failure; exact route not retried."
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://academic.oup.com/jvim/article/40/2/aalag045/8519489",
+          "record_ids": [
+            "uk-rvc-vetcompass-insulinoma"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:00:45.123217-05:00",
+          "completed_at": "2026-12-10T08:00:51.731216-05:00",
+          "actual_url": "https://academic.oup.com/jvim/article/40/2/aalag045/8519489",
+          "content_type": "text/html",
+          "bytes": 5333,
+          "http_status": 403,
+          "sha256": "3e5a1d458071ee0f5c46acca42f193c54f21dbb998d636ae88dfc00c5f0b3eda",
+          "sha256_matches": null,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://lnkd.in/gHazaujd",
       "notes": "Royal Veterinary College Clinical Investigation Centre: reviewed 2 configured current routes; readable=0, exact restrictions preserved=2. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "daily-20261206T030407-0500",
+      "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
       "processing_complete": true,
-      "last_run_source_finding": "Official RVC public post names separately one canine insulinoma trial. Direct short link resolved to saved exact hold; no request to final target. Separate Oncowaf current index does not establish site and cost schedule; no new listing."
+      "last_run_source_finding": "Программа и отдельные точные протоколы RVC под сохранёнными ограничениями. В доступных ранее внешних реестрах сохраняется описание insulinoma с несколькими больницами. Поисковая выдержка прежней статьи называет старую дату June 2025, она не доказывает прекращение после более позднего анонса RVC. Свежего местного cutoff и разбивки по больницам нет. Новый OUP HTTP403 относится к ретроспективному VetCompass.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "usa-kansas-state-vhc-oncology",
@@ -5382,7 +5473,7 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:02:12.539232-05:00",
+      "last_checked_at": "2026-12-10T08:02:36.324439-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:075b8b5e407584a515c940ec1171001d3e890a6ba7e11365290bcfd3f64c7dd7",
@@ -5405,19 +5496,73 @@
           "links_count": 87,
           "title": "Clinical Research - SASH Vets",
           "visible_text_chars": 5165
+        },
+        {
+          "url": "https://sashvets.com/services/sash-research/",
+          "record_ids": [
+            "au-sash-research-list"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.085666-05:00",
+          "completed_at": "2026-12-10T07:59:22.101618-05:00",
+          "actual_url": "https://sashvets.com/services/sash-research/",
+          "content_type": "text/html",
+          "bytes": 410331,
+          "http_status": 200,
+          "sha256": "22b5ec5c84f5e631674feed8dd257189414572a5dca5e7ff95eaef75249391f3",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://sashvets.com/our-team/dr-joanna-white/",
+          "record_ids": [
+            "au-sash-clinical-research-lead"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:02:30.657668-05:00",
+          "completed_at": "2026-12-10T08:02:36.324439-05:00",
+          "actual_url": "https://sashvets.com/our-team/dr-joanna-white/",
+          "content_type": "text/html",
+          "bytes": 355506,
+          "http_status": 200,
+          "sha256": "c8800737bc9231aeb4ee70816abd14227817b001faa99031afd5559a7c5194f5",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://sashvets.com/services/vet-oncologist-animal-cancer-treatment-specialist/",
+          "record_ids": [
+            "au-sash-cancer-centre"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:02:30.658019-05:00",
+          "completed_at": "2026-12-10T08:02:36.304664-05:00",
+          "actual_url": "https://sashvets.com/services/vet-oncologist-animal-cancer-treatment-specialist/",
+          "content_type": "text/html",
+          "bytes": 472081,
+          "http_status": 200,
+          "sha256": "1c0c5ac9fa4292d83f64ec4e31bc85978ad9a1131c5d5b8876e3edf3ff7c1246",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://sashvets.com/services/sash-research/",
       "notes": "Current SASH official clinical research describes examples: canine cancer exercise prognosis and use of two drugs for aggressive mast-cell tumors. It gives no active study identifiers, investigator recruitment invite or assignment timing; link cards are to ordinary oncology services outside scope. Exact disease-specific searches found no study-level current owner route.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: SASH clinical research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Research - SASH Vets Skip to main content Skip to footer Opens in a new tab Vet Login Find your closest SASH vet Emergency Info Call SASH 24/7 Search ... See all results Our Services Departments 24/7 Emergency A 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://sashvets.com/services/sash-research/"
       ],
-      "last_run_source_finding": "SASH даёт два примера: нагрузочное тестирование качества жизни и комбинация двух химиопрепаратов при агрессивных MCT. Это примеры исследований без текущей карточки набора.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "SASH отдельно называет исследование двух препаратов при агрессивной мастоцитоме и функциональное тестирование нагрузки. На точном research маршруте нет названий препаратов, кода, приглашения или критериев. Профиль руководителя и онкоцентр не содержат самостоятельной карточки этого комбинированного протокола.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "australia-caninecancer-state-research-guide",
@@ -5519,8 +5664,8 @@
       "master_url": "https://www.bvsc.com.au/foundation/",
       "required_cadence": "daily",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:02:06.994707-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-10T07:59:27.381213-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:da534a9cd4777281494e70d8fab2fe2350323b1b3d0ebf0429e995b3f47d6ee8",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
@@ -5542,19 +5687,145 @@
           "links_count": 55,
           "title": "The BVSC Foundation | Advancing Veterinary Research & Care",
           "visible_text_chars": 1455
+        },
+        {
+          "url": "https://www.bvsc.com.au/foundation/",
+          "record_ids": [
+            "au-bvsc-research-list"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800891-05:00",
+          "completed_at": "2026-12-10T07:57:03.218327-05:00",
+          "actual_url": "https://www.bvsc.com.au/foundation/",
+          "content_type": "text/html",
+          "bytes": 847070,
+          "http_status": 200,
+          "sha256": "49c2b0db3d636aff60b40053ad972e569343a4c709fbcd59dce4bbffc31bdc49",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "record_ids": [
+            "au-bvsc-tt-sts-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800017-05:00",
+          "completed_at": "2026-12-10T07:57:03.227298-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "content_type": "text/html",
+          "bytes": 837680,
+          "http_status": 200,
+          "sha256": "d5f028e20be7d27d1d6e2b159e03e43f3f04d418d04186faecfe0c2aeec5a606",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "record_ids": [
+            "au-bvsc-pet-ct-osa"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.084313-05:00",
+          "completed_at": "2026-12-10T07:59:22.445951-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "content_type": "text/html",
+          "bytes": 839032,
+          "http_status": 200,
+          "sha256": "afd52e7673c9a5c1067b89603fa2b82f046b66c366e90c765ea8469c4676c9b8",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/lymphosarcoma-half-body-irradiation/",
+          "record_ids": [
+            "au-bvsc-lymphosarcoma-half-body"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.084804-05:00",
+          "completed_at": "2026-12-10T07:59:22.386467-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/lymphosarcoma-half-body-irradiation/",
+          "content_type": "text/html",
+          "bytes": 835985,
+          "http_status": 200,
+          "sha256": "fa78e08b2f2b4b83c0c3d6770a10d02261ee993a78497c66aa8debbd8609f5ae",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
+          "record_ids": [
+            "au-bvsc-scc-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.386731-05:00",
+          "completed_at": "2026-12-10T07:59:27.337806-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
+          "content_type": "text/html",
+          "bytes": 834611,
+          "http_status": 200,
+          "sha256": "43d3a110691f3ff1aa5277dd3bdd397ac6c5dff1e7c5d7cd5f2c51d58d8be4d7",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/prostate-cancer/",
+          "record_ids": [
+            "au-bvsc-prostate-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.446532-05:00",
+          "completed_at": "2026-12-10T07:59:27.381213-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/prostate-cancer/",
+          "content_type": "text/html",
+          "bytes": 831505,
+          "http_status": 200,
+          "sha256": "cf63aa85c0fa62785b452eb1f6378abf46d12f1439bd7416e04c12ce146ee891",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://animalcancer.com.au/our-work/",
+          "record_ids": [
+            "au-aacf-research-index"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.803073-05:00",
+          "completed_at": "2026-12-10T07:57:03.083428-05:00",
+          "actual_url": "https://animalcancer.com.au/our-work/",
+          "content_type": "text/html",
+          "bytes": 133375,
+          "http_status": 200,
+          "sha256": "e4c0df9142b2188370843b64ee0136bdcbf9f9420c5fb4febcd1317950c044e4",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.bvsc.com.au/foundation/",
       "notes": "All five current BVSC Foundation project links were read separately. Completed STS and osteosarcoma projects; reported historic lymphoma study; two nonrecruiting research topics with no published patient treatment protocol. No fresh treatment intake in this public list.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Brisbane Veterinary Specialist Centre foundation projects: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: The BVSC Foundation | Advancing Veterinary Research & Care Skip to content Referring Vets Refer Online Contact Us Toggle Navigation Services Surgery Orthopaedic Surgery Soft Tissue Surgery Neurological Surgery Minimally  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.bvsc.com.au/foundation/"
       ],
-      "last_run_source_finding": "Раздел фонда перечисляет STS, PET-CT при остеосаркоме, облучение половины тела при лимфосаркоме, SCC и рак простаты без индивидуальных критериев набора.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json",
+      "last_run_source_finding": "Разобраны все пять клинических карточек BVSC. Пилот tigilanol tiglate при STS закончен. PET-CT osteosarcoma закончен и диагностический, Auranofin упомянут как прежний проект. Lymphosarcoma half-body — описание проведённого лечения, SCC — исследование микробов, prostate — ранний проект белка. Разрешённые дочерние страницы не дают нового приглашения или подтверждённых мест.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json",
       "last_sufficient_audit_at": "2026-12-07T04:24:29.667420-05:00"
     },
     {
@@ -9177,7 +9448,7 @@
       "master_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
       "required_cadence": "daily",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:33:41.140934-05:00",
+      "last_checked_at": "2026-12-10T08:02:36.085182-05:00",
       "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:b68418a3c3785655ce43342a8612c6c097e5f0095fa6c399af83866771d8f20f",
@@ -9254,13 +9525,121 @@
           "links_count": 39,
           "title": "Trials clinici in Oncologia Veterinaria — Ospedale Veterinario Universitario \"Giuseppe Gentile\"",
           "visible_text_chars": 1625
+        },
+        {
+          "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
+          "record_ids": [
+            "it-bologna-vth-master"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:27.012785-05:00",
+          "completed_at": "2026-12-10T07:59:32.673009-05:00",
+          "actual_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
+          "content_type": "text/html",
+          "bytes": 33752,
+          "http_status": 200,
+          "sha256": "25bd3c2767ae8cfe3236049fd911431522f57e4513b943b866ec6a5970f5b935",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.unibo.it/sitoweb/laura.marconato/publications",
+          "record_ids": [
+            "it-bologna-marconato-publications"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:00:45.122361-05:00",
+          "completed_at": "2026-12-10T08:00:50.604227-05:00",
+          "actual_url": "https://www.unibo.it/sitoweb/laura.marconato/publications",
+          "content_type": "text/html",
+          "bytes": 25686,
+          "http_status": 200,
+          "sha256": "d760987a2c0c94a2302b6b984f19a30449cb90a006faa2df13fa2c970eaa136e",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://cris.unibo.it/handle/11585/1095211",
+          "record_ids": [
+            "it-bologna-lymphoma-cris"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:02:30.657015-05:00",
+          "completed_at": "2026-12-10T08:02:36.085182-05:00",
+          "actual_url": "https://cris.unibo.it/handle/11585/1095211",
+          "content_type": "text/html",
+          "bytes": 60847,
+          "http_status": 200,
+          "sha256": "425ce98bce4e5e57caa5ab774094a8a0e1345b783d8ab55d2ea59a2309be962c",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13787232/",
+          "record_ids": [
+            "it-bologna-lymphoma-jvim"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:26.042092-05:00",
+          "completed_at": "2026-12-10T07:59:30.264440-05:00",
+          "actual_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13787232/",
+          "content_type": "text/html",
+          "bytes": 5581,
+          "http_status": 203,
+          "sha256": "df45d644d0b9660f18141cb7e1867e0d1052e4417ce574610cdab5c7c28e68a8",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43062967/",
+          "record_ids": [
+            "it-bologna-lymphoma-pubmed"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:26.107695-05:00",
+          "completed_at": "2026-12-10T07:59:29.667522-05:00",
+          "actual_url": "https://pubmed.ncbi.nlm.nih.gov/43062967/",
+          "content_type": "text/html",
+          "bytes": 5590,
+          "http_status": 203,
+          "sha256": "11dfb47a18b6c2f1ffd263b83d66981ff1958a3a33f4f241dc88039732d88cd2",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://academic.oup.com/jvim/article/40/6/aalag299/9104309",
+          "record_ids": [
+            "it-bologna-lymphoma-journal"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:00:45.121933-05:00",
+          "completed_at": "2026-12-10T08:00:51.731414-05:00",
+          "actual_url": "https://academic.oup.com/jvim/article/40/6/aalag299/9104309",
+          "content_type": "text/html",
+          "bytes": 5339,
+          "http_status": 403,
+          "sha256": "0b2f5411632ac0d056dfb7dfd9d1b829dd55f70f5304bfb685a1c50dae718d41",
+          "sha256_matches": null,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
       "notes": "Current Bologna clinical oncology roster has exactly three linked protocols. Read each current official protocol: canine appendicular osteosarcoma donor vaccine, oral melanoma donor vaccine, visceral/cardiac hemangiosarcoma donor vaccine. All three explicitly completed, no new cases or public catalog changes. Prior evidence retained in source date journal.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": true,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Bologna veterinary oncology clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Trials clinici in Oncologia Veterinaria — Ospedale Veterinario Universitario \"Giuseppe Gentile\" vai al contenuto della pagina vai al menu di navigazione Menu Home Piccoli Animali Apri sottomenù Cardiologia Chirurgia dei  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
@@ -9268,8 +9647,8 @@
         "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
         "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane"
       ],
-      "last_run_source_finding": "Университетский список исчерпывающе показывает 3 исследовательские ветеринарные ветки. Три отдельных сегодняшних дочерних документа помечены CONCLUSO: OSA плюс carboplatin, oral melanoma после операции, visceral/cardiac HSA плюс doxorubicin.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json",
+      "last_run_source_finding": "Витрина Bologna публикует ровно три протокола с надписью CONCLUSO, все уже сравнены с собственными дочерними страницами. DOI 10.1093/jvimsj/aalag299, подтверждённый архивом Unibo, отдельно описывает уже проведённый семисобачий пилот DLBCL на сочетании CHOP/APAVAC и CATL. Из этого результата не следует новый набор, и он не совпадает с Turin MERAVAX.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json",
       "last_sufficient_audit_at": "2026-12-10T03:33:41.140934-05:00"
     },
     {
@@ -10131,9 +10510,9 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:27:26-05:00",
+      "last_checked_at": "2026-12-10T07:59:40.243792-05:00",
       "last_result": "partial",
-      "last_http_status": null,
+      "last_http_status": 200,
       "content_fingerprint": "sha256:c003e714e8888498e50a7504f8ddddba35734605070391ee07e59a173a97002d",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "last_attempts": [
@@ -10167,19 +10546,91 @@
           "extraction_excerpt_sha256": "a59c2d7989b3b46d99239c1f8733d39013e0ca23b6cf8329f01ae3c04d454be6",
           "current_crawler_labels": "2 days ago",
           "sha256": "a59c2d7989b3b46d99239c1f8733d39013e0ca23b6cf8329f01ae3c04d454be6"
+        },
+        {
+          "url": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme",
+          "record_ids": [
+            "uk-edinburgh-general-program"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.005033-05:00",
+          "completed_at": "2026-12-10T07:59:26.107562-05:00",
+          "actual_url": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme",
+          "content_type": "text/html",
+          "bytes": 549209,
+          "http_status": 200,
+          "sha256": "52135f345a2d6a2e749b6d884fc860d277722b7b5bce56338583263f9cfed5cd",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme/clinical-trials-programme",
+          "record_ids": [
+            "uk-edinburgh-general-faq"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.101917-05:00",
+          "completed_at": "2026-12-10T07:59:26.040845-05:00",
+          "actual_url": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme/clinical-trials-programme",
+          "content_type": "text/html",
+          "bytes": 551263,
+          "http_status": 200,
+          "sha256": "9d0a60bd4de28e83aa49ac6a0f3707f76b6bc1265482a691bb86460bb3a483ff",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://vet.ed.ac.uk/news/latest-news/2024/drug-trial-studies-plant-based-oral-cancer-therapy-dogs",
+          "record_ids": [
+            "uk-edinburgh-oral-2024"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:26.043097-05:00",
+          "completed_at": "2026-12-10T07:59:40.243792-05:00",
+          "actual_url": "https://vet.ed.ac.uk/news/latest-news/2024/drug-trial-studies-plant-based-oral-cancer-therapy-dogs",
+          "content_type": "text/html",
+          "bytes": 539101,
+          "http_status": 200,
+          "sha256": "5c64c373b9314b2830d40806b72da573ece9d7d7fe56e69f4ca98e2b40f569f5",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://institute-genetics-cancer.ed.ac.uk/sites/default/files/2025-09/IGC%20Graduate%20Research%20%26amp%3B%20Training%20Handbook%202025.pdf",
+          "record_ids": [
+            "uk-edinburgh-research-training"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.446200-05:00",
+          "completed_at": "2026-12-10T07:59:27.012657-05:00",
+          "actual_url": "https://institute-genetics-cancer.ed.ac.uk/sites/default/files/2025-09/IGC%20Graduate%20Research%20%26amp%3B%20Training%20Handbook%202025.pdf",
+          "content_type": "text/html",
+          "bytes": 15113,
+          "http_status": 404,
+          "sha256": "2f38a8daa9b0e6dab4b700bd535676dc038a68972f679b98178a7a5609a89963",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme",
       "notes": "The original October 7, 2024 Edinburgh article identifies tigilanol tiglate for canine oral melanoma: eight dogs originally, QBiotics funding the project, vet referral to Prof. Kelly Blacklock. It does not itemize costs to owners or confirm current remaining slots; the current programme page is generic. The ESVONC secondary listing is not present primary intake confirmation.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Edinburgh small-animal clinical-trials programme: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials Programme | The Royal (Dick) School of Veterinary Studies | The Royal (Dick) School of Veterinary Studies Skip to main content Schools & departments MyEd Submit search The Royal (Dick) School of Veterinar 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme"
       ],
-      "last_run_source_finding": "Официальный Web programme читается, содержание о клинических исследованиях в целом; на этой стартовой странице не подтверждается конкретный current trial oral melanoma.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Точный Edinburgh анонс oral melanoma tigilanol tiglate относится к 2024. Нынешние местные programme и FAQ не дают точного окна, расписания покрытия или нового онкологического объявления. Архивная программа сохраняется по прежнему основанию ESVONC, актуальный доступ к конкретной ветке в самой клинике остаётся неподтверждённым.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "sponsor-akston-oncology-pipeline",
@@ -11186,8 +11637,8 @@
         "research/audit-runs/daily-20261018T030540-0400/evidence/aa1549d1206ea54c2a.json",
         "research/audit-runs/daily-20261018T030540-0400/evidence/824f527c23dcfcd65b.json"
       ],
-      "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T15:46:07.270945-05:00",
+      "last_checked": "2026-12-10",
+      "last_checked_at": "2026-12-10T08:01:35.640874-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:57bc2a9524d7bfe196db61ef19fe7fc683cf7184cdb1979fb75c3ab7e0913741",
@@ -11203,18 +11654,90 @@
           "barrier": null,
           "error": null,
           "evidence_file": "research/audit-runs/manual-20261205T143841-0500/official-alternative-attempts.json"
+        },
+        {
+          "url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+          "record_ids": [
+            "uk-cambridge-research-index"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+            "do_not_retry": true,
+            "observed_at": "2026-10-19T03:24:37-04:00",
+            "method": "Web",
+            "http_status": 403,
+            "origin": "research/audit-runs/daily-20261019T032107-0400/web-02.json"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.hospital.vet.cam.ac.uk/",
+          "record_ids": [
+            "uk-cambridge-hospital-current"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:01:30.709784-05:00",
+          "completed_at": "2026-12-10T08:01:35.105530-05:00",
+          "actual_url": "https://www.hospital.vet.cam.ac.uk/",
+          "content_type": "text/html",
+          "bytes": 76501,
+          "http_status": 200,
+          "sha256": "215833d62e47c87b7750243a6d7d66df1e7bfd6bee5c5c62fcf6da03fa9a4a91",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.hospital.vet.cam.ac.uk/small-animal-services/oncology",
+          "record_ids": [
+            "uk-cambridge-licensed-oncology"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:00:45.123729-05:00",
+          "completed_at": "2026-12-10T08:00:49.633637-05:00",
+          "actual_url": "https://www.hospital.vet.cam.ac.uk/small-animal-services/oncology",
+          "content_type": "text/html",
+          "bytes": 61694,
+          "http_status": 200,
+          "sha256": "d0b36d126083d7e37454c8e485d4c8a5bc2e69c5a5a5a76fc6715aa47e5ffd30",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.hospital.vet.cam.ac.uk/news/new-research-improve-diagnosis-and-treatment-canine-osteosarcoma",
+          "record_ids": [
+            "uk-cambridge-osa-protocol"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:01:30.709270-05:00",
+          "completed_at": "2026-12-10T08:01:35.640874-05:00",
+          "actual_url": "https://www.hospital.vet.cam.ac.uk/news/new-research-improve-diagnosis-and-treatment-canine-osteosarcoma",
+          "content_type": "text/html",
+          "bytes": 56247,
+          "http_status": 200,
+          "sha256": "3cda7360636707be353f1d0bf3cb030b79305c38f4de775575213995a07a46cf",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
-      "last_route_used": "https://www.hospital.vet.cam.ac.uk/small-animal-services/oncology",
+      "last_route_used": "https://www.hospital.vet.cam.ac.uk/",
       "notes": "Cambridge Department of Veterinary Medicine — clinical trials: reviewed 2 configured current routes; readable=0, exact restrictions preserved=2. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "manual-20261205T143841-0500",
+      "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "fingerprint_routes": [
         "https://www.hospital.vet.cam.ac.uk/news/qvsh-joins-forces-wellcome-sanger-institute-important-study-canine-bone-cancer",
         "https://www.hospital.vet.cam.ac.uk/news/get-free-diagnostic-testing-suspected-canine-transmissible-cancer-cases"
       ],
-      "last_run_source_finding": "Hospital Oncology service is independently readable. New CTVT announcement concerns free diagnostic testing, not assigned cancer therapy. Direct general list and exact announcement have active holds."
+      "last_run_source_finding": "Точный Department master удержан. Текущий сайт QVSH вывешивает точный набор при остеосаркоме с Wellcome Sanger. Ткань получают после уже запланированной ампутации, грант оплачивает генетический анализ, обычную операцию и follow-up оплачивает владелец. Новый исследовательский препарат не предоставляется.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "australia-anzcvs-oncology-research-news",
@@ -12559,7 +13082,7 @@
       "required_cadence": "daily",
       "source_role": "official_protocol_or_research_discovery",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:02:01.479581-05:00",
+      "last_checked_at": "2026-12-10T07:59:27.381213-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:5ee1277da5391ce447eb03e2eaac7ab4630177ef9d2c29d0d71d4f7a8bb13dfc",
@@ -12582,19 +13105,145 @@
           "links_count": 17,
           "title": "Our Work - Australian Animal Cancer Foundation",
           "visible_text_chars": 9027
+        },
+        {
+          "url": "https://animalcancer.com.au/our-work/",
+          "record_ids": [
+            "au-aacf-research-index"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.803073-05:00",
+          "completed_at": "2026-12-10T07:57:03.083428-05:00",
+          "actual_url": "https://animalcancer.com.au/our-work/",
+          "content_type": "text/html",
+          "bytes": 133375,
+          "http_status": 200,
+          "sha256": "e4c0df9142b2188370843b64ee0136bdcbf9f9420c5fb4febcd1317950c044e4",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/foundation/",
+          "record_ids": [
+            "au-bvsc-research-list"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800891-05:00",
+          "completed_at": "2026-12-10T07:57:03.218327-05:00",
+          "actual_url": "https://www.bvsc.com.au/foundation/",
+          "content_type": "text/html",
+          "bytes": 847070,
+          "http_status": 200,
+          "sha256": "49c2b0db3d636aff60b40053ad972e569343a4c709fbcd59dce4bbffc31bdc49",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "record_ids": [
+            "au-bvsc-tt-sts-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800017-05:00",
+          "completed_at": "2026-12-10T07:57:03.227298-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "content_type": "text/html",
+          "bytes": 837680,
+          "http_status": 200,
+          "sha256": "d5f028e20be7d27d1d6e2b159e03e43f3f04d418d04186faecfe0c2aeec5a606",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "record_ids": [
+            "au-bvsc-pet-ct-osa"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.084313-05:00",
+          "completed_at": "2026-12-10T07:59:22.445951-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/pet-ct-osteosarcoma-study/",
+          "content_type": "text/html",
+          "bytes": 839032,
+          "http_status": 200,
+          "sha256": "afd52e7673c9a5c1067b89603fa2b82f046b66c366e90c765ea8469c4676c9b8",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/lymphosarcoma-half-body-irradiation/",
+          "record_ids": [
+            "au-bvsc-lymphosarcoma-half-body"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.084804-05:00",
+          "completed_at": "2026-12-10T07:59:22.386467-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/lymphosarcoma-half-body-irradiation/",
+          "content_type": "text/html",
+          "bytes": 835985,
+          "http_status": 200,
+          "sha256": "fa78e08b2f2b4b83c0c3d6770a10d02261ee993a78497c66aa8debbd8609f5ae",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
+          "record_ids": [
+            "au-bvsc-scc-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.386731-05:00",
+          "completed_at": "2026-12-10T07:59:27.337806-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/squamous-cell-carcinoma/",
+          "content_type": "text/html",
+          "bytes": 834611,
+          "http_status": 200,
+          "sha256": "43d3a110691f3ff1aa5277dd3bdd397ac6c5dff1e7c5d7cd5f2c51d58d8be4d7",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/prostate-cancer/",
+          "record_ids": [
+            "au-bvsc-prostate-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:22.446532-05:00",
+          "completed_at": "2026-12-10T07:59:27.381213-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/prostate-cancer/",
+          "content_type": "text/html",
+          "bytes": 831505,
+          "http_status": 200,
+          "sha256": "cf63aa85c0fa62785b452eb1f6378abf46d12f1439bd7416e04c12ce146ee891",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://animalcancer.com.au/our-work/",
       "notes": "Foundation Our Work overview reviewed; OSA ACCO outcomes and feline OSCC radiation items are past studies/research support, HSA proteomics and sample projects are not antitumor treatment, no names of recruiting cohorts or usable intake. Official grants/publications describe past activity and do not evidence current trial roster.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Australian Animal Cancer Foundation research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Our Work - Australian Animal Cancer Foundation Skip to content Toggle Navigation About Us About Us Board Members Message from the Founder How You Can Help How Your Donation Helps Workplace Giving Day For Duke Annual Even 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://animalcancer.com.au/our-work/"
       ],
-      "last_run_source_finding": "Страница перечисляет завершённую публикацию о лучевом лечении кошачьего орального SCC, исследование протеомики HSA, оборудование PET-CT и старые проекты. Это история и сигналы, а не открытые места.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Австралийский фонд перечисляет опубликованные проекты, операции и оборудование. OSA antimetastatic, диагностика PET-CT, half-body lymphoma, cisplatin для STS и feline SCC в разделе отчётов отделены друг от друга. Клиника BVSC подтверждает законченные PET-CT и TT/STС. Фонд не публикует владельческую схему нового пациентского набора.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "br-usp-fmvz-clinical-recruitment-news",
@@ -13726,7 +14375,7 @@
       ],
       "source_role": "Official oncology clinical/research source; processing is distinct from current owner-intake/roster sufficiency.",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:09:30.581243-05:00",
+      "last_checked_at": "2026-12-10T08:00:52.819781-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:e048818a0e6920aa748d63d457118bf01a51e23f8ecb76beaa6e9802ccd8dc17",
@@ -13761,20 +14410,110 @@
           "error": null,
           "raw_capture_key": "b0283cf261ac411f92ae6e0c23486e14",
           "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-transport-master-01.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+          "record_ids": [
+            "at-vetmeduni-lymphoma-natives"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:27.337943-05:00",
+          "completed_at": "2026-12-10T07:59:32.534041-05:00",
+          "actual_url": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
+          "content_type": "application/pdf",
+          "bytes": 160297,
+          "http_status": 200,
+          "sha256": "27d26bee7b08a4f64e220274f54a2ad8cd2c1d334964834a7a9f091c9e20faa7",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "record_ids": [
+            "at-vetmeduni-lymphoma-2020"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T08:00:45.124559-05:00",
+          "completed_at": "2026-12-10T08:00:52.819781-05:00",
+          "actual_url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "content_type": "application/pdf",
+          "bytes": 3597137,
+          "http_status": 200,
+          "sha256": "6dee74c0fb1fef3f00c51670f9ddb19544cf06c19acc46502654efc0c7952a9b",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/interne-kleintiere/lymphom",
+          "record_ids": [
+            "at-vetmeduni-lymphoma-facts"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:57:01.408835-05:00",
+          "completed_at": "2026-12-10T07:57:07.950205-05:00",
+          "actual_url": "https://www.vetmeduni.ac.at/interne-kleintiere/lymphom",
+          "content_type": "text/html",
+          "bytes": 95907,
+          "http_status": 200,
+          "sha256": "405ca2c3fa85bd7cd6ae3d0f3cda7ac007900b76f854ac6781ebab7dc76ef43b",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://bbmri.at/for-researchers/biobank-cohorts/?newsParameter=18631",
+          "record_ids": [
+            "at-vetmeduni-lymphoma-biobank"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:57:01.609390-05:00",
+          "completed_at": "2026-12-10T07:57:07.257223-05:00",
+          "actual_url": "https://bbmri.at/for-researchers/biobank-cohorts/?newsParameter=18631",
+          "content_type": "text/html",
+          "bytes": 368856,
+          "http_status": 200,
+          "sha256": "55f8e765a7e8b9ca6401186efc0fcbed73e6df404251af916410acdc3a47d221",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.mdpi.com/2072-6694/13/20/5238",
+          "record_ids": [
+            "at-vetmeduni-lymphoma-subtypes"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:27.381437-05:00",
+          "completed_at": "2026-12-10T07:59:32.073889-05:00",
+          "actual_url": "https://www.mdpi.com/2072-6694/13/20/5238",
+          "content_type": "text/html",
+          "bytes": 621598,
+          "http_status": 200,
+          "sha256": "b991630c1bc7ecbc4b0813b628973b483dff891c1cb3896c71e2c99f578e6e8b",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
       "notes": "Vienna 2016 named invitation and 2020 coverage are historical now. Current Vetmeduni page says diagnostics research completed/fundraising completed, not a current intake notice. It is not proof of explicit closure of every therapeutic project. No exact new clinical opportunity shown in permitted sources.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Vetmeduni Vienna — feline alimentary lymphoma clinical invitation: 4 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
         "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf"
       ],
-      "last_run_source_finding": "Точный PDF 2016 описывает кишечную лимфому кошек: операция, патология, химио- и лучевая терапия; расходы до диагноза несёт владелец. Текущий набор или календарная граница не названы.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Точная владельческая PDF 2016 предусматривает операцию, лечение и гистологию при GI лимфоме; диагностика до подтверждения за счёт владельца. Выпуск Vetmeduni 2020 описывает эту же программу исторически. Текущая профильная страница говорит о биомаркерах стула, а BBMRI о коллекции биообразцов. Ни одна свежая отдельная публикация не подтверждает продолжение лечебного набора.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "es-hifasvet-oncology-research",
@@ -14079,9 +14818,9 @@
       "master_url": "https://www.liverpool.ac.uk/people/tim-bentley",
       "required_cadence": "daily",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:27:26-05:00",
+      "last_checked_at": "2026-12-10T07:57:07.229073-05:00",
       "last_result": "partial",
-      "last_http_status": null,
+      "last_http_status": 200,
       "content_fingerprint": "sha256:6073859408d08e37a6f4c728f155a314b4235062cb12be43c21b635dd4f9923c",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "last_attempts": [
@@ -14115,19 +14854,37 @@
           "extraction_excerpt_sha256": "624f1d422af27a70eacff9d984051931e90c8eda249874d9161ea3eb7246b366",
           "current_crawler_labels": "2 days ago",
           "sha256": "624f1d422af27a70eacff9d984051931e90c8eda249874d9161ea3eb7246b366"
+        },
+        {
+          "url": "https://www.liverpool.ac.uk/people/tim-bentley",
+          "record_ids": [
+            "uk-liverpool-dogfight-bentley"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:57:01.612143-05:00",
+          "completed_at": "2026-12-10T07:57:07.229073-05:00",
+          "actual_url": "https://www.liverpool.ac.uk/people/tim-bentley",
+          "content_type": "text/html",
+          "bytes": 86235,
+          "http_status": 200,
+          "sha256": "7ecfba4ff50bf7d09cc868f6b4237d3bf29c91f6af7d141e44ac4e554cbde7c1",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.liverpool.ac.uk/people/tim-bentley",
       "notes": "University investigator describes current exact DOG-FIGhT first canine glioma arm, ferumoxytol before biopsy surgery, separate postoperative radiation offered as enrollment incentive, and earlier distinct chlorambucil/M032 cohorts. No explicit current applications/site capacity, MRI or prior-treatment rules, surgery/diagnostics coverage, or calendar enrollment end. Funding and selection wording remain per existing official evidence scope.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Liverpool DOG-FIGhT canine glioma trial: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Professor Tim Bentley | Our people | University of Liverpool Skip to main content Select campus: UK China India Online Home Menu Menu Study Open Study menu Student life Open Student life menu Research and innovation Open 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.liverpool.ac.uk/people/tim-bentley"
       ],
-      "last_run_source_finding": "Допустимая страница Tim Bentley в Web — профиль исследователя, не точный открытый Liverpool glioma recruit.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Текущий профиль Bentley подтверждает принадлежность к Liverpool, его нативный текст не публикует открытое окно DogFight. Именной поиск не нашёл отдельного текущего документа с стоматологическими и неврологическими условиями или полной оплатой. Texas ferumoxytol + RT не использован как Liverpool evidence.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "usa-cuvs-stamford-clinical-trials",
@@ -14930,10 +15687,10 @@
       "last_checked": "2026-12-10",
       "content_fingerprint": "sha256:a1858e07a4d4a4d263fff29b34cf80d481d25eeb4c03c9d7645563bc3c6a7155",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
-      "last_checked_at": "2026-12-10T03:06:23.527175-05:00",
+      "last_checked_at": "2026-12-10T07:57:01.612035-05:00",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "last_attempts": [
         {
           "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
@@ -14967,17 +15724,71 @@
           "links_count": 14,
           "title": "Saving Dogs' Legs Clinical Trial | Dr Arthur House — Dr Arthur House",
           "visible_text_chars": 2142
+        },
+        {
+          "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
+          "record_ids": [
+            "au-arthur-investigator-sts"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.802083-05:00",
+          "completed_at": "2026-12-10T07:57:01.612035-05:00",
+          "actual_url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
+          "content_type": "text/html",
+          "bytes": 200607,
+          "http_status": 200,
+          "sha256": "c07ff19475099bb4083b70cc1134c2b006c29f008240c2502bac910e71ca3b7b",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.drarthurhouse.com.au/clinical-trials",
+          "record_ids": [
+            "au-arthur-investigator-list"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.801585-05:00",
+          "completed_at": "2026-12-10T07:57:01.606925-05:00",
+          "actual_url": "https://www.drarthurhouse.com.au/clinical-trials",
+          "content_type": "text/html",
+          "bytes": 199446,
+          "http_status": 200,
+          "sha256": "b8f8f8d537abc8aed00a1c9e01850b2a78c4b4950f0c03b8a18a544725825bb9",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+          "record_ids": [
+            "au-peninsula-synchrotron-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800509-05:00",
+          "completed_at": "2026-12-10T07:57:01.408564-05:00",
+          "actual_url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+          "content_type": "text/html",
+          "bytes": 82118,
+          "http_status": 200,
+          "sha256": "1617ebdeb199c366e512f80dffea91a4a495d3656bf17991510ddf98111cbc35",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.drarthurhouse.com.au/saving-dogs-legs",
-      "last_http_status": null,
+      "last_http_status": 200,
       "prior_notes_before_20261128_checkpoint": "Direct investigator protocol and clinic protocol describe the same Australian Synchrotron pilot; one place reported on investigator page on 2026-11-27.",
       "fingerprint_routes": [
         "https://penvetreferral.com.au/saving-limbs-changing-lives/",
         "https://www.drarthurhouse.com.au/saving-dogs-legs"
       ],
-      "last_run_source_finding": "На точной странице исследователя указано одно место в текущей фазе для собак с подтверждённой дистальной STS ниже локтя/скакательного сустава; описаны стадирование, одна лучевая процедура и наблюдение. Срок и расходы не названы.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json",
+      "last_run_source_finding": "Peninsula публикует точное пилотное исследование distal limb STS на 12 собак, с местным staging и Australian Synchrotron для лечения. Investigator отдельно указывает одно место в текущей фазе. Расходы на staging, облучение, rechecks и хирургическую резекцию в двух карточках не разбиты. Существующая запись уже отражает этот предел.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json",
       "last_sufficient_audit_at": "2026-12-07T04:24:29.667420-05:00"
     },
     {
@@ -15737,7 +16548,7 @@
       ],
       "required_cadence": "daily",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:09:55.979938-05:00",
+      "last_checked_at": "2026-12-10T07:59:40.243792-05:00",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "last_result": "partial",
       "last_http_status": 200,
@@ -15745,7 +16556,7 @@
       "content_fingerprint": "sha256:582c9950dd5dac754d63334531d86870bba9ac643a760e993c7293293cc5c624",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "notes": "QBiotics 19 November 2026 Brisbane sponsor announcement: first stage of a lower-concentration tigilanol tiglate canine mast-cell-tumor study finished. No exact protocol number, owner admissions, treating site(s), owner charges, or recruitment dates for another stage are published on these two sponsor routes. This differs from the named Edinburgh oral-melanoma pilot by diagnosis/cohort and study objective; no merge and no new matchable card.",
       "last_attempts": [
         {
@@ -15783,14 +16594,68 @@
           "links_count": 27,
           "title": "Business Update - QBiotics",
           "visible_text_chars": 20515
+        },
+        {
+          "url": "https://qbiotics.com/announcement/business-update",
+          "record_ids": [
+            "au-qbiotics-current"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:16.086101-05:00",
+          "completed_at": "2026-12-10T07:59:22.004548-05:00",
+          "actual_url": "https://qbiotics.com/announcement/business-update",
+          "content_type": "text/html",
+          "bytes": 49185,
+          "http_status": 200,
+          "sha256": "fbee9b12855c2ea0fd90e7afdced0f8a1338147e6860314c3e2ff711dafa2211",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "record_ids": [
+            "au-bvsc-tt-sts-exact"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:56:56.800017-05:00",
+          "completed_at": "2026-12-10T07:57:03.227298-05:00",
+          "actual_url": "https://www.bvsc.com.au/vet-services/canine-soft-tissue-sarcomas/",
+          "content_type": "text/html",
+          "bytes": 837680,
+          "http_status": 200,
+          "sha256": "d5f028e20be7d27d1d6e2b159e03e43f3f04d418d04186faecfe0c2aeec5a606",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
+        },
+        {
+          "url": "https://vet.ed.ac.uk/news/latest-news/2024/drug-trial-studies-plant-based-oral-cancer-therapy-dogs",
+          "record_ids": [
+            "uk-edinburgh-oral-2024"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:59:26.043097-05:00",
+          "completed_at": "2026-12-10T07:59:40.243792-05:00",
+          "actual_url": "https://vet.ed.ac.uk/news/latest-news/2024/drug-trial-studies-plant-based-oral-cancer-therapy-dogs",
+          "content_type": "text/html",
+          "bytes": 539101,
+          "http_status": 200,
+          "sha256": "5c64c373b9314b2830d40806b72da573ece9d7d7fe56e69f4ca98e2b40f569f5",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
         }
       ],
       "fingerprint_routes": [
         "https://qbiotics.com/announcement/business-update",
         "https://www.qbiotics.com/investors/announcements"
       ],
-      "last_run_source_finding": "Business Update описывает партнёрство и исследовательские планы tigilanol tiglate; Phase IIb для груди и печени приведена в разделе Human Oncology.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Официальный business update 19.11.2026 сообщает окончание первого этапа исследования пониженной концентрации tigilanol tiglate у собак. Исследование многодозового флакона завершено отдельно и относится к продукту. Новое регистрационное исследование Stelfonta Mark II пока требуется, текущего приглашения нет. Человеческие ветки и Edinburgh oral melanoma не объединены.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-uk-australia-and-vienna-55/recovery-evidence.json"
     },
     {
       "id": "sponsor-vetarys-oncology-pipeline",
