@@ -1,0 +1,139 @@
+{
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "checked_at": "2026-12-10T10:22:32.216Z",
+  "site_change": "San Marcos only, other sites and aggregate cutoff byte-for-byte unchanged structurally",
+  "checked": [
+    {
+      "name": "Named locally offered before splenectomy; clinician confirms spontaneous rupture and precautions",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "No",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 48,
+        "metastasis": "No known metastases",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "I don't know"
+      },
+      "expected": "review",
+      "actual": "review",
+      "pass": true
+    },
+    {
+      "name": "Confirmed metastatic spread is different from local HSA Phase 2",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "No",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 48,
+        "metastasis": "Confirmed metastases",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "I don't know"
+      },
+      "expected": "exclude",
+      "actual": "exclude",
+      "pass": true
+    },
+    {
+      "name": "Post splenectomy no longer qualifies Phase 1",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "Yes",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 48,
+        "metastasis": "No known metastases",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "Splenectomy"
+      },
+      "expected": "exclude",
+      "actual": "exclude",
+      "pass": true
+    },
+    {
+      "name": "Upper weight limit excludes 45 kg",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "No",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 99.208017981,
+        "metastasis": "No known metastases",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "I don't know"
+      },
+      "expected": "exclude",
+      "actual": "exclude",
+      "pass": true
+    },
+    {
+      "name": "Under 5 kg excludes even when disease matches",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "No",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 10,
+        "metastasis": "No known metastases",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "I don't know"
+      },
+      "expected": "exclude",
+      "actual": "exclude",
+      "pass": true
+    },
+    {
+      "name": "Unknown stage requires clinical screening",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Hemangiosarcoma",
+        "hsa_site": "Spleen",
+        "surgery": "No",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 48,
+        "metastasis": "I don't know",
+        "radiation": "Never",
+        "chemo": "Never",
+        "immunotherapy_history": "Never",
+        "prior_procedure": "I don't know"
+      },
+      "expected": "review",
+      "actual": "review",
+      "pass": true
+    }
+  ]
+}
