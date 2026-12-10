@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "purpose": "Exact prior public-source route restrictions. Read before daily master, fallback, protocol or Web plans; do not retry by alternate tool. A source or domain is not globally forbidden from one denied protocol URL.",
   "routes": [
     {
@@ -1555,6 +1555,28 @@
       "restriction_kind": "explicit_http_denial",
       "new_source_visit": true,
       "reason": "Current exact HTTP 403; do not retry this route. This is not an institution-wide rule."
+    },
+    {
+      "url": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+      "do_not_retry": true,
+      "origin": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/web-official-fallback-05.json",
+      "source_id": "uk-ukri-antigenesis-canine-immunotherapy-project",
+      "observed_at": "2026-12-10T03:27:48-05:00",
+      "http_status": null,
+      "restriction_kind": "interactive_challenge",
+      "new_source_visit": true,
+      "reason": "The exact Web retrieval showed an interactive verification interstitial instead of usable primary trial evidence. Do not retry this exact route; other independently published official routes remain eligible for preflight."
+    },
+    {
+      "url": "https://www.amcny.org/current-clinical-trials/",
+      "do_not_retry": true,
+      "origin": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/web-official-fallback-05.json",
+      "source_id": "usa-amcny-current-clinical-trials",
+      "observed_at": "2026-12-10T03:27:48-05:00",
+      "http_status": null,
+      "restriction_kind": "interactive_challenge",
+      "new_source_visit": true,
+      "reason": "The exact Web retrieval showed an interactive verification interstitial instead of usable primary trial evidence. Do not retry this exact route; other independently published official routes remain eligible for preflight."
     }
   ]
 }
