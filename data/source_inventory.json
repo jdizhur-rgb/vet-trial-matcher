@@ -2805,7 +2805,7 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:02:39.381613-05:00",
+      "last_checked_at": "2026-12-10T07:01:56.607626-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:15b466103f26dc51f79455605e3eecbd9af690bf4a51e7e8b428925b25cc9cf0",
@@ -2828,6 +2828,24 @@
           "links_count": 82,
           "title": "ESVONC CONGRESS | Clinical Trials - Ongoing EU Clinical Trials",
           "visible_text_chars": 4750
+        },
+        {
+          "url": "https://www.esvonc.com/clinical_trials/ongoing_eu_clinical_trials",
+          "record_ids": [
+            "esvonc-oncowaf-42"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:01:51.115551-05:00",
+          "completed_at": "2026-12-10T07:01:56.607626-05:00",
+          "actual_url": "https://www.esvonc.com/clinical_trials/ongoing_eu_clinical_trials",
+          "content_type": "text/html",
+          "bytes": 34732,
+          "http_status": 200,
+          "sha256": "1292abcf21dd4d5c06135eface3b78e75f2c0303c95298ae1384cc4afd8cc76b",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-oncowaf-and-production-42/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.esvonc.com/clinical_trials/ongoing_eu_clinical_trials",
@@ -2839,8 +2857,8 @@
       "fingerprint_routes": [
         "https://www.esvonc.com/clinical_trials/ongoing_eu_clinical_trials"
       ],
-      "last_run_source_finding": "ESVONC прямо называет список неполным. Видны диагностические cardiac/FLIM и лечебные anti-vimentin, VetAgro, французские/португальские локальные вмешательства; общая строка не подтверждает действующий отдельный набор.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Отдельный список ESVONC показывает соответствующие записи с местами и ответственными. Он объявлен неполным и не даёт новых подтверждённых окон приёма в названных ветках.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-oncowaf-and-production-42/recovery-evidence.json"
     },
     {
       "id": "europe-oncowaf-clinical-trials",
@@ -2851,7 +2869,7 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:02:40.147914-05:00",
+      "last_checked_at": "2026-12-10T06:53:54.765141-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:cc8d1bcba7525e1a6c417694ffc9e4615066674cfae32c14b5388cb1768a5c09",
@@ -2874,6 +2892,24 @@
           "links_count": 69,
           "title": "Oncowaf",
           "visible_text_chars": 13717
+        },
+        {
+          "url": "https://oncowaf.be/en/ClinicalTrials/searchResults",
+          "record_ids": [
+            "oncowaf-index"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T06:53:49.563973-05:00",
+          "completed_at": "2026-12-10T06:53:54.765141-05:00",
+          "actual_url": "https://oncowaf.be/en/ClinicalTrials/searchResults",
+          "content_type": "text/html",
+          "bytes": 42265,
+          "http_status": 200,
+          "sha256": "b2d267709b766766461147cc6dc31810854c85256083a26626db2d50a811276e",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-oncowaf-and-production-42/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://oncowaf.be/en/ClinicalTrials/searchResults",
@@ -2885,8 +2921,8 @@
       "fingerprint_routes": [
         "https://oncowaf.be/en/ClinicalTrials/searchResults"
       ],
-      "last_run_source_finding": "Oncowaf предлагает поиск по опухоли и стране и уточняет смысл критериев включения; общий интерфейс не является выдачей текущих лечебных заявок.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "В отличие от результата первоначального разбора, HTTP 200 содержит 28 строк таблицы, из них 26 основных и 2 продолжения площадок. Точная контрольная сумма совпадает с построчной сверкой. Сверены отдельные записи Mafra, Évora, I Portoni Rossi/Teramo и Frégis; доступность отдельных центров не следует из общего заголовка.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-oncowaf-and-production-42/recovery-evidence.json"
     },
     {
       "id": "netherlands-utrecht-interventional-oncology",
