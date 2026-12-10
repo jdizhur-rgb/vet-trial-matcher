@@ -1,0 +1,223 @@
+{
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "checked_at": "2026-12-10T08:15:59.883Z",
+  "primary_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/exact-clinical-and-deadline-wave-01.json",
+  "scope": "New independent probes of three exact current primary criteria; readiness of clinic and full five facts are separate.",
+  "data": [
+    {
+      "id": "vt-sts-histotripsy-before-resection-2026",
+      "notes": "Current primary requires confirmed STS, pre-resection opportunity and no previous local/systemic tumor therapy.",
+      "cases": [
+        {
+          "name": "Confirmed STS with planned surgery and untreated tumour",
+          "params": {
+            "cancer": "Soft tissue sarcoma"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required ct screening",
+            "exclusion: anesthesia contraindicated",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "passed": true
+        },
+        {
+          "name": "Previous chemotherapy for the tumour is an explicit exclusion",
+          "params": {
+            "cancer": "Soft tissue sarcoma",
+            "chemo": "Previously received"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "No surgery option chosen for a surgical-backbone protocol",
+          "params": {
+            "cancer": "Soft tissue sarcoma",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Uncertain diagnosis/tumour status/history should require screening",
+          "params": {
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "I don't know",
+            "chemo": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "conditional",
+          "expected_caution": [
+            "pathology",
+            "prior chemotherapy"
+          ],
+          "observed": "conditional",
+          "observed_caution": [
+            "required ct screening",
+            "exclusion: anesthesia contraindicated",
+            "pathology/cytology confirmation of the diagnosis",
+            "whether an active treatment target is present",
+            "whether prior chemotherapy is excluded",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/developing-a-non-invasive-treatment-for-canine-soft-tissue-sarco.html"
+    },
+    {
+      "id": "vt-liver-laseit-pdt",
+      "notes": "Current primary requires resectable canine liver tumour with planned standard surgical removal. No inferred organ or metastatic claims.",
+      "cases": [
+        {
+          "name": "Liver tumour with surgery accepted",
+          "params": {
+            "cancer": "Liver tumor"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required liver tumor",
+            "required resectable",
+            "exclusion: unresectable tumor",
+            "exclusion: other life threatening disease",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "passed": true
+        },
+        {
+          "name": "Owner declines surgery",
+          "params": {
+            "cancer": "Liver tumor",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Other tumour site",
+          "params": {
+            "cancer": "Bladder cancer"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Unknown modern workup leaves resectability pending",
+          "params": {
+            "cancer": "Liver tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "conditional",
+          "expected_caution": [
+            "resectable"
+          ],
+          "observed": "conditional",
+          "observed_caution": [
+            "required liver tumor",
+            "required resectable",
+            "exclusion: unresectable tumor",
+            "exclusion: other life threatening disease",
+            "whether an active treatment target is present",
+            "required study surgery/amputation has not yet been confirmed"
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html"
+    },
+    {
+      "id": "csu-osa-expedited-carboplatin",
+      "notes": "Direct CSU 969849 limits the trial to limb OSA undergoing amputation with carboplatin within 24 h; these cases do not assume the date basis.",
+      "cases": [
+        {
+          "name": "Confirmed limb OSA before amputation and carboplatin",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required study surgery/amputation has not yet been confirmed",
+            "required study chemotherapy/doxorubicin has not yet been confirmed",
+            "Limb osteosarcoma with planned amputation and carboplatin within 24 hours. All study visits at CSU; the study team confirms suitability."
+          ],
+          "passed": true
+        },
+        {
+          "name": "Axial OSA cannot undergo required limb amputation",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Limb OSA but no chemotherapy preference",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Undetermined limb site and diagnosis",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "conditional",
+          "expected_caution": [
+            "appendicular",
+            "pathology"
+          ],
+          "observed": "conditional",
+          "observed_caution": [
+            "required appendicular location",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study surgery/amputation has not yet been confirmed",
+            "required study chemotherapy/doxorubicin has not yet been confirmed",
+            "Limb osteosarcoma with planned amputation and carboplatin within 24 hours. All study visits at CSU; the study team confirms suitability."
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/"
+    }
+  ]
+}
