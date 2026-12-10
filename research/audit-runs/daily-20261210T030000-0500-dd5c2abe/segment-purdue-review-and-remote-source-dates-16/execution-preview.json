@@ -1,0 +1,1951 @@
+{
+  "status": "CHECKPOINT_INCOMPLETE",
+  "finalized": false,
+  "queue_updated": false,
+  "checked_at": "2026-12-10T04:04:21.211380-05:00",
+  "source_sufficient": 8,
+  "source_total": 186,
+  "issues_before": 87,
+  "current_issue_decisions": 41,
+  "pending": {
+    "source_decisions": [],
+    "inherited_issue_decisions": [
+      "full_protocol:au-gamgee-personalized-mrna-vaccine",
+      "full_protocol:au-melbourne-hsa-autologous-vaccine-multicenter",
+      "full_protocol:auburn-palbociclib-solid-cancers",
+      "full_protocol:barc-gold-nanoparticle-photothermal-2026",
+      "full_protocol:ch-anicura-aoi-superficial-tumor-immunocytokines",
+      "full_protocol:china-dongjun-mct-new-drug-2026",
+      "full_protocol:china-dongjun-oral-scc-new-drug-2026",
+      "full_protocol:china-dongjun-osa-new-drug-2026",
+      "full_protocol:china-petcura-personalized-mrna-iit-2026",
+      "full_protocol:cornell-oscc-trametinib",
+      "full_protocol:csu-osa-3d-limb-spare",
+      "full_protocol:csu-osa-carboplatin-pain",
+      "full_protocol:csu-ucc-lapatinib-rt",
+      "full_protocol:ethos-bcell-oral",
+      "full_protocol:ethos-gilvetmab-melanoma",
+      "full_protocol:ethos-osa-vaccine",
+      "full_protocol:ethos-solid-relapse",
+      "full_protocol:eu-fr-hifu-urothelial",
+      "full_protocol:eu-uk-ndsr-high-grade-mammary-current",
+      "full_protocol:it-turin-meravax-visceral-cardiac-hsa",
+      "full_protocol:jhu-cigat-brain-rt-tmz-2026",
+      "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+      "full_protocol:jp-jsamc-feline-anti-pd1",
+      "full_protocol:jp-tokyo-canine-bladder-ido1-inhibitor",
+      "full_protocol:medvet-egfr-her2-vaccine-2026",
+      "full_protocol:mexico-ensenada-silver-nanoparticle-cancer-2026",
+      "full_protocol:mizzou-osa-carboplatin-timing",
+      "full_protocol:ncsu-canine-sts-xcsgel",
+      "full_protocol:ncsu-feline-oral-pivot-c",
+      "full_protocol:ncsu-mammary-inspire",
+      "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
+      "full_protocol:penn-atherton-steap1-car-t-hs",
+      "full_protocol:penn-flash-rt-extremity-sts",
+      "full_protocol:penn-glioma-flash-gilvetmab-2026",
+      "full_protocol:penn-psma-theranostic-prostate",
+      "full_protocol:taiwan-evergreen-il15-melanoma-osa",
+      "full_protocol:taiwan-protect-pt001-oral-melanoma",
+      "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
+      "full_protocol:tamu-mct-acid-suppressant",
+      "full_protocol:uga-bcell-ivp",
+      "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+      "full_protocol:uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+      "full_protocol:uk-ndsr-osa-rfil2-watch",
+      "full_protocol:umn-canine-oral-melanoma-aav-vaccine",
+      "full_protocol:umn-feline-mammary-olaparib-meloxicam",
+      "full_protocol:umn-orbit-lymphoma",
+      "full_protocol:utsw-vroc-compassionate-advanced-unresectable",
+      "full_protocol:wisc-lymphoma-half-body-rt-chop",
+      "full_protocol:wisc-osa-flash-radiotherapy"
+    ],
+    "discovery_region_passes": []
+  },
+  "available_remaining": [
+    "registry-avma-veterinary-clinical-trials: Сопоставить оставшиеся точные oncology записи, новые/неполные поля и current status disputes по каждому протоколу.",
+    "registry-uk-vcsr: Просмотреть именные реальные companion animal oncology протоколы и даты; отделить pet clinical от human/AI fixtures.",
+    "directory-veterinary-cancer-society: Разделить поимённые клинические ссылки и обычный care/service, сверить точные протоколы.",
+    "usa-auburn-vet-clinical-trials: Получить отдельную IACUC intake карточку для веса/номера группы и покрытия; не выводить правила по заголовку.",
+    "usa-colorado-state-vth-clinical-trials: Сверить CSU JSON, oncology index и дочерние протоколы, не переносить общие сведения о расходах на отдельное исследование.",
+    "usa-cornell-vet-clinical-trials: По каждой относящейся карточке сравнить сегодняшнюю локальную оплату, даты и accrual.",
+    "usa-johns-hopkins-cigat: Найти независимые именные Hopkins exact patient documents по glioma, mammary и cryo/immuno; не переносить статус между ними.",
+    "usa-lsu-vet-clinical-trials: Проверить, к какой клинической странице относится упоминание и назначается ли исследуемое противоопухолевое вмешательство.",
+    "usa-michigan-state-oncology-trials: Найти другие допустимые локальные именные клинические страницы или описать недостающий master scope; только exact-протоколы.",
+    "usa-minnesota-current-clinical-trials: Продолжить точные University canine-brain, ORBIT и LEAH локальные протоколы в разрешённом scope.",
+    "usa-missouri-oncology-clinical-trials: Разделить текущие прочие Columbia studies и отличить LEAH CAR-T от BTK.",
+    "usa-nc-state-clinical-trials: Открыть текущий INSPIRE liver primary и сверить его явное Enrollment Finish с AVMA Study End.",
+    "usa-ohio-state-current-trials: Прочитать exact PDF и протоколы отдельно; наличие диагноза в заголовке не доказывает лечение или участие LEAH этой площадки.",
+    "usa-oregon-state-oncology-trials: Проверить все остальные реальные trial rows и отдельных site collaborators.",
+    "usa-penn-vet-clinical-trials: Точная опубликованная дата набора отсутствует в полученной карточке; сопоставить конкретное текущее объявление, не переносить срок лечения на accrual.",
+    "usa-purdue-wcorc-clinical-trials: Другие разрешённые Purdue ontology protocols отдельно; COTC не переносит запрет chemo на BDI, а $2000 не $1000.",
+    "usa-tennessee-vet-clinical-trials: Открыть точный study protocol и проверить, есть ли кроме observational thyroid независимый вариант лечения.",
+    "usa-tufts-clinical-trials: Сверить точные разделы дат и оплаты по named treatment cohort, разделяя рентгенотерапию и access COTC034.",
+    "usa-uc-davis-vcct: Сверить остальные точные старые и новые UCD карточки, где статусы галереи расходятся с истёкшими сроками и различить два сосуда.",
+    "usa-florida-oncology-trials: Открыть конкретные UF карточки и проверить отличия HSA, OSA, histiocytic sarcoma и melanoma.",
+    "usa-florida-feline-oncology-trials: Сопоставить именной feline oral SCC протокол с каноникой по клинике и препарату; ограниченная ёмкость не универсальный статус.",
+    "usa-georgia-clinical-trials: Официальные доступные точные клиники/исследователи для B-cell, не переносить ограничение на целый сайт.",
+    "usa-illinois-clinical-trials: Прочитать каждую клиническую страницу и отличить отдельный SBRT + olaparib/metformin от предыдущего bexarotene.",
+    "usa-bluepearl-science-clinical-studies: Искать отдельное допустимое клиническое объявление и сверять клинический реестр Mars; не запрашивать запрещённый адрес.",
+    "usa-virginia-tech-current-studies: Дочитать остальные отдельные протоколы страницы, разрешить scope оплаты thyroid и пределы CED без догадки.",
+    "usa-wisconsin-oncology-studies: Читать только допустимые точные Wisconsin clinical site URLs по PTCL/FLASH, не переоткрывать master.",
+    "usa-utsw-vroc-clinical-trials: Сверить точные Dallas клинические карточки и текущие первичные даты; старый Completed STS не считать открытым из появившегося исследования.",
+    "usa-ethos-clinical-studies: Прочитать разрешённые FAQ/профессиональный маршрут и отдельные локальные ePUSH, SOLID-Relapse и MIMIC, не переносить статус между когортами.",
+    "usa-ethos-discovery-studies: Продолжить точные hospital alternates по MIMIC, SOLID и ePUSH.",
+    "usa-medvet-clinical-studies: Сверить точные 4 площадки и их отдельные условия оплаты; Santa Fe не добавлять по одному общему списку.",
+    "usa-castr-alliance-studies: Сверить названный протокол Paccal и точный VRCCO STS T-cell engager по отдельным страницам.",
+    "usa-anivive-trials: Сверить отдельную онкологическую ветку без общего вывода по Anivive.",
+    "canada-ovc-active-oncology-trials: Разобрать остаток названных веток OVC и рентгенотерапию MIMIC отдельно от них.",
+    "europe-esvonc-ongoing-trials: Сверить отдельные именованные первичные протоколы, географию и конфликтующие даты; не дублировать Oncowaf.",
+    "europe-oncowaf-clinical-trials: Обработать разрешённые точные карточки Oncowaf, отличить сеансы FLIM от терапевтических веток.",
+    "netherlands-utrecht-interventional-oncology: Продолжить только patient-clinical routes конкретных когорт, не услуги радиологии.",
+    "switzerland-zurich-clinical-studies: Разобрать именованные детские ссылки, владельческие памятки и отдельные сроки; последняя метка Web — на прошлой неделе.",
+    "italy-milan-veterinary-studies: Выполнить точное допустимое Web-чтение списка и отдельный протокол OncoFAP.",
+    "uk-rvc-clinical-investigation-centre: Сверить другие допустимые RVC страницы конкретных клинических когорт, включая профиль института или partner-led trial.",
+    "usa-kansas-state-vhc-oncology: Искать только самостоятельные официальные K-State trial listings или cohort-level page.",
+    "usa-sage-veterinary-clinical-trials: Сопоставить точные cohort-level карточки SAGE, PetCure и MIMIC Concord, не считать старую ссылку текущей.",
+    "usa-amcny-current-clinical-trials: Не повторять точный защитный маршрут; проверить разрешённые отдельные oncology protocols или независимый координатор.",
+    "usa-penn-comparative-immunotherapy-trials: Проверить остальные разрешённые именные ссылки и не переносить статус закрытого IL18 CAR-T на другие Penn protocols.",
+    "australia-uq-school-veterinary-clinical-trials: Сопоставить собственную UQ карточку osteosarcoma и февральскую университетскую новость; проверить остальные точные строки списка.",
+    "australia-uq-vets-clinical-research-trials: Читать точный протокол для календарной границы, площадки и оплаты, прежде чем менять запись.",
+    "australia-gamgee-cancer-vaccine-trial: Сверить текущую площадку, расходы и предел набора с отдельными первичными документами, если опубликованы; форму не отправлять.",
+    "australia-pettrials-directory: Сопоставить видимые именованные ссылки с отдельными организаторами; не запрашивать VIN login.",
+    "australia-sash-clinical-research: Проверить доступные отдельные карточки комбинации при MCT; нагрузочный исход не считать лечением.",
+    "australia-caninecancer-state-research-guide: Проверить точный документ или актуальный первичный набор; не превращать исторически перечисленные места в текущее многоцентровое исследование.",
+    "australia-medipaws-clinical-research: Сверить допустимые независимые клинические сайты и точный протокол HSA; не открывать ранее ограниченный дочерний адрес.",
+    "australia-bvsc-foundation: PET-CT отделить от лечения, отдельно проследить доступные ссылки терапии STS и лучевых когорт.",
+    "australia-anzcvs-science-week-oncology: Проверить ссылки программы на отдельные объявления о наборе, отличить результаты и теорию.",
+    "usa-barc-clinical-trials: Искать датированное фактическое открытие TLR 7/8/9 и точный gold‑nanoparticle owner assistance.",
+    "sponsor-vivesto-paccal-status: Открыть именные анонсы и локальные протоколы, не переносить статус на другие cohorts или BluePearl по лекарству.",
+    "usa-penn-atherton-laboratory: Отдельно позволенная Penn investigator study page или первичный sponsor/протокол о STEAP1-HS, без подмены исторических университетских фактов.",
+    "usa-canine-cancer-alliance-research: Открыть точные Illinois и university clinic pages по каждой ветке, проверить сайт и eligibility; фонд не заменяет клинику.",
+    "usa-vrcco-clinical-trials: Только другие разрешённые точные страницы collaborator, не пытаться использовать псевдонимы master.",
+    "usa-wsu-vth-clinical-studies: Разрешённые WSU/учреждение Bend отдельные клинические маршруты.",
+    "usa-tamu-hayburn-oncology-studies: Открыть конкретные study links и идентификаторы; проверить TAMU canine/feline separately.",
+    "china-dongjun-oncology-trials: Искать разрешённое отдельное клиническое объявление по каждой идентичности Dongjun.",
+    "china-petcura-mrna-iit: Искать отдельный первичный ветеринарный учебный центр и идентификатор когорты.",
+    "spain-puchol-reachglio: Уточнить из первичного документа календарный срок, расходы и дату текущего подтверждения мест; Web извлечение имеет метку 4 дня.",
+    "usa-nci-comparative-oncology-trials: Составить остальные доступные отдельные NCI/университетские COTC ветки и не смешивать исследования с разными номерами.",
+    "japan-university-of-tokyo-vmc-clinical-research: Сверить отдельные сроки и критерии каждой точной анкеты; не переносить на HS сведения oral melanoma анти‑PD‑1.",
+    "japan-kamogawa-oncology-news: Открыть точный пост и сверить Kamogawa со спонсором и другими площадками, не открывать новый канонический дубль.",
+    "japan-yamaguchi-vmc-clinical-trials: Уточнить точный Tokorozawa provider и финансирование; декларация VMC не разрешает расширение площадок.",
+    "japan-veterinary-cancer-society-clinical-trials: Открыть точные именные ссылки списка и сопоставить с investigator site; общий неонкологический каталог не используется.",
+    "japan-jsamc-current-clinical-trials: Проверить разрешённый отдельный протокол/официальную кооперативную карточку; не запрашивать удержанный мастер.",
+    "global-vettrials-directory: Из клинических карточек собак/кошек открыть первичные источники отдельных новых сигналов.",
+    "canada-saskatchewan-wcvm-research-requests: Прочитать оба дочерних объявления и различить диагностическое PET-CT/патологию и лечебное вмешательство по конкретной карточке.",
+    "usa-veterinary-cancer-care-clinical-trials: Только независимо разрешённые клинические protocol/sponsor routes; Santa Fe не добавлять без местного доказательства.",
+    "japan-jvcog-current-clinical-trials: Найти разрешённый протокол клиники/исследователя с точными кодами и оплатой.",
+    "brazil-usp-loct-oncolytic-virus-program: Найти независимое официальное описание ветеринарной когорты, отдельно от лабораторной программы.",
+    "japan-nvlu-vmc-clinical-research: По survivin официальные условия оплаты не опубликованы в текущем читаемом листе; проверить доступный PDF / payer scope.",
+    "sponsor-paccal-vet-owner-trials: Разрешённое открытие точного URL через Web; проверить новую ветку у Vivesto отдельно от старых исследований и коммерческого доступа.",
+    "brazil-estima-coe-clinical-studies: Искать точную отдельную исследовательскую карточку Estima, без обхода каталога услуг.",
+    "sponsor-ardent-oncology-clinical-trial: Свести sponsor приглашение и точный cohort Closed с локальной публикацией First Coast, не возобновлять автоматически.",
+    "france-alfort-innovative-clinical-trials: Найти разрешённый точный онкологический документ и отличить старые записи от текущего набора.",
+    "france-oniris-biokera-osa-trial: Найти новое первичное подтверждение статуса/площадок у Oniris и спонсора; не добавлять из старого приглашения.",
+    "foundation-perseus-clinical-trial-discovery: Проследить поимённые исследовательские ссылки до первичных организаторов; не выводить eligibility из учебного раздела.",
+    "sponsor-evvivax-clinical-trials: Сверить каждый код с Pisa/VOS и дату самостоятельной HER2 ветки.",
+    "sponsor-curelab-veterinary-research: Найти точный протокол участника, страну и период отдельно от результатов прошлой группы.",
+    "india-the-cancer-vet-clinical-trials: Попробовать допустимое Web-чтение этого URL, затем конкретный индийский протокол, если сигнал есть.",
+    "foundation-dog-cancer-foundation-trial-directory: Сопоставить конкретные опубликованные ссылки с регистрами и клиниками, отделить лечебные протоколы и дубликаты.",
+    "japan-gifu-oncology-clinical-trials: Читать записанные точные oncological fallback, включая кошачью SQAP, без унаследования предыдущего состояния.",
+    "japan-hokkaido-vmth-clinical-research: Проверить точный объём текущего допуска, стоимость, места и дату; не расширять matching на все опухоли из общего абзаца.",
+    "sponsor-benno-therapeutics-research: Проверить названных исследователей, больницу и отдельное свежее приглашение.",
+    "korea-seoul-vmth-clinical-recruitment: Проверить официальный связанный список других отделений по конкретным лечебным сигналам, не переносить вывод на всё учреждение.",
+    "sponsor-aci-biosciences-open-studies: Проверить отдельно упомянутый доступ к препарату в другом проекте после завершения; никаких повторных заявлений о текущих адресах первого.",
+    "usa-cornell-cool-clinical-trials: Не менять matcher диагноз без решения; открыть точный consent и сравнить покрытие clinical care.",
+    "usa-florida-neurology-clinical-trials: Открыть точную актуальную карточку canine glioma и сверить breed/funding/expiry; ничего не переносить из других UF опухолей.",
+    "sponsor-leah-labs-clinical-trial: Проверить направляющие клиники и конкретные условия OSU через отдельную текущую первичную страницу.",
+    "usa-oklahoma-state-clinical-trials: Только независимо опубликованные именные партнёрские или cohort pages, если найдены; не перебором URL alias.",
+    "global-vsso-open-research-trials: Разобрать оставшиеся именные VSSO исследования по точному протоколу и роли лечения.",
+    "usa-veterinary-oncology-services-trials: Работать по точным веткам VCT24005857/858 и VCT26005963, не расширять сами услуги.",
+    "italy-bologna-oncology-clinical-trials: Не подменять отдельную Turin MERAVAX; сравнить исторические ID/возможные archived coverage записи для каждой ветки.",
+    "uk-valirx-animal-health: Найти named center и отдельный протокол UK, не считать рекламный pipeline клинической страницей.",
+    "belgium-ghent-small-animal-clinical-research: Открыть дочерний mammary и FLIM отдельно, проверить статус показаний, оплату гистологии и отличить кардиомониторинг от лечения.",
+    "japan-nihon-anmec-clinical-research: Сверить четыре отдельных онкологических протокола, не включать неонкологическую когнитивную ветку.",
+    "germany-lmu-small-animal-research: Читать конкретный документ, установить участие и различить препарат как выбранное лечение и предмет наблюдения.",
+    "germany-dvg-veterinary-clinical-studies: Прочитать поимённые дочерние карточки и отличить оценку визуализации от лечебного доступа.",
+    "uk-edinburgh-small-animal-clinical-trials: Открыть разрешённый список и локальную точную карточку tigilanol tiglate; отделить архивный материал.",
+    "sponsor-akston-oncology-pipeline: Проверить витрину исследования и названного официального партнёра.",
+    "usa-metropolitan-vet-current-trials: Открыть разрешённые индивидуальные документы SOLID; признаки Akron и Cleveland проверяются отдельно, нет права переносить ePUSH дату с другой площадки.",
+    "sponsor-elias-clinical-studies: Допустимый Web для отдельного ECI/chemo и точная архивная привязка. Не смешивать коммерческий доступ с набором.",
+    "fr-armonia-current-clinical-studies: Проверить допустимое отдельное первичное объявление о HIFU и не повторять сохранённое ограничение.",
+    "fr-vetagro-cicv-current-studies: Уточнить цену первичной диагностики и календарные границы набора по разрешённому точному источнику.",
+    "foundation-mibagents-canine-trials: Проверить безопасный допустимый маршрут организации и точные назначенные собачьи исследования отдельно от человеческих.",
+    "india-actrec-comparative-oncology-program: Прочитать разрешённую программу или самостоятельную клиническую карточку ACTREC через Web и различить человека и животное.",
+    "sponsor-aurelius-biotherapies-pilot: Проверить соответствующий пилот/партнёрские клиники и первичное объявление.",
+    "new-zealand-kode-veterinary-sciences-trials: Сопоставить именованные разрешённые participating hospital notices по полученным адресам, особенно feline и owner fees.",
+    "malaysia-upm-comparative-oncology: Найти отдельный veterinary patient protocol или объявление лечащей университетской клиники на малайском/английском.",
+    "uk-ukri-antigenesis-canine-immunotherapy-project: Не повторять этот маршрут; рассмотреть отдельно разрешённые UKRI publication/учреждение Antigenesis, без автоматического допуска.",
+    "uk-cambridge-veterinary-clinical-trials: Разрешённая университетская или клиническая страница конкретной когорты; не доменный запрет.",
+    "australia-anzcvs-oncology-research-news: Проверить предусмотренный documentlibrary и допустимое чтение при обычном сбое; проверить точные конференционные объявления отдельно.",
+    "sponsor-vetigenics-clinical-trials: Открыть точные текущие протоколы, отделить доклиническую разработку и доступные контакты.",
+    "sponsor-vmd-sciences-clinical-studies: Проверить официальный study listing дочернего института при наличии ссылки; не включать импорт лекарств как trial.",
+    "sweden-slu-oxc101-canine-oncology: Найти местную актуальную patient-facing страницу с действующим сроком, критериями и оплатой.",
+    "australia-dog-oncology-group-cancv: Прочитать записанный клинический PDF и различить рекламируемое лечение и исследовательский протокол.",
+    "usa-midwestern-animal-clinical-studies: Открыть точную химиотерапию и сопоставить оплату, ограничения и календарный deadline с локальной страницей.",
+    "spain-auna-oncology-clinical-studies: Прочитать конкретные исторические и текущие дочерние анкеты; проверить stated intervention/dates и место.",
+    "spain-ucm-mammary-oncology-studies: Сверить отдельную терапевтическую ветку, возраст публикации и исследовательский документ перед статусом.",
+    "brazil-usp-onvex-precision-oncology: Различить клинический протокол и корпоративное описание, найти допустимый источник участника.",
+    "sponsor-therajan-egfr-her2-trial: Проверить фактический roster площадок, местный MedVet и VCCS; спонсор не устанавливает набор в Santa Fe сам по себе.",
+    "japan-vmdp-clinical-development: Отдельная официальная продуктовая/учрежденческая страница с точным протоколом, если доступна.",
+    "japan-yamaguchi-mizuno-clinical-trials: Сверить сегодня названную Yamaguchi VMC программу и точные условия Tokorozawa; историческая дата не подтверждает актуальный местный набор.",
+    "japan-tokyo-maeda-clinical-research: Сопоставить точный Tokyo сорефениб с клиническим досье и отдельным живым IDO1, не смешивать разные препараты.",
+    "australia-thekids-sarcoma-gel-research: Найти действующий точный первичный документ исследовательской команды и сверить набор, не переносить конечные точки человеческой программы.",
+    "australia-adelaide-fido-mammary-research: Найти актуальную отдельную карточку Roseworthy/FiDo; не считать общий университетский редирект закрытием.",
+    "jp-jasmine-oncology-studies: Читать фактический новый набор двух университетов и отличать referral от реальной клиники лечения.",
+    "tw-gongwin-animal-oncology: Идентифицировать отдельный разрешённый сайт исследования или учреждения, не заменять обходом точного запрета.",
+    "kr-namc-solid-tumor-study: Найти допустимую независимую публикацию sponsor/clinic конкретной опухолевой когорты, без повторения удержанного URL.",
+    "in-ivri-oncology-research: Открыть разрешённый официальный IVRI маршрут через Web, искать точное текущие приглашение.",
+    "au-aacf-research: Сопоставить отдельные источники AACF/BVSC по osteosarcoma и клиническим вмешательствам, проверить ссылки до вывода о наборе.",
+    "br-usp-fmvz-clinical-recruitment-news: Проверить самостоятельное неповторяющееся клиническое объявление USP через разрешённый официальный маршрут; исходный запрет сохранить.",
+    "global-pettrialfinder-secondary: Сверить новые точные ссылки организаторов, не переносить маркетинговые статусы на канонику.",
+    "usa-calusa-uconn-study-signal: Проверить разрешённую официальную UConn/Calusa публикацию о конкретном фактически набирающем проекте.",
+    "usa-familiar-therapeutics-pipeline: Сверить точные owner documents и диагностическое окно локальной клиники без изменения исходных дат.",
+    "sponsor-cimcure-clinical-news: Проверить отдельную клиническую когорту Amsterdam/партнёр, истёкший период не переносить на новое испытание.",
+    "denmark-copenhagen-veterinary-research: Сопоставить подозрительную клиническую ветку с зависимым документом и исключить архивную research.",
+    "korea-vaxcell-animal-oncology-platform: Различить коммерческую canine программу и реальное объявление по отдельному протоколу/госпиталю.",
+    "directory-dogcancertcc-clinical-trials: Сверить точный Purdue первичный протокол и отдельные Yale площадки/условия набора.",
+    "south-africa-saaca-research-foundation: Сверить публикации госпиталей и точные patient invitations отдельным способом.",
+    "japan-icat-translational-cancer-research: Прочитать официальный iCAT через допустимый Web и при наличии проверить местное объявление, не считать разработку набором.",
+    "brazil-ufpel-electroporation-oncology-project: Искать допустимый точный исследовательский документ UFPel, не повторяя запрещённый адрес.",
+    "usa-vccs-egfr-her2-clinical-trial: Сверить отдельные условия региона, scope оплаты и сроки через действующие первичные VCCS страницы.",
+    "tw-protectvac-pt001-recruitment: Проверить, какие центры сейчас принимают, раздельно от FurBaby; проверить текущую длительность и стоимость.",
+    "tw-evergreen-ntu-il15-recruitment: Сверить исходную дату анонса и действующую местную запись отдельно; форму не трогать.",
+    "usa-case-bi705564-clinical-study: Нужен согласованный именованный документ CASE или решение Юли по коду; не расширять протокол и не смешивать условия Columbia/Boulder.",
+    "at-vetmeduni-feline-lymphoma-study: Прочитать записанный журнальный fallback и найти текущее точное Vetmeduni-приглашение.",
+    "es-hifasvet-oncology-research: Прочитать точный опубликованный дизайн, отделить лечебное вмешательство от добавок и наблюдения; проверить нынешний набор отдельно.",
+    "no-immuvera-nebumet-development: Найти именованный локальный clinical site для актуального предложения и проверить проспективную когорту отдельно.",
+    "pl-sggw-nanooncology-research: Искать польскоязычный действующий точный clinical protocol госпиталя или investigator; не выводить набор из общих новостей.",
+    "uk-liverpool-dogfight-glioma-trial: Найти trial-level приглашение, действующие dental/neurology exclusion и оплату, не переносить из отдельного исследования.",
+    "usa-cuvs-stamford-clinical-trials: Открыть точную ветку и классифицировать специфический treatment protocol либо adjunct support.",
+    "japan-tottori-vmc-clinical-research: Сверить текущую локальную плату, настоящую актуальность объявления и отсутствие календарного срока; не включать опубликованные canine proximal-tibia результаты как новый набор.",
+    "japan-vsec-clinical-research: Проверить точные новейшие PDF VSEC для mogamulizumab/RT отдельно, не расширять от radiation care.",
+    "spain-instituto-voc-clinical-trials: Проверить даты и приглашения каждого дочернего документа, не выставлять Open по старому заголовку списка.",
+    "france-envt-companion-clinical-research: Обработать точные названные животные протоколы и PDF, не переносить общие условия на онкокогорты.",
+    "hungary-lisanext-canine-vaccine-study: Проверить официальный отдельный протокол или зарегистрированное испытание, не добавлять рекламную услугу.",
+    "avammune-resources: Проверить документ истории собак и официальный протокол компании, если доступны; человеческий melanoma не считать собачьим набором.",
+    "mt3-clinical-news: Проверить точный обновлённый recruitment по Azabu/Nihon, не считать их предыдущую работу автоматически новой.",
+    "clinaxel-projects: Сверить остальные именные проекты по первичным ссылкам, не объявлять клиническую полноту онкологии из этой выборки.",
+    "canivax-clinical-development: Найти клинику с точной веткой CaniVive и условиями допуска; платформу вакцин не считать этой же когортой.",
+    "singapore-nus-msc-5fc-chemoimmunotherapy: Искать разрешённый отдельный клинический публикуемый набор с владельческими условиями.",
+    "au-arthur-house-synchrotron-sts: Сверить точную клиническую площадку Peninsula и условия набора отдельно.",
+    "usa-first-coast-clinical-studies: Сверить местную фазу/форму оплаты и отделить K9‑ACV Completed от другого исследования OSA.",
+    "usa-case-ethos-epush-clinical-study: Отделить current CASE referral, остальные центры и фазу First Coast; дальнейших сайтов по CASE не добавлять.",
+    "netherlands-utrecht-owner-trial-index: Проверить точные даты и расходы по доступным веткам, не менять registry status по общему списку.",
+    "china-zhejiang-zijingang-vjt301-recruitment: Искать университетскую отдельную карточку и разграничить препарат и расходы на диагностику; не переносить на другие виды/опухоли.",
+    "korea-vetclinicals-study-recruitment: Проверить все другие фактические именные ссылки витрины и классифицировать индивидуально.",
+    "usa-uc-davis-toedebusch-lab-trials: Сверить сотрудничество и действующие цепочки в допустимых exact UCD cohort pages, лабораторный roster не подменять общим.",
+    "japan-gifu-vmc-neurology-clinical-trials: Проверить точную японскую карточку NVLU, отличить от IL-12 и радиотерапии; текущее окно не выводить из проекта.",
+    "taiwan-furbaby-pt001-recruitment: Точная Web страница на китайском и независимая клиника по коду PT001.",
+    "belgium-liege-companion-clinical-trials: Открыть точную дочернюю карточку urothélial и не смешивать её с бельгийским общим сигналом anti-vimentin.",
+    "foundation-morris-penn-urothelial-gilvetmab-rt: Сверить разрешённый отдельный Penn или реестровый источник для этой же линии.",
+    "australia-selvax-veterinary-clinical-development: Проверить разрешённый официальный маршрут и первичное приглашение Heeler Study; сохранить неопределённость сроков.",
+    "australia-qbiotics-veterinary-development: Сверить отдельные ветеринарные разработки в официальном списке announcements, не переносить человеческую фазу.",
+    "sponsor-vetarys-oncology-pipeline: Проверить каждую потенциальную онкологическую ветку по именованному primary протоколу.",
+    "japan-nagai-clinical-announcements: Читать подходящие точные дочерние объявления и отделять терапевтические обзоры от когорты; не переносить статус между нозологиями.",
+    "chile-uchile-anid-canine-mammary-pipeline: Проверить лабораторную/ветеринарную группу на отдельный действующий протокол; грант не считать анонсом набора.",
+    "usa-umn-modiano-lab-clinical-roster: Открыть точный отдельный клинический ORBIT документ, проверить owner intake и даты без контакта.",
+    "full_protocol:ethos-epush-hsa",
+    "full_protocol:ethos-mimic-osa-lung",
+    "full_protocol:eu-fr-oral-intratumoral-immunotherapy",
+    "full_protocol:csu-osa-expedited-carboplatin",
+    "full_protocol:eu-ch-large-tumor-lattice-sbrt",
+    "full_protocol:penn-osa-car-inkt-newly-diagnosed",
+    "full_protocol:penn-osa-carinkt",
+    "full_protocol:au-peninsula-distal-sts-synchrotron",
+    "full_protocol:penn-flash-metastatic-osa-gilvetmab-2026",
+    "full_protocol:jp-yamaguchi-canine-lymphoid-anti-cd20",
+    "full_protocol:leah-bcell-cart-2026",
+    "full_protocol:usa-vos-vct24005857-nasal-ect",
+    "full_protocol:usa-vos-vct24005858-bone-ect",
+    "full_protocol:usa-vos-vct26005963-osa-ect-cementoplasty",
+    "full_protocol:usa-vos-vct25005915-pd1-get",
+    "full_protocol:usa-vos-vct18004609-ect-il12",
+    "full_protocol:ethos-solid-first-line-chop-access",
+    "full_protocol:utsw-hsa-temozolomide-propranolol",
+    "protocol_identity:utsw-hsa-temozolomide-propranolol",
+    "full_protocol:jhu-cigat-osa-cryo-immunotherapy-2026",
+    "protocol_identity:jhu-cigat-osa-cryo-immunotherapy-2026",
+    "Общий индекс UF со ссылками; проверить каждую названную новую ветку и сроки отдельно.",
+    "Отдельный OVC HSC ресурс сообщает об участии в COTC, не идентифицирует новую площадку конкретной когорты; сверить именные ссылки с OVC.",
+    "Прочитан официальный собачий список OVC; Palladia, HIFU и porphysome не одна когорта. Общий список ещё требует раздельного разбора каждой ссылки.",
+    "Официальный WCVM индекс различает распространённый рак и две отдельные radiation работы. Требуется индивидуальное чтение, прежде чем считать терапевтической возможностью.",
+    "Наличие STS после поискового результата не доказывает новую канадскую площадку. Сопоставить описание местной TCE с точной записью 534230 и независимым местом, сохранённый exact hold не обходить.",
+    "Главная UK реестра — поиск, не клинический протокол. Проверить записи и отделить демонстрационную строку от настоящих протоколов.",
+    "На официальном pipeline получен сигнал об отсутствии текущего набора; проверить прямое открытие прежде чем фиксировать результат по источнику, не закрывать другой протокол.",
+    "Центр публикует три разных названия: colorectal screening со стулом/биопсией, oncolytic therapeutic trial и carboplatin PK. Нужны конкретные независимые даты и короткий точный код лечебной ветки.",
+    "Точный Oniris multicenter BIOCERA-VET документ прочитан: собирались включать собак с appendicular osteosarcoma и костным цементом; дата самого объявления и настоящее состояние мест не подтверждены новым независимым документом.",
+    "Финансирование функциональной чувствительности при canine lymphoma, не доказательство терапевтического набора. Проверить, находится ли в доступе отдельное исследование с включением пациентов.",
+    "Точный NVLU master дал shell timeout; Gifu отдельно описывает план carmustine, не активный набор. Нужна текущая дочерняя карточка.",
+    "Годовой отчёт клинической сравнительной программы: потенциальный сигнал проектных данных, текущее приглашение не показано в выдаче.",
+    "Исследовательская NPO Южной Африки: определить, есть ли настоящий текущий клинический протокол, а не программа грантов.",
+    "Общий актуальный SNU Notice содержит неврологическое объявление; прочитать портал и отличить его от отдельной опубликованной работы по маммарной онкологии.",
+    "Корейская новость 8 декабря о результатах lapatinib у 15 собак с метастатической маммарной опухолью; нужен научный первоисточник и отдельное приглашение при наличии.",
+    "Страница клинического подразделения HUJI описывает инфраструктуру, а не перечень активных опухолевых протоколов. Проверить оба именных newsletters и поиск по ветеринарным протоколам на иврите.",
+    "CONICET и UNLP опубликовали 17.08.2023 приглашение собак и кошек с актиническим кератозом или SCC in situ в бесплатный лечебный проект, Город Ла-Плата. Найти нынешнюю страницу исследовательской группы и набор: архивное приглашение не доказывает набор 10.12.2026; форму не отправляли.",
+    "Первичный NVLU документ датирует терапевтический протокол BCNU при глиоме собак 01.09.2023–31.03.2026. Завершившийся срок не позволяет публиковать активный набор, даже если оставлена форма контакта. Поискать официальное продление или отдельно названную новую когорту и не объединять автоматически с веткой Gifu.",
+    "Спонсор 03.11.2026 подтверждает начало CaniVive, поздняя метастатическая опухоль у собак после доступных альтернатив, без именных центров или публичных правил подачи. Проверить конкретные центры и UK registry; набор здесь не подтверждён.",
+    "Датированный выпуск WCVM 06.2021 упоминает исследования меланомы и тучноклеточной опухоли без условий вмешательства в обзоре. Открыть точный дочерний документ и проверить свежий список WCVM, прежде чем решить природу второго исследования.",
+    "Registry names COSMyc-IT, CASE Boulder plus three others; local protocol is named Omo-103 but cohort expansion compensation differs ($1,000 registry; $1,500 CASE). Confirm identity and dates of arms/locality through a trial-level sponsor document.",
+    "Same CSU lab and treatment suspected as local AML IACUC 7867, but date differs (2027-12-31 versus 2028-03-31), and AVMA page does not name a study site. Confirm date/identity/remote geography independently, no new record.",
+    "Official Dallas physician profile says research participation, but does not name an active VCA protocol or show this site is enrolling VCSC-2026-A007. Preserve VCA site claim as unknown.",
+    "Current LMU recruiting research page names one oncology signal: Palladia effects on thyroid function in dogs with neoplasia. No new anticancer protocol established from index; examine exact linked or embedded owner document, classify standard therapy versus monitored study.",
+    "Secondary source exact open timed out; no Houston-specific new enrollment/funding proved. Seek genuinely current hospital-owned MIMIC page and retain current direct sponsor evidence.",
+    "Official Ethos program links the MIMIC surgical project; separate exact MIMIC protocol already recovered. This overview does not prove local Houston patient budget or enrolment dates."
+  ],
+  "deadline_available_remaining": [
+    {
+      "record_id": "eu-fr-hifu-urothelial",
+      "next_steps": [
+        "eu-fr-hifu-urothelial: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/"
+      ]
+    },
+    {
+      "record_id": "eu-pt-hepatic-thermoablation",
+      "next_steps": [
+        "eu-pt-hepatic-thermoablation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "eu-pt-chemodectoma-microwave",
+      "next_steps": [
+        "eu-pt-chemodectoma-microwave: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "eu-pt-mammary-pdt",
+      "next_steps": [
+        "eu-pt-mammary-pdt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "eu-ch-large-tumor-lattice-sbrt",
+      "next_steps": [
+        "eu-ch-large-tumor-lattice-sbrt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/"
+      ]
+    },
+    {
+      "record_id": "eu-it-mucosal-melanoma-autologous-vaccine",
+      "next_steps": [
+        "eu-it-mucosal-melanoma-autologous-vaccine: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "uk-rvc-insulinoma-toceranib",
+      "next_steps": [
+        "uk-rvc-insulinoma-toceranib: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.rvc.ac.uk/research/projects/toceranib-phosphate-therapy"
+      ]
+    },
+    {
+      "record_id": "uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+      "next_steps": [
+        "uk-edinburgh-oral-melanoma-tigilanol-tiglate: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs"
+      ]
+    },
+    {
+      "record_id": "uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+      "next_steps": [
+        "uk-liverpool-dogfight-glioma-ferumoxytol-rt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.liverpool.ac.uk/people/tim-bentley"
+      ]
+    },
+    {
+      "record_id": "uf-mct",
+      "next_steps": [
+        "uf-mct: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/"
+      ]
+    },
+    {
+      "record_id": "uf-osa-mrna",
+      "next_steps": [
+        "uf-osa-mrna: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/"
+      ]
+    },
+    {
+      "record_id": "uf-feline-oscc",
+      "next_steps": [
+        "uf-feline-oscc: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/"
+      ]
+    },
+    {
+      "record_id": "umn-lyra3",
+      "next_steps": [
+        "umn-lyra3: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials"
+      ]
+    },
+    {
+      "record_id": "ill-osa-immuno",
+      "next_steps": [
+        "ill-osa-immuno: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/research/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "vt-osa-standard",
+      "next_steps": [
+        "vt-osa-standard: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html"
+      ]
+    },
+    {
+      "record_id": "umn-melanoma-mab",
+      "next_steps": [
+        "umn-melanoma-mab: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/oral"
+      ]
+    },
+    {
+      "record_id": "tufts-hsa-liquid",
+      "next_steps": [
+        "tufts-hsa-liquid: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/optimizing-integration-veterinary-clinical-research-findings-human-health-systems-improve-strategies-early-detection-and"
+      ]
+    },
+    {
+      "record_id": "msu-sting-solid",
+      "next_steps": [
+        "msu-sting-solid: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2"
+      ]
+    },
+    {
+      "record_id": "msu-mct-steroids",
+      "next_steps": [
+        "msu-mct-steroids: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct"
+      ]
+    },
+    {
+      "record_id": "ncsu-mammary-inspire",
+      "next_steps": [
+        "ncsu-mammary-inspire: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.ncsu.edu/clinical-trial/inspire-therapy-for-canine-mammary-carcinoma/"
+      ]
+    },
+    {
+      "record_id": "cornell-oscc-trametinib",
+      "next_steps": [
+        "cornell-oscc-trametinib: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/hospitals/clinical-trials/new-drug-oral-squamous-cell-carcinoma-dogs"
+      ]
+    },
+    {
+      "record_id": "uga-bcell-ivp",
+      "next_steps": [
+        "uga-bcell-ivp: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.uga.edu/clinical-trial/dogs-diagnosed-with-b-cell-lymphoma/"
+      ]
+    },
+    {
+      "record_id": "isu-osa-radiation",
+      "next_steps": [
+        "isu-osa-radiation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.iastate.edu/vmc/clinical-trials/canine-osteosarcoma-and-external-beam-radiation/"
+      ]
+    },
+    {
+      "record_id": "csu-bcell-immunomod",
+      "next_steps": [
+        "csu-bcell-immunomod: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical-trials/safety-and-biologic-effects-of-intranodal-injection-of-a-nonspecific-immunomodulator-in-canine-b-cell-lymphoma/"
+      ]
+    },
+    {
+      "record_id": "csu-lymphoma-appl",
+      "next_steps": [
+        "csu-lymphoma-appl: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-bcell-study",
+      "next_steps": [
+        "csu-bcell-study: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-brain-chemo",
+      "next_steps": [
+        "csu-brain-chemo: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "oregon-lymphoma-microbiome",
+      "next_steps": [
+        "oregon-lymphoma-microbiome: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.oregonstate.edu/research/oncology-clinical-trials"
+      ]
+    },
+    {
+      "record_id": "csu-soch-hsa",
+      "next_steps": [
+        "csu-soch-hsa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-mct-cryo",
+      "next_steps": [
+        "csu-mct-cryo: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
+      ]
+    },
+    {
+      "record_id": "csu-mct-rt-gilvetmab",
+      "next_steps": [
+        "csu-mct-rt-gilvetmab: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
+      ]
+    },
+    {
+      "record_id": "csu-mct-gilvetmab-toceranib",
+      "next_steps": [
+        "csu-mct-gilvetmab-toceranib: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
+      ]
+    },
+    {
+      "record_id": "csu-cotc031-solid",
+      "next_steps": [
+        "csu-cotc031-solid: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/"
+      ]
+    },
+    {
+      "record_id": "csu-feline-oscc-lsd1",
+      "next_steps": [
+        "csu-feline-oscc-lsd1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
+      ]
+    },
+    {
+      "record_id": "csu-sinonasal-lattice",
+      "next_steps": [
+        "csu-sinonasal-lattice: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
+      ]
+    },
+    {
+      "record_id": "csu-malignant-tram-sapan",
+      "next_steps": [
+        "csu-malignant-tram-sapan: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/"
+      ]
+    },
+    {
+      "record_id": "wisc-rpt-metastatic",
+      "next_steps": [
+        "wisc-rpt-metastatic: отделить календарный Study End 2027-10-30 для VCT24005789 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "wisc-lymphoma-half-body-rt-chop",
+      "next_steps": [
+        "wisc-lymphoma-half-body-rt-chop: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/"
+      ]
+    },
+    {
+      "record_id": "wisc-ptcl-90y-nm600-rpt",
+      "next_steps": [
+        "wisc-ptcl-90y-nm600-rpt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery"
+      ]
+    },
+    {
+      "record_id": "wisc-osa-flash-radiotherapy",
+      "next_steps": [
+        "wisc-osa-flash-radiotherapy: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/10/FLASH-flyer-editable.docx"
+      ]
+    },
+    {
+      "record_id": "wisc-ctla4",
+      "next_steps": [
+        "wisc-ctla4: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vetmed.wisc.edu/"
+      ]
+    },
+    {
+      "record_id": "ethos-gilvetmab-melanoma",
+      "next_steps": [
+        "ethos-gilvetmab-melanoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/melanoma-treatment-study/"
+      ]
+    },
+    {
+      "record_id": "ethos-bcell-oral",
+      "next_steps": [
+        "ethos-bcell-oral: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/canine-b-cell-lymphoma-study/"
+      ]
+    },
+    {
+      "record_id": "ethos-oncology-sample",
+      "next_steps": [
+        "ethos-oncology-sample: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/"
+      ]
+    },
+    {
+      "record_id": "ethos-epi-lymphoma-sample",
+      "next_steps": [
+        "ethos-epi-lymphoma-sample: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/"
+      ]
+    },
+    {
+      "record_id": "ethos-canalevia",
+      "next_steps": [
+        "ethos-canalevia: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/"
+      ]
+    },
+    {
+      "record_id": "bluepearl-hsa-paccal",
+      "next_steps": [
+        "bluepearl-hsa-paccal: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://bluepearlvet.com/clinical-studies/treatment-canine-hsa-spleen/"
+      ]
+    },
+    {
+      "record_id": "ucd-pdl1-metastatic",
+      "next_steps": [
+        "ucd-pdl1-metastatic: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/"
+      ]
+    },
+    {
+      "record_id": "ucd-liver-rna",
+      "next_steps": [
+        "ucd-liver-rna: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://clinicaltrials.vetmed.ucdavis.edu/"
+      ]
+    },
+    {
+      "record_id": "ucd-oral-margin",
+      "next_steps": [
+        "ucd-oral-margin: отделить календарный Study End 2028-06-29 для VCT26005960 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "ucd-urinary-stent",
+      "next_steps": [
+        "ucd-urinary-stent: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://studypages.com/s/surgical-technique-to-place-urethral-stents-in-dogs-with-prostate-bladder-andor-urethra-tumors-578213/"
+      ]
+    },
+    {
+      "record_id": "ucd-osa-palliative-amputation",
+      "next_steps": [
+        "ucd-osa-palliative-amputation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://studypages.com/s/characterization-of-naturally-occurring-osteosarcoma-in-dogs-765697/"
+      ]
+    },
+    {
+      "record_id": "osu-osa-ai-sbrt",
+      "next_steps": [
+        "osu-osa-ai-sbrt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials/use-ai-enhanced-patient-specific-biomechanical-modeling-identify-dogs-appendicular"
+      ]
+    },
+    {
+      "record_id": "osu-mct-ai-node",
+      "next_steps": [
+        "osu-mct-ai-node: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials/artificial-intelligence-based-image-analysis-lymph-node-mast-cells-canine-cutaneous"
+      ]
+    },
+    {
+      "record_id": "osu-sts-microscopic-extension",
+      "next_steps": [
+        "osu-sts-microscopic-extension: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials/characterization-soft-tissue-sarcoma-microscopic-extension"
+      ]
+    },
+    {
+      "record_id": "osu-feline-margin-oct",
+      "next_steps": [
+        "osu-feline-margin-oct: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials-office/current-trials/injection-site-sarcomas-or-mammary-tumors-cats"
+      ]
+    },
+    {
+      "record_id": "cornell-hsa-targeted-biobank",
+      "next_steps": [
+        "cornell-hsa-targeted-biobank: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-veterinary-biobank/open-studies"
+      ]
+    },
+    {
+      "record_id": "cornell-cancer-pain-epidural",
+      "next_steps": [
+        "cornell-cancer-pain-epidural: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/open-veterinary-clinical-trials-are-currently-recruiting"
+      ]
+    },
+    {
+      "record_id": "vt-osa-histotripsy-control",
+      "next_steps": [
+        "vt-osa-histotripsy-control: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html"
+      ]
+    },
+    {
+      "record_id": "isu-lymphoma-cerumen",
+      "next_steps": [
+        "isu-lymphoma-cerumen: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.iastate.edu/vmc/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "tamu-insulinoma-icg",
+      "next_steps": [
+        "tamu-insulinoma-icg: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tamu.edu/news/press-releases/coco/"
+      ]
+    },
+    {
+      "record_id": "ut-thyroid-function-carcinoma",
+      "next_steps": [
+        "ut-thyroid-function-carcinoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tennessee.edu/research/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "ill-osa-car-t-current",
+      "next_steps": [
+        "ill-osa-car-t-current: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/2026/07/30/microscopic-metastatic-disease-appendicular-osteosarcoma-dogs/"
+      ]
+    },
+    {
+      "record_id": "ill-osa-il12-rt-current",
+      "next_steps": [
+        "ill-osa-il12-rt-current: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf"
+      ]
+    },
+    {
+      "record_id": "ill-osa-z007-current",
+      "next_steps": [
+        "ill-osa-z007-current: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/10/Canine-Osteosarcoma-pulmonary-metastases.pdf"
+      ]
+    },
+    {
+      "record_id": "auburn-mct-sln-mapping",
+      "next_steps": [
+        "auburn-mct-sln-mapping: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vetmed.auburn.edu/vets-fight-cancer/"
+      ]
+    },
+    {
+      "record_id": "tamu-mct-acid-suppressant",
+      "next_steps": [
+        "tamu-mct-acid-suppressant: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tamu.edu/gilab/research/studies/"
+      ]
+    },
+    {
+      "record_id": "penn-lung-nir",
+      "next_steps": [
+        "penn-lung-nir: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/veterinary_specialty/oncology/"
+      ]
+    },
+    {
+      "record_id": "mizzou-lymphoma-nci-therapy",
+      "next_steps": [
+        "mizzou-lymphoma-nci-therapy: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.missouri.edu/new-therapy-for-dogs-with-cancer-shows-promise/"
+      ]
+    },
+    {
+      "record_id": "csu-glioma-spi",
+      "next_steps": [
+        "csu-glioma-spi: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/glioma-tumor/"
+      ]
+    },
+    {
+      "record_id": "csu-brain-barc",
+      "next_steps": [
+        "csu-brain-barc: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/neurology/"
+      ]
+    },
+    {
+      "record_id": "csu-doxorubicin-observational",
+      "next_steps": [
+        "csu-doxorubicin-observational: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-targeted-agent-pk",
+      "next_steps": [
+        "csu-targeted-agent-pk: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/malignant-neoplasia/"
+      ]
+    },
+    {
+      "record_id": "ut-aml-genetics",
+      "next_steps": [
+        "ut-aml-genetics: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tennessee.edu/research/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "ut-fluorocoxib-bladder",
+      "next_steps": [
+        "ut-fluorocoxib-bladder: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tennessee.edu/research/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "mizzou-osa-carboplatin-timing",
+      "next_steps": [
+        "mizzou-osa-carboplatin-timing: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "mizzou-chemo-tolerability-abcb1",
+      "next_steps": [
+        "mizzou-chemo-tolerability-abcb1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.missouri.edu/veterinary-medicine-and-surgery/vms-graduate-program/vms-graduate-students/"
+      ]
+    },
+    {
+      "record_id": "mizzou-lymphoma-epigenetics",
+      "next_steps": [
+        "mizzou-lymphoma-epigenetics: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.missouri.edu/veterinary-medicine-and-surgery/vms-graduate-program/vms-graduate-students/"
+      ]
+    },
+    {
+      "record_id": "amc-hsa-doxo-losartan",
+      "next_steps": [
+        "amc-hsa-doxo-losartan: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.amcny.org/current-clinical-trials/combination-chemotherapy-and-immunotherapy-for-dogs-with-splenic-hemangiosarcoma/"
+      ]
+    },
+    {
+      "record_id": "amc-neobladder-lower-urinary-tract-tumors",
+      "next_steps": [
+        "amc-neobladder-lower-urinary-tract-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/"
+      ]
+    },
+    {
+      "record_id": "cornell-cancer-pain-epidural-port",
+      "next_steps": [
+        "cornell-cancer-pain-epidural-port: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/open-veterinary-clinical-trials-are-currently-recruiting"
+      ]
+    },
+    {
+      "record_id": "osu-hepatic-adrenal-thromboembolism",
+      "next_steps": [
+        "osu-hepatic-adrenal-thromboembolism: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials-office/current-trials/hypercoagulability-thromboembolism-with-primary-hepatocellular-and-adrenal-neoplasia"
+      ]
+    },
+    {
+      "record_id": "ucd-brain-fluorescence-surgery",
+      "next_steps": [
+        "ucd-brain-fluorescence-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vetmed.ucdavis.edu/index.php/news/brain-tumor-clinical-trial-latest-neurosurgical-advancement"
+      ]
+    },
+    {
+      "record_id": "osu-sts-immune-infiltrate",
+      "next_steps": [
+        "osu-sts-immune-infiltrate: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials/characterization-and-prognostic-evaluation-infiltrative-immune-cells-canine-soft"
+      ]
+    },
+    {
+      "record_id": "ncsu-feline-cancer-legacy-tissue",
+      "next_steps": [
+        "ncsu-feline-cancer-legacy-tissue: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/"
+      ]
+    },
+    {
+      "record_id": "tamu-feline-gi-lymphoma-rt",
+      "next_steps": [
+        "tamu-feline-gi-lymphoma-rt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.tamu.edu/news/pet-talk/feline-gi-lymphoma/"
+      ]
+    },
+    {
+      "record_id": "cornell-feline-gi-lymphoma-diet",
+      "next_steps": [
+        "cornell-feline-gi-lymphoma-diet: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-studies/participate-our-studies"
+      ]
+    },
+    {
+      "record_id": "osu-feline-cancer-biobank",
+      "next_steps": [
+        "osu-feline-cancer-biobank: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials-office/biospecimen-repository"
+      ]
+    },
+    {
+      "record_id": "ethos-feline-large-cell-lymphoma-biomarker",
+      "next_steps": [
+        "ethos-feline-large-cell-lymphoma-biomarker: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/"
+      ]
+    },
+    {
+      "record_id": "utsw-feline-brain-cancer-current",
+      "next_steps": [
+        "utsw-feline-brain-cancer-current: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "csu-barc-feline-brain",
+      "next_steps": [
+        "csu-barc-feline-brain: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/barc/"
+      ]
+    },
+    {
+      "record_id": "ethos-feline-fna-mass-wave2",
+      "next_steps": [
+        "ethos-feline-fna-mass-wave2: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosvet.com/clinical-study/fine-needle-aspirate-sample-study-wave-2/"
+      ]
+    },
+    {
+      "record_id": "basepaws-feline-gi-lymphoma",
+      "next_steps": [
+        "basepaws-feline-gi-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://basepaws.com/blog/feline-gi-lymphoma-and-ibd-research-at-basepaws"
+      ]
+    },
+    {
+      "record_id": "msu-feline-iris-melanocytic-imaging",
+      "next_steps": [
+        "msu-feline-iris-melanocytic-imaging: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.msu.edu/hospital/veterinarians/clinical-trials/msu-ophthalmology-clinical-trial"
+      ]
+    },
+    {
+      "record_id": "evvivax-vos-televax-cat",
+      "next_steps": [
+        "evvivax-vos-televax-cat: отделить календарный Study End 2021-01-01 для VCT16000080 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "barc-gold-nanoparticle-photothermal-2026",
+      "next_steps": [
+        "barc-gold-nanoparticle-photothermal-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.barcseattle.com/clinical-trials-index"
+      ]
+    },
+    {
+      "record_id": "barc-tlr789-cat-coming-soon",
+      "next_steps": [
+        "barc-tlr789-cat-coming-soon: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.barcseattle.com/clinical-trials-index"
+      ]
+    },
+    {
+      "record_id": "imprimed-feline-ibd-eatl-2026",
+      "next_steps": [
+        "imprimed-feline-ibd-eatl-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study"
+      ]
+    },
+    {
+      "record_id": "purdue-dlbcl-bdi",
+      "next_steps": [
+        "purdue-dlbcl-bdi: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.purdue.edu/wcorc/clinical-trials/canine-b-cell-lymphoma.php"
+      ]
+    },
+    {
+      "record_id": "uf-oral-melanoma-vaccine-pd1",
+      "next_steps": [
+        "uf-oral-melanoma-vaccine-pd1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/"
+      ]
+    },
+    {
+      "record_id": "vt-lymphoma-ctdna",
+      "next_steps": [
+        "vt-lymphoma-ctdna: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.vt.edu/clinical-trials/donate/vmf-funded-research.html"
+      ]
+    },
+    {
+      "record_id": "umn-canine-brain-tumor-program",
+      "next_steps": [
+        "umn-canine-brain-tumor-program: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/canine-brain-tumor-program/about"
+      ]
+    },
+    {
+      "record_id": "mizzou-bcell-btk-bi705564",
+      "next_steps": [
+        "mizzou-bcell-btk-bi705564: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "wisc-feline-pevonedistat",
+      "next_steps": [
+        "wisc-feline-pevonedistat: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://uwveterinarycare.wisc.edu/wp-content/uploads/2025/08/Sept-2025-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf"
+      ]
+    },
+    {
+      "record_id": "tufts-bg34-melanoma",
+      "next_steps": [
+        "tufts-bg34-melanoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma"
+      ]
+    },
+    {
+      "record_id": "csu-cancer-diet-observational",
+      "next_steps": [
+        "csu-cancer-diet-observational: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "mizzou-epitheliotropic-laverdia",
+      "next_steps": [
+        "mizzou-epitheliotropic-laverdia: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "mizzou-pulmonary-carcinoma-gilvetmab",
+      "next_steps": [
+        "mizzou-pulmonary-carcinoma-gilvetmab: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "mizzou-thyroid-nis",
+      "next_steps": [
+        "mizzou-thyroid-nis: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "mizzou-chemo-parasite",
+      "next_steps": [
+        "mizzou-chemo-parasite: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-pdl1",
+      "next_steps": [
+        "purdue-bladder-pdl1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-pdl1-vinblastine-deracoxib",
+      "next_steps": [
+        "purdue-bladder-pdl1-vinblastine-deracoxib: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-cdk9",
+      "next_steps": [
+        "purdue-bladder-cdk9: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-screening",
+      "next_steps": [
+        "purdue-bladder-screening: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.uga.edu/research/research-labs/canine-bladder-cancer-consortium/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "case-cosmyc-it",
+      "next_steps": [
+        "case-cosmyc-it: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.coloradoanimalspecialty.com/clinical-studies/COSMyc-IT"
+      ]
+    },
+    {
+      "record_id": "case-bones-osa",
+      "next_steps": [
+        "case-bones-osa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.coloradoanimalspecialty.com/clinical-studies/biobanking-osteosarcoma"
+      ]
+    },
+    {
+      "record_id": "ethos-solid-relapse",
+      "next_steps": [
+        "ethos-solid-relapse: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/"
+      ]
+    },
+    {
+      "record_id": "ethos-epush-hsa",
+      "next_steps": [
+        "ethos-epush-hsa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/"
+      ]
+    },
+    {
+      "record_id": "ethos-mimic-osa-lung",
+      "next_steps": [
+        "Open the distinct Houston official hospital clinical enrollment page; compare site and fee scope versus AVMA without expansion to Guelph or Concord."
+      ]
+    },
+    {
+      "record_id": "ethos-rapamycin-cancer",
+      "next_steps": [
+        "ethos-rapamycin-cancer: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosdiscovery.org/clinical-study/rapamycin-for-the-treatment-of-cancer-in-dogs/"
+      ]
+    },
+    {
+      "record_id": "ethos-del-hsa",
+      "next_steps": [
+        "ethos-del-hsa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/"
+      ]
+    },
+    {
+      "record_id": "elias-eci-novel-adjuvant-osa",
+      "next_steps": [
+        "elias-eci-novel-adjuvant-osa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/"
+      ]
+    },
+    {
+      "record_id": "elias-eci-chemo-osa",
+      "next_steps": [
+        "elias-eci-chemo-osa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/"
+      ]
+    },
+    {
+      "record_id": "illinois-feline-oscc-sbrt-olaparib-bexa",
+      "next_steps": [
+        "illinois-feline-oscc-sbrt-olaparib-bexa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.morrisanimalfoundation.org/study/evaluating-combination-therapy-approach-oral-cancer-cats"
+      ]
+    },
+    {
+      "record_id": "mizzou-feline-highgrade-lymphoma-wart",
+      "next_steps": [
+        "mizzou-feline-highgrade-lymphoma-wart: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "cornell-feline-gi-lymphoma-cfdna-2026",
+      "next_steps": [
+        "cornell-feline-gi-lymphoma-cfdna-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/research/awards/evaluation-cell-free-dna-prognostic-biomarker-feline-gastrointestinal-lymphoma"
+      ]
+    },
+    {
+      "record_id": "mizzou-cotc027-hypomethylating",
+      "next_steps": [
+        "mizzou-cotc027-hypomethylating: отделить календарный Study End 2026-02-09 для VCT22005459 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "umn-glioma-zika-autologous-vax",
+      "next_steps": [
+        "umn-glioma-zika-autologous-vax: отделить календарный Study End 2028-06-30 для VCT26005973 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "umn-glioma-nanoparticle-gene",
+      "next_steps": [
+        "umn-glioma-nanoparticle-gene: отделить календарный Study End 2028-06-30 для VCT26005972 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "uk-kyrexa-rimcazole-solid-tumors-watch",
+      "next_steps": [
+        "uk-kyrexa-rimcazole-solid-tumors-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://kyrexa.com/"
+      ]
+    },
+    {
+      "record_id": "uk-ndsr-osa-rfil2-watch",
+      "next_steps": [
+        "uk-ndsr-osa-rfil2-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ndsr.co.uk/information-sheets/osteosarcoma-2/"
+      ]
+    },
+    {
+      "record_id": "se-slu-oxc101-lymphoma-hsa-watch",
+      "next_steps": [
+        "se-slu-oxc101-lymphoma-hsa-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund"
+      ]
+    },
+    {
+      "record_id": "eu-it-unimi-oncofap-mmae",
+      "next_steps": [
+        "eu-it-unimi-oncofap-mmae: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-utrecht-brain-holmium",
+      "next_steps": [
+        "eu-nl-utrecht-brain-holmium: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetoncology.sites.uu.nl/research/interventional/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-utrecht-feline-scc-nbpdt-watch",
+      "next_steps": [
+        "eu-nl-utrecht-feline-scc-nbpdt-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetoncology.sites.uu.nl/research/interventional/"
+      ]
+    },
+    {
+      "record_id": "eu-si-ljubljana-ect-il12-watch",
+      "next_steps": [
+        "eu-si-ljubljana-ect-il12-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vf.uni-lj.si/en/area/monitoring-clinical-and-immune-response-improve-outcome-combined-electrochemotherapy-and-il-12"
+      ]
+    },
+    {
+      "record_id": "eu-it-bari-feline-nasal-scc-ect-access-watch",
+      "next_steps": [
+        "eu-it-bari-feline-nasal-scc-ect-access-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://onlinelibrary.wiley.com/doi/full/10.1111/vco.70087"
+      ]
+    },
+    {
+      "record_id": "eu-si-vetinspect-feline-ect-network-watch",
+      "next_steps": [
+        "eu-si-vetinspect-feline-ect-network-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://link.springer.com/article/10.1186/s12917-026-05605-6"
+      ]
+    },
+    {
+      "record_id": "eu-ch-sinonasal-heterogeneous-rt",
+      "next_steps": [
+        "eu-ch-sinonasal-heterogeneous-rt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/"
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-televax-pisa-contactable",
+      "next_steps": [
+        "eu-it-evvivax-televax-pisa-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.evvivax.com/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-osa-pisa-contactable",
+      "next_steps": [
+        "eu-it-evvivax-erbevax-osa-pisa-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.evvivax.com/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-tcc-pisa-contactable",
+      "next_steps": [
+        "eu-it-evvivax-erbevax-tcc-pisa-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.evvivax.com/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-feline-mammary-pisa-contactable",
+      "next_steps": [
+        "eu-it-evvivax-erbevax-feline-mammary-pisa-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.evvivax.com/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "eu-sp-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "eu-sp-immuvera-nebumet-registration-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.immuvera.com/our-solution"
+      ]
+    },
+    {
+      "record_id": "eu-po-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "eu-po-immuvera-nebumet-registration-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.immuvera.com/our-solution"
+      ]
+    },
+    {
+      "record_id": "eu-it-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "eu-it-immuvera-nebumet-registration-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.immuvera.com/our-solution"
+      ]
+    },
+    {
+      "record_id": "eu-ge-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "eu-ge-immuvera-nebumet-registration-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.immuvera.com/our-solution"
+      ]
+    },
+    {
+      "record_id": "eu-nl-versican-vaccine-invuc-contactable",
+      "next_steps": [
+        "eu-nl-versican-vaccine-invuc-contactable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cimcure.com/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-cimcure-hsa-vaccine-watch",
+      "next_steps": [
+        "eu-nl-cimcure-hsa-vaccine-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cimcure.com/news/"
+      ]
+    },
+    {
+      "record_id": "eu-fr-oniris-cd22-radioimmunotherapy-watch",
+      "next_steps": [
+        "eu-fr-oniris-cd22-radioimmunotherapy-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://onlinelibrary.wiley.com/doi/10.1111/vco.12951"
+      ]
+    },
+    {
+      "record_id": "eu-cy-fusvet-tumor-ablation-watch",
+      "next_steps": [
+        "eu-cy-fusvet-tumor-ablation-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.unic.ac.cy/study-explores-non-invasive-cancer-treatment-for-dogs-and-cats/"
+      ]
+    },
+    {
+      "record_id": "eu-uk-ndsr-high-grade-mammary-current",
+      "next_steps": [
+        "eu-uk-ndsr-high-grade-mammary-current: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ndsr.co.uk/insights/canine-mammary-cancer/"
+      ]
+    },
+    {
+      "record_id": "tufts-z007-broad-solid-2026",
+      "next_steps": [
+        "tufts-z007-broad-solid-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/evaluation-tlr-agonist-z-007-dogs-cancer"
+      ]
+    },
+    {
+      "record_id": "eu-ch-pnst-plexus-fluorescence-surgery",
+      "next_steps": [
+        "eu-ch-pnst-plexus-fluorescence-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/"
+      ]
+    },
+    {
+      "record_id": "eu-se-vivesto-cantrixil-canine-pilot-watch",
+      "next_steps": [
+        "eu-se-vivesto-cantrixil-canine-pilot-watch: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vivesto.com/en/vivesto-reports-positive-results-from-i-v-cantrixil-pk-toxicology-study/"
+      ]
+    },
+    {
+      "record_id": "medvet-egfr-her2-vaccine-2026",
+      "next_steps": [
+        "medvet-egfr-her2-vaccine-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.medvet.com/clinical-studies/"
+      ]
+    },
+    {
+      "record_id": "ca-ovc-oral-melanoma-palladia",
+      "next_steps": [
+        "ca-ovc-oral-melanoma-palladia: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/"
+      ]
+    },
+    {
+      "record_id": "ca-ovc-osa-hifu",
+      "next_steps": [
+        "ca-ovc-osa-hifu: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/"
+      ]
+    },
+    {
+      "record_id": "ncsu-canine-sts-xcsgel",
+      "next_steps": [
+        "ncsu-canine-sts-xcsgel: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.ncsu.edu/clinical-trial/now-recruiting-dogs-with-soft-tissue-sarcoma/"
+      ]
+    },
+    {
+      "record_id": "ncsu-feline-oral-pivot-c",
+      "next_steps": [
+        "ncsu-feline-oral-pivot-c: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.ncsu.edu/clinical-trial/pivot-c-pilot-intratumoral-vaccine-therapy-for-oral-tumors-in-cats/"
+      ]
+    },
+    {
+      "record_id": "ncsu-canine-osa-rt-surgery",
+      "next_steps": [
+        "ncsu-canine-osa-rt-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://cvm.ncsu.edu/research/clinical-trials/oncology/"
+      ]
+    },
+    {
+      "record_id": "umn-feline-mammary-olaparib-meloxicam",
+      "next_steps": [
+        "umn-feline-mammary-olaparib-meloxicam: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/olaparib"
+      ]
+    },
+    {
+      "record_id": "tufts-sts-fap-car-t",
+      "next_steps": [
+        "tufts-sts-fap-car-t: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells"
+      ]
+    },
+    {
+      "record_id": "tufts-met-osa-vaccine-tme",
+      "next_steps": [
+        "tufts-met-osa-vaccine-tme: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/treatment-canine-metastatic-osteosarcoma-combined-tumor-microenvironment-modification-and-allogeneic-vaccination"
+      ]
+    },
+    {
+      "record_id": "osu-sts-mic-nk",
+      "next_steps": [
+        "osu-sts-mic-nk: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model"
+      ]
+    },
+    {
+      "record_id": "illinois-oral-melanoma-il12-il15",
+      "next_steps": [
+        "illinois-oral-melanoma-il12-il15: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-IL12-IL15-fusion-with-RT-Oral-Melanoma.pdf"
+      ]
+    },
+    {
+      "record_id": "illinois-osa-pulm-met-treatment",
+      "next_steps": [
+        "illinois-osa-pulm-met-treatment: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/08/Appendicular-osteosarcoma-pulmonary.pdf"
+      ]
+    },
+    {
+      "record_id": "illinois-osa-radiation",
+      "next_steps": [
+        "illinois-osa-radiation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-JEN-101-OSA-with-RT.pdf"
+      ]
+    },
+    {
+      "record_id": "illinois-sts-surgery",
+      "next_steps": [
+        "illinois-sts-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-Jen-101-alone-or-with-Hyla-for-STS.pdf"
+      ]
+    },
+    {
+      "record_id": "illinois-sts-treatment",
+      "next_steps": [
+        "illinois-sts-treatment: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-JEN-101-STS.pdf"
+      ]
+    },
+    {
+      "record_id": "illinois-ucc-gilvetmab-epacadostat",
+      "next_steps": [
+        "illinois-ucc-gilvetmab-epacadostat: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-Gilvetmab-Epacadostat.pdf"
+      ]
+    },
+    {
+      "record_id": "lsu-scc-intratumoral-chemo",
+      "next_steps": [
+        "lsu-scc-intratumoral-chemo: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php"
+      ]
+    },
+    {
+      "record_id": "barc-scc-intratumoral-carboplatin-2026",
+      "next_steps": [
+        "barc-scc-intratumoral-carboplatin-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.barcseattle.com/clinical-trials-index"
+      ]
+    },
+    {
+      "record_id": "utsw-solid-cpmv",
+      "next_steps": [
+        "utsw-solid-cpmv: отделить календарный Study End 2026-05-15 для VCT25005892 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "purdue-ucc-aks701d",
+      "next_steps": [
+        "purdue-ucc-aks701d: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "castr-vrcco-sts-tcell-engager",
+      "next_steps": [
+        "castr-vrcco-sts-tcell-engager: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/"
+      ]
+    },
+    {
+      "record_id": "penn-flash-rt-extremity-sts",
+      "next_steps": [
+        "penn-flash-rt-extremity-sts: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/clinical-trial/evaluation-of-proton-flash-rt-in-naturally-occurring-canine-extremity-sarcoma/"
+      ]
+    },
+    {
+      "record_id": "vt-brain-verteporfin-pdt",
+      "next_steps": [
+        "vt-brain-verteporfin-pdt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.vt.edu/clinical-trials/current-studies/new-therapy-for-canine-brain-tumors.html"
+      ]
+    },
+    {
+      "record_id": "vt-osa-histotripsy",
+      "next_steps": [
+        "vt-osa-histotripsy: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html"
+      ]
+    },
+    {
+      "record_id": "umn-canine-oral-melanoma-aav-vaccine",
+      "next_steps": [
+        "umn-canine-oral-melanoma-aav-vaccine: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/new-vaccine"
+      ]
+    },
+    {
+      "record_id": "utsw-vroc-rt-histotripsy-solid-tumors",
+      "next_steps": [
+        "utsw-vroc-rt-histotripsy-solid-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "utsw-vroc-melanoma-crtnp-hifu-pdl1",
+      "next_steps": [
+        "utsw-vroc-melanoma-crtnp-hifu-pdl1: отделить календарный Study End 2026-05-15 для VCT25005894 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "utsw-vroc-melanoma-carboplatin-hifu",
+      "next_steps": [
+        "utsw-vroc-melanoma-carboplatin-hifu: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf"
+      ]
+    },
+    {
+      "record_id": "utsw-vroc-compassionate-advanced-unresectable",
+      "next_steps": [
+        "utsw-vroc-compassionate-advanced-unresectable: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%205.pdf"
+      ]
+    },
+    {
+      "record_id": "ch-zurich-canine-meningioma-genomic-rt",
+      "next_steps": [
+        "ch-zurich-canine-meningioma-genomic-rt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/"
+      ]
+    },
+    {
+      "record_id": "ch-zurich-sts-fluorescence-guided-surgery",
+      "next_steps": [
+        "ch-zurich-sts-fluorescence-guided-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/"
+      ]
+    },
+    {
+      "record_id": "fr-fregis-chemodectoma-thermoablation",
+      "next_steps": [
+        "fr-fregis-chemodectoma-thermoablation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "se-slu-oxc101-precision-cancer",
+      "next_steps": [
+        "se-slu-oxc101-precision-cancer: прочитать точный текущий протокол или доказать точный внешний блокер срока: None"
+      ]
+    },
+    {
+      "record_id": "fr-fregis-hepatic-tumor-thermoablation",
+      "next_steps": [
+        "fr-fregis-hepatic-tumor-thermoablation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "fr-fregis-hepatic-embolization",
+      "next_steps": [
+        "fr-fregis-hepatic-embolization: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://oncowaf.be/en/ClinicalTrials/searchResults"
+      ]
+    },
+    {
+      "record_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
+      "next_steps": [
+        "ch-zurich-canine-high-grade-glioma-chemoradiation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/"
+      ]
+    },
+    {
+      "record_id": "ch-zurich-feline-oscc-flash-proton-rt",
+      "next_steps": [
+        "ch-zurich-feline-oscc-flash-proton-rt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/"
+      ]
+    },
+    {
+      "record_id": "nl-utrecht-osteosarcoma-oncolytic-virus-access",
+      "next_steps": [
+        "nl-utrecht-osteosarcoma-oncolytic-virus-access: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://diergeneeskunde.nl/onderzoek/virustherapie-voor-botkanker-bij-honden/"
+      ]
+    },
+    {
+      "record_id": "fr-oniris-osa-biocera-vet-cement",
+      "next_steps": [
+        "fr-oniris-osa-biocera-vet-cement: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://chuv.oniris-nantes.fr/animaux-de-compagnie/chirurgie/osteosarcomes-appendiculaires-chez-le-chien"
+      ]
+    },
+    {
+      "record_id": "ch-anicura-aoi-superficial-tumor-immunocytokines",
+      "next_steps": [
+        "ch-anicura-aoi-superficial-tumor-immunocytokines: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.anicura.ch/standorte/aoi/onkologie/weitere-therapien/"
+      ]
+    },
+    {
+      "record_id": "dk-copenhagen-flash-superficial-tumors",
+      "next_steps": [
+        "dk-copenhagen-flash-superficial-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/"
+      ]
+    },
+    {
+      "record_id": "be-ghent-fluorescence-lifetime-cancer-surgery",
+      "next_steps": [
+        "be-ghent-fluorescence-lifetime-cancer-surgery: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming"
+      ]
+    },
+    {
+      "record_id": "aurelius-lytix-bcell-lymphoma",
+      "next_steps": [
+        "aurelius-lytix-bcell-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://aureliusbio.com/"
+      ]
+    },
+    {
+      "record_id": "umn-trike-sarcoma-2026",
+      "next_steps": [
+        "umn-trike-sarcoma-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/trike-new"
+      ]
+    },
+    {
+      "record_id": "purdue-aks619d-solid-tumors",
+      "next_steps": [
+        "purdue-aks619d-solid-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.akstonbio.com/in-the-news/akston-pioneers-a-new-generation-of-cancer-therapy-for-dogs-in-clinical-trial-launch/"
+      ]
+    },
+    {
+      "record_id": "china-dongjun-mct-new-drug-2026",
+      "next_steps": [
+        "china-dongjun-mct-new-drug-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.caudjlab.com/newdetail.aspx?id=73"
+      ]
+    },
+    {
+      "record_id": "china-dongjun-osa-new-drug-2026",
+      "next_steps": [
+        "china-dongjun-osa-new-drug-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.caudjlab.com/newdetail.aspx?id=73"
+      ]
+    },
+    {
+      "record_id": "china-dongjun-oral-scc-new-drug-2026",
+      "next_steps": [
+        "china-dongjun-oral-scc-new-drug-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.caudjlab.com/newdetail.aspx?id=73"
+      ]
+    },
+    {
+      "record_id": "china-petcura-personalized-mrna-iit-2026",
+      "next_steps": [
+        "china-petcura-personalized-mrna-iit-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.petcura.cn/zh/mrna-vaccine/study/"
+      ]
+    },
+    {
+      "record_id": "jhu-cigat-brain-rt-tmz-2026",
+      "next_steps": [
+        "jhu-cigat-brain-rt-tmz-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials"
+      ]
+    },
+    {
+      "record_id": "jhu-cigat-mammary-kubanda-cryo-2026",
+      "next_steps": [
+        "jhu-cigat-mammary-kubanda-cryo-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials"
+      ]
+    },
+    {
+      "record_id": "korea-vaxleukin15-mammary-2026",
+      "next_steps": [
+        "korea-vaxleukin15-mammary-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vaxcell-bio.com/en/animal01.php"
+      ]
+    },
+    {
+      "record_id": "korea-vaxleukin15-lymphoma-2026",
+      "next_steps": [
+        "korea-vaxleukin15-lymphoma-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vaxcell-bio.com/en/"
+      ]
+    },
+    {
+      "record_id": "leah-bcell-cart-2026",
+      "next_steps": [
+        "leah-bcell-cart-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://leahlabs.com/"
+      ]
+    },
+    {
+      "record_id": "mexico-ensenada-silver-nanoparticle-cancer-2026",
+      "next_steps": [
+        "mexico-ensenada-silver-nanoparticle-cancer-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.gaceta.unam.mx/avanzan-estudios-de-nanotecnologia-para-combatir-el-cancer-en-animales/"
+      ]
+    },
+    {
+      "record_id": "taiwan-evergreen-il15-melanoma-osa",
+      "next_steps": [
+        "taiwan-evergreen-il15-melanoma-osa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97"
+      ]
+    },
+    {
+      "record_id": "taiwan-protect-pt001-oral-melanoma",
+      "next_steps": [
+        "taiwan-protect-pt001-oral-melanoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.protectvac.com/news-18.html"
+      ]
+    },
+    {
+      "record_id": "jhu-metastatic-osa-actinium",
+      "next_steps": [
+        "jhu-metastatic-osa-actinium: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/"
+      ]
+    },
+    {
+      "record_id": "osu-probiome-bladder",
+      "next_steps": [
+        "osu-probiome-bladder: отделить календарный Study End 2026-12-31 для VCT23005588 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "penn-mammary-margin-imaging-2026",
+      "next_steps": [
+        "penn-mammary-margin-imaging-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/clinical-trial/intraoperative-assessment-of-surgical-margins-after-simulated-breast-conserving-surgery-using-topical-application-of-cathepsin-targeted-molecular-pribes/"
+      ]
+    },
+    {
+      "record_id": "penn-osa-car-inkt-newly-diagnosed",
+      "next_steps": [
+        "penn-osa-car-inkt-newly-diagnosed: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/study/VCT26005954"
+      ]
+    },
+    {
+      "record_id": "penn-anti-pd1-urothelial-carcinoma",
+      "next_steps": [
+        "penn-anti-pd1-urothelial-carcinoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "penn-osa-carinkt",
+      "next_steps": [
+        "penn-osa-carinkt: отделить календарный Study End 2027-06-01 для VCT24005853 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "umn-car-t-bcell-lymphoma",
+      "next_steps": [
+        "umn-car-t-bcell-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell"
+      ]
+    },
+    {
+      "record_id": "umn-orbit-lymphoma",
+      "next_steps": [
+        "umn-orbit-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv"
+      ]
+    },
+    {
+      "record_id": "utsw-hsa-temozolomide-propranolol",
+      "next_steps": [
+        "utsw-hsa-temozolomide-propranolol: отделить календарный Study End 2028-01-08 для VCT25005913 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "msu-sting-cmp002-solid-tumors",
+      "next_steps": [
+        "msu-sting-cmp002-solid-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinaryclinicaltrials.org/s/dose-escalation-study-for-a-novel-sting-agonist-in-tumor-bearing-dogs-134139/"
+      ]
+    },
+    {
+      "record_id": "illinois-sts-chlorambucil",
+      "next_steps": [
+        "illinois-sts-chlorambucil: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/"
+      ]
+    },
+    {
+      "record_id": "illinois-sts-alhydrogel",
+      "next_steps": [
+        "illinois-sts-alhydrogel: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/"
+      ]
+    },
+    {
+      "record_id": "umn-coed-osa-part1",
+      "next_steps": [
+        "umn-coed-osa-part1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/coed-part-1"
+      ]
+    },
+    {
+      "record_id": "umn-coed-osa-part2",
+      "next_steps": [
+        "umn-coed-osa-part2: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/coed-part-2"
+      ]
+    },
+    {
+      "record_id": "cornell-smart-start-bcell-lymphoma",
+      "next_steps": [
+        "cornell-smart-start-bcell-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.cornell.edu/hospitals/clinical-trials/smart-start-therapy-canine-b-cell-lymphoma"
+      ]
+    },
+    {
+      "record_id": "penn-atherton-steap1-car-t-hs",
+      "next_steps": [
+        "penn-atherton-steap1-car-t-hs: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/"
+      ]
+    },
+    {
+      "record_id": "penn-bendamustine-relapsed-lymphoma",
+      "next_steps": [
+        "penn-bendamustine-relapsed-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/research/atherton-laboratory/"
+      ]
+    },
+    {
+      "record_id": "purdue-hifu-lymphoma",
+      "next_steps": [
+        "purdue-hifu-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php"
+      ]
+    },
+    {
+      "record_id": "purdue-hfire-liver-cancer",
+      "next_steps": [
+        "purdue-hfire-liver-cancer: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php"
+      ]
+    },
+    {
+      "record_id": "purdue-hifu-osteosarcoma",
+      "next_steps": [
+        "purdue-hifu-osteosarcoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php"
+      ]
+    },
+    {
+      "record_id": "purdue-m029-shp1-inhibitor",
+      "next_steps": [
+        "purdue-m029-shp1-inhibitor: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php"
+      ]
+    },
+    {
+      "record_id": "mizzou-vinorelbine-insulinoma",
+      "next_steps": [
+        "mizzou-vinorelbine-insulinoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "au-uq-appendicular-osteosarcoma-vaccine",
+      "next_steps": [
+        "au-uq-appendicular-osteosarcoma-vaccine: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://survey.app.uq.edu.au/79e20efe-de3a-4652-8937-f992fa11eae7"
+      ]
+    },
+    {
+      "record_id": "au-melbourne-hsa-autologous-vaccine-multicenter",
+      "next_steps": [
+        "au-melbourne-hsa-autologous-vaccine-multicenter: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://medipaws.com.au/clinical-research/dogs-with-splenic-haemangiosarcoma"
+      ]
+    },
+    {
+      "record_id": "ch-zurich-oral-vinorelbine-phase1-2026",
+      "next_steps": [
+        "ch-zurich-oral-vinorelbine-phase1-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/"
+      ]
+    },
+    {
+      "record_id": "spain-puchol-reachglio-2026",
+      "next_steps": [
+        "spain-puchol-reachglio-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/"
+      ]
+    },
+    {
+      "record_id": "tufts-osa-actionable-targets-2026",
+      "next_steps": [
+        "tufts-osa-actionable-targets-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/defining-actionable-targets-osteosarcoma"
+      ]
+    },
+    {
+      "record_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+      "next_steps": [
+        "jp-tokyo-organoid-guided-targeted-therapy-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "jp-tokyo-feline-tcc-lapatinib",
+      "next_steps": [
+        "jp-tokyo-feline-tcc-lapatinib: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "jp-tokyo-canine-bladder-ido1-inhibitor",
+      "next_steps": [
+        "jp-tokyo-canine-bladder-ido1-inhibitor: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "jp-tokyo-macromolecular-pirarubicin-solid-tumors",
+      "next_steps": [
+        "jp-tokyo-macromolecular-pirarubicin-solid-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "jp-multicenter-oral-melanoma-anti-pd1-2026",
+      "next_steps": [
+        "jp-multicenter-oral-melanoma-anti-pd1-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.kamogawa-ac.jp/2026/09/30/24722/"
+      ]
+    },
+    {
+      "record_id": "jp-yamaguchi-canine-lymphoid-anti-cd20",
+      "next_steps": [
+        "jp-yamaguchi-canine-lymphoid-anti-cd20: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html#four"
+      ]
+    },
+    {
+      "record_id": "jp-jsamc-feline-anti-pd1",
+      "next_steps": [
+        "jp-jsamc-feline-anti-pd1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.jsamc.jp/dr_info/clinical/clinical07.html"
+      ]
+    },
+    {
+      "record_id": "tufts-sabr-pulmonary-metastases-2026",
+      "next_steps": [
+        "tufts-sabr-pulmonary-metastases-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/stereotactic-ablative-radiotherapy-sabr-lung-metastases"
+      ]
+    },
+    {
+      "record_id": "jp-gifu-feline-oscc-radiotherapy-lavurchin",
+      "next_steps": [
+        "jp-gifu-feline-oscc-radiotherapy-lavurchin: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html"
+      ]
+    },
+    {
+      "record_id": "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
+      "next_steps": [
+        "jp-hokkaido-canine-oral-melanoma-anti-pdl1: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "uf-boxer-glioma-autogenic-vaccine",
+      "next_steps": [
+        "uf-boxer-glioma-autogenic-vaccine: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/"
+      ]
+    },
+    {
+      "record_id": "mvh-hifu-doxorubicin-lymphoma",
+      "next_steps": [
+        "mvh-hifu-doxorubicin-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/"
+      ]
+    },
+    {
+      "record_id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
+      "next_steps": [
+        "jp-nihon-proteasome-inhibitor-b-cell-tumors: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502"
+      ]
+    },
+    {
+      "record_id": "jp-nihon-mutation-positive-lung-cancer",
+      "next_steps": [
+        "jp-nihon-mutation-positive-lung-cancer: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526"
+      ]
+    },
+    {
+      "record_id": "illinois-daunomustine-multicentric-lymphoma",
+      "next_steps": [
+        "illinois-daunomustine-multicentric-lymphoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/10/Daunomustine-LSA-3.0-RDVM-Trial-Announcement-for-Website-June-2026.pdf"
+      ]
+    },
+    {
+      "record_id": "uga-sorafenib-radiation-pituitary-macroadenoma",
+      "next_steps": [
+        "uga-sorafenib-radiation-pituitary-macroadenoma: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.uga.edu/clinical-trial/dogs-with-pituitary-tumors-and-cushings-disease/"
+      ]
+    },
+    {
+      "record_id": "jp-tokyo-histiocytic-sarcoma-anti-pd1-2026",
+      "next_steps": [
+        "jp-tokyo-histiocytic-sarcoma-anti-pd1-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/"
+      ]
+    },
+    {
+      "record_id": "tufts-primary-pulmonary-carcinoma-sbrt",
+      "next_steps": [
+        "tufts-primary-pulmonary-carcinoma-sbrt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study"
+      ]
+    },
+    {
+      "record_id": "illinois-osa-sbrt-dc-homing-hydrogel",
+      "next_steps": [
+        "illinois-osa-sbrt-dc-homing-hydrogel: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vetmed.illinois.edu/wp-content/uploads/2026/09/Canine-Osteosarcoma-SBRT_trial.pdf"
+      ]
+    },
+    {
+      "record_id": "nz-kvs-kv9-solid-tumor-pilot",
+      "next_steps": [
+        "nz-kvs-kv9-solid-tumor-pilot: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.kodevet9.com/clinical-trial"
+      ]
+    },
+    {
+      "record_id": "penn-oral-scc-nir-margin-2026",
+      "next_steps": [
+        "penn-oral-scc-nir-margin-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.vet.upenn.edu/clinical-trial/intraoperative-detection-of-oral-squamous-cell-carcinoma-margins-in-dogs-using-cathepsin-activated-near-infrared-nir-imaging/"
+      ]
+    },
+    {
+      "record_id": "jp-nihon-head-neck-alternating-magnetic-field",
+      "next_steps": [
+        "jp-nihon-head-neck-alternating-magnetic-field: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035"
+      ]
+    },
+    {
+      "record_id": "jp-nihon-canine-glioma-il12",
+      "next_steps": [
+        "jp-nihon-canine-glioma-il12: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145"
+      ]
+    },
+    {
+      "record_id": "jp-tottori-pdt",
+      "next_steps": [
+        "jp-tottori-pdt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vth-tottori-u.jp/clinical-research/3571/"
+      ]
+    },
+    {
+      "record_id": "jp-vsec-ucc-mogamulizumab-radiation",
+      "next_steps": [
+        "jp-vsec-ucc-mogamulizumab-radiation: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://vsec.jp/hospital/clinical-research/"
+      ]
+    },
+    {
+      "record_id": "ch-uzh-feline-sts-adam12-phase0-2026",
+      "next_steps": [
+        "ch-uzh-feline-sts-adam12-phase0-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/"
+      ]
+    },
+    {
+      "record_id": "au-uq-enzistat-solid-tumors-2026",
+      "next_steps": [
+        "au-uq-enzistat-solid-tumors-2026: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy"
+      ]
+    },
+    {
+      "record_id": "usa-vos-vct24005857-nasal-ect",
+      "next_steps": [
+        "usa-vos-vct24005857-nasal-ect: проверить календарную границу каждого названного участвующего места; не переносить один пояс на несколько регионов."
+      ]
+    },
+    {
+      "record_id": "usa-vos-vct24005858-bone-ect",
+      "next_steps": [
+        "usa-vos-vct24005858-bone-ect: проверить календарную границу каждого названного участвующего места; не переносить один пояс на несколько регионов."
+      ]
+    },
+    {
+      "record_id": "usa-vos-vct26005963-osa-ect-cementoplasty",
+      "next_steps": [
+        "usa-vos-vct26005963-osa-ect-cementoplasty: отделить календарный Study End 2028-08-01 для VCT26005963 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "usa-vos-vct25005915-pd1-get",
+      "next_steps": [
+        "usa-vos-vct25005915-pd1-get: проверить календарную границу каждого названного участвующего места; не переносить один пояс на несколько регионов."
+      ]
+    },
+    {
+      "record_id": "usa-vos-vct18004609-ect-il12",
+      "next_steps": [
+        "usa-vos-vct18004609-ect-il12: отделить календарный Study End 2027-11-01 для VCT18004609 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    },
+    {
+      "record_id": "ca-ovc-canine-oral-porphysome-pdt",
+      "next_steps": [
+        "ca-ovc-canine-oral-porphysome-pdt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/"
+      ]
+    },
+    {
+      "record_id": "uf-appendicular-osa-cementoplasty-after-sbrt",
+      "next_steps": [
+        "uf-appendicular-osa-cementoplasty-after-sbrt: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/"
+      ]
+    },
+    {
+      "record_id": "it-turin-meravax-visceral-cardiac-hsa",
+      "next_steps": [
+        "it-turin-meravax-visceral-cardiac-hsa: прочитать точный текущий протокол или доказать точный внешний блокер срока: https://www.unito.it/sites/default/files/protocollo_brevetto_meravax_2025.pdf"
+      ]
+    },
+    {
+      "record_id": "ethos-solid-first-line-chop-access",
+      "next_steps": [
+        "ethos-solid-first-line-chop-access: отделить календарный Study End 2027-02-01 для VCT25005880 от срока фактического набора каждого места; проверить отличающуюся/неустановленную дату, точный статус или локальную границу по допустимому первичному источнику."
+      ]
+    }
+  ],
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "ended_at": null,
+  "errors": []
+}

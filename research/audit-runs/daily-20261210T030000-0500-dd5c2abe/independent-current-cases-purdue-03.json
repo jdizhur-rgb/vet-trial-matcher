@@ -1,0 +1,145 @@
+{
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "checked_at": "2026-12-10T09:01:29.212Z",
+  "primary_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json",
+  "scope": "New independent probes of two exact Purdue site protocol sections; readiness of clinic and full five facts are separate.",
+  "data": [
+    {
+      "id": "purdue-osa-functional-imaging-treatment-access",
+      "notes": "Purdue active functional imaging: appendicular OSA amenable to planned amputation, staged without metastases, no prior cancer radiation, chemotherapy or immune treatment. Drug-specific and anesthesia prescreen stays pending.",
+      "cases": [
+        {
+          "name": "Confirmed limb OSA without detectable spread before planned amputation",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia fit",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+          ],
+          "passed": true
+        },
+        {
+          "name": "Axial tumour excludes the limb amputation pathway",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Metastatic limb OSA contradicts published intake",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Unknown staging preserves site screening rather than confirmed eligibility",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia fit",
+            "required study surgery/amputation has not yet been confirmed",
+            "whether staging confirms no metastasis",
+            "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php"
+    },
+    {
+      "id": "purdue-osa-biodynamic-imaging-treatment-access",
+      "notes": "Purdue BDI uses standard amputation with carboplatin. Case-by-case intake after nondiagnostic prior biopsy is not eligible as likely on uncertain imaging alone; metastatic disease and prior radiation excluded.",
+      "cases": [
+        {
+          "name": "Confirmed limb OSA and owner considers standard surgery/chemo",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia fit",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+          ],
+          "passed": true
+        },
+        {
+          "name": "Previously irradiated limb OSA is excluded",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "No amputation preference excludes the required pathway",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Chemotherapy",
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Suspected limb OSA with unresolved biopsy remains case-by-case",
+          "params": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia fit",
+            "required study chemotherapy",
+            "required study surgery/amputation has not yet been confirmed",
+            "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php"
+    }
+  ]
+}

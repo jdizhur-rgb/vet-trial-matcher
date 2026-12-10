@@ -19726,7 +19726,7 @@
     {
       "trial_id": "purdue-osa-functional-imaging-treatment-access",
       "source_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
-      "reviewed_at": "2026-12-09T04:56:30.468716-05:00",
+      "reviewed_at": "2026-12-10T04:02:07.150817-05:00",
       "criteria": "Purdue West Lafayette, Functional Imaging of OSA prior to amputation; enrollment explicitly active for this section. Histology/cytology confirmation and limb long-bone location, fit for anesthesia and surgery, no known metastasis, no prior OSA therapy, ordinary analgesia permitted, specified immunosuppression is excluded. Imaging and anesthesia costs covered plus $2,000 hospital credit; PI Michael Childress and same exact trial nurse contacts published. COTC pause on same page is a distinct section.",
       "cases": [
         {
@@ -19980,6 +19980,40 @@
           "unknown_contains": [
             "whether staging confirms no metastasis"
           ]
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Confirmed limb OSA without detectable spread before planned amputation",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Axial tumour excludes the limb amputation pathway",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Metastatic limb OSA contradicts published intake",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Unknown staging preserves site screening rather than confirmed eligibility",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "b7c9107ca5af7a192f2e6cf8f7715f83b60620918920ea1550e6d291c74634e9",
@@ -19999,13 +20033,16 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/confirmed-data-changes-03.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-current-cases-purdue-03.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json"
       ]
     },
     {
       "trial_id": "purdue-osa-biodynamic-imaging-treatment-access",
       "source_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
-      "reviewed_at": "2026-12-09T04:56:30.468773-05:00",
+      "reviewed_at": "2026-12-10T04:02:07.150817-05:00",
       "criteria": "Purdue West Lafayette, Biodynamic Imaging + standard carboplatin after amputation; explicitly active separate section. Long-bone OSA, no metastasis, willing to accept amputation/follow-up and standard carboplatin. Equivocal biopsy after imaging may enter individual assessment. Prior OSA therapy excluded; analgesia allowed. $1,000 hospital credit, no assertion that standard care is fully paid. Same clinic PI/contact, not the $2,000 Functional Imaging cohort.",
       "cases": [
         {
@@ -20261,6 +20298,44 @@
           "unknown_contains": [
             "required study chemotherapy"
           ]
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Confirmed limb OSA and owner considers standard surgery/chemo",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Previously irradiated limb OSA is excluded",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: No amputation preference excludes the required pathway",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Chemotherapy",
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact Purdue: Suspected limb OSA with unresolved biopsy remains case-by-case",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "df0aa1b791167f0daf117dbe270b9a5fb07d1a3f3247b763c8b0cb858560f240",
@@ -20280,7 +20355,10 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/clinical09-02-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/confirmed-data-changes-03.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-current-cases-purdue-03.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json"
       ]
     },
     {
