@@ -4244,8 +4244,8 @@
       "source_type": "investigator_lab",
       "master_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
       "required_cadence": "daily",
-      "last_checked": "2026-12-05",
-      "last_checked_at": "2026-12-05T15:46:07.293666-05:00",
+      "last_checked": "2026-12-10",
+      "last_checked_at": "2026-12-10T07:14:36.192324-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4261,14 +4261,88 @@
           "barrier": null,
           "error": null,
           "evidence_file": "research/audit-runs/manual-20261205T143841-0500/official-alternative-attempts.json"
+        },
+        {
+          "url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf",
+          "record_ids": [
+            "penn-ibc-2025-steap1"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:31.827329-05:00",
+          "completed_at": "2026-12-10T07:14:36.192324-05:00",
+          "actual_url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf",
+          "content_type": "application/pdf",
+          "bytes": 401331,
+          "http_status": 200,
+          "sha256": "006506af5d4dabf0abe039084d83aea8034cfc2c59142a50103dda370c68c9bb",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+          "record_ids": [
+            "penn-atherton-steap1-car-t-hs"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+            "do_not_retry": true,
+            "observed_at": "2026-10-16T19:00:42.635965+00:00",
+            "http_status": 403,
+            "record_ids": [
+              "penn-atherton-steap1-car-t-hs"
+            ],
+            "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/our-research/",
+          "record_ids": [
+            "penn-atherton-research"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:13:38.113562-05:00",
+          "completed_at": "2026-12-10T07:13:41.535118-05:00",
+          "actual_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/our-research/",
+          "content_type": "text/html",
+          "bytes": 5587,
+          "http_status": 403,
+          "sha256": "4fb5dab10feecb6f8149a2b313f729fbce118acc7d78d28879e34cbb44b89a00",
+          "sha256_matches": null,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/atherton-laboratory/",
+          "record_ids": [
+            "penn-bendamustine-relapsed-lymphoma"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:12:27.548650-05:00",
+          "completed_at": "2026-12-10T07:12:31.097602-05:00",
+          "actual_url": "https://www.vet.upenn.edu/research/atherton-laboratory/",
+          "content_type": "text/html",
+          "bytes": 5457,
+          "http_status": 403,
+          "sha256": "a6efe2738e051525a70e2e4b01ce4ce17e4b805afe2a9d13957784d00b46c82a",
+          "sha256_matches": null,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
         }
       ],
-      "last_route_used": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/our-research/",
+      "last_route_used": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf",
       "notes": "Penn Vet Atherton Laboratory clinical trials: reviewed 1 configured current routes; readable=0, exact restrictions preserved=1. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "manual-20261205T143841-0500",
+      "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
       "processing_complete": false,
-      "last_run_source_finding": "Separate lab research page describes translational and preclinical work, and does not publish current case criteria for the existing HS study. Main lab route is held. Do not infer a new cohort from other projects."
+      "last_run_source_finding": "Точный PDF Penn IBC доступен и устанавливает идентичность histiocytic sarcoma/STEAP1. Из исторического решения нельзя вывести клиническое окно. Лабораторный master и два самостоятельных маршрута вернули ограничение.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
     },
     {
       "id": "usa-canine-cancer-alliance-research",
@@ -4559,7 +4633,7 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-20",
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:08:10.932758-05:00",
+      "last_checked_at": "2026-12-10T07:14:35.594931-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:f19262c2a234f1df14603d9e644863544e4b230da7ed54057888ca47f71a7f0f",
@@ -4629,6 +4703,61 @@
           "original_observed_at": "2026-10-16T19:00:31.448824+00:00",
           "reason": "exact route hold or invalid route",
           "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-transport-master-02.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "record_ids": [
+            "petcura-independent-index"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:31.828731-05:00",
+          "completed_at": "2026-12-10T07:14:35.594931-05:00",
+          "actual_url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "content_type": "text/html",
+          "bytes": 23286,
+          "http_status": 200,
+          "sha256": "de44b50100c2428199c867688b665e84bf9697ba7d2c1df3216ebba768555d41",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.petcura.cn/en/mrna-vaccine/cases/",
+          "record_ids": [
+            "petcura-case-updates"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:31.829529-05:00",
+          "completed_at": "2026-12-10T07:14:35.583590-05:00",
+          "actual_url": "https://www.petcura.cn/en/mrna-vaccine/cases/",
+          "content_type": "text/html",
+          "bytes": 11287,
+          "http_status": 200,
+          "sha256": "8b85d5e7025b7c6bed2830e668b0f7110384abd1b2ca0be370c202ff4ff01f67",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
+          "record_ids": [
+            "china-petcura-personalized-mrna-iit-2026"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
+            "do_not_retry": true,
+            "observed_at": "2026-10-16T19:00:31.448824+00:00",
+            "http_status": 403,
+            "record_ids": [
+              "china-petcura-personalized-mrna-iit-2026"
+            ],
+            "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://www.petcura.cn/zh/mrna-vaccine/",
@@ -4646,8 +4775,8 @@
         "https://www.petcura.cn/zh/mrna-vaccine/cities/",
         "https://www.petcura.cn/zh/mrna-vaccine/for-vets/"
       ],
-      "last_run_source_finding": "Точный PetCura маршрут удержан; из запрета не следует отсутствие IIT или его сроков.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Свежая независимая китайская обзорная страница спонсора подтверждает активную оценку в 9 городах и 12 клиниках. Точная карточка ограничена. Отдельные актуальные клиники и условия финансирования из обзора не выводятся.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
     },
     {
       "id": "spain-puchol-reachglio",
@@ -8146,8 +8275,8 @@
         "https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/"
       ],
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:33:29.587958-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-10T07:14:35.256305-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:c7864eedfb10ca2803e5abbaf6463c44ed0fbdff887e9c3bc0bb96e7de5dc38d",
       "fingerprint_method": "current normalized visible documents; utf-8 collapsed whitespace SHA-256 of sorted compact JSON pairs [exact URL, normalized text SHA-256]",
@@ -8227,20 +8356,75 @@
           "links_count": 30,
           "title": "Ongoing Clinical Trial Enrollment - ELIAS Animal Health",
           "visible_text_chars": 476
+        },
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/",
+          "record_ids": [
+            "elias-sponsor-index"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:31.828313-05:00",
+          "completed_at": "2026-12-10T07:14:35.256305-05:00",
+          "actual_url": "https://eliasanimalhealth.com/clinical-studies/",
+          "content_type": "text/html",
+          "bytes": 68261,
+          "http_status": 200,
+          "sha256": "80f378375d95e81eb6a7c11f955e9a573869cb843141e5f9ea1e11faa5576121",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/",
+          "record_ids": [
+            "elias-eci-novel-adjuvant-osa"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:13:20.712088-05:00",
+          "completed_at": "2026-12-10T07:13:24.729199-05:00",
+          "actual_url": "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/",
+          "content_type": "text/html",
+          "bytes": 67618,
+          "http_status": 200,
+          "sha256": "eff9d316a121b848497a9578a2670995ee7e1523f647439afb9ec51663117e42",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/",
+          "record_ids": [
+            "elias-eci-chemo-osa"
+          ],
+          "kind": "NO_REQUEST",
+          "reason": "exact_access_hold",
+          "prior": {
+            "url": "https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/",
+            "do_not_retry": true,
+            "observed_at": "2026-10-16T19:00:07.472440+00:00",
+            "http_status": 403,
+            "record_ids": [
+              "elias-eci-chemo-osa"
+            ],
+            "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+          },
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
         }
       ],
       "last_route_used": "https://eliasanimalhealth.com/clinical-studies/",
       "notes": "Current ELIAS official master repeats closure separately in two blocks ECI+chemotherapy and ECI+novel adjuvant; exact ECIP-OSA-01 separately confirms closure. Older second-arm detail route fails retrieval, but sponsor master explicit newly read. ECI commercial treatment access is separate; do not restore research trial.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: ELIAS Animal Health clinical studies: 3 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=1; readable official bodies=2. Current excerpt: Ongoing Clinical Trial Enrollment - ELIAS Animal Health Skip to content ECI® for Canine OSA ELIAS Cancer Immunotherapy (ECI®) Veterinary Resources Client Resources Patient Stories FAQs about ECI® Pipeline & Research Prod 2 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://eliasanimalhealth.com/clinical-studies/",
         "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/"
       ],
-      "last_run_source_finding": "Собственная ветка ELIAS явно разделяет две OSA ECI работы и на master указывает закрытие обеих. Дочерний surgical adjuvant 200 и явно Closed; дочерний ECI/chemo timeout.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json",
+      "last_run_source_finding": "Официальный полный перечень спонсора называет только две текущие исследовательские ветки ECI при OSA и явно помечает обе закрытыми для набора. У ветки с операцией дополнительно прочитан именной ECIP-OSA-01. Коммерческое применение ECI не место зачисления.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json",
       "last_sufficient_audit_at": "2026-12-09T03:47:18.641707-05:00"
     },
     {
@@ -10756,9 +10940,9 @@
         "https://www.vaxcell-bio.com/en/animal01.php"
       ],
       "last_checked": "2026-12-10",
-      "last_checked_at": "2026-12-10T03:48:26-05:00",
+      "last_checked_at": "2026-12-10T07:15:27.926353-05:00",
       "last_result": "partial",
-      "last_http_status": null,
+      "last_http_status": 200,
       "content_fingerprint": "sha256:5d4dc473431734d9891319bd5716aa1652c2b8e3a8f93d72bdcac1b474ca29a9",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "last_attempts": [
@@ -10810,9 +10994,81 @@
           "extraction_excerpt_sha256": "df308a84541ffef81668894052229a5bb0ebd467c007dad878da2b87e54dbf4a",
           "current_crawler_labels": "4 days ago",
           "sha256": "df308a84541ffef81668894052229a5bb0ebd467c007dad878da2b87e54dbf4a"
+        },
+        {
+          "url": "https://kind.krx.co.kr/external/dst/irReference/18577/2026%EB%85%84%205%EC%9B%94%20%28%EC%A3%BC%29%EB%B0%95%EC%85%80%EB%B0%94%EC%9D%B4%EC%98%A4%20%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C%28IR%29%20%EC%9E%90%EB%A3%8C%28%EA%B5%AD%EB%AC%B8%29.pdf",
+          "record_ids": [
+            "korea-vax-krx-may2026"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:15:22.935053-05:00",
+          "completed_at": "2026-12-10T07:15:27.342121-05:00",
+          "actual_url": "https://kind.krx.co.kr/external/dst/irReference/18577/2026%EB%85%84%205%EC%9B%94%20%28%EC%A3%BC%29%EB%B0%95%EC%85%80%EB%B0%94%EC%9D%B4%EC%98%A4%20%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C%28IR%29%20%EC%9E%90%EB%A3%8C%28%EA%B5%AD%EB%AC%B8%29.pdf",
+          "content_type": "application/pdf",
+          "bytes": 1808309,
+          "http_status": 200,
+          "sha256": "74e9fe9bf11a3ffa1e7d0b9c7741c3d7637bbf122cec6a70ce3c7ec960a45c34",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://cdn.financialreports.eu/financialreports/media/filings/17648/2025/RNS/17648_rns_2025-09-17_735a86df-9a86-42f7-9c2d-7c11a546fc50.html",
+          "record_ids": [
+            "korea-vax-company-filing"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:15:22.935487-05:00",
+          "completed_at": "2026-12-10T07:15:27.926353-05:00",
+          "actual_url": "https://cdn.financialreports.eu/financialreports/media/filings/17648/2025/RNS/17648_rns_2025-09-17_735a86df-9a86-42f7-9c2d-7c11a546fc50.html",
+          "content_type": "text/html",
+          "bytes": 11492,
+          "http_status": 200,
+          "sha256": "c41f03642cec2bd80c81db28ff4499671d2e9d7e93d71c2b45d8a4f490ef3bb7",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.mafra.go.kr/bbs/home/793/588441/download.do",
+          "record_ids": [
+            "korea-mafra-vaxcell-2025"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:35.256432-05:00",
+          "completed_at": "2026-12-10T07:14:40.282721-05:00",
+          "actual_url": "https://www.mafra.go.kr/bbs/home/793/588441/download.do",
+          "content_type": "application/pdf",
+          "bytes": 109398,
+          "http_status": 200,
+          "sha256": "dcdf5c2868a28ab302346e6b5787c033bd0f5c4b90e9ddb9abceaa268cd8e3f8",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/",
+          "record_ids": [
+            "korea-vaxleukin15-lymphoma-2026"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:13:24.729331-05:00",
+          "completed_at": "2026-12-10T07:13:30.830145-05:00",
+          "actual_url": "https://www.vaxcell-bio.com/en/",
+          "content_type": "text/plain",
+          "bytes": 98,
+          "http_status": 503,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
         }
       ],
-      "last_route_used": "https://www.vaxcell-bio.com/en/",
+      "last_route_used": "https://kind.krx.co.kr/external/dst/irReference/18577/2026%EB%85%84%205%EC%9B%94%20%28%EC%A3%BC%29%EB%B0%95%EC%85%80%EB%B0%94%EC%9D%B4%EC%98%A4%20%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C%28IR%29%20%EC%9E%90%EB%A3%8C%28%EA%B5%AD%EB%AC%B8%29.pdf",
       "notes": "Vaxcell Bio animal immuno-oncology platform: reviewed 2 configured current routes; readable=2, exact restrictions preserved=0. Returned content exposed 2 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
       "content_sufficient": false,
@@ -10822,8 +11078,8 @@
         "https://www.vaxcell-bio.com/en/",
         "https://www.vaxcell-bio.com/en/animal01.php"
       ],
-      "last_run_source_finding": "Официальный Vaxcell корейского спонсора вернулся через Web; страницы продукта и компании сами не устанавливают точного clinical intake.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json",
+      "last_run_source_finding": "Первичные сообщения Vaxcell и регулятора устанавливают коммерческую адъювантную доступность Vaxleukin-15 и даты двух разрешений. Текущий нативный master ответил 503. Ни продукт, ни оператор продаж не означают клинический набор.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json",
       "last_sufficient_audit_at": "2026-12-07T04:31:28.574168-05:00"
     },
     {
@@ -13434,17 +13690,17 @@
       "master_url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-10",
-      "last_result": "partial",
+      "last_result": "reachable",
       "content_fingerprint": "sha256:7f677fc1fa74f5597adf1d9e1e05b392d955f288d85f64a71f8ecac6cf2eec75",
       "notes": "Official present status for the laboratory’s own protocol roster; complementary to the University of Minnesota Clinical Investigation Center master. ORBIT known, LYRA/COED not new treatments.",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "fingerprint_routes": [
         "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials"
       ],
-      "last_checked_at": "2026-12-10T03:05:32.695292-05:00",
+      "last_checked_at": "2026-12-10T07:13:41.577542-05:00",
       "last_audit_run_id": "daily-20261210T030000-0500-dd5c2abe",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_http_status": 200,
       "last_route_used": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
       "last_attempts": [
@@ -13465,10 +13721,41 @@
           "links_count": 155,
           "title": "Canine Cancer Clinical Trials",
           "visible_text_chars": 1781
+        },
+        {
+          "url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
+          "record_ids": [
+            "umn-modiano-lab"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:13:38.112348-05:00",
+          "completed_at": "2026-12-10T07:13:41.577542-05:00",
+          "actual_url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
+          "content_type": "text/html",
+          "bytes": 68865,
+          "http_status": 200,
+          "sha256": "4b7127876aec5c41a2bf9c82aecb74b7016f97b3de969bdf2a08bf8dc113bfce",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
+        },
+        {
+          "url": "https://z.umn.edu/orbitvet",
+          "record_ids": [
+            "umn-orbit-short"
+          ],
+          "kind": "REQUEST",
+          "method": "native_https",
+          "attempted_at": "2026-12-10T07:14:31.827833-05:00",
+          "completed_at": "2026-12-10T07:14:35.619054-05:00",
+          "error": "redirect target held",
+          "held_target": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
+          "evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
         }
       ],
-      "last_run_source_finding": "Живой UMN Modiano roster разделяет LyRA/COED sample и раннюю диагностику от отдельной ORBIT B-cell lymphoma. Числа/лечение не переносятся из discovery.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-individual-notes.json"
+      "last_run_source_finding": "Официальный текущий перечень лаборатории перечисляет пять работ. ORBIT — единственное лечебное исследование, в списке Active/Enrolling. LyRA3 и обе COED используются для исследований образцов/ранней диагностики, LyRA1 в наблюдении. Дочерняя ссылка ORBIT ограничена, отдельная клиническая неопубликованная дата сохранена.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-source-access-and-targeted-45/recovery-evidence.json"
     },
     {
       "id": "usa-vsh-north-county-clinical-studies",
