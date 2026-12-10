@@ -1,0 +1,72 @@
+{
+  "status": "PASS_WITH_INCONCLUSIVE",
+  "safe_to_continue": true,
+  "checks": [
+    {
+      "name": "audit-checkpoint-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.018s\n\nOK"
+    },
+    {
+      "name": "audit-recovery-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.039s\n\nOK"
+    },
+    {
+      "name": "audit-execution-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.025s\n\nOK"
+    },
+    {
+      "name": "audit-gap-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK"
+    },
+    {
+      "name": "audit-route-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+    },
+    {
+      "name": "audit-studypage-capture-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK"
+    },
+    {
+      "name": "catalog",
+      "ok": true,
+      "returncode": 0,
+      "output": "TRIAL_CATALOG_VALIDATION_OK records=341 unique_ids=341 active=166 required_active_fields=11"
+    },
+    {
+      "name": "sources",
+      "ok": true,
+      "returncode": 0,
+      "output": "SOURCE_INVENTORY_VALIDATION_OK sources=186 digest=9a9f5d7672b8"
+    },
+    {
+      "name": "hygiene",
+      "ok": true,
+      "returncode": 0,
+      "output": "REPOSITORY_HYGIENE_OK"
+    },
+    {
+      "name": "matcher-selection",
+      "ok": true,
+      "returncode": 0,
+      "output": "MATCHER_SELECTION_PARITY_OK public=166 disease_checks=19920\nTUFTS_OSA_COHORT_PARITY_OK cases=17\nPRIMARY_SITE_LINEAGE_PHASE_PARITY_OK"
+    },
+    {
+      "name": "streamlit",
+      "ok": false,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/819302410582/repo/scripts/test_streamlit_pages.py\", line 5, in <module>\n    from streamlit.testing.v1 import AppTest\nModuleNotFoundError: No module named 'streamlit'"
+    }
+  ]
+}
