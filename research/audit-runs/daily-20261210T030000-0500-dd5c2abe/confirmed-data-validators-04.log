@@ -1,0 +1,354 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=166 treatment=160 access=6
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 107 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+SOURCE_DERIVED_SELECTION_OK public_reviewed=166/166 pending=0 retained_reviews=184 cases=1673
+MATCHER_SELECTION_OK canonical=341 public=166 checks=1593 criteria=223
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py
+MATCHER_SELECTION_PARITY_OK public=166 disease_checks=19920
+TUFTS_OSA_COHORT_PARITY_OK cases=17
+PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py
+REPOSITORY_HYGIENE_OK
+ADDRESS_PREFLIGHT {"centers": 89, "coverage_placeholders": 10, "missing_centers": 0, "missing_sites": 0, "physical_sites": 103}
+Generated 45 pages from 160 treatment opportunities
+CANCER_PAGES_ENHANCED 44
+CENTER_PAGES_SKIPPED_UNPROFILED 33 | Animal Medical Center, Gifu University; CareVets Glen Eden; CareVets Kilbirnie; CareVets Rototuna; Evergreen Animal Hospital — main hospital oncology clinic; Hokkaido University Veterinary Teaching Hospital; Hospital Veterinario Puchol / ReachGlio; Japan Small Animal Cancer Center; Kamogawa Animal Medical Center; Kode Veterinary Sciences — New Zealand multicentre pilot; Midwestern University Companion Animal Clinic; Nihon University Animal Medical Center; Nippon Veterinary and Life Science University Veterinary Medical Center; Nippon Zenyaku Kogyo multicenter veterinary trial; Onewa Road Veterinary Hospital; Peninsula Vet Emergency & Referral Hospital; Peninsula Vet Emergency & Referral Hospital / Australian Synchrotron; Rappaw Central Veterinary Hospital; Remuera Veterinary Clinic & Hospital; Tottori University Veterinary Medical Center; Treeline Veterinary Cancer Care; University of Tokyo Veterinary Medical Center; VCA Dallas Animal Specialty Hospital; VSEC Animal Medical Center (Specialty & Emergency Center); Vet Services Dannevirke; Vet Services Napier; VetAgro Sup — Centre hospitalier universitaire vétérinaire; Veterinary Oncology Services; Veterinary Specialists of North Texas; Veterinary Teaching Hospital of Ghent University; Virginia Tech Small Animal Hospital; Yamaguchi University Veterinary Medical Center; 中興梅西動物醫療中心
+CENTER_PAGES_OK 114
+CENTER_OWNER_PAGES_OK 81
+CENTER_PAGES_ENHANCED 81
+CANCER_PAGE_CONSISTENCY_OK 44
+TRIAL_FIRST_PAGES_OK 44
+CANCER_COVERAGE_OK 22 21 1
+HELP_CENTER_OK https://vettrialfinder.com/help/
+CENTER_PROFILES_OK pages=81 verified_profiles=81 redirects_skipped=0
+SITE_SHELL_OK 148
+ABOUT_PAGE_OK
+RETAINED_CENTER_PROFILES_OK restored=5
+CENTER_URL_REDIRECTS_OK redirects=18
+CANCER_DEPTH_VALIDATION_OK 22 diagnoses x 2 species
+CANCER_PAGE_SEMANTIC_BUILD_OK 44 generated pages
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=166 treatment=160 access=6
+ONCOLOGY_CENTER_CATALOG_OK profiles=458 acvim_locations=215 matched=67 supplemental_added=1724 centers=1958
+ONCOLOGY_CENTER_FINDER_OK centers=1958
+ONCOLOGY_CENTERS_OK centers=1958 states=52
+ARTICLE_CATALOG_OK articles=14 categories=4
+RI_STATE_GUIDE_OK locations=14 chemotherapy=2 ECT=1
+ND_STATE_GUIDE_OK physical=20 network=1 restricted=1
+WY_STATE_GUIDE_OK physical=26 mobile=2 chemotherapy=5
+MA_STATE_GUIDE_OK physical=98 mobile=1 network=2 chemotherapy=18
+SD_STATE_GUIDE_OK physical=23 chemotherapy=2
+CT_STATE_GUIDE_OK physical=73 mobile=1 chemotherapy=7
+ME_STATE_GUIDE_OK physical=45 mobile=1 chemotherapy=3
+GERMANY_CARE_GUIDES_OK languages=2 directory_rows=354
+SEO_INDEX_POLICY_OK indexable=180 noindex=41
+HELP_CONTENT_OK details= 25
+CENTER_DIRECTORY_PICKER_OK sections=4
+CENTER_PROFILES_OK pages=104 verified_profiles=86 redirects_skipped=18
+SENTENCE_CASE_OK pages=223
+SITE_SEARCH_OK pages=201
+CENTER_URL_REGRESSION_OK historical_routes=14 redirects=18
+RESTORED_CENTER_PROFILES_REGRESSION_OK profiles=5
+PRODUCTION_SYNC_OK total=166 treatment=160 access=6 matcher_ids=166 internal_links=7245
+MATCHER_LOGIC_OK trials=166 mct=4 yasha=0 mammary=6 osteosarcoma=18 bladder=6 brain=8
+SOURCE_DERIVED_SELECTION_OK public_reviewed=166/166 pending=0 retained_reviews=184 cases=1673
+MATCHER_SELECTION_OK canonical=341 public=166 checks=1593 criteria=223
+MATCHER_SELECTION_PARITY_OK public=166 disease_checks=19920
+TUFTS_OSA_COHORT_PARITY_OK cases=17
+PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK
+ONCOLOGY_COUNTRY_FILTER_OK 13 countries; 354 German listings; combined filters, state reset, stale ZIP suppression
+RI_STATE_PAGE_PASS 14 exact catalog identities, source dates, canonical, sitemap, internal links and scope
+ND_STATE_PAGE_PASS physical=20 network=1; identities, dates, restricted intake and indexing preserved
+WY_STATE_PAGE_PASS physical=26 mobile=2; exact identities, dates, scope and indexing preserved
+MA_STATE_PAGE_PASS physical=98 mobile=1 network=2; exact identities, inherited dates, service limits and indexing preserved
+SD_STATE_PAGE_PASS physical=23 chemotherapy=2; identities, dates, service limits and indexing preserved
+ME_STATE_PAGE_PASS listings=46 with matching identities, dates, contacts and index links
+AUSTRIAN_CARE_IDENTITY_OK 121 distinct sites; branch addresses, phones and services preserved
+GERMANY_CARE_IDENTITY_OK two separate Saarwellingen providers; individual access limits preserved
+NETWORK_CARE_OK one network route; no branch clones, office address, phone invention or physical identity merge
+EUROPE_CONTROLLER_IDENTITIES_OK 61 independently preserved cards
+EUROPE_RECOVERY_OK six-country fail-closed gate; 680 NEW; 53 UPDATE identities/79 fields; baseline hashes and 78 exact identity pairs preserved
+NO_TRACKING_OK
+PUBLIC_PAGE_SHELL_OK 224
+RUN node scripts/test_matcher_logic.js
+MATCHER_LOGIC_OK trials=166 mct=4 yasha=0 mammary=6 osteosarcoma=18 bladder=6 brain=8
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/validate_production_sync.py
+PRODUCTION_SYNC_OK total=166 treatment=160 access=6 matcher_ids=166 internal_links=7245
+DAILY_MATCHER_CHECKS_PASS
+TRIAL_CATALOG_VALIDATION_OK records=341 unique_ids=341 active=166 required_active_fields=11
+{
+  "records": 341,
+  "partial_records": 5,
+  "known_unresolved": 5,
+  "new_partial_records": [],
+  "resolved_but_still_queued": [
+    "au-uq-enzistat-solid-tumors-2026",
+    "eu-ch-sinonasal-heterogeneous-rt",
+    "fr-fregis-chemodectoma-thermoablation",
+    "fr-fregis-hepatic-embolization",
+    "fr-fregis-hepatic-tumor-thermoablation",
+    "nl-utrecht-osteosarcoma-oncolytic-virus-access",
+    "uk-rvc-insulinoma-toceranib"
+  ]
+}
+CURRENT_EFFECTIVE_TOTAL 341
+CURRENT_PUBLIC_TOTAL 166
+CURRENT_ACTIVE_TREATMENTS 160
+CURRENT_TREATMENT_ACCESS 6
+BASELINE_PUBLIC_TOTAL 0
+ACTIVE_ADDED_SINCE_BASELINE 166
+ADD au-gamgee-personalized-mrna-vaccine | Gamgee — Australian multicenter veterinary trial | Personalized mRNA therapeutic cancer vaccine for canine mast cell tumor
+ADD au-melbourne-hsa-autologous-vaccine-multicenter | University of Melbourne multicentre study — MediPaws Sydney site | Autologous tumour vaccine with doxorubicin after surgery for canine splenic hemangiosarcoma
+ADD au-peninsula-distal-sts-synchrotron | Peninsula Vet Emergency & Referral Hospital / Australian Synchrotron | Synchrotron radiation for dogs with distal limb soft tissue sarcoma
+ADD au-uq-appendicular-osteosarcoma-vaccine | University of Queensland — UQ VETS Small Animal Hospital | Postoperative experimental vaccine for dogs with appendicular osteosarcoma
+ADD auburn-palbociclib-solid-cancers | Auburn University College of Veterinary Medicine | Palbociclib for selected progressive canine solid tumors
+ADD aurelius-lytix-bcell-lymphoma | Aurelius Biotherapeutics | Aurelius/Lytix oncolytic peptide plus adoptive T-cell immunotherapy for canine B-cell lymphoma
+ADD barc-gold-nanoparticle-photothermal-2026 | Bridge Animal Referral Center | Gold nanoparticle photothermal treatment for selected superficial tumors
+ADD barc-scc-intratumoral-carboplatin-2026 | Bridge Animal Referral Center | Intratumoral long-acting carboplatin for canine superficial squamous cell carcinoma
+ADD be-ghent-feline-mammary-gcn2-inhibitor | Ghent University Faculty of Veterinary Medicine | GCN2 inhibitor around surgery for feline mammary carcinoma
+ADD ca-ovc-feline-oscc-porphysome-pdt | Ontario Veterinary College — University of Guelph | Porphysome nanoparticle phototherapy for feline oral squamous cell carcinoma
+ADD ca-ovc-oral-melanoma-palladia | Ontario Veterinary College — University of Guelph | Palladia (toceranib) for canine oral melanoma
+ADD ca-ovc-osa-hifu | Ontario Veterinary College / Hospital for Sick Children | MRI-guided high-intensity focused ultrasound (HIFU) for canine limb osteosarcoma
+ADD ch-anicura-aoi-superficial-tumor-immunocytokines | AniCura AOI Animal Oncology and Imaging Center / ETH Zürich | Intralesional immunocytokine therapy for canine superficial tumors
+ADD ch-zurich-canine-high-grade-glioma-chemoradiation | University of Zurich Veterinary Hospital | Chemoradiation for canine high-grade glioma
+ADD ch-zurich-canine-meningioma-genomic-rt | University of Zurich Veterinary Hospital | Radiotherapy response study for canine meningioma with tumor sampling
+ADD ch-zurich-feline-oscc-flash-proton-rt | University of Zurich Veterinary Hospital | FLASH proton radiotherapy for feline oral squamous cell carcinoma
+ADD ch-zurich-heart-base-sbrt-monitoring-2026 | University of Zurich Veterinary Teaching Hospital | Stereotactic radiotherapy with cardiac monitoring for canine heart-base tumors
+ADD ch-zurich-sts-fluorescence-guided-surgery | University of Zurich Veterinary Hospital | Fluorescence-guided surgery for soft tissue sarcoma
+ADD china-dongjun-mct-new-drug-2026 | Zhongnong Dongjun Laboratory | Investigational anticancer drug for canine mast cell tumor
+ADD china-dongjun-oral-scc-new-drug-2026 | Zhongnong Dongjun Laboratory | Investigational anticancer drug for canine oral squamous cell carcinoma
+ADD china-dongjun-osa-new-drug-2026 | Zhongnong Dongjun Laboratory | Investigational anticancer drug for canine osteosarcoma
+ADD china-petcura-personalized-mrna-iit-2026 | PETcura (宝科雅) multicenter IIT | Personalized mRNA-LNP immunotherapy for canine malignant tumors
+ADD cornell-oscc-trametinib | Cornell University | Trametinib for canine oral squamous cell carcinoma
+ADD cornell-smart-start-bcell-lymphoma | Cornell University College of Veterinary Medicine | Smart-Start therapy before CHOP for canine B-cell lymphoma
+ADD csu-aml-trametinib | Colorado State University Flint Animal Cancer Center | Pilot clinical trial of trametinib treatment in dogs with acute myeloid leukemia (AML)
+ADD csu-brain-cart-verdinexor | Colorado State University Veterinary Teaching Hospital | CAR T-cell immunotherapy plus verdinexor for canine glioma
+ADD csu-feline-oscc-immunotherapy | Colorado State University Flint Animal Cancer Center | Novel immunotherapy for cats with oral squamous cell carcinoma
+ADD csu-feline-scgl-radiotherapy-iacuc8528 | Colorado State University Veterinary Teaching Hospital | Low-dose gastrointestinal radiation for untreated feline small-cell lymphoma
+ADD csu-glioma-verdinexor-only-2026 | Colorado State University Veterinary Teaching Hospital | Oral verdinexor chemotherapy for canine brain tumors
+ADD csu-osa-3d-limb-spare | Colorado State University Flint Animal Cancer Center | 3D-printed implant limb-sparing treatment for giant-breed dogs with primary bone tumors
+ADD csu-osa-car-t-met | Colorado State University Flint Animal Cancer Center | CAR T cell immunotherapy for treatment of metastatic osteosarcoma in dogs
+ADD csu-osa-expedited-carboplatin | Colorado State University | Expedited carboplatin for canine osteosarcoma
+ADD csu-sarcoma-engineered-tcells | Colorado State University Flint Animal Cancer Center | Engineered canine T cells with oral immunotherapy for soft tissue sarcoma
+ADD csu-tvt-single-radiation-2026 | Colorado State University Veterinary Teaching Hospital | Single-fraction radiation therapy for canine transmissible venereal tumor
+ADD csu-ucc-lapatinib-rt | Colorado State University Flint Animal Cancer Center | Lapatinib plus fractionated radiation therapy for canine transitional cell carcinoma
+ADD dk-copenhagen-flash-superficial-tumors | University Hospital for Companion Animals, University of Copenhagen / Lund University | FLASH radiotherapy for canine superficial malignant tumors
+ADD ethos-bcell-oral | Ethos Veterinary Health | Investigational oral treatment for newly diagnosed canine B-cell lymphoma
+ADD ethos-epush-hsa | Ethos Discovery / multicenter specialty hospitals | Ethos-PUSH precision-medicine umbrella study for splenic hemangiosarcoma
+ADD ethos-gilvetmab-melanoma | Ethos Veterinary Health | Gilvetmab treatment study for canine malignant melanoma
+ADD ethos-mimic-osa-lung | Ethos Discovery / specialty-hospital network | MIMIC — minimally invasive metastasectomy for osteosarcoma lung metastases
+ADD ethos-solid-first-line-chop-access | Ethos Discovery — Care Center Cincinnati and Peak Veterinary Referral Center | SOLID: funded CHOP access for untreated canine multicentric lymphoma
+ADD ethos-solid-relapse | Colorado Animal Specialty & Emergency (CASE) / Ethos Discovery | SOLID-Relapse — treatment study for dogs with relapsed multicentric nodal lymphoma
+ADD eu-ch-large-tumor-lattice-sbrt | University of Zurich — Division of Radiation Oncology | Lattice or SBRT radiotherapy for large inoperable canine tumors
+ADD eu-ch-pnst-plexus-fluorescence-surgery | Universitäres Tierspital Zürich / University of Zurich | Fluorescence-guided surgery for canine peripheral nerve sheath / plexus tumors
+ADD eu-fr-hifu-urothelial | CHV AniCura Armonia | High-intensity focused ultrasound (HIFU) for canine urothelial carcinoma
+ADD eu-fr-oral-intratumoral-immunotherapy | VetAgro Sup — Service of Cancerology | Intratumoral immunotherapy for canine oral malignant tumors
+ADD eu-it-unimi-oncofap-mmae | University of Milan Veterinary Teaching Hospital (Lodi) | OncoFAP-MMAE targeted chemotherapy for advanced FAP-positive canine solid tumors
+ADD eu-uk-ndsr-high-grade-mammary-current | North Downs Specialist Referrals (NDSR) | Clinical trial for dogs with high-grade mammary carcinoma
+ADD ill-osa-il12-rt-current | University of Illinois | Radiation plus intratumoral IL-12 immunotherapy for canine osteosarcoma
+ADD ill-osa-z007-current | University of Illinois | Intravenous Z-007 immune-stimulatory nanoparticle for canine osteosarcoma with pulmonary metastases
+ADD illinois-daunomustine-multicentric-lymphoma | University of Illinois Veterinary Teaching Hospital | Daunomustine chemotherapy for treatment-naive canine multicentric lymphoma
+ADD illinois-fam010-splenic-hemangiosarcoma | University of Illinois Veterinary Teaching Hospital | FAM-010 chemotherapy for canine splenic hemangiosarcoma
+ADD illinois-feline-oscc-sbrt-olaparib-metformin-2026 | University of Illinois Veterinary Teaching Hospital | SBRT, olaparib and metformin for feline oral squamous cell carcinoma
+ADD illinois-oral-melanoma-il12-il15 | University of Illinois Veterinary Teaching Hospital | IL-12/IL-15 treatment for canine oral melanoma
+ADD illinois-osa-sbrt-dc-homing-hydrogel | University of Illinois Veterinary Teaching Hospital | SBRT plus dendritic-cell homing hydrogel for canine appendicular osteosarcoma
+ADD illinois-sts-surgery | University of Illinois Veterinary Teaching Hospital | Surgical treatment study for resectable canine soft tissue sarcoma
+ADD illinois-sts-treatment | University of Illinois Veterinary Teaching Hospital | Intratumoral JEN-101 for recurrent canine soft tissue sarcoma
+ADD illinois-ucc-gilvetmab-epacadostat | University of Illinois Veterinary Teaching Hospital | Gilvetmab plus epacadostat for canine bladder urothelial carcinoma
+ADD jhu-cigat-brain-rt-tmz-2026 | Johns Hopkins Center for Image-Guided Animal Therapy (CIGAT) | Radiation therapy plus temozolomide for canine brain tumors
+ADD jhu-cigat-mammary-kubanda-cryo-2026 | Johns Hopkins Center for Image-Guided Animal Therapy (CIGAT) / Kubanda Cryotherapy | Kubanda veterinary cryotherapy for canine mammary cancer
+ADD jhu-cigat-osa-cryo-immunotherapy-2026 | Johns Hopkins Center for Image-Guided Animal Therapy (CIGAT) | Intratumoral immunotherapy before amputation for canine limb osteosarcoma
+ADD jp-gifu-feline-oscc-radiotherapy-lavurchin | Animal Medical Center, Gifu University | Radiotherapy plus Lavurchin (SQAP) radiosensitizer for feline oral squamous cell carcinoma
+ADD jp-hokkaido-canine-oral-melanoma-anti-pdl1 | Hokkaido University Veterinary Teaching Hospital | Canine anti-PD-L1 antibody immunotherapy for oral melanoma with lung metastases
+ADD jp-jsamc-feline-anti-pd1 | Japan Small Animal Cancer Center | Feline-specific anti-PD-1 antibody for cats with cancer
+ADD jp-multicenter-oral-melanoma-anti-pd1-2026 | Nippon Zenyaku Kogyo multicenter veterinary trial | Caninized anti-PD-1 antibody for canine oral malignant melanoma
+ADD jp-nihon-canine-glioma-il12 | Nihon University Animal Medical Center | IL-12 immunotherapy for canine glioma
+ADD jp-nihon-head-neck-alternating-magnetic-field | Nihon University Animal Medical Center | Alternating magnetic-field therapy for canine head and neck cancer
+ADD jp-nihon-mutation-positive-lung-cancer | Nihon University Animal Medical Center | Oral targeted therapy for mutation-positive canine lung cancer
+ADD jp-nihon-proteasome-inhibitor-b-cell-tumors | Nihon University Animal Medical Center | Proteasome-inhibitor treatment for canine and feline B-cell lymphoid tumors
+ADD jp-nvlu-survivin-peptide-vaccine-2026 | Nippon Veterinary and Life Science University Veterinary Medical Center | Survivin peptide cancer vaccine for dogs
+ADD jp-tokyo-canine-bladder-ido1-inhibitor | University of Tokyo Veterinary Medical Center | IDO1 inhibitor therapy for canine bladder cancer
+ADD jp-tokyo-histiocytic-sarcoma-anti-pd1-2026 | University of Tokyo Veterinary Medical Center | Anti-PD-1 antibody immunotherapy for canine histiocytic sarcoma
+ADD jp-tokyo-macromolecular-pirarubicin-solid-tumors | University of Tokyo Veterinary Medical Center | Polymer-conjugated pirarubicin for advanced canine solid tumors
+ADD jp-tokyo-organoid-guided-targeted-therapy-2026 | University of Tokyo Veterinary Medical Center | Organoid-guided targeted therapy for canine and feline solid tumors
+ADD jp-tottori-pdt | Tottori University Veterinary Medical Center | Photodynamic therapy with a novel photosensitizer for tumors in dogs and cats
+ADD jp-vsec-ucc-mogamulizumab-radiation | VSEC Animal Medical Center (Specialty & Emergency Center) | Radiation therapy plus mogamulizumab for canine urothelial carcinoma
+ADD jp-yamaguchi-canine-lymphoid-anti-cd20 | Yamaguchi University Veterinary Medical Center | Canine anti-CD20 antibody therapy for lymphoid tumors
+ADD korea-vaxleukin15-mammary-2026 | Vaxcell Bio / Yuhan distribution through veterinary hospitals | Vaxleukin-15 (canine IL-15) as an adjunct for canine mammary tumors or lymphoma
+ADD leah-bcell-cart-2026 | LEAH Labs / University of Minnesota / Ohio State University / University of Missouri | Fully funded CAR-T cell therapy trial for canine B-cell lymphoma
+ADD medvet-egfr-her2-vaccine-2026 | Therajan / participating veterinary oncology centers | Experimental EGFR/HER2 tumor vaccine
+ADD midwestern-glendale-canine-cancer-chemotherapy | Midwestern University Companion Animal Clinic | Canine cancer chemotherapy study
+ADD mizzou-bcell-btk-bi705564 | Multicenter — University of Missouri + CASE / BI 705564 field trial | BI705564 oral BTK inhibitor for newly diagnosed canine B-cell lymphoma
+ADD mizzou-feline-highgrade-lymphoma-wart | University of Missouri Veterinary Health Center | Whole-abdomen radiation followed by COP/doxorubicin for feline high-grade gastrointestinal lymphoma
+ADD mizzou-pulmonary-carcinoma-gilvetmab | University of Missouri Veterinary Health Center | Gilvetmab for primary pulmonary carcinoma in dogs
+ADD msu-feline-mammary-met | Michigan State University | Novel anticancer therapy for metastatic feline mammary carcinoma
+ADD msu-hs-quasiorganelle | Michigan State University Veterinary Medical Center | Quasiorganelle therapy for canine histiocytic sarcoma
+ADD msu-mct-steroids | Michigan State University | Neoadjuvant corticosteroid response study for canine mast cell tumors
+ADD msu-tcell-lymphoma | Michigan State University | CHOP versus LOPP for naïve canine T-cell lymphoma
+ADD mvh-hifu-doxorubicin-lymphoma | VCA Dallas Animal Specialty Hospital | HIFU followed by doxorubicin for canine nodal lymphoma
+ADD ncsu-canine-sts-xcsgel | NC State College of Veterinary Medicine | Radiation therapy plus XCSgel immunotherapy for canine soft tissue sarcoma
+ADD ncsu-feline-oral-pivot-c | NC State College of Veterinary Medicine | PIVOT-C intratumoral FVRCP vaccine therapy for feline oral tumors
+ADD ncsu-liver-inspire | NC State College of Veterinary Medicine | INSPIRE therapy for canine liver tumors
+ADD ncsu-mammary-inspire | NC State College of Veterinary Medicine | INSPIRE therapy for canine mammary carcinoma
+ADD nz-kvs-kv9-solid-tumor-pilot | Kode Veterinary Sciences — New Zealand multicentre pilot | Kv9 intratumoral immunotherapy pilot for accessible solid tumors
+ADD osu-oral-melanoma | The Ohio State University Veterinary Medical Center | Immunotherapy for canine oral melanoma
+ADD osu-osa-ai-sbrt | Ohio State University | AI-guided biomechanical modeling and minimally invasive stabilization with SBRT for appendicular osteosarcoma
+ADD osu-sts-mic-nk | The Ohio State University Veterinary Medical Center | Anti-MIC antibody plus adoptive NK-cell therapy for canine soft tissue sarcoma
+ADD penn-atherton-steap1-car-t-hs | University of Pennsylvania School of Veterinary Medicine — Atherton Laboratory / Ryan Hospital | Pilot anti-STEAP1 CAR-T cell therapy for canine histiocytic sarcoma
+ADD penn-feline-oscc | University of Pennsylvania | Palliative radiation + frunevetmab for feline bone-invasive oral SCC
+ADD penn-flash-metastatic-osa-gilvetmab-2026 | Penn Vet Ryan Veterinary Hospital | Proton FLASH radiation plus gilvetmab for canine metastatic osteosarcoma
+ADD penn-flash-rt-extremity-sts | University of Pennsylvania School of Veterinary Medicine | Proton FLASH radiation therapy for canine extremity soft tissue sarcoma
+ADD penn-glioma-flash-gilvetmab-2026 | Penn Vet Ryan Veterinary Hospital | FLASH proton radiation with or without gilvetmab for canine glioma
+ADD penn-oral-scc-nir-margin-2026 | University of Pennsylvania School of Veterinary Medicine | Cathepsin-activated near-infrared imaging during surgery for canine oral squamous cell carcinoma
+ADD penn-psma-theranostic-prostate | University of Pennsylvania School of Veterinary Medicine | PSMA-MMAE-Pc413 theranostic plus laser for canine prostatic cancer
+ADD purdue-bladder-pdl1-vinblastine-deracoxib | Purdue University Veterinary Hospital / Werling Comparative Oncology Research Center | cPD-L1 immunotherapy with vinblastine and deracoxib for canine invasive urothelial carcinoma
+ADD purdue-hfire-liver-cancer | Purdue University Veterinary Hospital — Werling Comparative Oncology Research Center | H-FIRE tumor ablation before surgery for canine liver cancer
+ADD purdue-hifu-lymphoma | Purdue University Veterinary Hospital — Werling Comparative Oncology Research Center | HIFU tumor ablation followed by CHOP for canine multicentric lymphoma
+ADD purdue-hifu-osteosarcoma | Purdue University Veterinary Hospital — Werling Comparative Oncology Research Center | HIFU tumor ablation before amputation and carboplatin for canine osteosarcoma
+ADD purdue-osa-biodynamic-imaging-treatment-access | Purdue University Veterinary Hospital — Werling Comparative Oncology Research Center | Purdue osteosarcoma amputation and carboplatin support through a biodynamic imaging study
+ADD purdue-osa-functional-imaging-treatment-access | Purdue University Veterinary Hospital — Werling Comparative Oncology Research Center | Purdue osteosarcoma amputation support through a functional imaging study
+ADD spain-puchol-reachglio-2026 | Hospital Veterinario Puchol / ReachGlio | ReachGlio: SNGR-TNF plus temozolomide for canine high-grade glioma
+ADD taiwan-evergreen-il15-melanoma-osa | Evergreen Animal Hospital (長青動物醫院), Taipei | IL-15 immunotherapy for canine melanoma or osteosarcoma with pulmonary metastasis
+ADD taiwan-protect-pt001-oral-melanoma | Protect Animal Health (寶泰生醫) multicenter field trial | PT001 PD-L1/CTLA-4 recombinant protein therapeutic vaccine for stage II-III canine oral malignant melanoma
+ADD tamu-feline-small-cell-gi-lymphoma-wart | Texas A&M School of Veterinary Medicine | Whole-abdomen radiation therapy for relapsed feline small-cell gastrointestinal lymphoma
+ADD tamu-mct-acid-suppressant | Texas A&M University | Acid-suppressant effects on resectable canine mast cell tumors
+ADD tufts-cotc034-osa-funded-amputation-2026 | Tufts University Cummings School of Veterinary Medicine | Funded amputation and monitoring for canine appendicular osteosarcoma (COTC034)
+ADD tufts-hsa-liquid | Tufts University | Liquid-biopsy guided treatment study for splenic hemangiosarcoma
+ADD tufts-met-osa-vaccine-tme | Tufts Cummings School of Veterinary Medicine | Tumor-microenvironment modification plus allogeneic vaccine for metastatic canine osteosarcoma
+ADD tufts-osa-actionable-targets-2026 | Tufts Cummings School of Veterinary Medicine | Actionable targeted therapies after amputation or for metastatic canine osteosarcoma
+ADD tufts-primary-pulmonary-carcinoma-sbrt | Tufts University Cummings School of Veterinary Medicine | SBRT for canine primary pulmonary carcinoma
+ADD tufts-sabr-pulmonary-metastases-2026 | Tufts Cummings School of Veterinary Medicine | Single-fraction SABR for progressive canine lung metastases
+ADD tufts-sts-fap-car-t | Tufts Cummings School of Veterinary Medicine | FAP CAR-T cell therapy for canine soft tissue sarcoma
+ADD tufts-z007-broad-solid-2026 | Cummings School of Veterinary Medicine, Tufts University | Evaluation of TLR agonist Z-007 in dogs with cancer
+ADD ucd-care-canine-glioma | UC Davis Weill School of Veterinary Medicine / Translational Brain Tumor Center | CARE trial: autophagy inhibition plus radiation for canine glioma
+ADD ucd-liver-tae-tace | UC Davis Veterinary Medical Teaching Hospital | Transarterial embolization or chemoembolization for non-resectable canine liver tumors
+ADD ucd-nasal-chemo-radiation | UC Davis Veterinary Medical Teaching Hospital | Radiation with or without intra-arterial chemotherapy for canine nasal cancer
+ADD ucd-nasal-tae | UC Davis Veterinary Medical Teaching Hospital | Transarterial embolization for canine nasal tumors
+ADD ucd-oral-margin | UC Davis Veterinary Center for Clinical Trials | Combinatorial PDL1-IRDye800 imaging to guide surgery for canine oral cancer
+ADD ucd-pdl1-metastatic | UC Davis Veterinary Center for Clinical Trials | CAALM: UCD-PDL1 immunotherapy for oral melanoma metastatic to lung
+ADD ucd-prism-canine-glioma | UC Davis Weill School of Veterinary Medicine / Translational Brain Tumor Center | PRISM: radiation-treatment access and funded follow-up for canine glioma
+ADD uf-boxer-glioma-autogenic-vaccine | University of Florida | Autogenic tumor-RNA vaccine for Boxer dogs with suspected malignant glioma
+ADD uf-feline-oscc | University of Florida | RNA nanoparticle vaccine for feline oral squamous cell carcinoma
+ADD uf-hs-trametinib | University of Florida | Phase II trametinib for dogs with histiocytic sarcoma
+ADD uf-melanoma | University of Florida | Vaccine study for dogs with melanoma
+ADD uf-oral-melanoma-vaccine-pd1 | University of Florida Veterinary Hospitals | GD2/3 melanoma vaccine + anti-PD1 (gilvetmab) for oral malignant melanoma
+ADD uf-osa-mrna | University of Florida | RNA-nanoparticle vaccine plus anti-PD-1 for canine appendicular osteosarcoma
+ADD uf-osa-vaccine | University of Florida | Vaccine plus chemotherapy after amputation for canine appendicular osteosarcoma
+ADD uga-bcell-ivp | University of Georgia | Investigational veterinary product for canine large B-cell lymphoma
+ADD uk-edinburgh-oral-melanoma-tigilanol-tiglate | Royal (Dick) School of Veterinary Studies — Kelly Blacklock | Tigilanol tiglate immunotherapy for canine oral melanoma
+ADD uk-liverpool-dogfight-glioma-ferumoxytol-rt | University of Liverpool Small Animal Teaching Hospital | DOG-FIGhT ferumoxytol radiosensitizer trial for canine glioma
+ADD uk-ndsr-osa-rfil2-watch | North Downs Specialist Referrals (NDSR) | Neoadjuvant immunotherapy before surgery for canine limb osteosarcoma
+ADD umn-canine-oral-melanoma-aav-vaccine | University of Minnesota College of Veterinary Medicine | AAV Cancer Vaccine for Canine Oral Melanoma
+ADD umn-feline-mammary-olaparib-meloxicam | University of Minnesota Veterinary Medical Center | Olaparib plus meloxicam for feline mammary carcinoma
+ADD umn-glioma-nanoparticle-gene | University of Minnesota Canine Brain Tumor Program | Nanoparticle delivery of anti-tumor genes for high-grade canine glioma
+ADD umn-glioma-zika-autologous-vax | University of Minnesota Canine Brain Tumor Program | Zika-virus vaccine + autologous tumor-lysate vaccines for high-grade canine glioma
+ADD umn-orbit-lymphoma | University of Minnesota College of Veterinary Medicine | ORBIT: VSV plus anti-PD-1 for canine aggressive lymphoma
+ADD usa-vos-vct18004609-ect-il12 | Veterinary Oncology Services | Electrochemotherapy plus canine IL-12 gene electrotransfer for dogs with primary or metastatic tumors
+ADD usa-vos-vct24005857-nasal-ect | Veterinary Oncology Services | Electrochemotherapy for nasal cancer in dogs and cats
+ADD usa-vos-vct24005858-bone-ect | Veterinary Oncology Services | Electrochemotherapy for bone cancer in dogs and cats
+ADD usa-vos-vct25005915-pd1-get | Veterinary Oncology Services | Anti-PD-1 plus targeted gene-electrotransfer immunotherapy for dogs with metastatic cancer
+ADD usa-vos-vct26005963-osa-ect-cementoplasty | Veterinary Oncology Services | Targeted bone electrochemotherapy with cementoplasty for canine appendicular osteosarcoma
+ADD usa-vsnt-vct26005971-hsa-combination-chemotherapy | Veterinary Specialists of North Texas | Combination chemotherapy with or without propranolol for canine hemangiosarcoma
+ADD utsw-hsa-temozolomide-propranolol | UT Southwestern Veterinary Radiation Oncology Clinic (VROC) | Chemotherapy with temozolomide and propranolol for canine hemangiosarcoma
+ADD utsw-vroc-compassionate-advanced-unresectable | UT Southwestern Veterinary Research and Oncology Clinic | Compassionate-Use Protocol for Advanced Non-Resectable Tumors
+ADD utsw-vroc-glioma-car-neutrophils-rt | UT Southwestern Veterinary Research and Oncology Clinic | CAR-Neutrophils Combined with Radiation for Canine Glioma
+ADD utsw-vroc-glioma-ferumoxytol-rt | UT Southwestern Veterinary Research and Oncology Clinic | Ferumoxytol Combined with Radiation for Canine Glioma
+ADD utsw-vroc-melanoma-carboplatin-hifu | UT Southwestern Veterinary Research and Oncology Clinic | Intratumoral vs IV Carboplatin with or without HIFU for Canine Melanoma
+ADD vt-brain-verteporfin-pdt | Virginia-Maryland College of Veterinary Medicine / Virginia Tech | Verteporfin photodynamic therapy for canine brain tumors
+ADD vt-canine-glioma-ced | Virginia-Maryland College of Veterinary Medicine / Virginia Tech | Molecularly targeted cytotoxin therapy by convection-enhanced delivery for canine glioma
+ADD vt-liver-laseit-pdt | Virginia-Maryland College of Veterinary Medicine / Virginia Tech | LASEIT photodynamic therapy before surgery for canine liver tumors
+ADD vt-sts-histotripsy-before-resection-2026 | Virginia-Maryland College of Veterinary Medicine / Virginia Tech | Histotripsy before surgery for canine soft tissue sarcoma
+ADD vt-thyroid-histotripsy | Virginia-Maryland College of Veterinary Medicine / Virginia Tech | Histotripsy for canine thyroid tumors
+ADD wisc-lymphoma-half-body-rt-chop | University of Wisconsin–Madison School of Veterinary Medicine | Half-body radiotherapy plus CHOP for canine multicentric lymphoma
+ADD wisc-osa-flash-radiotherapy | University of Wisconsin–Madison School of Veterinary Medicine | Randomized FLASH versus conventional radiotherapy for canine appendicular osteosarcoma
+ADD wisc-ptcl-90y-nm600-rpt | University of Wisconsin–Madison School of Veterinary Medicine | 90Y-NM600 targeted radiopharmaceutical therapy for canine peripheral T-cell lymphoma
+ADD wsu-sts-local-immunotherapy | Multicenter local T-cell-engager STS immunotherapy | Local T-cell engager immunotherapy before surgery for canine soft tissue sarcoma
+ACTIVE_REMOVED_SINCE_BASELINE 0
+ACTIVE_LEGACY_DEFAULT_TRUE 1
+LEGACY korea-vaxleukin15-mammary-2026 | Vaxcell Bio / Yuhan distribution through veterinary hospitals | Vaxleukin-15 (canine IL-15) as an adjunct for canine mammary tumors or lymphoma
+STATUS_COUNTS_ALL_EFFECTIVE
+STATUS confirmed_current 155
+STATUS current 72
+STATUS needs_reconfirmation 58
+STATUS unconfirmed 12
+STATUS confirmed_completed 12
+STATUS closed 6
+STATUS completed 6
+STATUS confirmed_duplicate 3
+STATUS confirmed_closed 3
+STATUS research_only 2
+STATUS planned 2
+STATUS conflicting_sources 1
+STATUS historical 1
+STATUS confirmed_program_record 1
+STATUS confirmed_enrollment_closed 1
+STATUS deadline_passed 1
+STATUS confirmed_completed_duplicate 1
+STATUS <missing> 1
+STATUS archived_duplicate 1
+STATUS confirmed_on_hold 1
+STATUS pending_confirmation 1
+STUDY_TYPE_COUNTS_ALL_EFFECTIVE
+TYPE treatment 276
+TYPE observational 25
+TYPE diagnostic 21
+TYPE other_treatment_access 8
+TYPE supportive 5
+TYPE supportive_care 2
+TYPE diagnostic/observational 1
+TYPE research 1
+TYPE diagnostic/imaging 1
+TYPE research_only 1
+EXACT_SHARED_URL_GROUPS 10
+URLDUP url | jp-nihon-canine-glioma-il12,jp-nihon-head-neck-alternating-magnetic-field,jp-nihon-mutation-positive-lung-cancer,jp-nihon-proteasome-inhibitor-b-cell-tumors | https://hp.brs.nihon-u.ac.jp/~nuanmec
+URLDUP url | purdue-osa-biodynamic-imaging-treatment-access,purdue-osa-functional-imaging-treatment-access | https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php
+URLDUP url | purdue-hfire-liver-cancer,purdue-hifu-lymphoma,purdue-hifu-osteosarcoma | https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php
+URLDUP url | umn-glioma-nanoparticle-gene,umn-glioma-zika-autologous-vax | https://vetmed.umn.edu/canine-brain-tumor-program/available-trials
+URLDUP url | mizzou-bcell-btk-bi705564,mizzou-feline-highgrade-lymphoma-wart,mizzou-pulmonary-carcinoma-gilvetmab | https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials
+URLDUP url | barc-gold-nanoparticle-photothermal-2026,barc-scc-intratumoral-carboplatin-2026 | https://www.barcseattle.com/clinical-trials-index
+URLDUP url | china-dongjun-mct-new-drug-2026,china-dongjun-oral-scc-new-drug-2026,china-dongjun-osa-new-drug-2026 | https://www.caudjlab.com/newdetail.aspx
+URLDUP url | jhu-cigat-brain-rt-tmz-2026,jhu-cigat-mammary-kubanda-cryo-2026 | https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials
+URLDUP url | utsw-vroc-glioma-car-neutrophils-rt,utsw-vroc-glioma-ferumoxytol-rt | https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html
+URLDUP url | jp-tokyo-canine-bladder-ido1-inhibitor,jp-tokyo-histiocytic-sarcoma-anti-pd1-2026,jp-tokyo-macromolecular-pirarubicin-solid-tumors,jp-tokyo-organoid-guided-targeted-therapy-2026 | https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research
+EXACT_CENTER_TITLE_GROUPS 0
+NEAR_DUP_CANDIDATES 1
+NEARDUP 0.933 usa-vos-vct24005857-nasal-ect usa-vos-vct24005858-bone-ect | Electrochemotherapy for nasal cancer in dogs and cats || Electrochemotherapy for bone cancer in dogs and cats
+ACTIVE_INCOMPLETE 0
+ACTIVE_BROAD_PROTOCOLS_WITHOUT_FAMILY_MAPPING 0
+HISTORIC_CANONICAL_GROUPS
+CANON_GROUP fr-fregis-chemodectoma-thermoablation | present= fr-fregis-chemodectoma-thermoablation | active= 
+CANON_GROUP uf-osa-mrna | present= uf-osa-mrna,uf-osa-vaccine | active= uf-osa-mrna,uf-osa-vaccine
+CANON_GROUP osu-sts-mic-nk | present= osu-sts-mic-nk | active= osu-sts-mic-nk
+CANON_GROUP umn-canine-oral-melanoma-aav-vaccine | present= umn-canine-oral-melanoma-aav-vaccine | active= umn-canine-oral-melanoma-aav-vaccine
+CANON_GROUP umn-feline-mammary-olaparib-meloxicam | present= umn-feline-mammary-olaparib-meloxicam | active= umn-feline-mammary-olaparib-meloxicam
+CANON_GROUP illinois-oral-melanoma-il12-il15 | present= illinois-oral-melanoma-il12-il15 | active= illinois-oral-melanoma-il12-il15
+CANON_GROUP illinois-osa-pulm-met-treatment | present= illinois-osa-pulm-met-treatment | active= 
+CANON_GROUP illinois-osa-radiation | present= illinois-osa-radiation | active= 
+CANON_GROUP illinois-sts-treatment | present= illinois-sts-treatment | active= illinois-sts-treatment
+CANON_GROUP illinois-sts-surgery | present= illinois-sts-surgery | active= illinois-sts-surgery
+CANON_GROUP illinois-ucc-gilvetmab-epacadostat | present= illinois-ucc-gilvetmab-epacadostat | active= illinois-ucc-gilvetmab-epacadostat
+CANON_GROUP penn-flash-rt-extremity-sts | present= penn-flash-rt-extremity-sts | active= penn-flash-rt-extremity-sts
+CANON_GROUP penn-psma-theranostic-prostate | present= penn-psma-theranostic-prostate | active= penn-psma-theranostic-prostate
+CANON_GROUP csu-ucc-lapatinib-rt | present= csu-ucc-lapatinib-rt | active= csu-ucc-lapatinib-rt
+CANON_GROUP csu-cotc033-vaccine-immunity | present= csu-cotc033-vaccine-immunity | active= 
+CANON_GROUP csu-osa-3d-limb-spare | present= csu-osa-3d-limb-spare | active= csu-osa-3d-limb-spare
+CANON_GROUP ncsu-canine-ucc-il12 | present= ncsu-canine-ucc-il12 | active= 
+CANON_GROUP ncsu-canine-osa-rt-surgery | present= ncsu-canine-osa-rt-surgery | active= 
+CANON_GROUP ncsu-canine-sts-xcsgel | present= ncsu-canine-sts-xcsgel | active= ncsu-canine-sts-xcsgel
+CANON_GROUP tufts-sts-fap-car-t | present= tufts-sts-fap-car-t | active= tufts-sts-fap-car-t
+CANON_GROUP tufts-z007-broad-solid-2026 | present= tufts-z007-broad-solid-2026 | active= tufts-z007-broad-solid-2026
+CANON_GROUP tufts-met-osa-vaccine-tme | present= tufts-met-osa-vaccine-tme | active= tufts-met-osa-vaccine-tme
+CANON_GROUP lsu-scc-intratumoral-chemo | present= lsu-scc-intratumoral-chemo | active= 
+CANON_GROUP utsw-vroc-glioma-car-neutrophils-rt | present= utsw-vroc-glioma-car-neutrophils-rt | active= utsw-vroc-glioma-car-neutrophils-rt
+CANON_GROUP utsw-vroc-glioma-ferumoxytol-rt | present= utsw-vroc-glioma-ferumoxytol-rt | active= utsw-vroc-glioma-ferumoxytol-rt
+CANON_GROUP utsw-solid-cpmv | present= utsw-solid-cpmv | active= 
+CANON_GROUP utsw-vroc-melanoma-crtnp-hifu-pdl1 | present= utsw-vroc-melanoma-crtnp-hifu-pdl1 | active= 
+CANON_GROUP utsw-vroc-melanoma-carboplatin-hifu | present= utsw-vroc-melanoma-carboplatin-hifu | active= utsw-vroc-melanoma-carboplatin-hifu
+CANON_GROUP vt-thyroid-histotripsy | present= vt-thyroid-histotripsy | active= vt-thyroid-histotripsy
+CANON_GROUP ucd-care-canine-glioma | present= ucd-care-canine-glioma | active= ucd-care-canine-glioma
+SUSPECT_RECORD_DUMPS

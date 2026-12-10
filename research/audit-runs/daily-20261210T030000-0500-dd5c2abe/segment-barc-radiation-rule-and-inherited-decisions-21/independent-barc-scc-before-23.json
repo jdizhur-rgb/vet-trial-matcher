@@ -1,0 +1,208 @@
+{
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "id": "barc-scc-intratumoral-carboplatin-2026",
+  "checked_at": "2026-12-10T09:29:27.281Z",
+  "primary_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-clinical-and-calendar-facts-20.json",
+  "category": "actual positive known-negative and unknown source-derived clinical cases",
+  "results": [
+    {
+      "name": "untreated dog with confirmed superficial SCC, no detectable spread",
+      "input": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "review",
+        "unknown": "minimum tumor size"
+      },
+      "observed": "review",
+      "unknown": [
+        "required minimum tumor size (cm): 1"
+      ],
+      "pass": true
+    },
+    {
+      "name": "known previous radiation for cancer, without recording anatomic field",
+      "input": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "Previously received",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "exclude"
+      },
+      "observed": "exclude",
+      "unknown": [],
+      "pass": true
+    },
+    {
+      "name": "known ongoing radiation for cancer",
+      "input": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "Currently receiving",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "exclude"
+      },
+      "observed": "exclude",
+      "unknown": [],
+      "pass": true
+    },
+    {
+      "name": "history of radiation unknown",
+      "input": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "I don't know",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "review",
+        "unknown": "prior radiation"
+      },
+      "observed": "review",
+      "unknown": [
+        "required minimum tumor size (cm): 1",
+        "whether prior local radiation is excluded"
+      ],
+      "pass": false
+    },
+    {
+      "name": "known nodal or distant metastasis incompatible with protocol",
+      "input": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "Confirmed metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "exclude"
+      },
+      "observed": "exclude",
+      "unknown": [],
+      "pass": true
+    },
+    {
+      "name": "separate Gold protocol includes certain cats, this BARC SCC intervention does not",
+      "input": {
+        "species": "Cat",
+        "country": "USA",
+        "cancer": "Squamous cell carcinoma — other",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "metastasis": "No known metastases",
+        "age_known": true,
+        "age": 8,
+        "weight_known": true,
+        "weight_lb": 37,
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "prefs": [
+          "Surgery",
+          "Radiation",
+          "Chemotherapy",
+          "Immunotherapy",
+          "Targeted therapy",
+          "Experimental drug"
+        ]
+      },
+      "expected": {
+        "expected": "exclude"
+      },
+      "observed": "exclude",
+      "unknown": [],
+      "pass": true
+    }
+  ]
+}
