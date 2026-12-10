@@ -17359,7 +17359,7 @@
     {
       "trial_id": "midwestern-glendale-canine-cancer-chemotherapy",
       "source_url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
-      "reviewed_at": "2026-12-09T04:56:30.468782-05:00",
+      "reviewed_at": "2026-12-10T03:46:10.833337-05:00",
       "criteria": "Midwestern University Glendale canine cancer chemotherapy, active owner route in clinical index. Dogs ≥12 months and validated one of the named malignant cancers; prior corticosteroids, chemotherapy, immunotherapy or radiation ineligible; no planned anesthetic procedure during study; assess concurrent disease. Exam, bloodwork and chemotherapy covered, other costs unpublished. Contacts Dr. Kara Thomas and Dr. Natacha Montalvo are on the exact page. No calendar cutoff.",
       "full_protocol_reverified": true,
       "cases": [
@@ -17782,6 +17782,53 @@
             "minimum age",
             "whether previous systemic steroid treatment is excluded"
           ]
+        },
+        {
+          "name": "2026-12-10 exact source: Confirmed untreated HSA age exactly 12 months; study team still assesses other criteria",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "age": 1,
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "age_known": true
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-10 exact source: Pet younger than explicit one-year minimum",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "age": 0.9,
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "age_known": true
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact source: Prior radiation excludes",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "radiation": "Previously received",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact source: Unknown diagnosis and previous steroid exposure leave screening pending",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "I don't know",
+            "steroids": "I don't know",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "d968e5a00cba2e639774f1906d5903aabec35692142530f3c7a14862e7afe5b8",
@@ -17801,7 +17848,9 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave07-06-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-individual-findings-04.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-current-cases-02.json"
       ]
     },
     {
@@ -17926,7 +17975,7 @@
     {
       "trial_id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
       "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/11/OSCC-RT-Olap-and-Metformin-Trial.pdf",
-      "reviewed_at": "2026-12-09T05:13:05.183880-05:00",
+      "reviewed_at": "2026-12-10T03:46:10.833337-05:00",
       "criteria": "Current exact Illinois PDF, feline bulky oral SCC, may be biopsied/irradiated, strict >1 year, confirm cytology/histology, diabetes/untreated comorbidity/anesthetic risk and specified renal disease are exclusions. Screen and exam charges separate from covered radiation, feeding tube, scheduled studies and medication. Trial desk Urbana, recheck/eligibility visits local; no exact cutoff. No substitution with former bexagliflozin protocol.",
       "cases": [
         {
@@ -18144,6 +18193,60 @@
             "age strictly above 1 years",
             "pathology/cytology confirmation"
           ]
+        },
+        {
+          "name": "2026-12-10 exact source: Adult confirmed feline oral SCC with radiation considered",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 4,
+            "prefs": [
+              "Radiation"
+            ],
+            "age_known": true
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-10 exact source: Exactly one year is excluded by greater-than-one-year requirement",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 1,
+            "prefs": [
+              "Radiation"
+            ],
+            "age_known": true
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact source: Radiation declined by owner",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 5,
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "age_known": true
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-10 exact source: Unknown diagnostic certainty remains possible, requiring review",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology"
+          ]
         }
       ],
       "selection_sha256": "6622de525fb7c4172688e6f3e535d3100a10dff4b6e3a206f541bd736370138b",
@@ -18166,7 +18269,9 @@
         "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave08-07-d9-transport.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-15.json",
         "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json"
+        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-individual-findings-04.json",
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-current-cases-02.json"
       ]
     },
     {

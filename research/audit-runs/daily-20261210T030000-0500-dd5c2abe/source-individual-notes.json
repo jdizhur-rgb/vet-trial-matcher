@@ -4,8 +4,8 @@
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
-      "finding": "HTML реестра показывает оболочку Home, но извлечение видимого списка не вернуло строк.",
-      "next_step": "Прочитать обе официальные JSON-страницы и сравнить число уникальных исследований с total; отобрать и сверить онкологические записи по VCT и протоколу.",
+      "finding": "Сегодня восстановлены обе официальные страницы JSON: 500 + 364, 864 registry IDs. Сверены отдельные идентичности и 23 прямые карточки плюс проверки cutoffs; скрытые статусы галереи не заменяют клиническую сверку.",
+      "next_step": "Сопоставить оставшиеся точные oncology записи, новые/неполные поля и current status disputes по каждому протоколу.",
       "canonical_ids_mentioned": [],
       "documents": [
         {
@@ -17,6 +17,28 @@
           "visible_text_excerpt": [],
           "visible_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "review_hints_not_full_roster": []
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "captured_at": "2026-12-10T03:10:57.799384-05:00",
+          "capture_sha256": "c2e08f8a1a9ef4daa94e4af3f0aed44d74b7c8ced9a961e08b3c003a67869fd7",
+          "title": null,
+          "full_anchor_count": null,
+          "visible_text_excerpt": [
+            "{\"studies\": [{\"id\": 15968, \"is_similar\": false, \"description\": \"Irreversible Electroporation (IRE) uses electrical pulses to destroy the membranes of cells within a tumor mass. The therapy is rapid and involves the placement of electrodes followed by the delivery of electrical pulses. This results in the destruction of tumor cells within a well-defined space, leaving a margin of healthy, viable tissue. IRE has been used to treat human tumors for the last decade. Currently, a variant of IRE (electro-chemotherapy) is"
+          ],
+          "visible_text_sha256": "c2e08f8a1a9ef4daa94e4af3f0aed44d74b7c8ced9a961e08b3c003a67869fd7"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
+          "captured_at": "2026-12-10T03:10:55.986568-05:00",
+          "capture_sha256": "44aba8d9bf9613422d1689287535f380f4aeed7968361d296c550deea7c64e5d",
+          "title": null,
+          "full_anchor_count": null,
+          "visible_text_excerpt": [
+            "{\"studies\": [{\"id\": 15195, \"is_similar\": false, \"description\": \"The VCC is currently enrolling cases in a nationwide clinical trial to evaluate a monoclonal antibody (AT-005) that is conditionally licensed by the USDA to aid in the treatment of dogs with lymphoma. The study is designed to assess the benefit of adding AT-005 to a multi-agent chemotherapy protocol for dogs with intermediate to high grade T-cell lymphoma. CLINICAL STUDY DETAILS Trial Summary An estimated 48 client-owned dogs will be enrolled in this s"
+          ],
+          "visible_text_sha256": "44aba8d9bf9613422d1689287535f380f4aeed7968361d296c550deea7c64e5d"
         }
       ]
     },
@@ -135,15 +157,38 @@
     },
     {
       "source_id": "usa-mars-veterinary-health-clinical-trials",
-      "finding": "Точный Mars master вернул HTML 200, но доступный видимый текст не содержал клинических строк.",
-      "next_step": "Открыть официальный JSON реестра Mars и отдельно идентифицировать клинические записи VCA/BluePearl по протоколам.",
-      "canonical_ids_mentioned": [],
+      "finding": "Текущая официальная Mars JSON выгрузка содержит ровно все 12 строк. Перепроверена единственная лечебная онкологическая ветка: VCSC-2026-A007 / 140763, лимфома собак, HIFU плюс doxorubicin. Остальные 11 — отдельные неонкологические программы или общий биобанк.",
+      "next_step": "",
+      "canonical_ids_mentioned": [
+        "mvh-hifu-doxorubicin-lymphoma"
+      ],
       "documents": [
+        {
+          "url": "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500",
+          "captured_at": "2026-12-10T03:42:57.017604-05:00",
+          "capture_sha256": "bffbfdebd794bbf3424979904135ac38704045d1c7b12bf94401f3742aa136ea",
+          "title": null,
+          "full_anchor_count": null,
+          "visible_text_excerpt": [
+            "{\"studies\": [{\"id\": 28771, \"is_similar\": false, \"description\": \"<p>Sudden stomach upset and pancreatitis (pancreas inflammation) are common reasons dogs visit the veterinary hospital. For a smooth recovery and to prevent flare-ups, a gentle, low-fat diet is essential.</p><p><br></p><p>We are evaluating a new, fresh, fully cooked, low-fat diet to see how well dogs accept the diet and to determine how well the diet acts as an at-home recovery aid after a digestive flare-up or bout of pancreatitis.</p>\", \"absolute_url"
+          ],
+          "visible_text_sha256": "bffbfdebd794bbf3424979904135ac38704045d1c7b12bf94401f3742aa136ea"
+        },
         {
           "url": "https://studypages.com/marsveterinaryclinicaltrials/home/",
           "captured_at": "2026-12-10T03:01:59.933126-05:00",
           "capture_sha256": "d4540c6b431d29e1548f923021710ce33666a712f64c001365349e6992280f37",
           "title": "Mars Veterinary Health Clinical Trials",
+          "full_anchor_count": 0,
+          "visible_text_excerpt": [],
+          "visible_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "review_hints_not_full_roster": []
+        },
+        {
+          "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+          "captured_at": "2026-12-10T03:10:41.949104-05:00",
+          "capture_sha256": "562fe5cbb2f034c645b177fb567b991b525895cd5cec3b60418ed9eac769ac7c",
+          "title": "Studypages - Advancing Non-Invasive Care for Dogs with Lymphoma",
           "full_anchor_count": 0,
           "visible_text_excerpt": [],
           "visible_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4033,10 +4078,251 @@
     },
     {
       "source_id": "japan-nvlu-vmc-clinical-research",
-      "finding": "NVLU master не получен из-за таймаута подключения; текущая ветка carmustine из Gifu не подтверждается этим ответом.",
-      "next_step": "Прочитать разрешённый NVLU Web и конкретную карточку carmustine отдельно от других исследований.",
-      "canonical_ids_mentioned": [],
-      "documents": []
+      "finding": "Живой NVLU master содержит 7 работ, 2 онкологические. Точный #05 survivin отделён от #03 BCNU; срок #05 до 31.03.2027, #03 до 31.03.2026. Остальные 5 неонкологические.",
+      "next_step": "По survivin официальные условия оплаты не опубликованы в текущем читаемом листе; проверить доступный PDF / payer scope.",
+      "canonical_ids_mentioned": [
+        "jp-nvlu-survivin-peptide-vaccine-2026"
+      ],
+      "documents": [
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+          "captured_at": "2026-12-10T03:43:01.412109-05:00",
+          "capture_sha256": "0787d934e8fdf2dcde320ad3cd8458f2a8c3ac9e42466a4a9d7e1bfe8e6edba2",
+          "title": "臨床研究 | 動物医療センター | 日本獣医生命科学大学",
+          "full_anchor_count": 126,
+          "visible_text_excerpt": [
+            "犬の個別化がん免疫療法の臨床研究",
+            "研究責任者：教授　塚田　晃三（獣医病理学）",
+            "≪臨床研究について≫",
+            "【臨床研究の概要】",
+            "本研究の目的は、様々な犬のがん疾患で、がん関連抗原survivinを発現する症例に、ペプチドワクチンを実施し、その有効性を検証することです。（同時に、犬の白血球型との適合性を調査します。）",
+            "また、本研究のもう１つの目的は、飼い主様とペットとの触れ合いの時間を取り戻すための「がん治療プログラム」の確立です。これまで、ペットのがん治療のために飼い主様が介護や投薬などでご苦労されることが多く、何度も病院に連れて行くのも大変でした。飼い主様とペットの両方のQOL向上を目指し、そのためのプログラムになります。基本プログラムでは、初回は半日お預かり「ワンデー初回プログラム」、１週間後に２回目ワクチン、その後はがんの増殖スピードに対応し、２週間〜１ヶ月に１回のペースでがんの増殖をコントロール致します。",
+            "塚田　晃三（研究者情報）"
+          ],
+          "visible_text_sha256": "379871d1dfe0883b60a5cd30d5cb430df30fe3ff63a97f49f46a376fe551876c",
+          "review_hints_not_full_roster": [
+            {
+              "url": "https://www.nvlu.ac.jp/",
+              "labels": [
+                "日本獣医生命科学大学",
+                "NVLU",
+                "生命科学共同研究施設"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/index.html/",
+              "labels": [
+                "研究・産官学連携",
+                "企業・研究機関の皆さま",
+                "研究・産官学連携 Research and collaboration more"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html/",
+              "labels": [
+                "臨床研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/faculty/009.html/",
+              "labels": [
+                "大学院獣医生命科学研究科"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research-center/",
+              "labels": [
+                "生命科学総合研究センター"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/universityinstitution/002.html/",
+              "labels": [
+                "生命科学共同研究施設"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/faculty/015.html/",
+              "labels": [
+                "日本獣医生命科学大学研究者情報"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/012.html/",
+              "labels": [
+                "特色ある研究プロジェクト"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/004.html/",
+              "labels": [
+                "受託・共同研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/007.html/",
+              "labels": [
+                "公的研究費の管理・運営 / 研究倫理教育"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/014.html/",
+              "labels": [
+                "【学内向け】研究助成公募等"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/005.html/",
+              "labels": [
+                "科学研究費助成事業"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/013.html/",
+              "labels": [
+                "研究支援体制"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
+              "labels": [
+                "臨床研究へ移動 臨床研究"
+              ]
+            },
+            {
+              "url": "https://www-cv01.ufinity.jp/nvlu/cvclients/researchers/read0121698?frame_id=45",
+              "labels": [
+                "塚田 晃三（研究者情報）"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/kenkyuseeds/",
+              "labels": [
+                "研究シーズ集"
+              ]
+            }
+          ]
+        },
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
+          "captured_at": "2026-12-10T03:44:33.962600-05:00",
+          "capture_sha256": "34edebdb3fea6f27df373c209f529941bfa7be87daff67853e7cb5263df6201d",
+          "title": "臨床研究 | 動物医療センター | 日本獣医生命科学大学",
+          "full_anchor_count": 129,
+          "visible_text_excerpt": [
+            "当センターで行っている、もしくは行う予定の臨床研究についてです。臨床研究とは、安全で有効となりうることが期待される医薬品や新しい治療法などを用いた研究です。",
+            "当センターでは、臨床研究責任者が臨床研究を希望する場合は、動物医療センター倫理委員会に必要書類とともに申請し、複数の委員がその研究内容を十分に精査し承認を得ることを必須としています。その上で臨床研究責任者が飼い主様への十分な説明と、飼い主様の同意の下で実施します。",
+            "現在実施している臨床試験は以下のとおりです。",
+            "猫の肥大型心筋症に対するトリエンチン塩酸塩の安全性および心筋肥大改善効果を検討する前向き探索的臨床研究",
+            "鈴木亮平（獣医内科学研究室）",
+            "余戸 拓也（獣医外科学研究室）",
+            "犬の個別化がん免疫療法の臨床研究"
+          ],
+          "visible_text_sha256": "c9291ce3b81dc63c083a7991ad85ac62828e1669edf3adf0228e4da29706e3f3",
+          "review_hints_not_full_roster": [
+            {
+              "url": "https://www.nvlu.ac.jp/",
+              "labels": [
+                "日本獣医生命科学大学",
+                "NVLU",
+                "生命科学共同研究施設"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/index.html/",
+              "labels": [
+                "研究・産官学連携",
+                "企業・研究機関の皆さま",
+                "研究・産官学連携 Research and collaboration more"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html/",
+              "labels": [
+                "臨床研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/faculty/009.html/",
+              "labels": [
+                "大学院獣医生命科学研究科"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research-center/",
+              "labels": [
+                "生命科学総合研究センター"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/universityinstitution/002.html/",
+              "labels": [
+                "生命科学共同研究施設"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/faculty/015.html/",
+              "labels": [
+                "日本獣医生命科学大学研究者情報"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/012.html/",
+              "labels": [
+                "特色ある研究プロジェクト"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/004.html/",
+              "labels": [
+                "受託・共同研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/007.html/",
+              "labels": [
+                "公的研究費の管理・運営 / 研究倫理教育"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/014.html/",
+              "labels": [
+                "【学内向け】研究助成公募等"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/005.html/",
+              "labels": [
+                "科学研究費助成事業"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/013.html/",
+              "labels": [
+                "研究支援体制"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/amedical/clinical-research/08.html",
+              "labels": [
+                "猫の肥大型心筋症に対するトリエンチン塩酸塩の安全性および心筋肥大改善効果を検討する前向き探索的臨床研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+              "labels": [
+                "犬の個別化がん免疫療法の臨床研究"
+              ]
+            },
+            {
+              "url": "https://www.nvlu.ac.jp/research/kenkyuseeds/",
+              "labels": [
+                "研究シーズ集"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "source_id": "usa-red-bank-veterinary-hospital-clinical-studies",
@@ -6110,7 +6396,39 @@
         "ethos-mimic-osa-lung",
         "ethos-solid-relapse"
       ],
-      "documents": []
+      "documents": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
+          "captured_at": "2026-12-10T03:42:57.560527-05:00",
+          "capture_sha256": "d1c5fced47973a657f497273984b52ab0d5300165f0f470acf721f86a900e9be",
+          "title": "Minimally Invasive Metastasectomy in Canines (MIMIC) - Ethos Discovery",
+          "full_anchor_count": 37,
+          "visible_text_excerpt": [
+            "Clinical Studies",
+            "Minimally Invasive Metastasectomy in Canines (MIMIC)",
+            "Following removal of the primary tumor and adjuvant chemotherapy, the development of lung metastasis is the most common cause of mortality in dogs with osteosarcoma. A distinctive feature of lung metastases of osteosarcoma in human patients is the surprising benefit that can result from surgical resection of the lung nodules. The use of surgery to manage osteosarcoma pulmonary metastases in dogs has been shown to be promising, but is not commonly used due to the presumed post-surgical morbidity of conventional thor",
+            "Local tumor controlled or able to be controlled through surgery or radiation",
+            "Presumed radiographic pulmonary metastasis",
+            "Participation in a clinical study is subject to medical eligibility and availability requirements. Financial incentives, including potential stipends or reimbursements, are contingent upon meeting study criteria and completing required visits or activities. Additional terms and conditions may apply.",
+            "Clinical Studies - FAQs"
+          ],
+          "visible_text_sha256": "7fa99c19d4878169bb1e8d53ac5497ba68fa4ff561c83d77064265038ea02b3d",
+          "review_hints_not_full_roster": [
+            {
+              "url": "https://www.ethosdiscovery.org/scientific-programs/hemangiosarcoma-program/",
+              "labels": [
+                "Hemangiosarcoma Program"
+              ]
+            },
+            {
+              "url": "https://ethosdiscov.wpenginepowered.com/faqs/",
+              "labels": [
+                "Clinical Studies - FAQs"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "source_id": "usa-familiar-therapeutics-pipeline",
@@ -7295,6 +7613,42 @@
         "midwestern-glendale-canine-cancer-chemotherapy"
       ],
       "documents": [
+        {
+          "url": "https://prod.clinics.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+          "captured_at": "2026-12-10T03:42:56.116115-05:00",
+          "capture_sha256": "edbede72ef80b15807bee2ed427a5bb06ee7119b0953ea3edd728fb5d6325022",
+          "title": "Canine Cancer Chemotherapy Study | Midwestern University",
+          "full_anchor_count": 68,
+          "visible_text_excerpt": [
+            "Clinical Research Services",
+            "Clinical Studies for Animals",
+            "Canine Cancer Chemotherapy Study",
+            "Learn more about the Canine Cancer Chemotherapy Study including eligibility, treatment, and how dogs can participate in this clinical trial.",
+            "About the Canine Cancer Chemotherapy Study",
+            "Diagnosed with malignant melanoma, hemangiosarcoma, breast/mammary cancer, soft tissue sarcomas, and spindle cell carcinoma,  with validation."
+          ],
+          "visible_text_sha256": "2eb2e79b5698b42aaa3418c50d789b09b011e3aa1af6490f122298eb8a59e363",
+          "review_hints_not_full_roster": [
+            {
+              "url": "https://prod.clinics.midwestern.edu/research/CRS",
+              "labels": [
+                "Clinical Research Services"
+              ]
+            },
+            {
+              "url": "https://prod.clinics.midwestern.edu/research/CRS/clinical-studies-animals",
+              "labels": [
+                "Clinical Studies for Animals"
+              ]
+            },
+            {
+              "url": "https://prod.clinics.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+              "labels": [
+                "Canine Cancer Chemotherapy Study"
+              ]
+            }
+          ]
+        },
         {
           "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
           "captured_at": "2026-12-10T03:09:04.502647-05:00",
@@ -8487,6 +8841,67 @@
             "Ondartet knoglekræft (osteosarkomer) er den hyppigste primære skeletale neoplasi hos hunde og udgør op mod 85 % af alle diagnosticerede neoplasier i relation til skeletsystemet. Udover osteosarkomer kan primær neoplasi i skeletsystemet også forefindes i form af bl.a. chondrosarkomer (kræft med ophav i bruskvæv), fibrosarkomer (kræft med ophav i bindevæv) og hæmangiosarkomer (kræft med ophav i blodkar). De fire nævnte neoplasier oprinder alle fra såkaldt mesenchymalt væv, og differentiering imellem disse er vigtig r"
           ],
           "visible_text_sha256": "8abe8912b9069273ea52fb60704192101342849d91e75968f74fb508b99422d9",
+          "review_hints_not_full_roster": []
+        }
+      ]
+    },
+    {
+      "source_id": "usa-uc-davis-vcct",
+      "finding": "Текущая полная выдача портала — 36 карточек. CARE, PRISM и Davis FAP CAR-T открыты отдельно; feline pituitary VCCT-26-018 предлагает оплачиваемую стандартную операцию без условия злокачественности, оставлен вопрос классификации.",
+      "next_step": "Сверить остальные точные старые и новые UCD карточки, где статусы галереи расходятся с истёкшими сроками и различить два сосуда.",
+      "canonical_ids_mentioned": [
+        "ucd-care-canine-glioma",
+        "ucd-prism-canine-glioma",
+        "tufts-sts-fap-car-t"
+      ],
+      "documents": [
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500",
+          "captured_at": "2026-12-10T03:42:58.004833-05:00",
+          "capture_sha256": "3836b8c53202f9d9e617dfee34fedb6903c1f57b5e256643774767e880ca6651",
+          "title": null,
+          "full_anchor_count": null,
+          "visible_text_excerpt": [
+            "{\"studies\": [{\"id\": 23162, \"is_similar\": false, \"description\": \"<p>Dogs diagnosed with <strong>glioma</strong>, an aggressive brain tumor, often experience limited benefit from standard treatments such as radiation therapy alone. This clinical trial is evaluating a <strong>novel investigational drug called bisaminoquinoline-13 (BAQ-13)</strong> that may help improve how brain tumors respond to radiation therapy.</p><p><br></p><p>BAQ-13 works by blocking a process called <strong>autophagy</strong>, which cancer cell"
+          ],
+          "visible_text_sha256": "3836b8c53202f9d9e617dfee34fedb6903c1f57b5e256643774767e880ca6651"
+        },
+        {
+          "url": "https://studypages.com/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-621016/?ref=gallery",
+          "captured_at": "2026-12-10T03:44:32.608951-05:00",
+          "capture_sha256": "44a1340e81f320c51325cf884943d3df38da5dfa374d15c936637ba58facd47b",
+          "title": "Studypages - Treatment of Canine Sarcoma with FAP CAR T-cells (FAP CAR-T Study)",
+          "full_anchor_count": 0,
+          "visible_text_excerpt": [],
+          "visible_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "review_hints_not_full_roster": []
+        },
+        {
+          "url": "https://studypages.com/s/hypophysectomy-for-cats-with-pituitary-tumors-483462/?ref=gallery",
+          "captured_at": "2026-12-10T03:44:32.668791-05:00",
+          "capture_sha256": "0e7c18283b6ac94736c54ecc517321c48ae7c109b39e51f227b1a1ad37024961",
+          "title": "Studypages - Hypophysectomy for cats with Pituitary Tumors",
+          "full_anchor_count": 3,
+          "visible_text_excerpt": [],
+          "visible_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "review_hints_not_full_roster": []
+        }
+      ]
+    },
+    {
+      "source_id": "korea-seoul-vmth-clinical-recruitment",
+      "finding": "Официальная корейская ветка внутренней медицины открылось по /recruitment2.do и показывает Jadacure при эпилепсии, не опухоль. Это одна ветка клинического набора.",
+      "next_step": "Проверить разрешённую отдельную исходную ветку и oncology/дочерние клинические объявления, не считать закрытием всего SNU.",
+      "canonical_ids_mentioned": [],
+      "documents": [
+        {
+          "url": "https://vmth.snu.ac.kr/clinical/recruitment2.do",
+          "captured_at": "2026-12-10T03:42:57.890614-05:00",
+          "capture_sha256": "d7a153afc4f8c1a6c146348eb1dda6ccaebf7bd02b1b45cafd3b9cddff6283ef",
+          "title": "서울대학교 수의과대학 동물병원",
+          "full_anchor_count": 45,
+          "visible_text_excerpt": [],
+          "visible_text_sha256": "71176f4a5f3bee550d43ad50e4c6b7068a534f1c465aaf11a6459f275419e24d",
           "review_hints_not_full_roster": []
         }
       ]

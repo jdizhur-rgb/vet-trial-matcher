@@ -1,0 +1,168 @@
+{
+  "run_id": "daily-20261210T030000-0500-dd5c2abe",
+  "checked_at": "2026-12-10T08:44:47.544Z",
+  "primary_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-individual-findings-04.json",
+  "scope": "New independent probes of two exact current clinical protocols; readiness of clinic and full five facts are separate.",
+  "data": [
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "notes": "Direct Midwestern enrolling page names owner dog age >=12 months, specified confirmed diagnoses, and excludes prior chemotherapy, radiation, immunotherapy and steroids. Unknown is not documented eligible.",
+      "cases": [
+        {
+          "name": "Confirmed untreated HSA age exactly 12 months; study team still assesses other criteria",
+          "params": {
+            "cancer": "Hemangiosarcoma",
+            "age": 1,
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+          ],
+          "passed": true
+        },
+        {
+          "name": "Pet younger than explicit one-year minimum",
+          "params": {
+            "cancer": "Hemangiosarcoma",
+            "age": 0.9,
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Prior radiation excludes",
+          "params": {
+            "cancer": "Hemangiosarcoma",
+            "radiation": "Previously received",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Unknown diagnosis and previous steroid exposure leave screening pending",
+          "params": {
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "I don't know",
+            "steroids": "I don't know",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "pathology/cytology confirmation of the diagnosis",
+            "whether previous systemic steroid treatment is excluded (topical-only use needs study-team review)",
+            "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study"
+    },
+    {
+      "id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
+      "notes": "Exact Illinois protocol has strictly older than one year, biopsy or cytology confirmed oral SCC and planned radiation. There is no assumption that unknown anesthesia and diabetes information clears screening.",
+      "cases": [
+        {
+          "name": "Adult confirmed feline oral SCC with radiation considered",
+          "params": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 4,
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "conditional",
+          "expected_caution": [],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia candidate",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: significant comorbidity",
+            "required study radiation has not yet been confirmed",
+            "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+          ],
+          "passed": true
+        },
+        {
+          "name": "Exactly one year is excluded by greater-than-one-year requirement",
+          "params": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 1,
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Radiation declined by owner",
+          "params": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "age": 5,
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "expected_caution": [],
+          "observed": "exclude",
+          "observed_caution": [],
+          "passed": true
+        },
+        {
+          "name": "Unknown diagnostic certainty remains possible, requiring review",
+          "params": {
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "conditional",
+          "expected_caution": [
+            "pathology"
+          ],
+          "observed": "conditional",
+          "observed_caution": [
+            "required anesthesia candidate",
+            "exclusion: anesthesia contraindicated",
+            "exclusion: significant comorbidity",
+            "pathology/cytology confirmation of the diagnosis",
+            "required study radiation has not yet been confirmed",
+            "Confirmed feline oral squamous cell carcinoma accessible for biopsy and suitable for radiation; the cat must be a safe anesthesia candidate without diabetes, untreated comorbidity or IRIS stage III-or-greater renal disease."
+          ],
+          "passed": true
+        }
+      ],
+      "protocol_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/11/OSCC-RT-Olap-and-Metformin-Trial.pdf"
+    }
+  ]
+}
