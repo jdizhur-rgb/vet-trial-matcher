@@ -2990,7 +2990,7 @@
       "trial_id": "csu-glioma-verdinexor-only-2026",
       "source_url": "https://clinicaltrials.csuveterinaryhealth.org/api/v1/studycontent-latest-version/836628/en",
       "reviewed_at": "2026-12-05T16:34:28.129358-05:00",
-      "criteria": "Native IACUC 6276 current oral verdinexor-only brain-tumor protocol: MRI diagnosis, at least 10 kg, no prior chemotherapy/radiation, monitoring at CSU. Owner pays one-time $700 enrollment fee for study drug. Examinations, bloodwork and monitoring MRI after enrollment covered. Separate from CAR-T with verdinexor; exact listed coordinator.",
+      "criteria": "Native IACUC 6276 current oral verdinexor-only brain-tumor protocol: MRI diagnosis, at least 10 kg, no prior chemotherapy/radiation, monitoring at CSU. Owner pays one-time $700 enrollment fee for study drug. Examinations, bloodwork and monitoring MRI after enrollment covered. Separate from CAR-T with verdinexor; exact listed coordinator. CSU limits the prior chemotherapy and radiation exclusion to this tumor. The form captures chemotherapy history globally, so a positive or unknown chemotherapy answer requires prescreening unless same-tumor treatment can be established.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -3002,14 +3002,17 @@
           "expected": "review"
         },
         {
-          "name": "source-specific contradiction",
+          "name": "General prior chemotherapy does not establish care for this tumor",
           "patient": {
             "species": "Dog",
             "country": "USA",
             "cancer": "Brain tumor / glioma",
             "chemo": "Previously received"
           },
-          "expected": "exclude"
+          "expected": "review",
+          "unknown_contains": [
+            "prior chemotherapy for this tumor"
+          ]
         },
         {
           "name": "different species outside protocol",
@@ -3030,11 +3033,12 @@
           "retained_from_reviewed_at": "2026-10-12T22:49:56.329874-04:00"
         },
         {
-          "name": "source hard contradiction",
+          "name": "Known prior radiation to this tumor is excluded even when chemotherapy scope is unknown",
           "patient": {
             "cancer": "Brain tumor / glioma",
             "diagnosis_status": "Suspected / not confirmed",
-            "chemo": "Previously received"
+            "chemo": "Previously received",
+            "radiation": "Previously received"
           },
           "expected": "exclude",
           "retained_from_reviewed_at": "2026-10-12T22:49:56.329874-04:00"
@@ -3108,11 +3112,35 @@
             "cancer": "Brain tumor / glioma"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Current chemotherapy of unspecified tumor needs team screening",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "chemo": "Currently receiving",
+            "radiation": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "prior chemotherapy for this tumor"
+          ]
+        },
+        {
+          "name": "Unknown chemotherapy on brain tumor stays provisional",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "chemo": "I don't know",
+            "radiation": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "prior chemotherapy for this tumor"
+          ]
         }
       ],
-      "selection_sha256": "bfd2dd532a5d06420588a79a3fd12a9f135ad183306a4a81386a1b484912aea4",
+      "selection_sha256": "0cbf60e7232d7169247c2964ae662c788165fa241607d48e66ebaf16df3c593f",
       "previous_reviewed_at": "2026-11-09T07:37:11.726626-05:00",
-      "full_protocol_reverified": true,
+      "full_protocol_reverified": false,
       "primary_evidence_review_run": "manual-20261205T143841-0500",
       "primary_evidence_source_run": "manual-20261205T143841-0500",
       "source_visit_refreshed_this_run": true,
@@ -5721,7 +5749,7 @@
       "source_url": "https://www.hopkinsmedicine.org/-/media/radiology/_docs/kumbanda_mammary_cancer_trial.pdf",
       "reviewed_at": "2026-10-14T04:38:01.982674-04:00",
       "criteria": "Official linked primary mammary flyer: histopathologic canine mammary cancer; no prior treatment of lump/chemotherapy for other cancers; systemic fitness. Cryotherapy followed by funded mass removal, owner-paid staging. Prescreen required.",
-      "selection_sha256": "8feff8f1fecf875457561e03278234f928aef31ed5ea5458a2030f9502f5b0cd",
+      "selection_sha256": "e0811d51406bce25d216302245e55424f25878a6dfb24295cf7d75a07cbb5758",
       "cases": [
         {
           "name": "untreated canine mammary candidate needs prescreen",
@@ -5761,7 +5789,8 @@
           },
           "expected": "exclude"
         }
-      ]
+      ],
+      "full_protocol_reverified": false
     },
     {
       "trial_id": "illinois-osa-sbrt-dc-homing-hydrogel",
@@ -12626,7 +12655,7 @@
       "trial_id": "barc-scc-intratumoral-carboplatin-2026",
       "source_url": "https://www.barcseattle.com/clinical-trials-index",
       "reviewed_at": "2026-12-10T04:30:30.062378-05:00",
-      "criteria": "BARC Edmonds, 425‑697‑2272, активный nonmetastatic superficial SCC dogs по цитологии/гистологии, ≥1 см, исключены прежняя химио/RT/иммуно и значимая органная болезнь. Длительно действующий интратуморальный carboplatin и протокольные процедуры оплачены; LSU не подтверждён как тот же или отдельный открытый протокол. Точная дата cutoff не опубликована.",
+      "criteria": "BARC Edmonds, 425‑697‑2272, активный nonmetastatic superficial SCC dogs по цитологии/гистологии, ≥1 см, исключены прежняя химио/RT/иммуно и значимая органная болезнь. Длительно действующий интратуморальный carboplatin и протокольные процедуры оплачены; LSU не подтверждён как тот же или отдельный открытый протокол. Точная дата cutoff не опубликована. The form asks about radiotherapy to the index tumor; Never for that tumor does not rule out radiation for a different cancer.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -12735,7 +12764,10 @@
             "radiation": "Never",
             "immunotherapy_history": "Never"
           },
-          "expected": "review"
+          "expected": "review",
+          "unknown_contains": [
+            "prior radiation for another cancer"
+          ]
         },
         {
           "name": "2026-12-10 exact BARC: known previous radiation for cancer, without recording anatomic field",
@@ -12831,14 +12863,25 @@
             "immunotherapy_history": "Never"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "Unknown local radiation does not settle radiation for other cancer",
+          "patient": {
+            "cancer": "Squamous cell carcinoma — other",
+            "radiation": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "prior radiation for another cancer"
+          ]
         }
       ],
-      "selection_sha256": "5310512221462c75ea38359cd0cd3248950b9378d49cd697238a950ce19f26d2",
+      "selection_sha256": "d6faafb056e2292a7af41053606f028535f9306b85d6b32676550da2cce60162",
       "primary_evidence_review_run": "daily-20261210T030000-0500-dd5c2abe",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261210T030000-0500-dd5c2abe",
       "previous_reviewed_at": "2026-12-08T05:23:18.013148-05:00",
-      "full_protocol_reverified": true,
+      "full_protocol_reverified": false,
       "source_evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/source-transport-current-rosters-20.json",
       "primary_evidence_key": "938f73fff3e52373b3aa",
       "primary_evidence_ref": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/confirmed-barc-radiation-scope-23.json",
@@ -19811,8 +19854,8 @@
           "expected": "screen"
         }
       ],
-      "selection_sha256": "2f75e415a8bbad5aa459388188b9937391eb628172e3587c3073ccac39328d32",
-      "full_protocol_reverified": true,
+      "selection_sha256": "03571bf8eb3d7b360dc9856e541a0256007030bd9a6d12650832fa02f2ff8363",
+      "full_protocol_reverified": false,
       "primary_evidence_review_run": "manual-20261205T143841-0500",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
@@ -19826,7 +19869,7 @@
       "trial_id": "tufts-cotc034-osa-funded-amputation-2026",
       "source_url": "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034",
       "reviewed_at": "2026-12-08T04:35:54.408153-05:00",
-      "criteria": "COTC034: appendicular long-bone OSA, ≥25 кг, собаки без метастазов или лечения, операция и контроль покрыты. Особая клиническая оговорка при неподходящей или недиагностической биопсии, не даёт доступа без отбора. Не предоставляется химиотерапия.",
+      "criteria": "COTC034: appendicular long-bone OSA, ≥25 кг, собаки без метастазов или лечения, операция и контроль покрыты. Особая клиническая оговорка при неподходящей или недиагностической биопсии, не даёт доступа без отбора. Не предоставляется химиотерапия. Surgery and follow-up are funded as standard-care access. The published 25 kg inequality glyph is ambiguous; do not encode an unverified automatic weight rejection.",
       "cases": [
         {
           "name": "24 Nov source-derived candidate",
@@ -19928,10 +19971,23 @@
             ]
           },
           "expected": "screen"
+        },
+        {
+          "name": "25 kg boundary is prescreened; no inferred equality",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_kg": 25
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "weight criterion at 25 kg"
+          ]
         }
       ],
-      "selection_sha256": "997672b9cb157215e6354f3a2389c40ccb57de9284325a1712467a20821d24c4",
-      "full_protocol_reverified": true,
+      "selection_sha256": "9fb3f85b1e6984f692690bf14432debaacc9c4b04849be13f99ebd84f53b9906",
+      "full_protocol_reverified": false,
       "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/guelph-cornell-tufts-exact-review.json",

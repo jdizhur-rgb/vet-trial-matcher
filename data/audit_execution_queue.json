@@ -653,18 +653,23 @@
       "issue_id": "full_protocol:csu-glioma-verdinexor-only-2026",
       "trial_id": "csu-glioma-verdinexor-only-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-10T14:30:41.937Z",
-      "question": "В matcher проверить гранулярность ввода и позитивный, отрицательный и неизвестный сценарии; до изменения текущий жёсткий фильтр может скрывать кандидатов с химиотерапией другой опухоли.",
-      "finding": "Current exact verifiable CSU 6276 first-party eligibility uses brain tumor confirmed by MRI, dogs ≥10kg, otherwise healthy and no prior chemotherapy or radiation for this tumor. The form says Radiation to this tumor but Chemotherapy without specifying tumor, so hard chemo gate may exclude unrelated prior treatment. Confirmed owner fees $700 and study labs/exams/recheck MRI covered.\nРешение по трактовке: Ограничение IACUC 6276 относится к этой опухоли. Из общей истории химиотерапии не выводить автоматический отказ: требуется различить лечение этой и другой опухоли.",
-      "next_action": "В matcher проверить гранулярность ввода и позитивный, отрицательный и неизвестный сценарии; до изменения текущий жёсткий фильтр может скрывать кандидатов с химиотерапией другой опухоли.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-10T14:35:26.615770+00:00",
+      "question": "Институциональный исследовательский сайт говорит строго больше 10 кг; сохранённое описание клинической карточки — не менее 10 кг. Нужен именной порог IACUC 6276.",
+      "finding": "Current exact verifiable CSU 6276 first-party eligibility uses brain tumor confirmed by MRI, dogs ≥10kg, otherwise healthy and no prior chemotherapy or radiation for this tumor. The form says Radiation to this tumor but Chemotherapy without specifying tumor, so hard chemo gate may exclude unrelated prior treatment. Confirmed owner fees $700 and study labs/exams/recheck MRI covered.\nРешение по трактовке: Ограничение IACUC 6276 относится к этой опухоли. Из общей истории химиотерапии не выводить автоматический отказ: требуется различить лечение этой и другой опухоли.\nПроверенная правка: Исправлен скрининг: общая история химиотерапии без связи с этой опухолью — вопрос для команды; лучевая терапия этой опухоли исключает.",
+      "next_action": "Институциональный исследовательский сайт говорит строго больше 10 кг; сохранённое описание клинической карточки — не менее 10 кг. Нужен именной порог IACUC 6276.",
       "evidence_refs": [
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-csu-6276-and-regional-decisions-28.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/protocol-transport-csu-public-detail-28.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/protocol-transport-csu-investigator-exact-28.json",
-        "research/audit-runs/owner-decisions-20261210/decisions.json"
+        "research/audit-runs/owner-decisions-20261210/decisions.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-csu-6276-and-regional-decisions-28.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
+      ]
     },
     {
       "issue_id": "independent_selection:msu-tcell-lymphoma",
@@ -863,18 +868,24 @@
       "issue_id": "independent_selection:barc-scc-intratumoral-carboplatin-2026",
       "trial_id": "barc-scc-intratumoral-carboplatin-2026",
       "kind": "independent_selection",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-10T14:30:41.937Z",
-      "question": "Проверить, может ли matcher трактовать отрицательный ответ только про эту опухоль как неизвестную общую историю, и прогнать три независимых сценария.",
-      "finding": "Six published cases verified known prior or current RT and unknown behavior, but the current form asks Radiation to this tumor. The BARC exact clinical protocol excludes prior radiation for cancer, including history a current input cannot distinguish. Data field scope correction is live; wider patient history still requires local review.\nРешение по трактовке: Сохранить исключение по предшествующему облучению любого рака; отрицательный ответ про эту опухоль не доказывает отсутствия лучевой терапии по другому поводу.",
-      "next_action": "Проверить, может ли matcher трактовать отрицательный ответ только про эту опухоль как неизвестную общую историю, и прогнать три независимых сценария.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-10T14:35:26.615904+00:00",
+      "question": "Дополнительного технического действия по этому вопросу нет.",
+      "finding": "Six published cases verified known prior or current RT and unknown behavior, but the current form asks Radiation to this tumor. The BARC exact clinical protocol excludes prior radiation for cancer, including history a current input cannot distinguish. Data field scope correction is live; wider patient history still requires local review.\nРешение по трактовке: Сохранить исключение по предшествующему облучению любого рака; отрицательный ответ про эту опухоль не доказывает отсутствия лучевой терапии по другому поводу.\nПроверенная правка: Проверены неясная история по другой опухоли, известное предыдущее или текущее облучение этой опухоли и неизвестная история в независимых сценариях по точному ограничению BARC.",
+      "next_action": "Дополнительного технического действия по этому вопросу нет.",
       "evidence_refs": [
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-csu-6276-and-regional-decisions-28.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/confirmed-barc-radiation-scope-23.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-barc-scc-after-23.json",
-        "research/audit-runs/owner-decisions-20261210/decisions.json"
+        "research/audit-runs/owner-decisions-20261210/decisions.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "cases_checked": {
+        "positive": "Supported otherwise eligible SCC candidate remains visible for team screening.",
+        "negative": "Known prior or ongoing radiation of the current tumor excludes.",
+        "unknown": "No or unknown radiation for this tumor leaves prior radiation for another cancer unconfirmed."
+      }
     },
     {
       "issue_id": "independent_selection:cornell-oscc-trametinib",
@@ -4288,32 +4299,42 @@
       "issue_id": "full_protocol:ch-zurich-heart-base-sbrt-monitoring-2026",
       "trial_id": "ch-zurich-heart-base-sbrt-monitoring-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-10T14:30:41.937Z",
-      "finding": "Zurich exact owner page labels recruitment possible, studies cardiac effects after standard stereotactic treatment of heart-base tumors, covers only heart examinations and does not establish paid or experimental anticancer radiotherapy.\nРешение по трактовке: Предлагаемое решение: убрать Zurich из лечебной выдачи; подтверждена оплата наблюдения за сердцем, не доступ к самой SBRT.",
-      "question": "Проверить и применить исключение из лечебной выдачи с сохранением записи и проверкой сценария для опухолей основания сердца.",
-      "next_action": "Проверить и применить исключение из лечебной выдачи с сохранением записи и проверкой сценария для опухолей основания сердца.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-10T14:35:26.615925+00:00",
+      "finding": "Zurich exact owner page labels recruitment possible, studies cardiac effects after standard stereotactic treatment of heart-base tumors, covers only heart examinations and does not establish paid or experimental anticancer radiotherapy.\nРешение по трактовке: Предлагаемое решение: убрать Zurich из лечебной выдачи; подтверждена оплата наблюдения за сердцем, не доступ к самой SBRT.\nПроверенная правка: Кардиомониторинг сохранён в каноне как наблюдение, исключён из подбора.",
+      "question": "Вернуть только при отдельном подтверждении доступа к SBRT или покрытия самого лечения.",
+      "next_action": "Вернуть только при отдельном подтверждении доступа к SBRT или покрытия самого лечения.",
       "evidence_refs": [
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json",
-        "research/audit-runs/owner-decisions-20261210/decisions.json"
+        "research/audit-runs/owner-decisions-20261210/decisions.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
+      ]
     },
     {
       "issue_id": "full_protocol:tufts-cotc034-osa-funded-amputation-2026",
       "trial_id": "tufts-cotc034-osa-funded-amputation-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-10T14:30:41.937Z",
-      "finding": "Recruiting. Оплачены ампутация и наблюдение. Нет экспериментального лечения помимо профинансированной операции; знак перед 25 kg в тексте Unicode U+F033, сохраняется вопрос о символе и границе.\nРешение по трактовке: Классифицировать финансируемую ампутацию как доступ к стандартному лечению, без обещания экспериментальной терапии; принадлежность порога ровно 25 кг не утверждать.",
-      "question": "Развести классификацию доступа и критерий веса; проверить неизвестный символ по оригиналу согласия. Протестировать категорию и границу отдельно.",
-      "next_action": "Развести классификацию доступа и критерий веса; проверить неизвестный символ по оригиналу согласия. Протестировать категорию и границу отдельно.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-10T14:35:26.615930+00:00",
+      "finding": "Recruiting. Оплачены ампутация и наблюдение. Нет экспериментального лечения помимо профинансированной операции; знак перед 25 kg в тексте Unicode U+F033, сохраняется вопрос о символе и границе.\nРешение по трактовке: Классифицировать финансируемую ампутацию как доступ к стандартному лечению, без обещания экспериментальной терапии; принадлежность порога ровно 25 кг не утверждать.\nПроверенная правка: Переклассифицирован в доступ к стандартному лечению; неоднозначный знак 25 кг не используется для автоматического отказа.",
+      "question": "Нужен доступный читаемый критерий веса из точной версии COTC034.",
+      "next_action": "Нужен доступный читаемый критерий веса из точной версии COTC034.",
       "evidence_refs": [
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-tufts-complete-roster-44/recovery-evidence.json",
-        "research/audit-runs/owner-decisions-20261210/decisions.json"
+        "research/audit-runs/owner-decisions-20261210/decisions.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-and-deadline-material-07.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
+      ]
     },
     {
       "issue_id": "full_protocol:purdue-osa-functional-imaging-treatment-access",
@@ -5349,18 +5370,23 @@
       "issue_id": "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
       "trial_id": "jhu-cigat-mammary-kubanda-cryo-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-10T14:30:41.937Z",
-      "finding": "Historic Johns Hopkins/Baltimore Kubanda intervention, same histopathologic inclusion, site and prior chemotherapy restrictions as inherited 2026 Phase IB-era evidence; registry dates 2021–2024 and exact source does not identify separate newer phase. Direct exact newer institutional source remains held. Clinical status/phase conflict needs decision, not broad automatic closure.\nРешение по трактовке: Предлагаемое решение: снять неподтверждённую текущую Phase IB из выдачи до доказательства её набора; не приписывать закрытие отдельной фазе и сохранить архив.",
-      "question": "Проверить консервативное отключение в matcher; внешняя проверка отдельно требует разрешённого именного подтверждения фазы, кода и текущего набора.",
-      "next_action": "Проверить консервативное отключение в matcher; внешняя проверка отдельно требует разрешённого именного подтверждения фазы, кода и текущего набора.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-10T14:35:26.615938+00:00",
+      "finding": "Historic Johns Hopkins/Baltimore Kubanda intervention, same histopathologic inclusion, site and prior chemotherapy restrictions as inherited 2026 Phase IB-era evidence; registry dates 2021–2024 and exact source does not identify separate newer phase. Direct exact newer institutional source remains held. Clinical status/phase conflict needs decision, not broad automatic closure.\nРешение по трактовке: Предлагаемое решение: снять неподтверждённую текущую Phase IB из выдачи до доказательства её набора; не приписывать закрытие отдельной фазе и сохранить архив.\nПроверенная правка: Временно исключён из подбора без объявления закрытия Phase IB.",
+      "question": "Нужно именное подтверждение текущей отдельной фазы, кода и набора; не обходить сохранённый запрет на PDF.",
+      "next_action": "Нужно именное подтверждение текущей отдельной фазы, кода и набора; не обходить сохранённый запрет на PDF.",
       "evidence_refs": [
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-exact-avma-closures-27.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/protocol-transport-exact-27.json",
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/protocol-transport-current-due-20.json",
-        "research/audit-runs/owner-decisions-20261210/decisions.json"
+        "research/audit-runs/owner-decisions-20261210/decisions.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
       ],
-      "full_protocol_review_complete": false
+      "full_protocol_review_complete": false,
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/current-exact-avma-closures-27.json",
+        "research/audit-runs/owner-decisions-20261210/matcher-release.md"
+      ]
     },
     {
       "issue_id": "full_protocol:ncsu-canine-sts-xcsgel",

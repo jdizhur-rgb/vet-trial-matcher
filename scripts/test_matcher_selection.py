@@ -98,3 +98,20 @@ preop = by_id['ethos-epush-hsa']
 assert protocol_screening(preop, {'surgery': 'Yes', 'prior_procedure': 'Splenectomy'})[0]
 assert not protocol_screening(preop, {'surgery': 'No', 'prior_procedure': 'Splenectomy'})[0]
 print('PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK')
+
+# The questionnaire asks about chemotherapy in general and radiation to this
+# tumor. Negative local radiation does not disprove treatment of other cancer.
+csu_6276 = by_id['csu-glioma-verdinexor-only-2026']
+barc_scc = by_id['barc-scc-intratumoral-carboplatin-2026']
+for answer in ('Previously received', 'Currently receiving', "I don't know"):
+    _, pending = protocol_screening(csu_6276, {'chemo': answer})
+    assert any('prior chemotherapy for this tumor' in x for x in pending), answer
+assert not any('prior chemotherapy for this tumor' in x for x in protocol_screening(csu_6276, {'chemo': 'Never'})[1])
+assert protocol_screening(barc_scc, {'radiation': 'Previously received'})[0]
+for answer in ('Never', "I don't know"):
+    excluded, pending = protocol_screening(barc_scc, {'radiation': answer})
+    assert not excluded and any('prior radiation for another cancer' in x for x in pending), answer
+assert by_id['tufts-cotc034-osa-funded-amputation-2026']['study_type'] == 'other_treatment_access'
+for trial_id in ('ch-zurich-heart-base-sbrt-monitoring-2026', 'jhu-cigat-mammary-kubanda-cryo-2026'):
+    assert trial_id not in {entry['id'] for entry in matrix}
+print('TARGETED_ACCESS_AND_HISTORY_PARITY_OK')
