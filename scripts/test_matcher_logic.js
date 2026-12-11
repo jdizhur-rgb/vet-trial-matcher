@@ -59,7 +59,8 @@ const mct = matches(patient());
 const expectedMctIds = ['msu-mct-steroids', 'tamu-mct-acid-suppressant',
   'barc-gold-nanoparticle-photothermal-2026',
   'utsw-vroc-compassionate-advanced-unresectable',
-  'utsw-vroc-vct26006001-mct-sonodynamic'];
+  'utsw-vroc-vct26006001-mct-sonodynamic',
+  'wisc-mct-preoperative-vinblastine-2026'];
 if (JSON.stringify(mct.map(row => row.trial.id).sort()) !== JSON.stringify(expectedMctIds.sort())) {
   throw new Error(`Mast-cell regression returned unexpected protocols: ${mct.map(row => row.trial.id).join(', ')}`);
 }
