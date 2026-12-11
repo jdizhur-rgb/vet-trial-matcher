@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-11T12:48:21.470600+00:00",
+  "tests": {
+    "catalog": {
+      "result": "PASS",
+      "last_output": [
+        "TRIAL_CATALOG_VALIDATION_OK records=344 unique_ids=344 active=167 required_active_fields=11"
+      ]
+    },
+    "static_build": {
+      "result": "PASS",
+      "last_output": [
+        "ONCOLOGY_COUNTRY_FILTER_OK 13 countries; 354 German listings; combined filters, state reset, stale ZIP suppression",
+        "RI_STATE_PAGE_PASS 14 exact catalog identities, source dates, canonical, sitemap, internal links and scope",
+        "ND_STATE_PAGE_PASS physical=20 network=1; identities, dates, restricted intake and indexing preserved",
+        "WY_STATE_PAGE_PASS physical=26 mobile=2; exact identities, dates, scope and indexing preserved",
+        "MA_STATE_PAGE_PASS physical=98 mobile=1 network=2; exact identities, inherited dates, service limits and indexing preserved",
+        "SD_STATE_PAGE_PASS physical=23 chemotherapy=2; identities, dates, service limits and indexing preserved",
+        "ME_STATE_PAGE_PASS listings=46 with matching identities, dates, contacts and index links",
+        "AUSTRIAN_CARE_IDENTITY_OK 121 distinct sites; branch addresses, phones and services preserved",
+        "GERMANY_CARE_IDENTITY_OK two separate Saarwellingen providers; individual access limits preserved",
+        "NETWORK_CARE_OK one network route; no branch clones, office address, phone invention or physical identity merge",
+        "EUROPE_CONTROLLER_IDENTITIES_OK 61 independently preserved cards",
+        "EUROPE_RECOVERY_OK six-country fail-closed gate; 680 NEW; 53 UPDATE identities/79 fields; baseline hashes and 78 exact identity pairs preserved",
+        "NO_TRACKING_OK",
+        "PUBLIC_PAGE_SHELL_OK 224"
+      ]
+    },
+    "matcher_node": {
+      "result": "PASS",
+      "last_output": [
+        "SOURCE_DERIVED_SELECTION_OK public_reviewed=167/167 pending=0 retained_reviews=187 cases=1732",
+        "MATCHER_SELECTION_OK canonical=344 public=167 checks=1604 criteria=227"
+      ]
+    },
+    "matcher_python": {
+      "result": "PASS",
+      "last_output": [
+        "MATCHER_SELECTION_PARITY_OK public=167 disease_checks=20040",
+        "TUFTS_OSA_COHORT_PARITY_OK cases=17",
+        "PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK",
+        "TARGETED_ACCESS_AND_HISTORY_PARITY_OK"
+      ]
+    },
+    "protocol_sources": {
+      "result": "PASS",
+      "last_output": [
+        "SOURCE_DERIVED_SELECTION_OK public_reviewed=167/167 pending=0 retained_reviews=187 cases=1732"
+      ]
+    },
+    "catalog_load": {
+      "result": "PASS",
+      "last_output": [
+        "Japan: 14 results after delayed load",
+        "USA: 109 results after delayed load",
+        "Catalog-loading regression PASS"
+      ]
+    }
+  }
+}
