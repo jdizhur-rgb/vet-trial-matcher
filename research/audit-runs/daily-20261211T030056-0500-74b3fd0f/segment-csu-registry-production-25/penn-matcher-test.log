@@ -1,0 +1,22 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=164 treatment=157 access=7
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 106 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+SOURCE_DERIVED_SELECTION_OK public_reviewed=164/164 pending=0 retained_reviews=184 cases=1702
+MATCHER_SELECTION_OK canonical=341 public=164 checks=1583 criteria=226
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py
+MATCHER_SELECTION_PARITY_OK public=164 disease_checks=19680
+TUFTS_OSA_COHORT_PARITY_OK cases=17
+PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK
+TARGETED_ACCESS_AND_HISTORY_PARITY_OK
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py
+Traceback (most recent call last):
+  File "/workspace/scratch/05be8568ad93/audit11/scripts/build_static_site.py", line 19, in <module>
+    from site_shell import apply_page_title_component, wrap_html  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'site_shell'
+FAIL /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py: exit 1
