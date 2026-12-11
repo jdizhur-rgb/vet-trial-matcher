@@ -5373,10 +5373,11 @@
         "timezone": "Europe/Amsterdam",
         "canonical_date": null,
         "primary_url": "https://vetoncology.sites.uu.nl/research/interventional/",
-        "evidence_status": "confirmed_closed_no_exact_calendar_day",
-        "current_scope_result": "Первичный Utrecht сообщает, что набор закрыт с сентября 2024; точный день не опубликован, старое приглашение не применяется.",
+        "evidence_status": "completed_without_published_cutoff",
+        "current_scope_result": "Точная актуальная страница Utrecht сохраняет явное закрытие проекта с сентября 2024. Обновление не публикует неоднозначный точный день в месяце; новый enrollment не открыт.",
         "current_observed_date": null,
-        "current_read_at": "2026-12-11T09:16:20+00:00"
+        "current_read_at": "2026-12-11T13:21:11.737640+00:00",
+        "current_primary_url": "https://diergeneeskunde.nl/onderzoek/hersentumoren/"
       },
       "sites": [],
       "processing_assessment": "current_decision",
@@ -5390,6 +5391,17 @@
           "evidence_status": "confirmed_closed_no_exact_calendar_day",
           "observed_date": null,
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/europe-calendar-decisions-13.json"
+        },
+        {
+          "record_id": "eu-nl-utrecht-brain-holmium",
+          "url": "https://diergeneeskunde.nl/onderzoek/hersentumoren/",
+          "opened_at": "2026-12-11T13:21:11.737640+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "a5224ce080c8b4b01ade25f530745fdb509ce1911d46ada8c05f3d6a9503f1bb",
+          "finding": "Точная актуальная страница Utrecht сохраняет явное закрытие проекта с сентября 2024. Обновление не публикует неоднозначный точный день в месяце; новый enrollment не открыт.",
+          "result": "completed_without_published_cutoff",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-16-site-addresses-and-local-protocols.json"
         }
       ],
       "unperformed_steps": []
@@ -5772,14 +5784,28 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://cimcure.com/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_owner_access_date_in_primary",
+        "current_read_at": "2026-12-11T11:39:29.562944+00:00",
+        "current_scope_result": "Содержание CimCure news отделяет ранее опубликованную canine invasive UCC и отдельно HSA от новых человеческих регистраций. Текущий точный срок у UCC clinical center не опубликован, вердикт об открытии не менялся.",
+        "current_primary_url": "https://cimcure.com/news/",
+        "current_observed_date": null
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола eu-nl-versican-vaccine-invuc-contactable и площадок: https://cimcure.com/"
-      ]
+      "processing_assessment": "external_blocker",
+      "actual_current_attempts": [
+        {
+          "record_id": "eu-nl-versican-vaccine-invuc-contactable",
+          "url": "https://cimcure.com/news/",
+          "opened_at": "2026-12-11T11:39:29.562944+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "afaa917ccba1b6474bdd75e1e01600fd19a17a9b3ba1448dc1d0b349206df933",
+          "finding": "Содержание CimCure news отделяет ранее опубликованную canine invasive UCC и отдельно HSA от новых человеческих регистраций. Текущий точный срок у UCC clinical center не опубликован, вердикт об открытии не менялся.",
+          "result": "no_owner_access_date_in_primary",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-16-site-addresses-and-local-protocols.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-nl-cimcure-hsa-vaccine-watch",
