@@ -7811,7 +7811,7 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-11",
       "last_checked_at": "2026-12-11T03:10:03.411000-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": null,
       "content_fingerprint": "sha256:a79cbb5cd5f1cae077291b69f0c460acb7fefc3150c0d9aee75f0f22b6025ee6",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
@@ -7826,8 +7826,7 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://anivivelifesciences.com/treatments",
@@ -7839,8 +7838,7 @@
           "web_result": "web_open_did_not_return_usable_text",
           "error": "Web did not expose usable official content",
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://anivivelifesciences.com/trials",
@@ -7852,21 +7850,63 @@
           "web_result": "web_open_did_not_return_usable_text",
           "error": "Web did not expose usable official content",
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.anivive.com/trials",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:07.350858+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:14:11.858821+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "efd850bef920522bb0a2486d156c8fdf3ec8d28303d861572487c39bb92448f5",
+          "barrier": null,
+          "capture_id": "3c36fd78ad944d7ba52d9ab996e4ebd4-efd850bef920",
+          "bytes": 83529,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/selective-inhibition-of-nuclear-export-sine-and-canine-osteosarcoma-436117/?ref=gallery",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:15:34.938345+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:37.778929+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "6b057605322d505ac3b3f33b31098bbc43a505cd135852107398861ac6e36fc4",
+          "barrier": null,
+          "capture_id": "45bf796761c94f57b9456227f34d9cc5-6b057605322d",
+          "bytes": 36547,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://www.fda.gov/animal-veterinary/cvm-updates/fda-grants-full-approval-first-oral-treatment-lymphoma-dogs",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:05.573775+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:09.251164+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "53719904f5d4c8cf2a95a84bc39aecfee020c9e8ae31feb4b1540b49822a1b20",
+          "barrier": null,
+          "capture_id": "8f3fc291471b4d6188edc6957a244b88-53719904f5d4",
+          "bytes": 33701,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
       "last_route_used": "https://www.anivive.com/trials",
       "notes": "Anivive trial overview current shows one oncology listing, Cornell SINE verdinexor/Laverdia plus carboplatin after appendicular OSA amputation, with old generic Recruiting marker. Exact AVMA 436117 / VCT24005828 remains Completed; Cornell named official project confirms identity distinct from verdinexor alone for brain tumors. Exact Anitrial restriction not retried; existing closed canonical unchanged.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Anivive Lifesciences: 5 current route decisions; HTTP statuses [200, 525, 525]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Join Studies | Anivive Lifesciences Valley Fever FIP Laverdia Treatments SearchLight DNA Pathology Trials Engage Valley Fever What is Coccidioides Health Impacts Where is Valley Fever Gronk Resources FIP Laverdia Treatme 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.anivive.com/trials"
       ],
-      "last_run_source_finding": "Официальный каталог прочитан; отдельно SINE после amputation и неонкологический budesonide. Имя/источник VCT24005828 совпали, действующее AVMA Finished Recruiting, дата периода 28.02.2025. Альтернативные корпоративные body не вернули.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "last_run_source_finding": "Собственный полный список Anivive по видимым именным записям содержит одну OSA SINE и неонкологические DCM, диагностику грибковой болезни и budesonide. Актуальные AVMA каталог и точный документ VCT24005828 подтверждают завершение набора в единственный Cornell протокол. Отдельный коммерческий Laverdia/FDA для лимфомы не является открытой клинической когортой.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+      "last_sufficient_audit_at": "2026-12-11T13:17:43.151250+00:00"
     },
     {
       "id": "canada-ovc-active-oncology-trials",
@@ -12929,13 +12969,55 @@
           "bytes": 139810,
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-07-sponsor-and-hospital-protocols.json",
           "kind": "REQUEST"
+        },
+        {
+          "url": "https://leahlabs.com/",
+          "method": "http",
+          "attempted_at": "2026-12-11T11:39:33.278025+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T11:39:37.596837+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "7fed3e9235e42766790598fd968cd46f9364912e605962d82270d5a027e8e4e8",
+          "barrier": null,
+          "capture_id": "185db1cc33d34a5da243df3c8d54e7ab-7fed3e9235e4",
+          "bytes": 40697,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-11T11:39:14.165261+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T11:39:18.266439+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "e483e23224bd3303112efa2bcec2c762f312934053f9dcf2914412936dffdb1a",
+          "barrier": null,
+          "capture_id": "18ccf65f6cc1426a9c6d21b6edd1e1f3-e483e23224bd",
+          "bytes": 139810,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:09.247280+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:11.367301+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
+          "barrier": null,
+          "capture_id": "7d5e9468455c411c90f2c7a25dd82073-19f6d463aad0",
+          "bytes": 300937,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
         }
       ],
       "last_route_used": "https://leahlabs.com/",
       "notes": "Exact University of Minnesota protocol currently open for the same xenogeneic CD20+ canine B-cell program already in sponsor record leah-bcell-cart-2026; earlier umn-car-t-bcell-lymphoma has same exact study URL and historical On hold, remains inactive as confirmed duplicate. Site medical center and clinical research contacts 1365 Gortner Ave St. Paul, not Minneapolis; confirmed current funding includes screening, $2,000 downstream UMN-only cancer care credit and up to $4,000 local complications. Missouri current exact institutional protocol and known costs remain; Ohio named by sponsor but current Columbus trial roster did not corroborate detailed local intake/terms. No expansion or automatic third-site closure.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: LEAH Labs — funded canine B-cell lymphoma CAR-T clinical trial: 4 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=4. Current excerpt: LEAH Labs — LifEngine Animal Health Laboratories LEAH LABORATORIES Mission Science Clinical Trial Team Contact LifEngine Animal Health Laboratories Fighting cancer at both ends of the leash We engineer living immune cell 19 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://leahlabs.com/",
@@ -12943,8 +13025,8 @@
         "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
         "https://vmc.vet.osu.edu/clinical-trials-office/current-trials"
       ],
-      "last_run_source_finding": "Спонсор прямо называет три места в общей кампании, текущие именные Minnesota и Missouri публикуют разные условия и расходы. Ohio нет локальной карточки в текущем Ohio oncology списке; площадка в каталоге уже помечена как подтверждённая спонсором, местный слот подлежит проверке. Окончание набора и страница Ohio остаются публичным пробелом.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-07-sponsor-and-hospital-protocols.json"
+      "last_run_source_finding": "LEAH, прямой текущий Minnesota clinical recruitment, Missouri и действующие Ohio current trials сверены. Minnesota и Missouri публикуют разные местные условия. Действующий список Ohio не печатает именную LEAH ветку или local fee schedule. Сохраняется формулировка sponsor-confirmed Ohio, а не подтверждение места клиникой.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "usa-oklahoma-state-clinical-trials",
@@ -13186,7 +13268,118 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.vosrc.net/about-us/staff/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:33.285069+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:36.736505+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "e8c2a4f03d1b5a6261cf21faeade95ad7c5330fe26b36fa45e7ad909965258d2",
+          "barrier": null,
+          "capture_id": "74b9ae81d779446e99252afb884cc5aa-e8c2a4f03d1b",
+          "bytes": 31833,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/electrochemotherapy-for-nasal-cancer-126469/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:53.204893+00:00",
+          "http_status": 302,
+          "completed_at": "2026-12-11T13:14:56.728549+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "capture_id": "d2c77568928e468eb92f4f57dcf960bc-e3b0c44298fc",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:56.730836+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:00.292713+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "58103498127d1198c4b534aa0f4c995536c3d75e676bd2021eea241061a04a4c",
+          "barrier": null,
+          "capture_id": "06595a9eacef4e1cbe4ad1917a44dd63-58103498127d",
+          "bytes": 38866,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/electrochemotherapy-for-bone-cancer-419848/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:53.207653+00:00",
+          "http_status": 302,
+          "completed_at": "2026-12-11T13:14:58.429978+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "capture_id": "cff232dfe6b84cf098614ac4b7a6f053-e3b0c44298fc",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:58.432176+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:00.204671+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "e0ae159131c14be84ed011a856953696433cb8ec73174d81b891b2dbe5406758",
+          "barrier": null,
+          "capture_id": "550eae1dfd5f4656b965d96c7958842f-e0ae159131c1",
+          "bytes": 38183,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:15:00.293472+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:02.968694+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "a17febb34578374196b24243d1042c32207d63ba5bedd6390d99ed3e460983f4",
+          "barrier": null,
+          "capture_id": "754382c6f4524569b893128ab3adac1a-a17febb34578",
+          "bytes": 37573,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:15:02.969083+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:05.462400+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "d6fdde9460223297ae85f6bb1823c6a8b04744a16e254d9fd2956d261bc0fef0",
+          "barrier": null,
+          "capture_id": "d82144c9116244168621ace760d15b93-d6fdde946022",
+          "bytes": 38957,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:15:00.205131+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:15:03.056855+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "b6cd34f2311e3be3643af7870aa180889a7d4a12605e4ca81880361cb3657c82",
+          "barrier": null,
+          "capture_id": "7f71b603a65d49b384895775f754d73e-b6cd34f2311e",
+          "bytes": 39458,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
@@ -13194,13 +13387,13 @@
       "notes": "Veterinary Oncology Services — VCS-listed trial source: reviewed 1 configured current routes; readable=0, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Oncology Services — VCS-listed trial source: 2 current route decisions; HTTP statuses [503]; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.petcancerinformation.com"
       ],
-      "last_run_source_finding": "Официальная домашняя страница VOS публикует услуги и центральный контакт, но не именной местный набор. Три прямые карточки AVMA отдельно подтвердили назальную, костную и метастатическую записи VOS.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "last_run_source_finding": "Пять точных AVMA карточек перепроверены, отдельные календарные периоды сохранены. В одних указаны общие Florida/Alaska/NY, у cementoplasty — Boca Raton, Anchorage и New York, у отдельной ветки иной текст. Врачебная страница West Chester не привязана к этим идентификаторам. Прямой сметы или подтверждённых local slots поиск по ID не дал.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "italy-bologna-oncology-clinical-trials",
@@ -13746,8 +13939,7 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
@@ -13759,8 +13951,7 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/",
@@ -13772,7 +13963,34 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:01.036974+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:05.570483+00:00",
+          "content_type": "text/html",
+          "sha256": "b95457a4f6c91c1db03842c9b4d4579bd3efbb432198f848653481e43e1519cd",
+          "barrier": null,
+          "capture_id": "4a562beeb1714e4c8e49d703cc1864fe-b95457a4f6c9",
+          "bytes": 23858,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:15.757858+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:14:19.360264+00:00",
+          "content_type": "text/html",
+          "sha256": "346394c911cf4ca158a32c10edf4b3610c1449981bc2a57bbc48f2fbaa182656",
+          "barrier": null,
+          "capture_id": "61934637cca746858462f89455a9e75d-346394c911cf",
+          "bytes": 23928,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
@@ -13780,15 +13998,15 @@
       "notes": "LMU Munich small-animal clinical research: reviewed 3 configured current routes; readable=3, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: LMU Munich small-animal clinical research: 3 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=3. Current excerpt: Forschung - Kleintierklinik - LMU München Navigation und Service Direkt zu: Inhalt Hauptnavigation Suche Kleintierklinik Hauptnavigation EN Zur englischen Sprachversion / Switch to English Suche öffnen/schließen Sie sind 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/",
         "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
         "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/"
       ],
-      "last_run_source_finding": "Именная страница palliative nerve block описывает обезболивание OSA; ссылка из общего каталога с заголовком Palladia/thyroid фактически возвращает такой же текст про нервный блок, с другим опубликованным e-mail координатора. Это конфликт ссылки и тела, не два подтверждённых протокола.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "last_run_source_finding": "Проверены два разных официальных URL. Заголовок Palladia/thyroid соседствует с телом другой OSA palliative работы, а именной лист palliative подтверждает обезболивание. Проверка отдельного названия, английского/немецкого перечней и PDF не предъявила надлежащую отдельную страницу thyroid. Дублирование тела не выдаётся за противоопухолевую работу.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "germany-dvg-veterinary-clinical-studies",
@@ -16975,7 +17193,62 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.dogcancertcc.com/clinical-trials",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:07:31.039783+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:07:34.636223+00:00",
+          "content_type": "text/html;charset=utf-8",
+          "sha256": "7dada0489e77fa9b93df9fde793b8e73a5dbac0ccf9d16094554341b695bec90",
+          "barrier": null,
+          "capture_id": "aa8d2666830a46ba81c2cc614fbc116c-7dada0489e77",
+          "bytes": 221855,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2023/05/Oncology-B7H3-CAR-Tcells-Study.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:14:11.891221+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:14:15.636596+00:00",
+          "content_type": "application/pdf",
+          "sha256": "f14f713c2d8e3bf7b83380def2330b984914a6571c36e70df1f2c12c166b0d40",
+          "barrier": null,
+          "capture_id": "5a234ef7fd8b4dbea97527806f30f3f6-f14f713c2d8e",
+          "bytes": 154406,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-11T11:39:01.769417+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T11:39:06.358250+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "2d3b3ee8a4c0e216cf3f9ca1b57f3298cac4373f22a90d2f821737daf105c292",
+          "barrier": null,
+          "capture_id": "8db0e84dd8fd43e382fd58547b52a18b-2d3b3ee8a4c0",
+          "bytes": 69561,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:09.247280+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:11.367301+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
+          "barrier": null,
+          "capture_id": "7d5e9468455c411c90f2c7a25dd82073-19f6d463aad0",
+          "bytes": 300937,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
@@ -16983,13 +17256,13 @@
       "notes": "DogCancerTCC clinical-trial discovery directory: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: DogCancerTCC clinical-trial discovery directory: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials — Transitional Cell Carcinoma (TCC) in Dogs and Cats 0 Let’s Find a Cure for Transitional Cell Carcinoma… Donate Now to Purdue University’s Bladder Cancer Research Fund for Canines. Skip to Content Transi 4 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.dogcancertcc.com/clinical-trials"
       ],
-      "last_run_source_finding": "Вторичный список различает enitociclib CDK9 Purdue, EGFR/HER2 Yale, NIH972 CSU, B7H3 Illinois, разные probiotics/NCSU и OSU, и NCSU IL12. Старые «open» противоречат точному AVMA Ohio и текущему сроку NC State; не считать список текущими наборами.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "last_run_source_finding": "Ссылки сверены с первичными NIH 972 CSU, архивным Illinois B7H3 PDF и действующим Illinois roster, отдельным MedVet и точными Ohio/NCSU. Ни рекламный старый список, ни исторические PDFs не открывают дату и локальный intake. Purdue CDK9 по независимой карточке противоречит более позднему классифицированному статусу.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "south-africa-saaca-research-foundation",
@@ -17545,8 +17818,7 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
@@ -17558,7 +17830,62 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/interne-kleintiere/lymphom",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:01.039386+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:05.956870+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "fc14642926089746f7ca403bf3ae3441666eb1240f1e425a5e83c1ca851eb4b2",
+          "barrier": null,
+          "capture_id": "641d7956139347ebb135fae2458c2d21-fc1464292608",
+          "bytes": 95907,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/en/donation-communication/lymphoma-research-for-cats",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:33.523473+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:37.325871+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "4c6919839ee6579b78ba0eb9291f950086d598544aad5868b2aac85b4d27e2ae",
+          "barrier": null,
+          "capture_id": "8329be75b2e1422186b8f1bd0d8c7869-4c6919839ee6",
+          "bytes": 96901,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/en/internal-medicine-small-animals/forschung",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:33.565308+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:37.227695+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "c984ba8b15424a23cf2800f3757de4b3209e4461d5d66c081ee4f03998fd6c94",
+          "barrier": null,
+          "capture_id": "94e4fdabe0b84d06b60940343e53490a-c984ba8b1542",
+          "bytes": 89495,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://bbmri.at/for-researchers/biobank-cohorts/?newsParameter=18631",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:12:33.638980+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:12:38.816991+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "2d7ece5e4b014cc256f65f2507f367459ce2171052837fed2760cfcd8f785efc",
+          "barrier": null,
+          "capture_id": "ed4070dfaecc423781dfc9f76867dbdd-2d7ece5e4b01",
+          "bytes": 368856,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
@@ -17566,14 +17893,14 @@
       "notes": "Vienna 2016 named invitation and 2020 coverage are historical now. Current Vetmeduni page says diagnostics research completed/fundraising completed, not a current intake notice. It is not proof of explicit closure of every therapeutic project. No exact new clinical opportunity shown in permitted sources.",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Vetmeduni Vienna — feline alimentary lymphoma clinical invitation: 4 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.vetmeduni.ac.at/fileadmin/v/interne-kleintiere/onkologie/Katzenlymphomstudie_20160510.pdf",
         "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf"
       ],
-      "last_run_source_finding": "Разрешённая именная памятка клиники Вены для кошачьей лимфомы идентифицируется документом 2016; другой материал — общий выпуск Vetmed 2020, не новое приглашение. Не смешивать с собачьим Masivet AB08016 от 2010.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "last_run_source_finding": "Именная страница Felines Lymphom описывает анализ образцов и работы. Fundraising статья ссылается на уже проведённое исследование, биобанк и общий University Research не предлагают новую лечебную группу. Отдельный исторический PDF датирован 2016; современного точного владельческого объявления поиск не показал.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "es-hifasvet-oncology-research",
@@ -18620,15 +18947,15 @@
         "https://penvetreferral.com.au/saving-limbs-changing-lives/"
       ],
       "required_cadence": "daily",
-      "last_result": "partial",
+      "last_result": "reachable",
       "notes": "Current investigator exact primary invitation says one place remains, same canine distal limb STS cohort and physical treatment partner. Separate Peninsula primary owner description compares same collaboration. Does not establish holiday availability, no closing date, existing owner triage and costs kept.",
       "last_checked": "2026-12-11",
       "content_fingerprint": "sha256:a1858e07a4d4a4d263fff29b34cf80d481d25eeb4c03c9d7645563bc3c6a7155",
       "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
       "last_checked_at": "2026-12-11T03:10:18.792000-05:00",
       "last_audit_run_id": "daily-20261211T030056-0500-74b3fd0f",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_attempts": [
         {
           "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
@@ -18640,8 +18967,7 @@
           "web_result": "web_open_did_not_return_usable_text",
           "error": "Web did not expose usable official content",
           "barrier": null,
-          "original_observed_at": null,
-          "kind": "REQUEST"
+          "original_observed_at": null
         },
         {
           "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
@@ -18653,20 +18979,61 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.drarthurhouse.com.au/clinical-trials",
+          "method": "http",
+          "attempted_at": "2026-12-11T12:55:38.303623+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T12:55:42.160400+00:00",
+          "content_type": "text/html;charset=utf-8",
+          "sha256": "56e39bd9ea3c624c4b77bdeddde9b0a6e1fccd63f50996154edbbfcab3cc2c34",
+          "barrier": null,
+          "capture_id": "9ebf9bec7e2a41aa93ac336a34e2038d-56e39bd9ea3c",
+          "bytes": 360162,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://www.drarthurhouse.com.au/saving-dogs-legs",
+          "method": "http",
+          "attempted_at": "2026-12-11T12:55:38.300680+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T12:55:42.053012+00:00",
+          "content_type": "text/html;charset=utf-8",
+          "sha256": "be526a5950cc5eac590dae10a62ce684bd1bc793a3847d840eff3ba805ea32bd",
+          "barrier": null,
+          "capture_id": "938151302b004e4abbdb77f98be083a9-be526a5950cc",
+          "bytes": 210937,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+          "method": "http",
+          "attempted_at": "2026-12-11T12:55:38.298812+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T12:55:42.738716+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "74108f5c0936717753456c4f9f00e4752ab9e938ba1271d4a531abc2df5338a5",
+          "barrier": null,
+          "capture_id": "63dd1ed949c0421ea46333543ff6ca9d-74108f5c0936",
+          "bytes": 82118,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
-      "last_route_used": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+      "last_route_used": "https://www.drarthurhouse.com.au/clinical-trials",
       "last_http_status": null,
       "prior_notes_before_20261128_checkpoint": "Direct investigator protocol and clinic protocol describe the same Australian Synchrotron pilot; one place reported on investigator page on 2026-11-27.",
       "fingerprint_routes": [
         "https://penvetreferral.com.au/saving-limbs-changing-lives/",
         "https://www.drarthurhouse.com.au/saving-dogs-legs"
       ],
-      "last_run_source_finding": "Точный именной Peninsula листок описывает distal-limb STS и synchrotron при риске ампутации; отдельно сайтом исследователя текущую вместимость полностью подтвердить не удалось.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json",
-      "last_sufficient_audit_at": "2026-12-07T04:24:29.667420-05:00"
+      "last_run_source_finding": "Собственный current roster хирурга содержит один релевантный онкологический протокол, отдельные ветки brachycephaly/arthritis классифицированы вне онкологии. Прямой лист говорит об одном возможном месте в текущей фазе без даты обновления; Peninsula подтверждает тот же протокол и 12 исходных мест. Фактическая декабрьская квота и смета не опубликованы как датированные данные.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+      "last_sufficient_audit_at": "2026-12-11T13:17:43.151250+00:00"
     },
     {
       "id": "usa-first-coast-clinical-studies",
@@ -19045,14 +19412,41 @@
           "web_result": "usable_primary_content",
           "error": null,
           "barrier": null,
-          "original_observed_at": null,
+          "original_observed_at": null
+        },
+        {
+          "url": "https://www.ucdavis.edu/health/news/new-uc-davis-center-seeks-better-brain-tumor-treatments-people-and-pets",
+          "method": "http",
+          "attempted_at": "2026-12-11T13:13:31.648881+00:00",
+          "http_status": 200,
+          "completed_at": "2026-12-11T13:13:35.951610+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "sha256": "4c79955e39ae202dcc5b8f1d406062c65b677529dea3b38a1b4618821b29c360",
+          "barrier": null,
+          "capture_id": "eedc12baa7a34a5d865eb7ff0bbce11f-4c79955e39ae",
+          "bytes": 125672,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
+          "kind": "REQUEST"
+        },
+        {
+          "url": "https://behavior.vetmed.ucdavis.edu/news/new-uc-davis-center-unites-human-and-veterinary-medicine-advance-brain-tumor-care",
+          "method": "http",
+          "attempted_at": "2026-12-11T12:55:42.742731+00:00",
+          "http_status": 403,
+          "completed_at": "2026-12-11T12:55:46.508345+00:00",
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "8ceec87617eca7dad52aa9b4bda5d27995be3259190df74e80427e53f69a26eb",
+          "barrier": "explicit_http_denial",
+          "capture_id": "f067281a9df642fdbe12f157eff0cf35-8ceec87617ec",
+          "bytes": 5821,
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json",
           "kind": "REQUEST"
         }
       ],
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "Точный lab URL удержан. Допустимая университетская новость 03.09.2026 различает CARE (лекарство + RT) и PRISM (наблюдение/паллиативный и radiation paths), но не публикует enrollment cutoff. AVMA CARE расходится на сутки с первичной сохранённой датой.",
-      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/source-audit-date-readback.json"
+      "processing_complete": true,
+      "last_run_source_finding": "Разрешённая официальная UC Davis новость от 23 сентября различает CARE, PRISM и историю fluorescence-guided surgery. Лабораторный источник сохранён под точным ограничением, второй URL вернул 403 в текущем проходе. Сентябрьское описание не обновляет декабрьские места и сроки.",
+      "last_audit_decision_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-15-clinic-rosters-calendar-and-thresholds.json"
     },
     {
       "id": "japan-gifu-vmc-neurology-clinical-trials",
