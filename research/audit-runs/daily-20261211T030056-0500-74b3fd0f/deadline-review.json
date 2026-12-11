@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261211T030056-0500-74b3fd0f",
   "canonical_total": 341,
-  "compared_at": "2026-12-11T05:13:03.279837-05:00",
+  "compared_at": "2026-12-11T05:27:10.000977-05:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -2349,14 +2349,24 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://vetmed.iastate.edu/vmc/clinical-trials/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://vetmed.iastate.edu/vmc/clinical-trials/cerumen-as-a-biomatrix-for-canine-lymphoma-screening/",
+        "current_read_at": "2026-12-11T10:01:57.090Z",
+        "current_scope_result": "Именной актуальный Iowa State документ — отбор образцов для диагностической работы, без календарного дня. Ни одна группа не получает лечебное вмешательство по протоколу."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола isu-lymphoma-cerumen и площадок: https://vetmed.iastate.edu/vmc/clinical-trials/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "isu-lymphoma-cerumen",
+          "source_url": "https://vetmed.iastate.edu/vmc/clinical-trials/cerumen-as-a-biomatrix-for-canine-lymphoma-screening/",
+          "checked_at": "2026-12-11T10:01:57.090Z",
+          "finding": "Именной актуальный Iowa State документ — отбор образцов для диагностической работы, без календарного дня. Ни одна группа не получает лечебное вмешательство по протоколу.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/private-networks-local-recheck-26.json",
+          "proof": "turn876349358view1, lines 82–109"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "tamu-insulinoma-icg",
@@ -2383,14 +2393,24 @@
         "timezone": "America/New_York",
         "canonical_date": null,
         "primary_url": "https://vetmed.tennessee.edu/research/clinical-trials/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://vetmed.tennessee.edu/wp-content/uploads/sites/4/UTCVM_ONC-CLINICAL-TRIAL_Thyroid-in-Dogs4.pdf",
+        "current_read_at": "2026-12-11T10:20:57.436Z",
+        "current_scope_result": "UTCVM именная брошюра: один диагностический забор крови для оценки гормонов при thyroid carcinoma; календарное отсечение не указано. Это не предложение лечения."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ut-thyroid-function-carcinoma и площадок: https://vetmed.tennessee.edu/research/clinical-trials/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ut-thyroid-function-carcinoma",
+          "source_url": "https://vetmed.tennessee.edu/wp-content/uploads/sites/4/UTCVM_ONC-CLINICAL-TRIAL_Thyroid-in-Dogs4.pdf",
+          "checked_at": "2026-12-11T10:20:57.436Z",
+          "finding": "UTCVM именная брошюра: один диагностический забор крови для оценки гормонов при thyroid carcinoma; календарное отсечение не указано. Это не предложение лечения.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/private-networks-local-recheck-26.json",
+          "proof": "turn977729454view0 PDF 1, lines 18–29"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ill-osa-car-t-current",
@@ -2730,10 +2750,18 @@
         "timezone": "America/Denver",
         "canonical_date": "2027-12-31",
         "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2027-12-31",
+        "current_timezone": "America/Denver",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/fast-carboplatin-for-dogs-with-bone-cancer-505975/?ref=gallery",
+        "current_read_at": "2026-12-11T10:18:30.521Z",
+        "current_scope_result": "Exact AVMA Recruitment period from 2024-07-13 to 2027-12-31 matches retained calendar; local CSU IACUC 5721 does not give a different cutoff.",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2027-12-31T23:59:59.999999-07:00",
+        "extension_evidence": "Same as retained local study cutoff; no conflicting local cutoff found in exact CSU card."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
+      "processing_assessment": "current_decision",
       "actual_current_attempts": [
         {
           "record_id": "csu-osa-expedited-carboplatin",
@@ -2748,11 +2776,17 @@
           "wording_type": "Local recruitment page has no separate end",
           "finding": "Точная CSU карточка даёт Active - Recruiting и IACUC 5721, однако собственного календарного отсечения не публикует. Проверить точную AVMA VCT24005832 независимо; существующий 31.12.2027 не стирать.",
           "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        },
+        {
+          "record_id": "csu-osa-expedited-carboplatin",
+          "source_url": "https://veterinaryclinicaltrials.org/s/fast-carboplatin-for-dogs-with-bone-cancer-505975/?ref=gallery",
+          "checked_at": "2026-12-11T10:18:30.521Z",
+          "local_scope": "America/Denver",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/csu-expedited-direct-date-id-25.json",
+          "finding": "AVMA direct rendered Recruitment period for exact VCT24005832."
         }
       ],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола csu-osa-expedited-carboplatin и площадок: https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/"
-      ]
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-doxorubicin-observational",
@@ -4949,7 +4983,16 @@
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "record_id": "medvet-egfr-her2-vaccine-2026",
+          "source_url": "https://www.ccralliance.org/yale-status",
+          "checked_at": "2026-12-11T10:21:44.629Z",
+          "finding": "CCA site status and current sponsor/MedVet pathway affirm same ten listed sites and no cutoff in this roster. Chicago, Richmond, Columbia marked not enrolling; MedVet separately confirms Chicago paused. Santa Fe unresolved separately. No current separate local cutoff available for all sites.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/private-networks-local-recheck-26.json",
+          "proof": "turn receiver metadata in saved public status; local scope not extrapolated"
+        }
+      ],
       "unperformed_steps": [
         "Сверить текущий срок точного протокола medvet-egfr-her2-vaccine-2026 и площадок: https://www.medvet.com/clinical-studies/"
       ]
@@ -6195,14 +6238,24 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
+        "current_read_at": "2026-12-11T10:20:57.469Z",
+        "current_scope_result": "Просмотр страницы подписанного VROC Study 4: canine melanoma, две формы введения carboplatin с/без HIFU. Запланированное участие/наблюдение от зачисления, календарного отсечения нет."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола utsw-vroc-melanoma-carboplatin-hifu и площадок: https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "utsw-vroc-melanoma-carboplatin-hifu",
+          "source_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
+          "checked_at": "2026-12-11T10:20:57.469Z",
+          "finding": "Просмотр страницы подписанного VROC Study 4: canine melanoma, две формы введения carboplatin с/без HIFU. Запланированное участие/наблюдение от зачисления, календарного отсечения нет.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/private-networks-local-recheck-26.json",
+          "proof": "turn226667333view0 rendered PDF page 1; exact child linked from current VROC index"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-compassionate-advanced-unresectable",
