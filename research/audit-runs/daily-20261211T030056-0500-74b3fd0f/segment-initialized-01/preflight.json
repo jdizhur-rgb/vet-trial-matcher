@@ -1,0 +1,72 @@
+{
+  "status": "BLOCKING",
+  "safe_to_continue": false,
+  "checks": [
+    {
+      "name": "audit-checkpoint-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.012s\n\nOK"
+    },
+    {
+      "name": "audit-recovery-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.036s\n\nOK"
+    },
+    {
+      "name": "audit-execution-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.022s\n\nOK"
+    },
+    {
+      "name": "audit-gap-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK"
+    },
+    {
+      "name": "audit-route-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+    },
+    {
+      "name": "audit-studypage-capture-regressions",
+      "ok": true,
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+    },
+    {
+      "name": "catalog",
+      "ok": true,
+      "returncode": 0,
+      "output": "TRIAL_CATALOG_VALIDATION_OK records=341 unique_ids=341 active=164 required_active_fields=11"
+    },
+    {
+      "name": "sources",
+      "ok": true,
+      "returncode": 0,
+      "output": "SOURCE_INVENTORY_VALIDATION_OK sources=187 digest=681f6edec282"
+    },
+    {
+      "name": "hygiene",
+      "ok": false,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/05be8568ad93/audit11/scripts/validate_repository_hygiene.py\", line 65, in <module>\n    main()\n  File \"/workspace/scratch/05be8568ad93/audit11/scripts/validate_repository_hygiene.py\", line 49, in main\n    for name in tracked_files():\n                ^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/05be8568ad93/audit11/scripts/validate_repository_hygiene.py\", line 25, in tracked_files\n    result = subprocess.run(\n             ^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'ls-files']' returned non-zero exit status 128."
+    },
+    {
+      "name": "matcher-selection",
+      "ok": true,
+      "returncode": 0,
+      "output": "MATCHER_SELECTION_PARITY_OK public=164 disease_checks=19680\nTUFTS_OSA_COHORT_PARITY_OK cases=17\nPRIMARY_SITE_LINEAGE_PHASE_PARITY_OK\nTARGETED_ACCESS_AND_HISTORY_PARITY_OK"
+    },
+    {
+      "name": "streamlit",
+      "ok": false,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/05be8568ad93/audit11/scripts/test_streamlit_pages.py\", line 5, in <module>\n    from streamlit.testing.v1 import AppTest\nModuleNotFoundError: No module named 'streamlit'"
+    }
+  ]
+}
