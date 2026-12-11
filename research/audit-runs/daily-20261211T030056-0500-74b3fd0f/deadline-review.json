@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261211T030056-0500-74b3fd0f",
   "canonical_total": 341,
-  "compared_at": "2026-12-11T03:27:34.461862-05:00",
+  "compared_at": "2026-12-11T03:36:57.343601-05:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -872,14 +872,30 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2027-07-30",
         "primary_url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:28.701Z",
+        "current_observed_date": "2027-07-30",
+        "current_scope_result": "Confirmed registry date and single Bend address, no recruiting Pullman location proven. Registry describes primary safety/feasibility, so applicability as treatment access is not inferred from this listing alone. Registry source of funding is not an itemized owner payment schedule.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола wsu-sts-local-immunotherapy и площадок: https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "wsu-sts-local-immunotherapy",
+          "vct": "VCT26005966",
+          "observed_at": "2026-12-11T08:34:28.701Z",
+          "url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+          "recruitment_end": "2027-07-30",
+          "status": "Shows recruiting in gallery; visible prescreen control",
+          "sites": [
+            "Bend, OR"
+          ],
+          "finding": "Confirmed registry date and single Bend address, no recruiting Pullman location proven. Registry describes primary safety/feasibility, so applicability as treatment access is not inferred from this listing alone. Registry source of funding is not an itemized owner payment schedule.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-bcell-immunomod",
@@ -1554,13 +1570,31 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2028-06-30",
         "primary_url": "https://studypages.com/s/fluorescence-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-in-dogs-679907/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "rendered_date_differs_from_retained_primary",
+        "current_read_at": "2026-12-11T08:34:22.363Z",
+        "current_observed_date": "2028-06-29",
+        "current_scope_result": "Registry renders 2028-06-29, one day earlier than catalog basis. Different rendering/date versions not arbitrarily reconciled; check UC Davis exact primary or registered UTC/local display before changing published date.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/"
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "trial_id": "ucd-oral-margin",
+          "vct": "VCT26005960",
+          "observed_at": "2026-12-11T08:34:22.363Z",
+          "url": "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/",
+          "recruitment_end": "2028-06-29",
+          "status": "Recruiting with public interest control",
+          "sites": [
+            "1 Garrod Dr, Davis, CA"
+          ],
+          "finding": "Registry renders 2028-06-29, one day earlier than catalog basis. Different rendering/date versions not arbitrarily reconciled; check UC Davis exact primary or registered UTC/local display before changing published date.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
       "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-oral-margin и площадок: https://studypages.com/s/fluorescence-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-in-dogs-679907/"
+        "Проверить VCCT-26-008 в именной карточке UC Davis и дату локального окончания; нельзя вывести её из разных AVMA представлений."
       ]
     },
     {
@@ -4126,13 +4160,15 @@
         "timezone": "America/New_York",
         "canonical_date": "2026-09-30",
         "primary_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
-        "evidence_status": "confirmed_published_enrollment_end",
-        "current_scope_result": "Именная NC State страница UCC указывает завершение набора 09/30/2026; на прочитанной странице новая дата не указана.",
-        "current_observed_date": "2026-09-30",
-        "current_read_at": "2026-12-11T08:12:02.360Z"
+        "evidence_status": "explicit_local_2026_cutoff_conflicts_with_registry_2028",
+        "current_scope_result": "Matches the invasive bladder cancer study. Current dated NC State primary in protocol-document-ncsu-canine-ucc-il12 still reports 09/30/2026. AVMA period alone is not a confirmed explicit later institution intake date. Keep exclusion and preserve the original 2026 evidence while checking for a named extension.",
+        "current_observed_date": "2028-09-30",
+        "current_read_at": "2026-12-11T08:33:49.207Z",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/",
+        "preferred_unchanged_date": "2026-09-30"
       },
       "sites": [],
-      "processing_assessment": "current_decision",
+      "processing_assessment": "executor_unfinished",
       "actual_current_attempts": [
         {
           "record_id": "ncsu-canine-ucc-il12",
@@ -4146,9 +4182,24 @@
           "site_dates_retained": [],
           "canonical_date_at_start": "2026-09-30",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/current-deadline-decisions.json"
+        },
+        {
+          "trial_id": "ncsu-canine-ucc-il12",
+          "vct": "VCT26005951",
+          "observed_at": "2026-12-11T08:33:49.207Z",
+          "url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/",
+          "recruitment_end": "2028-09-30",
+          "status": "Registry displays recruiting/interest control; conflict with exact current institution enrollment finish 2026-09-30",
+          "sites": [
+            "Raleigh, NC"
+          ],
+          "finding": "Matches the invasive bladder cancer study. Current dated NC State primary in protocol-document-ncsu-canine-ucc-il12 still reports 09/30/2026. AVMA period alone is not a confirmed explicit later institution intake date. Keep exclusion and preserve the original 2026 evidence while checking for a named extension.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
         }
       ],
-      "unperformed_steps": []
+      "unperformed_steps": [
+        "Проверить есть ли новое датированное объявление NC State о продлении VCT26005951; для каталога сохранён первичный местный Enrollment Finish 2026-09-30."
+      ]
     },
     {
       "record_id": "ncsu-canine-sts-xcsgel",
@@ -4784,14 +4835,30 @@
         "timezone": "America/New_York",
         "canonical_date": "2028-02-03",
         "primary_url": "https://www.vet.upenn.edu/clinical-trial/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:33:39.652Z",
+        "current_observed_date": "2028-02-03",
+        "current_scope_result": "Exact active Penn clinical protocol. Evidence or suspicion of prostatic carcinoma is explicitly allowed, with covered aspirate if diagnosis not already made; prior therapy at the PI's discretion and measurable disease must persist if treated; local handling and attendance required. Listed post-enrollment diagnostics, study intervention, admission and study rechecks covered. Named PI David Holt and public study inquiry are printed. No contacting or form submission.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола penn-psma-theranostic-prostate и площадок: https://www.vet.upenn.edu/clinical-trial/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "penn-psma-theranostic-prostate",
+          "vct": "VCT25005866",
+          "observed_at": "2026-12-11T08:33:39.652Z",
+          "url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+          "recruitment_end": "2028-02-03",
+          "status": "Recruiting; active public interest control",
+          "sites": [
+            "Ryan Veterinary Hospital, PennVet, 3900 Spruce St, Philadelphia"
+          ],
+          "finding": "Exact active Penn clinical protocol. Evidence or suspicion of prostatic carcinoma is explicitly allowed, with covered aspirate if diagnosis not already made; prior therapy at the PI's discretion and measurable disease must persist if treated; local handling and attendance required. Listed post-enrollment diagnostics, study intervention, admission and study rechecks covered. Named PI David Holt and public study inquiry are printed. No contacting or form submission.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "vt-thyroid-histotripsy",
@@ -5478,14 +5545,27 @@
         "timezone": "America/New_York",
         "canonical_date": "2028-08-01",
         "primary_url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:33.594Z",
+        "current_observed_date": "2028-08-01",
+        "current_scope_result": "Exact AVMA active limb-OSA immunotherapy cohort repeats no prior osteosarcoma treatment/chemotherapy for other cancer. Other CIGAT cryotherapy/STING materials do not prove a separate current site or reuse of coverage.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола jhu-cigat-osa-cryo-immunotherapy-2026 и площадок: https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "jhu-cigat-osa-cryo-immunotherapy-2026",
+          "vct": "VCT26005952",
+          "observed_at": "2026-12-11T08:34:33.594Z",
+          "url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/",
+          "recruitment_end": "2028-08-01",
+          "status": "Active - Recruiting",
+          "finding": "Exact AVMA active limb-OSA immunotherapy cohort repeats no prior osteosarcoma treatment/chemotherapy for other cancer. Other CIGAT cryotherapy/STING materials do not prove a separate current site or reuse of coverage.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "jhu-cigat-brain-rt-tmz-2026",
@@ -5687,14 +5767,30 @@
         "timezone": "America/New_York",
         "canonical_date": "2028-06-15",
         "primary_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:40.830Z",
+        "current_observed_date": "2028-06-15",
+        "current_scope_result": "Separate labelled metastatic-OSA radiotherapy cohort in Baltimore, not VCT26005952. NCI sponsor acknowledged, not public confirmation of covered owner charges. Existing exclusion pending named treating-center documentation preserved.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола jhu-metastatic-osa-actinium и площадок: https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "jhu-metastatic-osa-actinium",
+          "vct": "VCT25005901",
+          "observed_at": "2026-12-11T08:34:40.830Z",
+          "url": "https://veterinaryclinicaltrials.org/s/radiotherapy-trial-for-metastatic-bone-cancer-in-dogs-608560/",
+          "recruitment_end": "2028-06-15",
+          "status": "Registry lists recruiting; provider exact reconfirmation remains absent",
+          "sites": [
+            "Baltimore, MD"
+          ],
+          "finding": "Separate labelled metastatic-OSA radiotherapy cohort in Baltimore, not VCT26005952. NCI sponsor acknowledged, not public confirmation of covered owner charges. Existing exclusion pending named treating-center documentation preserved.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "osu-oral-melanoma",
@@ -7224,14 +7320,30 @@
         "timezone": null,
         "canonical_date": "2029-01-10",
         "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/?ref=gallery",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:08.724Z",
+        "current_observed_date": "2029-01-10",
+        "current_scope_result": "Exact canine/feline nasal cohort, not bone ECT. Registry shows central investigator but no named treating branch or itemized costs.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/?ref=gallery"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола usa-vos-vct24005857-nasal-ect и площадок: https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/?ref=gallery"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "usa-vos-vct24005857-nasal-ect",
+          "vct": "VCT24005857",
+          "observed_at": "2026-12-11T08:34:08.724Z",
+          "url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/?ref=gallery",
+          "recruitment_end": "2029-01-10",
+          "status": "Active - Recruiting",
+          "sites": [
+            "Veterinary Oncology Services, New York (registry labels location approximate)"
+          ],
+          "finding": "Exact canine/feline nasal cohort, not bone ECT. Registry shows central investigator but no named treating branch or itemized costs.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "usa-vos-vct24005858-bone-ect",
@@ -7255,14 +7367,30 @@
         "timezone": null,
         "canonical_date": "2029-01-10",
         "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/?ref=gallery",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:03.877Z",
+        "current_observed_date": "2029-01-10",
+        "current_scope_result": "Exact canine/feline primary/metastatic bone cohort. Registry confirms central investigator but no named treating branch or owner charges.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/?ref=gallery"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола usa-vos-vct24005858-bone-ect и площадок: https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/?ref=gallery"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "usa-vos-vct24005858-bone-ect",
+          "vct": "VCT24005858",
+          "observed_at": "2026-12-11T08:34:03.877Z",
+          "url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/?ref=gallery",
+          "recruitment_end": "2029-01-10",
+          "status": "Active - Recruiting",
+          "sites": [
+            "Veterinary Oncology Services, New York (registry labels location approximate)"
+          ],
+          "finding": "Exact canine/feline primary/metastatic bone cohort. Registry confirms central investigator but no named treating branch or owner charges.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "usa-vos-vct26005963-osa-ect-cementoplasty",
@@ -7315,14 +7443,30 @@
         "timezone": null,
         "canonical_date": "2029-01-10",
         "primary_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_registry_date_matches_exact_protocol",
+        "current_read_at": "2026-12-11T08:34:17.268Z",
+        "current_observed_date": "2029-01-10",
+        "current_scope_result": "Exact metastatic canine cohort. Registry metadata labels it Observational while it narrates assigned treatment. Do not resolve classification or branch from the listing; named VOS center confirmation and cost schedule still absent.",
+        "current_primary_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола usa-vos-vct25005915-pd1-get и площадок: https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "trial_id": "usa-vos-vct25005915-pd1-get",
+          "vct": "VCT25005915",
+          "observed_at": "2026-12-11T08:34:17.268Z",
+          "url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/?ref=gallery",
+          "recruitment_end": "2029-01-10",
+          "status": "Active - Recruiting",
+          "sites": [
+            "Veterinary Oncology Services, New York (registry labels location approximate)"
+          ],
+          "finding": "Exact metastatic canine cohort. Registry metadata labels it Observational while it narrates assigned treatment. Do not resolve classification or branch from the listing; named VOS center confirmation and cost schedule still absent.",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "usa-vos-vct18004609-ect-il12",
