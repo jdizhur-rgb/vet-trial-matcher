@@ -8230,8 +8230,8 @@
     {
       "trial_id": "csu-osa-3d-limb-spare",
       "source_url": "https://studypages.com/s/a-limb-sparing-option-for-bone-cancer-in-dogs-558225/",
-      "reviewed_at": "2026-11-09T09:41:53.719038-05:00",
-      "criteria": "Suspected/confirmed distal-radius OSA, giant breed OR ≥40 kg, surgery candidate, no metastases or immune-modulating drugs.",
+      "reviewed_at": "2026-12-11T12:52:46.823Z",
+      "criteria": "CSU IACUC 6218 local screening asks whether the dog weighs at least 40 kg. AVMA VCT26005937 also excludes every dog below 40 kg. The local team considers lean dogs above 40 kg under the giant-breed criterion and confirms suitability for distal-radius limb-sparing surgery.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -8289,13 +8289,59 @@
             "cancer": "Osteosarcoma"
           },
           "expected": "screen"
+        },
+        {
+          "name": "CSU IACUC 6218 below 40 kg excluded even with otherwise fitting answers",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_lb": 87.96444260982
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "CSU IACUC 6218 at 40 kg stays available for breed and surgical review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_lb": 88.184904872
+          },
+          "expected": "review"
+        },
+        {
+          "name": "CSU IACUC 6218 above 40 kg still needs body and breed assessment",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_lb": 90.3895274938
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "giant breed or qualifying lean body condition"
+          ]
         }
       ],
-      "selection_sha256": "9d4262d2db98a0a55d3f15354f42c9842890a1261804f5b44b4039aa3450e480",
+      "selection_sha256": "63e432464c61f32d00b446e18eb8a08895118f0d850646dbcabe779da1f37c0f",
       "full_protocol_reverified": true,
       "primary_evidence_review_run": "continue-20261109T075757-0500",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now"
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
+      "previous_reviewed_at": "2026-11-09T09:41:53.719038-05:00",
+      "source_read_at": "2026-12-11T12:50:38.551813+00:00",
+      "source_evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-11-clinical-eligibility-and-lead-reconciliation.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-11-clinical-eligibility-and-lead-reconciliation.json"
     },
     {
       "trial_id": "csu-ucc-lapatinib-rt",
