@@ -19977,8 +19977,8 @@
     {
       "trial_id": "tufts-cotc034-osa-funded-amputation-2026",
       "source_url": "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034",
-      "reviewed_at": "2026-12-08T04:35:54.408153-05:00",
-      "criteria": "COTC034: appendicular long-bone OSA, ≥25 кг, собаки без метастазов или лечения, операция и контроль покрыты. Особая клиническая оговорка при неподходящей или недиагностической биопсии, не даёт доступа без отбора. Не предоставляется химиотерапия. Surgery and follow-up are funded as standard-care access. The published 25 kg inequality glyph is ambiguous; do not encode an unverified automatic weight rejection.",
+      "reviewed_at": "2026-12-11T11:56:41.979533+00:00",
+      "criteria": "Tufts COTC034 and matching AVMA VCT24005829 both describe surgery-only characterization in previously untreated dogs with qualifying long-bone OSA, no metastasis, amputation consent and follow-up. Exact AVMA eligibility spells out body weight greater than 25 kg before surgery. Radiographic suspicion can be prescreened if sampling is not clinically indicated or is nondiagnostic. Current local and registry enrollment flags differ, so the comparison establishes the weight limit and does not independently verify every listed site or replace Tufts status.",
       "cases": [
         {
           "name": "24 Nov source-derived candidate",
@@ -19987,7 +19987,6 @@
             "country": "USA",
             "cancer": "Osteosarcoma",
             "weight_known": true,
-            "weight_kg": 30,
             "metastasis": "No known metastases",
             "osa_location": "Appendicular — limb bone",
             "surgery": "Yes",
@@ -19996,7 +19995,8 @@
             "immunotherapy_history": "No",
             "steroids": "No",
             "immunosuppressive": "No",
-            "diagnosis_status": "Confirmed by pathology/cytology"
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "weight_lb": 66.138678654
           },
           "expected": "review"
         },
@@ -20007,10 +20007,10 @@
             "country": "USA",
             "cancer": "Osteosarcoma",
             "weight_known": true,
-            "weight_kg": 30,
             "metastasis": "No known metastases",
             "surgery": "Yes",
-            "osa_location": "Appendicular — limb bone"
+            "osa_location": "Appendicular — limb bone",
+            "weight_lb": 66.138678654
           },
           "expected": "exclude"
         },
@@ -20021,11 +20021,11 @@
             "country": "USA",
             "cancer": "Osteosarcoma",
             "weight_known": true,
-            "weight_kg": 30,
             "osa_location": "Appendicular — limb bone",
             "metastasis": "I don't know",
             "surgery": "I don't know",
-            "immunosuppressive": "No"
+            "immunosuppressive": "No",
+            "weight_lb": 66.138678654
           },
           "expected": "review",
           "unknown_contains": [
@@ -20043,11 +20043,11 @@
             "tumor_status": "Tumor still present / measurable",
             "osa_location": "Appendicular — limb bone",
             "weight_known": true,
-            "weight_kg": 30,
             "metastasis": "No known metastases",
             "prefs": [
               "Surgery"
-            ]
+            ],
+            "weight_lb": 66.138678654
           },
           "expected": "review",
           "unknown_contains": [
@@ -20082,29 +20082,77 @@
           "expected": "screen"
         },
         {
-          "name": "25 kg boundary is prescreened; no inferred equality",
+          "name": "Exact 25 kg is excluded by the strict source boundary",
           "patient": {
+            "species": "Dog",
+            "country": "USA",
             "cancer": "Osteosarcoma",
             "osa_location": "Appendicular — limb bone",
             "weight_known": true,
-            "weight_kg": 25
+            "weight_lb": 55.115565545,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Below 25 kg is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_lb": 54.895103282819996,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Just above 25 kg can be prescreened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "weight_known": true,
+            "weight_lb": 55.33602780718,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Missing weight requires verification of the strict 25 kg threshold",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Surgery"
+            ]
           },
           "expected": "review",
           "unknown_contains": [
-            "weight criterion at 25 kg"
+            "weight strictly above 25 kg"
           ]
         }
       ],
-      "selection_sha256": "9fb3f85b1e6984f692690bf14432debaacc9c4b04849be13f99ebd84f53b9906",
+      "selection_sha256": "40d652441f72289038fc82308ff3f04611835b814d8b04ac00f5ebfe94fa67c2",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
+      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/guelph-cornell-tufts-exact-review.json",
-      "previous_reviewed_at": "2026-12-05T16:13:07.467821-05:00",
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/guelph-cornell-tufts-exact-review.json",
-      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/tufts-primary-reconciliation.json",
-      "source_read_at": "2026-12-08T03:16:06.554999-05:00"
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
+      "previous_reviewed_at": "2026-12-08T04:35:54.408153-05:00",
+      "primary_evidence_source_run": "daily-20261211T030056-0500-74b3fd0f",
+      "current_primary_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
+      "source_evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
+      "source_read_at": "2026-12-11T11:52:23.312235+00:00"
     },
     {
       "trial_id": "au-peninsula-distal-sts-synchrotron",

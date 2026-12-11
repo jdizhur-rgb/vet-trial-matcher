@@ -15,9 +15,21 @@ const rules = JSON.parse(fs.readFileSync(path.join(root, 'data/matcher_protocol_
 const active = rows.filter(t => t.available_for_matching !== false && ['current','confirmed_current'].includes(t.status_confidence) && ['treatment','other_treatment_access'].includes(t.study_type || 'treatment'));
 const byId = new Map(active.map(t => [t.id,t]));
 const UNKNOWN = "I don't know";
+function compatibleWeightLb(requirements) {
+  const poundsPerKg = 2.2046226218;
+  if (requirements.min_weight_kg_exclusive == null && requirements.max_weight_kg_exclusive == null) {
+    return requirements.min_weight_lb ?? (requirements.min_weight_kg ?? 25) * poundsPerKg;
+  }
+  const minimum = requirements.min_weight_lb ?? (requirements.min_weight_kg ?? 0) * poundsPerKg;
+  const maximum = requirements.max_weight_lb ?? (requirements.max_weight_kg ?? Infinity) * poundsPerKg;
+  const lower = Math.max(minimum, (requirements.min_weight_kg_exclusive ?? 0) * poundsPerKg);
+  const upper = Math.min(maximum, (requirements.max_weight_kg_exclusive ?? Infinity) * poundsPerKg);
+  if (Number.isFinite(upper)) return (lower + upper) / 2;
+  return Math.max(25 * poundsPerKg, lower + 0.1);
+}
 function patient(t, overrides={}) {
   const r=t.requires || {};
-  return {species:(Array.isArray(t.species)?t.species:String(t.species).split('/'))[0],country:t.country || 'USA',cancer:(t.cancers || ['Other solid tumor'])[0] === 'Cancer — any type' ? Object.keys(taxonomy.families).find(c => diagnosisMatch(t,c,(Array.isArray(t.species)?t.species:String(t.species).split('/'))[0])[0]) : (t.cancers || ['Other solid tumor'])[0],diagnosis_status:'Confirmed by pathology/cytology',tumor_status:'Tumor still present / measurable',metastasis:r.metastatic?'Confirmed metastases':'No known metastases',localized:'Yes',age_known:true,age:r.min_age_years || 8,weight_known:true,weight_lb:r.min_weight_lb || (r.min_weight_kg || 25)*2.2046226218,prefs:new Set(['Surgery','Radiation','Chemotherapy','Immunotherapy','Targeted therapy','Experimental drug']),surgery:r.prior_surgery || r.post_splenectomy || r.post_amputation?'Yes':'No',prior_procedure:r.post_splenectomy?'Splenectomy':r.post_amputation?'Amputation':UNKNOWN,chemo:r.prior_chemo?'Previously received':'Never',radiation:r.prior_radiation?'Previously received':'Never',immunotherapy_history:'Never',steroids:'Never',immunosuppressive:'No',osa_location:'Appendicular — limb bone',node_status:'Negative',lymphoma_response:r.lymphoma_response?.[0] || UNKNOWN,standard_therapy_unavailable:UNKNOWN,large_inoperable_or_rt_preferred:UNKNOWN,surgery_or_rt_not_possible:UNKNOWN,ct_and_current_biopsy:UNKNOWN,radiation_affordability:UNKNOWN,sex:UNKNOWN,...overrides};
+  return {species:(Array.isArray(t.species)?t.species:String(t.species).split('/'))[0],country:t.country || 'USA',cancer:(t.cancers || ['Other solid tumor'])[0] === 'Cancer — any type' ? Object.keys(taxonomy.families).find(c => diagnosisMatch(t,c,(Array.isArray(t.species)?t.species:String(t.species).split('/'))[0])[0]) : (t.cancers || ['Other solid tumor'])[0],diagnosis_status:'Confirmed by pathology/cytology',tumor_status:'Tumor still present / measurable',metastasis:r.metastatic?'Confirmed metastases':'No known metastases',localized:'Yes',age_known:true,age:r.min_age_years || 8,weight_known:true,weight_lb:compatibleWeightLb(r),prefs:new Set(['Surgery','Radiation','Chemotherapy','Immunotherapy','Targeted therapy','Experimental drug']),surgery:r.prior_surgery || r.post_splenectomy || r.post_amputation?'Yes':'No',prior_procedure:r.post_splenectomy?'Splenectomy':r.post_amputation?'Amputation':UNKNOWN,chemo:r.prior_chemo?'Previously received':'Never',radiation:r.prior_radiation?'Previously received':'Never',immunotherapy_history:'Never',steroids:'Never',immunosuppressive:'No',osa_location:'Appendicular — limb bone',node_status:'Negative',lymphoma_response:r.lymphoma_response?.[0] || UNKNOWN,standard_therapy_unavailable:UNKNOWN,large_inoperable_or_rt_preferred:UNKNOWN,surgery_or_rt_not_possible:UNKNOWN,ct_and_current_biopsy:UNKNOWN,radiation_affordability:UNKNOWN,sex:UNKNOWN,...overrides};
 }
 let checks=0;
 function check(t, overrides, expected, message) {
