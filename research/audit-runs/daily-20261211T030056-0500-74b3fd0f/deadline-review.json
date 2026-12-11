@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261211T030056-0500-74b3fd0f",
   "canonical_total": 341,
-  "compared_at": "2026-12-11T04:46:24.373166-05:00",
+  "compared_at": "2026-12-11T05:13:03.279837-05:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -28,14 +28,24 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://www.findimmune.com/woof-01",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_scope_result": "VetAgro Sup по точному F1901 указывает длительность набора 12 месяцев без начала или календарного конца; вычислить отсечение нельзя.",
+        "current_read_at": "2026-12-11T08:10:08.660Z",
+        "current_primary_url": "https://www.findimmune.com/woof-01"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола eu-fr-oral-intratumoral-immunotherapy и площадок: https://www.findimmune.com/woof-01"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "eu-fr-oral-intratumoral-immunotherapy",
+          "source_url": "https://www.findimmune.com/woof-01",
+          "checked_at": "2026-12-11T08:10:08.660Z",
+          "source_sha256": "7cef110f7a1b07012bc3d7ba105299690be7910eff3e94188314359f99c7f2b3",
+          "finding": "VetAgro Sup по точному F1901 указывает длительность набора 12 месяцев без начала или календарного конца; вычислить отсечение нельзя.",
+          "review_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/protocol-calendars-19.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-pt-hepatic-thermoablation",
@@ -1864,14 +1874,35 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2027-09-10",
         "primary_url": "https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2027-09-10",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2027-09-10T23:59:59.999999-07:00",
+        "extension_evidence": "No later extension in the rendered institution card",
+        "current_primary_url": "https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/",
+        "current_read_at": "2026-12-11T09:57:36.222Z",
+        "current_scope_result": "Именная CAALM карточка явно разделяет календарное Recruitment period и 98-дневное участие; конец совпадает с существующей записью."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-pdl1-metastatic и площадок: https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-pdl1-metastatic",
+          "source_url": "https://studypages.com/s/innovative-immunotherapy-for-canine-lung-metastases-the-caalm-study-276511/",
+          "checked_at": "2026-12-11T09:57:36.222Z",
+          "exact_scope": "CAALM / IACUC 24060 / VCCT-24-012",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2025-01-27",
+          "end_date": "2027-09-10",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Именная CAALM карточка явно разделяет календарное Recruitment period и 98-дневное участие; конец совпадает с существующей записью.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-liver-rna",
@@ -1927,14 +1958,18 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2028-06-30",
         "primary_url": "https://studypages.com/s/fluorescence-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-in-dogs-679907/",
-        "evidence_status": "rendered_date_differs_from_retained_primary",
-        "current_read_at": "2026-12-11T08:34:22.363Z",
-        "current_observed_date": "2028-06-29",
-        "current_scope_result": "Registry renders 2028-06-29, one day earlier than catalog basis. Different rendering/date versions not arbitrarily reconciled; check UC Davis exact primary or registered UTC/local display before changing published date.",
-        "current_primary_url": "https://veterinaryclinicaltrials.org/s/combinatorial-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-738092/"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_read_at": "2026-12-11T09:56:50.464Z",
+        "current_observed_date": "2028-06-30",
+        "current_scope_result": "Именная UC Davis карточка отрисовывает явное Recruitment period и Active - Recruiting; местный 30.06.2028 имеет приоритет над 29.06.2028 из AVMA.",
+        "current_primary_url": "https://studypages.com/s/fluorescence-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-in-dogs-679907/",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2028-06-30T23:59:59.999999-07:00",
+        "extension_evidence": "No later extension in the rendered institution card"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
+      "processing_assessment": "current_decision",
       "actual_current_attempts": [
         {
           "trial_id": "ucd-oral-margin",
@@ -1948,11 +1983,23 @@
           ],
           "finding": "Registry renders 2028-06-29, one day earlier than catalog basis. Different rendering/date versions not arbitrarily reconciled; check UC Davis exact primary or registered UTC/local display before changing published date.",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        },
+        {
+          "record_id": "ucd-oral-margin",
+          "source_url": "https://studypages.com/s/fluorescence-imaging-with-pdl1-irdye800-to-guide-surgical-treatment-of-oral-cancer-in-dogs-679907/",
+          "checked_at": "2026-12-11T09:56:50.464Z",
+          "exact_scope": "IACUC 24708 / VCCT-26-008",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2026-07-01",
+          "end_date": "2028-06-30",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Именная UC Davis карточка отрисовывает явное Recruitment period и Active - Recruiting; местный 30.06.2028 имеет приоритет над 29.06.2028 из AVMA.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
         }
       ],
-      "unperformed_steps": [
-        "Проверить VCCT-26-008 в именной карточке UC Davis и дату локального окончания; нельзя вывести её из разных AVMA представлений."
-      ]
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-prostate-liquid-treatment",
@@ -1962,14 +2009,38 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": null,
         "primary_url": "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2019-01-09",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "passed",
+        "cutoff_local_inclusive": "2019-01-09T23:59:59.999999-08:00",
+        "extension_evidence": "No later extension in the rendered institution card",
+        "current_primary_url": "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
+        "current_read_at": "2026-12-11T09:57:03.437Z",
+        "current_scope_result": "Точная отрисовка явно сообщает 09.01.2019, архивный статус описывал 08.01.2019. Активный значок расписание не продлевает. Запись уже скрыта; уточняем лишь архивную дату.",
+        "canonical_after": "2019-01-09"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-prostate-liquid-treatment и площадок: https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-prostate-liquid-treatment",
+          "source_url": "https://studypages.com/s/looking-at-a-new-treatment-and-assessing-the-outcome-through-blood-and-urine-in-dogs-with-prostate-cancer-932892/",
+          "checked_at": "2026-12-11T09:57:03.437Z",
+          "exact_scope": "IACUC 21489 (19635) / AAHSD000039",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2017-01-09",
+          "end_date": "2019-01-09",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Точная отрисовка явно сообщает 09.01.2019, архивный статус описывал 08.01.2019. Активный значок расписание не продлевает. Запись уже скрыта; уточняем лишь архивную дату.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": [],
+      "matching_before": false,
+      "matching_after": false
     },
     {
       "record_id": "ucd-urinary-stent",
@@ -1986,14 +2057,35 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2019-09-08",
         "primary_url": "https://studypages.com/s/surgical-technique-to-place-urethral-stents-in-dogs-with-prostate-bladder-andor-urethra-tumors-578213/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2019-09-08",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "passed",
+        "cutoff_local_inclusive": "2019-09-08T23:59:59.999999-07:00",
+        "extension_evidence": "No later extension in the rendered institution card",
+        "current_primary_url": "https://studypages.com/s/surgical-technique-to-place-urethral-stents-in-dogs-with-prostate-bladder-andor-urethra-tumors-578213/",
+        "current_read_at": "2026-12-11T09:56:51.584Z",
+        "current_scope_result": "Точная страница имеет активный значок, но явное поле набора завершилось 08.09.2019; продление в текущей карточке не опубликовано. Каноническая запись уже исключена."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-urinary-stent и площадок: https://studypages.com/s/surgical-technique-to-place-urethral-stents-in-dogs-with-prostate-bladder-andor-urethra-tumors-578213/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-urinary-stent",
+          "source_url": "https://studypages.com/s/surgical-technique-to-place-urethral-stents-in-dogs-with-prostate-bladder-andor-urethra-tumors-578213/",
+          "checked_at": "2026-12-11T09:56:51.584Z",
+          "exact_scope": "IACUC 21356 (19484)",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2016-09-08",
+          "end_date": "2019-09-08",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Точная страница имеет активный значок, но явное поле набора завершилось 08.09.2019; продление в текущей карточке не опубликовано. Каноническая запись уже исключена.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-osa-palliative-amputation",
@@ -2010,14 +2102,35 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2028-09-30",
         "primary_url": "https://studypages.com/s/characterization-of-naturally-occurring-osteosarcoma-in-dogs-765697/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2028-09-30",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2028-09-30T23:59:59.999999-07:00",
+        "extension_evidence": "No later extension in the rendered institution card",
+        "current_primary_url": "https://studypages.com/s/characterization-of-naturally-occurring-osteosarcoma-in-dogs-765697/",
+        "current_read_at": "2026-12-11T09:57:03.875Z",
+        "current_scope_result": "Явное Recruitment period до 30.09.2028; 2 года относятся к участию. Дата не меняет исключение из лечебного подбора."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-osa-palliative-amputation и площадок: https://studypages.com/s/characterization-of-naturally-occurring-osteosarcoma-in-dogs-765697/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-osa-palliative-amputation",
+          "source_url": "https://studypages.com/s/characterization-of-naturally-occurring-osteosarcoma-in-dogs-765697/",
+          "checked_at": "2026-12-11T09:57:03.875Z",
+          "exact_scope": "IACUC 24802 / VCCT-23-005",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2023-10-01",
+          "end_date": "2028-09-30",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Явное Recruitment period до 30.09.2028; 2 года относятся к участию. Дата не меняет исключение из лечебного подбора.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "osu-osa-ai-sbrt",
@@ -2621,7 +2734,22 @@
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "record_id": "csu-osa-expedited-carboplatin",
+          "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
+          "checked_at": "2026-12-11T09:57:54.851Z",
+          "exact_scope": "IACUC 5721",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": null,
+          "end_date": null,
+          "timezone": "America/Denver",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Local recruitment page has no separate end",
+          "finding": "Точная CSU карточка даёт Active - Recruiting и IACUC 5721, однако собственного календарного отсечения не публикует. Проверить точную AVMA VCT24005832 независимо; существующий 31.12.2027 не стирать.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
       "unperformed_steps": [
         "Сверить текущий срок точного протокола csu-osa-expedited-carboplatin и площадок: https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/"
       ]
@@ -3505,14 +3633,25 @@
         "timezone": "America/Chicago",
         "canonical_date": null,
         "primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+        "current_read_at": "2026-12-11T08:05:50.854Z",
+        "current_scope_result": "Именная местная секция L223–247 не даёт календарного конца. До 10 визитов раз в две недели — длительность участия."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола mizzou-pulmonary-carcinoma-gilvetmab и площадок: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "mizzou-pulmonary-carcinoma-gilvetmab",
+          "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "checked_at": "2026-12-11T08:05:50.854Z",
+          "capture_ref": "turn379648615view0",
+          "sha256": "327abafd02ab80f8be76fec3296e778b3684bf1d89a59eb96c2a2d8f37392f88",
+          "finding": "Именная местная секция L223–247 не даёт календарного конца. До 10 визитов раз в две недели — длительность участия.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "mizzou-thyroid-nis",
@@ -3522,14 +3661,25 @@
         "timezone": "America/Chicago",
         "canonical_date": null,
         "primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+        "current_read_at": "2026-12-11T08:05:50.854Z",
+        "current_scope_result": "Именная секция L278–294 не публикует день завершения; исследование диагностическое, доступ на лечение не меняется."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола mizzou-thyroid-nis и площадок: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "mizzou-thyroid-nis",
+          "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "checked_at": "2026-12-11T08:05:50.854Z",
+          "capture_ref": "turn379648615view0",
+          "sha256": "327abafd02ab80f8be76fec3296e778b3684bf1d89a59eb96c2a2d8f37392f88",
+          "finding": "Именная секция L278–294 не публикует день завершения; исследование диагностическое, доступ на лечение не меняется.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "mizzou-chemo-parasite",
@@ -4060,14 +4210,25 @@
         "timezone": "America/Chicago",
         "canonical_date": null,
         "primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+        "current_read_at": "2026-12-11T08:05:50.854Z",
+        "current_scope_result": "Именная местная секция L200–221 не даёт окончания. Восемь недель и дополнительные визиты описывают наблюдение, не набор."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола mizzou-feline-highgrade-lymphoma-wart и площадок: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "mizzou-feline-highgrade-lymphoma-wart",
+          "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "checked_at": "2026-12-11T08:05:50.854Z",
+          "capture_ref": "turn379648615view0",
+          "sha256": "327abafd02ab80f8be76fec3296e778b3684bf1d89a59eb96c2a2d8f37392f88",
+          "finding": "Именная местная секция L200–221 не даёт окончания. Восемь недель и дополнительные визиты описывают наблюдение, не набор.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "cornell-feline-gi-lymphoma-cfdna-2026",
@@ -4295,14 +4456,25 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
+        "current_read_at": "2026-12-11T08:06:10.632Z",
+        "current_scope_result": "Именная информация Unimi OPBA822022 не даёт календарного конца. Номер этического разрешения и расписание лечения — другие величины."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола eu-it-unimi-oncofap-mmae и площадок: https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "eu-it-unimi-oncofap-mmae",
+          "source_url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
+          "checked_at": "2026-12-11T08:06:10.632Z",
+          "capture_ref": "turn351581168view0",
+          "sha256": "d9bac79d8f6e1fb796060c755cf591fe5b91379e864f661c2d1adcb4159f25e9",
+          "finding": "Именная информация Unimi OPBA822022 не даёт календарного конца. Номер этического разрешения и расписание лечения — другие величины.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "eu-nl-utrecht-brain-holmium",
@@ -4790,14 +4962,23 @@
         "timezone": "America/Toronto",
         "canonical_date": null,
         "primary_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://bpb-ca-c1.wpmucdn.com/sites.uoguelph.ca/dist/1/292/files/2024/03/Mutsaers_Palladia_AODA-c2b5ae27c4246a9f.pdf#page=1",
+        "current_read_at": "2026-12-11T10:08:32.587Z",
+        "current_scope_result": "Именной институциональный PDF Mutsaers для Palladia oral melanoma даёт визиты и финансовую часть, но не календарное окончание. Текущие открытые места независимо не переустанавливались по PDF."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ca-ovc-oral-melanoma-palladia и площадок: https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ca-ovc-oral-melanoma-palladia",
+          "source_url": "https://bpb-ca-c1.wpmucdn.com/sites.uoguelph.ca/dist/1/292/files/2024/03/Mutsaers_Palladia_AODA-c2b5ae27c4246a9f.pdf#page=1",
+          "checked_at": "2026-12-11T10:08:32.587Z",
+          "finding": "Именной институциональный PDF Mutsaers для Palladia oral melanoma даёт визиты и финансовую часть, но не календарное окончание. Текущие открытые места независимо не переустанавливались по PDF.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/localized-protocol-followup-review-22.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ca-ovc-osa-hifu",
@@ -4884,15 +5065,20 @@
         "timezone": "America/New_York",
         "canonical_date": "2026-09-30",
         "primary_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
-        "evidence_status": "explicit_local_2026_cutoff_conflicts_with_registry_2028",
-        "current_scope_result": "Matches the invasive bladder cancer study. Current dated NC State primary in protocol-document-ncsu-canine-ucc-il12 still reports 09/30/2026. AVMA period alone is not a confirmed explicit later institution intake date. Keep exclusion and preserve the original 2026 evidence while checking for a named extension.",
-        "current_observed_date": "2028-09-30",
-        "current_read_at": "2026-12-11T08:33:49.207Z",
-        "current_primary_url": "https://veterinaryclinicaltrials.org/s/enrolling-dogs-with-invasive-bladder-cancer-529661/",
-        "preferred_unchanged_date": "2026-09-30"
+        "evidence_status": "published_local_enrollment_end_precedes_registry_research_period",
+        "current_scope_result": "Именная страница NC State L270–272 прямо показывает Enrollment Finish 09/30/2026. Сегодняшний отдельный поиск не обнаружил точного местного продления. AVMA 2028 — другой тип календаря; исключение сохранено.",
+        "current_observed_date": "2026-09-30",
+        "current_read_at": "2026-12-11T08:12:02.360Z",
+        "current_primary_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+        "preferred_unchanged_date": "2026-09-30",
+        "unselected_registry_date": "2028-09-30",
+        "current_timezone": "America/New_York",
+        "daily_cutoff_comparison": "passed",
+        "cutoff_local_inclusive": "2026-09-30T23:59:59.999999-04:00",
+        "extension_evidence": "No later exact institutional cutoff in current pages and targeted search"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
+      "processing_assessment": "current_decision",
       "actual_current_attempts": [
         {
           "record_id": "ncsu-canine-ucc-il12",
@@ -4919,11 +5105,20 @@
           ],
           "finding": "Matches the invasive bladder cancer study. Current dated NC State primary in protocol-document-ncsu-canine-ucc-il12 still reports 09/30/2026. AVMA period alone is not a confirmed explicit later institution intake date. Keep exclusion and preserve the original 2026 evidence while checking for a named extension.",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/avma-visible-protocol-decisions-07.json"
+        },
+        {
+          "record_id": "ncsu-canine-ucc-il12",
+          "source_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+          "checked_at": "2026-12-11T08:12:02.360Z",
+          "capture_ref": "turn719119215view0",
+          "sha256": "0ad2a0a1f57d95070f2817f4a16db27efb0a02cc0be6edd720b503bd91d60407",
+          "finding": "Именная страница NC State L270–272 прямо показывает Enrollment Finish 09/30/2026. Сегодняшний отдельный поиск не обнаружил точного местного продления. AVMA 2028 — другой тип календаря; исключение сохранено.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
         }
       ],
-      "unperformed_steps": [
-        "Проверить есть ли новое датированное объявление NC State о продлении VCT26005951; для каталога сохранён первичный местный Enrollment Finish 2026-09-30."
-      ]
+      "unperformed_steps": [],
+      "matching_before": false,
+      "matching_after": false
     },
     {
       "record_id": "ncsu-canine-sts-xcsgel",
@@ -6132,14 +6327,25 @@
         "timezone": "Europe/Brussels",
         "canonical_date": null,
         "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+        "current_read_at": "2026-12-11T08:10:07.022Z",
+        "current_scope_result": "Именная Ghent referral карточка GCN2-IN-6 с хирургией не публикует календарный конец."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола be-ghent-feline-mammary-gcn2-inhibitor и площадок: https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "be-ghent-feline-mammary-gcn2-inhibitor",
+          "source_url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+          "checked_at": "2026-12-11T08:10:07.022Z",
+          "capture_ref": "turn399453605view0",
+          "sha256": "b402507bc342f5934a0c8784014ee1fc26be293fe0f3a39b808499f72dba38d7",
+          "finding": "Именная Ghent referral карточка GCN2-IN-6 с хирургией не публикует календарный конец.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "fr-fregis-hepatic-tumor-thermoablation",
@@ -6354,14 +6560,25 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+        "current_read_at": "2026-12-11T08:10:07.485Z",
+        "current_scope_result": "Именная Ghent fluorescence lifetime surgery карточка не даёт календарного конца; время до операции не срок набора."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола be-ghent-fluorescence-lifetime-cancer-surgery и площадок: https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "be-ghent-fluorescence-lifetime-cancer-surgery",
+          "source_url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+          "checked_at": "2026-12-11T08:10:07.485Z",
+          "capture_ref": "turn787903122view0",
+          "sha256": "d15effc36ce80da311e0a0e89e5e5114460bd3c04c9ee70d18ddea2f1c0de0f7",
+          "finding": "Именная Ghent fluorescence lifetime surgery карточка не даёт календарного конца; время до операции не срок набора.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-care-canine-glioma",
@@ -6400,14 +6617,18 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": "2028-01-04",
         "primary_url": "https://studypages.com/s/novel-drug-combined-with-radiation-therapy-for-dogs-with-brain-tumors-glioma-353022/",
-        "evidence_status": "registry_period_differs_or_scope_not_verified",
-        "current_read_at": "2026-12-11T09:27:05.787Z",
-        "current_observed_date": "2028-01-03",
-        "current_scope_result": "CARE: AVMA показывает 03.01.2028, сохранённый StudyPages исходный срок 04.01.2028; проверить географию отображения и именную карточку UC Davis перед принятием.",
-        "current_primary_url": "https://veterinaryclinicaltrials.org/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-719148/?ref=gallery"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_read_at": "2026-12-11T09:56:50.019Z",
+        "current_observed_date": "2028-01-04",
+        "current_scope_result": "Именная карточка UC Davis маркирует диапазон полем Recruitment period и Active - Recruiting. AVMA VCT26005986 отображает 03.01.2028; сохраняем прямо обозначенную местную дату 04.01, причину различия не предполагаем.",
+        "current_primary_url": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+        "current_timezone": "America/Los_Angeles",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2028-01-04T23:59:59.999999-08:00",
+        "extension_evidence": "No later extension in the rendered institution card"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
+      "processing_assessment": "current_decision",
       "actual_current_attempts": [
         {
           "trial_id": "ucd-care-canine-glioma",
@@ -6420,11 +6641,23 @@
           "finding": "CARE: AVMA показывает 03.01.2028, сохранённый StudyPages исходный срок 04.01.2028; проверить географию отображения и именную карточку UC Davis перед принятием.",
           "calendar_disposition": "registry_period_differs_or_scope_not_verified",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/registry-rendered-calendar-15.json"
+        },
+        {
+          "record_id": "ucd-care-canine-glioma",
+          "source_url": "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
+          "checked_at": "2026-12-11T09:56:50.019Z",
+          "exact_scope": "IACUC 24515 / institutional AVMA 26-001",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2026-01-16",
+          "end_date": "2028-01-04",
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Именная карточка UC Davis маркирует диапазон полем Recruitment period и Active - Recruiting. AVMA VCT26005986 отображает 03.01.2028; сохраняем прямо обозначенную местную дату 04.01, причину различия не предполагаем.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
         }
       ],
-      "unperformed_steps": [
-        "CARE: AVMA показывает 03.01.2028, сохранённый StudyPages исходный срок 04.01.2028; проверить географию отображения и именную карточку UC Davis перед принятием."
-      ]
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-prism-canine-glioma",
@@ -6739,6 +6972,15 @@
           "source_digest": "f7ba490c5de7740cc6931b151cab62b71366f4e18ebb31efdbf62b8757f38e38",
           "finding": "Действующая именная UMN CD20+ карточка LEAH публикует открытие и сроки визитов; конечная дата набора в UMN не указана. Missouri и Ohio проверить отдельно.",
           "review_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-protocol-calendar-decisions-18.json"
+        },
+        {
+          "record_id": "leah-bcell-cart-2026",
+          "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "checked_at": "2026-12-11T08:05:50.854Z",
+          "capture_ref": "turn379648615view0",
+          "sha256": "327abafd02ab80f8be76fec3296e778b3684bf1d89a59eb96c2a2d8f37392f88",
+          "finding": "Локальная секция Columbia L249–276 не публикует конца; семь визитов в первые 21 день — участие. Не закрывает календарную сверку иных площадок.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
         }
       ],
       "unperformed_steps": [
@@ -6770,14 +7012,25 @@
         "timezone": "Asia/Taipei",
         "canonical_date": null,
         "primary_url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
+        "current_read_at": "2026-12-11T08:06:44.148Z",
+        "current_scope_result": "Именная страница единственной указанной Evergreen Taipei площадки датирует публикацию 03.09.2025, а не дедлайн. Восьминедельное участие не равно окну набора."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола taiwan-evergreen-il15-melanoma-osa и площадок: https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "taiwan-evergreen-il15-melanoma-osa",
+          "source_url": "https://www.egah.com.tw/news/%E6%8B%9B%E5%8B%9F%E7%8A%AC%E9%BB%91%E8%89%B2%E7%B4%A0%E7%98%A4%E5%8F%8A%E9%AA%A8%E8%82%89%E7%98%A4%E8%87%A8%E5%BA%8A%E8%A9%A6%E9%A9%97",
+          "checked_at": "2026-12-11T08:06:44.148Z",
+          "capture_ref": "turn518576507view0",
+          "sha256": "d639da48e0bf7dfd3b62a41d89cfb6d7fc7f3e9076fce91aad0f9834ec9bc888",
+          "finding": "Именная страница единственной указанной Evergreen Taipei площадки датирует публикацию 03.09.2025, а не дедлайн. Восьминедельное участие не равно окну набора.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "taiwan-protect-pt001-oral-melanoma",
@@ -6791,7 +7044,17 @@
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "record_id": "taiwan-protect-pt001-oral-melanoma",
+          "source_url": "https://www.protectvac.com/news-18.html",
+          "checked_at": "2026-12-11T08:06:44.209Z",
+          "capture_ref": "turn949573309view0",
+          "sha256": "90e301fbba896b37a3cfc722177f6aa356de493ec7b9b17188ca171b9d14f11f",
+          "finding": "Спонсорский PT001 лист от 26.10.2025 называет все восемь имеющихся площадок и не задаёт календарных концов. Нужна отдельная локальная сверка; дата старого объявления не дата нового набора.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/local-rosters-calendars-21.json"
+        }
+      ],
       "unperformed_steps": [
         "Сверить текущий срок точного протокола taiwan-protect-pt001-oral-melanoma и площадок: https://www.protectvac.com/news-18.html"
       ]
@@ -6818,14 +7081,35 @@
         "timezone": null,
         "canonical_date": "2028-03-31",
         "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "published_exact_recruitment_end",
+        "current_observed_date": "2028-03-31",
+        "current_timezone": "America/Denver",
+        "daily_cutoff_comparison": "not_passed",
+        "cutoff_local_inclusive": "2028-03-31T23:59:59.999999-06:00",
+        "extension_evidence": "No later extension in the rendered institution card",
+        "current_primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
+        "current_read_at": "2026-12-11T09:57:53.890Z",
+        "current_scope_result": "Точный CSU Recruitment period: 13.07.2026–31.03.2028. Дата совпадает, основание теперь явно наблюдаемо. Текущий текст не приводит точную длительность washout."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола csu-aml-trametinib и площадок: https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "csu-aml-trametinib",
+          "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
+          "checked_at": "2026-12-11T09:57:53.890Z",
+          "exact_scope": "IACUC 7867",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2026-07-13",
+          "end_date": "2028-03-31",
+          "timezone": "America/Denver",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Точный CSU Recruitment period: 13.07.2026–31.03.2028. Дата совпадает, основание теперь явно наблюдаемо. Текущий текст не приводит точную длительность washout.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-ucc-icg-surgery",
@@ -7583,14 +7867,30 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": null,
         "primary_url": "https://studypages.com/s/using-a-combination-of-therapies-for-treatment-of-nasal-cancer-in-dogs-217934/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://studypages.com/s/using-a-combination-of-therapies-for-treatment-of-nasal-cancer-in-dogs-217934/",
+        "current_read_at": "2026-12-11T09:57:52.442Z",
+        "current_scope_result": "Поле Recruitment period точной карточки имеет только дату начала 28.07.2016; нет опубликованного текущего отсечения в этой карточке."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-nasal-chemo-radiation и площадок: https://studypages.com/s/using-a-combination-of-therapies-for-treatment-of-nasal-cancer-in-dogs-217934/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-nasal-chemo-radiation",
+          "source_url": "https://studypages.com/s/using-a-combination-of-therapies-for-treatment-of-nasal-cancer-in-dogs-217934/",
+          "checked_at": "2026-12-11T09:57:52.442Z",
+          "exact_scope": "IACUC 21239 (19410, 17733)",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2016-07-28",
+          "end_date": null,
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Поле Recruitment period точной карточки имеет только дату начала 28.07.2016; нет опубликованного текущего отсечения в этой карточке.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-nasal-tae",
@@ -7600,14 +7900,30 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": null,
         "primary_url": "https://studypages.com/s/novel-treatment-for-nasal-tumors-320455/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://studypages.com/s/novel-treatment-for-nasal-tumors-320455/",
+        "current_read_at": "2026-12-11T09:57:51.934Z",
+        "current_scope_result": "Точное поле даёт только начало 25.02.2019; даты отсечения нет. Это не соседняя chemo-radiation карточка."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-nasal-tae и площадок: https://studypages.com/s/novel-treatment-for-nasal-tumors-320455/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-nasal-tae",
+          "source_url": "https://studypages.com/s/novel-treatment-for-nasal-tumors-320455/",
+          "checked_at": "2026-12-11T09:57:51.934Z",
+          "exact_scope": "IACUC 21863 (20094)",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2019-02-25",
+          "end_date": null,
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Точное поле даёт только начало 25.02.2019; даты отсечения нет. Это не соседняя chemo-radiation карточка.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ucd-liver-tae-tace",
@@ -7617,14 +7933,30 @@
         "timezone": "America/Los_Angeles",
         "canonical_date": null,
         "primary_url": "https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/",
+        "current_read_at": "2026-12-11T09:57:51.404Z",
+        "current_scope_result": "Точное поле содержит начало 01.04.2022 без календарного окончания."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола ucd-liver-tae-tace и площадок: https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "ucd-liver-tae-tace",
+          "source_url": "https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/",
+          "checked_at": "2026-12-11T09:57:51.404Z",
+          "exact_scope": "IACUC 21290, Arm 2",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2022-04-01",
+          "end_date": null,
+          "timezone": "America/Los_Angeles",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Точное поле содержит начало 01.04.2022 без календарного окончания.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "au-uq-appendicular-osteosarcoma-vaccine",
@@ -7651,14 +7983,24 @@
         "timezone": "Australia/Sydney",
         "canonical_date": null,
         "primary_url": "https://www.gamgee.io/trial/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_scope_result": "Точная страница Gamgee сейчас приглашает к участию собак с mast cell cancer в Австралии, даты прекращения не публикует; регистрация интереса не означает зачисления.",
+        "current_read_at": "2026-12-11T09:47:18+00:00",
+        "current_primary_url": "https://www.gamgee.io/trial/"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола au-gamgee-personalized-mrna-vaccine и площадок: https://www.gamgee.io/trial/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "au-gamgee-personalized-mrna-vaccine",
+          "source_url": "https://www.gamgee.io/trial/",
+          "checked_at": "2026-12-11T09:47:18+00:00",
+          "source_sha256": "02ef66eb4e48c270a5f60ad3351cc6a6e1b80e0d762f70291661e36bfa8d5b0d",
+          "finding": "Точная страница Gamgee сейчас приглашает к участию собак с mast cell cancer в Австралии, даты прекращения не публикует; регистрация интереса не означает зачисления.",
+          "review_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/protocol-calendars-19.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "au-melbourne-hsa-autologous-vaccine-multicenter",
@@ -7717,14 +8059,30 @@
         "timezone": "America/Chicago",
         "canonical_date": null,
         "primary_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_primary_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+        "current_read_at": "2026-12-11T09:57:52.950Z",
+        "current_scope_result": "Раздел Recruitment period содержит только начало 01.08.2025; семь посещений описывают участие, не конец набора. Оплату первичных анализов источник относит на владельца."
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола tamu-feline-small-cell-gi-lymphoma-wart и площадок: https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+          "source_url": "https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/",
+          "checked_at": "2026-12-11T09:57:52.950Z",
+          "exact_scope": "StudyPages 358215 / Texas A&M",
+          "method": "public_rendered_recruitment_metadata",
+          "start_date": "2025-08-01",
+          "end_date": null,
+          "timezone": "America/Chicago",
+          "timezone_basis": "Published local institution / exact cohort site",
+          "wording_type": "Recruitment period",
+          "finding": "Раздел Recruitment period содержит только начало 01.08.2025; семь посещений описывают участие, не конец набора. Оплату первичных анализов источник относит на владельца.",
+          "evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/native-recruitment-calendars-20.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "spain-puchol-reachglio-2026",
@@ -7764,14 +8122,24 @@
         "timezone": "America/Denver",
         "canonical_date": null,
         "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/non-surgical-chemotherapy-treatment-for-canine-brain-tumors-836628/?ref=gallery",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_scope_result": "Именная ветка CSU без операции, только verdinexor: сроки визитов от enrolment, прекращение набора не датировано.",
+        "current_read_at": "2026-12-11T09:49:49.787Z",
+        "current_primary_url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола csu-glioma-verdinexor-only-2026 и площадок: https://clinicaltrials.csuveterinaryhealth.org/s/non-surgical-chemotherapy-treatment-for-canine-brain-tumors-836628/?ref=gallery"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "csu-glioma-verdinexor-only-2026",
+          "source_url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
+          "checked_at": "2026-12-11T09:49:49.787Z",
+          "source_sha256": "9c199e3b45dc73d86e5fec92b41b8d02d2a9419bf54f4b2434111ced7d7751e6",
+          "finding": "Именная ветка CSU без операции, только verdinexor: сроки визитов от enrolment, прекращение набора не датировано.",
+          "review_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/protocol-calendars-19.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-tvt-single-radiation-2026",
@@ -8744,14 +9112,24 @@
         "timezone": null,
         "canonical_date": null,
         "primary_url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_scope_result": "Именная Penn карточка не даёт календарного отсечения: 48 недель — период наблюдения после лечения, не срок набора.",
+        "current_read_at": "2026-12-11T08:05:52.497Z",
+        "current_primary_url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола penn-flash-metastatic-osa-gilvetmab-2026 и площадок: https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "penn-flash-metastatic-osa-gilvetmab-2026",
+          "source_url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+          "checked_at": "2026-12-11T08:05:52.497Z",
+          "source_sha256": "ba76147f882343c153d054e5794c95be1bbb4cb1c1d8ca46f6cba7c8c046ddcb",
+          "finding": "Именная Penn карточка не даёт календарного отсечения: 48 недель — период наблюдения после лечения, не срок набора.",
+          "review_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/protocol-calendars-19.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "ch-zurich-heart-base-sbrt-monitoring-2026",
