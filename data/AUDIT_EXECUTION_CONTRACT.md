@@ -270,7 +270,11 @@ actual start. At most three owned attempts are recorded for a day.
    the journal. `COMPLETE` requires the execution gate's final execution
    PASS. Keep external gaps visible. For a real failure or exhausted time
    use `record OWNER stopped --reason "actual error or time limit"`, preserving
-   the latest resumable pre-final checkpoint. If the executor disappears
+   the latest resumable pre-final checkpoint. If a final incomplete report is
+   available, save it under this run’s `attempt-<owner>/` directory, add
+   `--report PATH` to the stopped record, and publish both so delivery can
+   find the report for that attempt. This does not mark the audit
+   complete. If the executor disappears
    before this write, the last lease and stage remain durable. A missing
    journal at the first recovery check means the primary left no verified
    start. It does not establish an infrastructure root cause.

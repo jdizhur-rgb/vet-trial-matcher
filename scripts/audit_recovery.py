@@ -89,6 +89,17 @@ def checked_checkpoint(root, record, relative):
     return root / path.parent, manifest
 
 
+def check_attempt_report(root, record, owner, report, *, owner_directory_only=False):
+    run = RUNS / record["run_id"]
+    work = run / f"attempt-{owner}"
+    allowed_parents = {work} if owner_directory_only else {run, work}
+    if not report or Path(report).parent not in allowed_parents or Path(report).suffix != ".md":
+        raise ValueError("report must belong to this audit attempt")
+    report_body = read_input(root, report).decode()
+    if record["run_id"] not in report_body or not report_body.strip():
+        raise ValueError("report must identify this audit")
+
+
 def record_progress(root, record, owner, now, stage, checkpoint, reason, report):
     attempts = record["attempts"]
     if (stage == "stopped" and attempts and attempts[-1]["owner"] == owner
@@ -117,15 +128,14 @@ def record_progress(root, record, owner, now, stage, checkpoint, reason, report)
                 or validation.get("execution") != "PASS" or not validation.get("ended_at")
                 or not timestamp(attempt["started_at"]) <= timestamp(validation["ended_at"]) <= now):
             raise ValueError("completion requires the final execution gate to pass")
-        if not report or Path(report).parent not in {run_path, work_path} or Path(report).suffix != ".md":
-            raise ValueError("completion requires the final report for this audit")
-        report_body = read_input(root, report).decode()
-        if record["run_id"] not in report_body or not report_body.strip():
-            raise ValueError("report must identify this audit")
+        check_attempt_report(root, record, owner, report)
         attempt.update(status="COMPLETE", report=report)
     elif stage == "stopped":
         if not reason or not reason.strip():
             raise ValueError("record the actual reason for stopping")
+        if report is not None:
+            check_attempt_report(root, record, owner, report, owner_directory_only=True)
+            attempt["report"] = report
         attempt.update(status="STOPPED", reason=reason.strip())
     else:
         attempt["lease_until"] = min(now + LEASE, timestamp(attempt["deadline"])).isoformat()

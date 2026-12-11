@@ -37,6 +37,30 @@ class AuditRecoveryTest(unittest.TestCase):
         self.assertEqual("RESTART", claim(self.record, self.retry, "recovery", later))
         self.assertEqual("EXHAUSTED", decide(self.record, later + timedelta(hours=4)))
 
+    def test_stopped_report_survives_delivery_without_marking_audit_complete(self):
+        self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
+        rid = self.record["run_id"]
+        run = Path("research/audit-runs") / rid
+        ended = datetime.fromisoformat(self.record["attempts"][0]["deadline"])
+        own_report = run / f"attempt-{self.primary}" / "report.md"
+        wrong_attempt = run / f"attempt-{self.backup}" / "report.md"
+        for path in (own_report, wrong_attempt):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / path).write_text(f"INCOMPLETE {rid}")
+        with self.assertRaisesRegex(ValueError, "belong to this audit attempt"):
+            record_progress(self.root, self.record, self.primary, ended,
+                            "stopped", None, "time limit", str(wrong_attempt))
+        self.assertEqual("RUNNING", self.record["attempts"][-1]["status"])
+        self.assertNotIn("report", self.record["attempts"][-1])
+        record_progress(self.root, self.record, self.primary, ended,
+                        "stopped", None, "time limit", str(own_report))
+        write(self.root / journal_path(self.day), self.record)
+        attempt = read_journal(self.root, self.day)["attempts"][-1]
+        self.assertEqual("STOPPED", attempt["status"])
+        self.assertEqual("time limit", attempt["reason"])
+        self.assertEqual(str(own_report), attempt["report"])
+        self.assertEqual("RESTART", decide(self.record, ended))
+
     def test_abrupt_worker_exit_and_same_run_restore(self):
         self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
         rid = self.record["run_id"]
