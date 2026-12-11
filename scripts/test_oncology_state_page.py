@@ -26,8 +26,34 @@ class Guide(HTMLParser):
         if tag == 'time': self.dates.append(attrs.get('datetime'))
 
 
+def check_guide_index(site):
+    index_path = '/veterinary-oncology/'
+    index_url = 'https://vettrialfinder.com' + index_path
+    index_root = site / index_path.strip('/')
+    source = (index_root / 'index.html').read_text()
+    parser = Guide()
+    parser.feed(source)
+    listed = [href for href in parser.links if href.startswith(index_path) and href != index_path]
+    published = {
+        '/' + page.parent.relative_to(site).as_posix() + '/'
+        for page in index_root.rglob('index.html')
+        if page.parent != index_root
+    }
+    assert len(listed) == len(published) and set(listed) == published
+    assert parser.headings == 1
+    assert '/matcher/centers/' in parser.links
+    assert f'<link rel="canonical" href="{index_url}">' in source
+    assert f'<loc>{index_url}</loc>' in (site / 'sitemap.xml').read_text()
+    assert index_url in (site / 'search/index.html').read_text()
+    finder = (site / 'matcher/centers/index.html').read_text()
+    assert finder.count(f'href="{index_path}"') == 1
+    assert all(f'href="{href}"' not in finder for href in published)
+    print(f'ONCOLOGY_GUIDE_INDEX_PASS {len(published)} published guide pages')
+
+
 def main():
     site = ROOT / 'seo/site'
+    check_guide_index(site)
     source = (site / STATE_PATH / 'index.html').read_text()
     rows = state_rows()
     parser = Guide(); parser.feed(source)
@@ -39,7 +65,7 @@ def main():
     assert not re.search(r'<meta[^>]+name="robots"[^>]+noindex', source)
     assert f'<loc>{URL}</loc>' in (site / 'sitemap.xml').read_text()
     assert URL in (site / 'search/index.html').read_text()
-    assert '/' + STATE_PATH + '/' in (site / 'matcher/centers/index.html').read_text()
+    assert '/' + STATE_PATH + '/' in (site / 'veterinary-oncology/index.html').read_text()
     assert all(r['website'] in parser.links for r in rows)
     for match in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
         obj = json.loads(match[1])

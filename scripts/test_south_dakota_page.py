@@ -25,7 +25,7 @@ def main():
     assert not re.search(r'<meta[^>]+name="robots"[^>]+noindex', source)
     assert f'<loc>{URL}</loc>' in (site / 'sitemap.xml').read_text()
     assert URL in (site / 'search/index.html').read_text()
-    assert '/' + STATE_PATH + '/' in (site / 'matcher/centers/index.html').read_text()
+    assert '/' + STATE_PATH + '/' in (site / 'veterinary-oncology/index.html').read_text()
     sections = dict(re.findall(r'<section id="([^"]+)">(.*?)</section>', source, re.S))
     ids = lambda text: set(re.findall(r'data-source-id="([^"]+)"', text))
     chemo = {r['source_id'] for r in rows if 'Chemotherapy' in r['services'] and r.get('accepting_new_patients') is not False}

@@ -27,7 +27,7 @@ def main():
     assert not re.search(r'<meta[^>]+name="robots"[^>]+noindex', source)
     assert f'<loc>{URL}</loc>' in (site / 'sitemap.xml').read_text()
     assert URL in (site / 'search/index.html').read_text()
-    assert f'/{STATE_PATH}/' in (site / 'matcher/centers/index.html').read_text()
+    assert f'/{STATE_PATH}/' in (site / 'veterinary-oncology/index.html').read_text()
 
     sections = dict(re.findall(r'<section id="([^"]+)">(.*?)</section>', source, re.S))
     cards = dict(re.findall(r'<article[^>]+data-source-id="([^"]+)"[^>]*>(.*?)</article>', source, re.S))

@@ -186,6 +186,7 @@ def main() -> None:
     run("seo/oncology_maine.py", pythonpath="seo")
     run("seo/oncology_minnesota.py", pythonpath="seo")
     run("seo/oncology_germany.py", pythonpath="seo")
+    run("seo/oncology_guide_index.py", pythonpath="seo")
 
     # These deterministic finishing stages operate on the generated HTML.
     run("seo_index_cleanup.py")

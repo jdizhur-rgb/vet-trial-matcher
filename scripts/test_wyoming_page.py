@@ -25,7 +25,7 @@ def main():
     assert not re.search(r'<meta[^>]+name="robots"[^>]+noindex', source)
     assert f'<loc>{URL}</loc>' in (site / 'sitemap.xml').read_text()
     assert URL in (site / 'search/index.html').read_text()
-    assert '/' + STATE_PATH + '/' in (site / 'matcher/centers/index.html').read_text()
+    assert '/' + STATE_PATH + '/' in (site / 'veterinary-oncology/index.html').read_text()
     physical = [r for r in rows if r.get('location_type', 'physical') == 'physical']
     mobile = [r for r in rows if r.get('location_type') == 'mobile']
     assert f'{len(physical)} physical locations' in source
