@@ -21945,6 +21945,331 @@
           "expected": "exclude"
         }
       ]
+    },
+    {
+      "trial_id": "csu-vct26006000-surgery-oncolytic-sts",
+      "source_url": "https://veterinaryclinicaltrials.org/s/oncolytic-virus-therapy-to-prevent-recurrence-of-canine-soft-tissue-sarcomas-166034/?ref=gallery",
+      "reviewed_at": "2026-12-11T12:03:26.261701+00:00",
+      "criteria": "Colorado State must confirm biopsy-proven grade 2 or 3 disease, a resectable tumor up to 12 cm, organ function and a two-week chemotherapy or radiation washout. The study excludes households with an immunocompromised resident or a pet rabbit. Discuss the formal household safety and medication screening with the study team.",
+      "selection_sha256": "e65843fdb599a460320a2d57059f2cd982c7838875db46a7ac694de8f600bb6e",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-11T11:52:39.578199+00:00",
+      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-04-three-exact-primary-decisions.json",
+      "cases": [
+        {
+          "name": "Correct diagnosis with measurable tumor and acceptable preferences",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Other tumor diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current chemotherapy conflicts with the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Immunotherapy"
+            ],
+            "chemo": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnosis requires source confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        },
+        {
+          "name": "Declining required surgery excludes this pre-surgery cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "utsw-vroc-vct26006001-mct-sonodynamic",
+      "source_url": "https://veterinaryclinicaltrials.org/s/focused-ultrasound-based-sonodynamic-therapy-sdt-for-canines-with-mast-cell-tumors-mct-498401/?ref=gallery",
+      "reviewed_at": "2026-12-11T12:03:26.261701+00:00",
+      "criteria": "Requires confirmed cutaneous mast cell tumor up to 5 cm, a resectable accessible target, at least a two-week prior-treatment washout, and ability to undergo repeated anesthesia and sampling. The investigator may accept metastases case by case. Concurrent cancer treatment is excluded.",
+      "selection_sha256": "8268445788c8170ee37502edd005a51b2765da6735e335179a33f466d9cb1ab8",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-11T11:52:28.953977+00:00",
+      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-04-three-exact-primary-decisions.json",
+      "cases": [
+        {
+          "name": "Correct diagnosis with measurable tumor and acceptable preferences",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Other tumor diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current chemotherapy conflicts with the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "chemo": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnosis requires source confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        },
+        {
+          "name": "Radiation currently receiving requires excluding incompatible study participation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "radiation": "Currently receiving"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "utsw-vroc-vct26006002-melanoma-histotripsy-cd40",
+      "source_url": "https://veterinaryclinicaltrials.org/s/focused-ultrasound-based-histotripsy-and-cd40-immunotherapy-for-canine-melanoma-959240/?ref=gallery",
+      "reviewed_at": "2026-12-11T12:03:26.261701+00:00",
+      "criteria": "Confirmed oral, cutaneous, digital or mucocutaneous melanoma up to 4 cm, with a target accessible to the study team, at least a two-week prior-treatment washout, and fitness for repeated anesthesia and sampling. Local or lung metastases may be allowed case by case. Concurrent cancer treatment is excluded.",
+      "selection_sha256": "675c02e177db356b1743211fc2c52fcf7a96e843e0a9ca50084181ba94f904b0",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-11T11:53:29.085881+00:00",
+      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-04-three-exact-primary-decisions.json",
+      "cases": [
+        {
+          "name": "Correct diagnosis with measurable tumor and acceptable preferences",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Other tumor diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current chemotherapy conflicts with the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "chemo": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnosis requires source confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        },
+        {
+          "name": "Radiation currently receiving requires excluding incompatible study participation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "radiation": "Currently receiving"
+          },
+          "expected": "exclude"
+        }
+      ]
     }
   ]
 }
