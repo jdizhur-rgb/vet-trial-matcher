@@ -172,14 +172,28 @@
         "timezone": "Europe/London",
         "canonical_date": null,
         "primary_url": "https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_cutoff_published_on_exact_primary",
+        "current_read_at": "2026-12-11T11:39:06.396390+00:00",
+        "current_scope_result": "Исходное именное объявление Edinburgh 2024 и отдельный тезис её исследователя от 2026 по этому вмешательству (PP3782571) не публикуют последнюю дату приёма. Тезис описывает предварительные наблюдения лишь у двух собак, не объявляет завершение или доступность новых мест.",
+        "current_primary_url": "https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs",
+        "current_observed_date": null
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Сверить текущий срок точного протокола uk-edinburgh-oral-melanoma-tigilanol-tiglate и площадок: https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs"
-      ]
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "record_id": "uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+          "url": "https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs",
+          "opened_at": "2026-12-11T11:39:06.396390+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "81bcd9140c6a1a6c2f521eb2a5beaac91140b45713417b1ce4ebb2c3eab362d6",
+          "finding": "Исходное именное объявление Edinburgh 2024 и отдельный тезис её исследователя от 2026 по этому вмешательству (PP3782571) не публикуют последнюю дату приёма. Тезис описывает предварительные наблюдения лишь у двух собак, не объявляет завершение или доступность новых мест.",
+          "result": "no_cutoff_published_on_exact_primary",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-02-oncology-rosters.json"
+        }
+      ],
+      "unperformed_steps": []
     },
     {
       "record_id": "uk-liverpool-dogfight-glioma-ferumoxytol-rt",
@@ -595,13 +609,29 @@
         "timezone": "America/New_York",
         "canonical_date": null,
         "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html",
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "exact_protocol_calendar_not_confirmable",
+        "current_read_at": "2026-12-11T11:39:10.778653+00:00",
+        "current_scope_result": "Прямой старый адрес контрольной ветки вернул 404, открытие Web также не удалось. Новый текущий список учреждений старой ветки не содержит, ранее индексированная копия отражает историческое приглашение без календарной отсечки. Статус требует независимого подтверждения.",
+        "current_primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html",
+        "current_observed_date": null
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
+      "actual_current_attempts": [
+        {
+          "record_id": "vt-osa-standard",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html",
+          "opened_at": "2026-12-11T11:39:10.778653+00:00",
+          "method": "native_http",
+          "http_status": 404,
+          "source_sha256": "11f212a7ea046841d3710a98bcbd839c064fe8e7601f7504924f8563f41dbd1f",
+          "finding": "Прямой старый адрес контрольной ветки вернул 404, открытие Web также не удалось. Новый текущий список учреждений старой ветки не содержит, ранее индексированная копия отражает историческое приглашение без календарной отсечки. Статус требует независимого подтверждения.",
+          "result": "exact_protocol_calendar_not_confirmable",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-02-oncology-rosters.json"
+        }
+      ],
       "unperformed_steps": [
-        "Сверить текущий срок точного протокола vt-osa-standard и площадок: https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html"
+        "Сопоставить доступные датированные архивные формы Virginia Tech для старого контроля и экспериментальной группы с нынешним списком."
       ]
     },
     {
@@ -2374,9 +2404,9 @@
         "timezone": "America/New_York",
         "canonical_date": null,
         "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
-        "evidence_status": "exact_route_reassigned_date_unestablished",
+        "evidence_status": "exact_protocol_calendar_not_confirmable",
         "current_read_at": "2026-12-11T11:39:10.896127+00:00",
-        "current_scope_result": "Историческая отсечка старой контрольной ветки не опубликована по этому адресу. Сейчас тот же URL содержит иной протокол с добавлением anti-PD-1 и объявленным стартом в январе 2027; дата старта к старой группе не относится.",
+        "current_scope_result": "URL переназначен будущей анти-PD-1 ветке, старый отдельный SoC вернул 404 и перестал быть в текущем списке. Календарная дата прежней контрольной группы в независимом актуальном документе не обнаружена.",
         "current_primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
         "current_observed_date": null
       },
@@ -2393,10 +2423,21 @@
           "finding": "Историческая отсечка старой контрольной ветки не опубликована по этому адресу. Сейчас тот же URL содержит иной протокол с добавлением anti-PD-1 и объявленным стартом в январе 2027; дата старта к старой группе не относится.",
           "result": "exact_route_reassigned_date_unestablished",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-01-calendar-and-transport.json"
+        },
+        {
+          "record_id": "vt-osa-histotripsy-control",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+          "opened_at": "2026-12-11T11:39:10.896127+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "6270dba3b211f687ffd3d61cd6cbc55e3ac69b71f7834d1693fb594a7d97a9a8",
+          "finding": "URL переназначен будущей анти-PD-1 ветке, старый отдельный SoC вернул 404 и перестал быть в текущем списке. Календарная дата прежней контрольной группы в независимом актуальном документе не обнаружена.",
+          "result": "exact_protocol_calendar_not_confirmable",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-02-oncology-rosters.json"
         }
       ],
       "unperformed_steps": [
-        "Сверить отдельный старый SoC и доступное именное архивное подтверждение, прежде чем утверждать дату или закрытие данной ветки."
+        "Сопоставить доступные датированные архивные формы Virginia Tech для старого контроля и экспериментальной группы с нынешним списком."
       ]
     },
     {
@@ -2508,7 +2549,7 @@
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
         "evidence_status": "no_cutoff_published_on_exact_primary",
         "current_read_at": "2026-12-11T11:39:14.524666+00:00",
-        "current_scope_result": "Читаемый именной Illinois PDF (версия октября) описывает JEN-101 и лучевую терапию вместо ампутации для этой группы, частичное финансирование после отбора; отсылает за текущим статусом на реестр и не указывает отсечку.",
+        "current_scope_result": "Поправка к первой контрольной точке: обе процедуры обязательны. Октябрьский PDF устанавливает JEN-101 и лучевую терапию до ампутации, затем ампутацию в Illinois; календарной отсечки нет.",
         "current_primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
         "current_observed_date": null
       },
@@ -2525,6 +2566,17 @@
           "finding": "Читаемый именной Illinois PDF (версия октября) описывает JEN-101 и лучевую терапию вместо ампутации для этой группы, частичное финансирование после отбора; отсылает за текущим статусом на реестр и не указывает отсечку.",
           "result": "no_cutoff_published_on_exact_primary",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-01-calendar-and-transport.json"
+        },
+        {
+          "record_id": "ill-osa-il12-rt-current",
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
+          "opened_at": "2026-12-11T11:39:14.524666+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "58cb62cb2a04d4021452f77efba48cebea4c4231ff747c5bab4718aac2353304",
+          "finding": "Поправка к первой контрольной точке: обе процедуры обязательны. Октябрьский PDF устанавливает JEN-101 и лучевую терапию до ампутации, затем ампутацию в Illinois; календарной отсечки нет.",
+          "result": "no_cutoff_published_on_exact_primary",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-02-oncology-rosters.json"
         }
       ],
       "unperformed_steps": []
@@ -6299,9 +6351,9 @@
         "timezone": "America/New_York",
         "canonical_date": null,
         "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
-        "evidence_status": "exact_route_reassigned_date_unestablished",
+        "evidence_status": "exact_protocol_calendar_not_confirmable",
         "current_read_at": "2026-12-11T11:39:10.896127+00:00",
-        "current_scope_result": "Историческая отсечка старой контрольной ветки не опубликована по этому адресу. Сейчас тот же URL содержит иной протокол с добавлением anti-PD-1 и объявленным стартом в январе 2027; дата старта к старой группе не относится.",
+        "current_scope_result": "Исторический treat-and-resect и нынешний будущий протокол имеют разную идентичность, хотя опубликованы по тому же адресу. Доступного точного календаря исторического лечения не найдено. Прежнее архивное определение сохраняется.",
         "current_primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
         "current_observed_date": null
       },
@@ -6318,10 +6370,21 @@
           "finding": "Историческая отсечка старой контрольной ветки не опубликована по этому адресу. Сейчас тот же URL содержит иной протокол с добавлением anti-PD-1 и объявленным стартом в январе 2027; дата старта к старой группе не относится.",
           "result": "exact_route_reassigned_date_unestablished",
           "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-01-calendar-and-transport.json"
+        },
+        {
+          "record_id": "vt-osa-histotripsy",
+          "url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+          "opened_at": "2026-12-11T11:39:10.896127+00:00",
+          "method": "native_http",
+          "http_status": 200,
+          "source_sha256": "6270dba3b211f687ffd3d61cd6cbc55e3ac69b71f7834d1693fb594a7d97a9a8",
+          "finding": "Исторический treat-and-resect и нынешний будущий протокол имеют разную идентичность, хотя опубликованы по тому же адресу. Доступного точного календаря исторического лечения не найдено. Прежнее архивное определение сохраняется.",
+          "result": "exact_protocol_calendar_not_confirmable",
+          "evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-02-oncology-rosters.json"
         }
       ],
       "unperformed_steps": [
-        "Сверить отдельный старый SoC и доступное именное архивное подтверждение, прежде чем утверждать дату или закрытие данной ветки."
+        "Сопоставить доступные датированные архивные формы Virginia Tech для старого контроля и экспериментальной группы с нынешним списком."
       ]
     },
     {
