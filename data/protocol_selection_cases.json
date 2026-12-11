@@ -22322,6 +22322,97 @@
           "expected": "exclude"
         }
       ]
+    },
+    {
+      "trial_id": "wisc-mct-preoperative-vinblastine-2026",
+      "source_url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/K9-MCT-Client-Consent-1.pdf",
+      "reviewed_at": "2026-12-11T14:04:35.602426+00:00",
+      "criteria": "Dogs with mast cell tumor confirmed by fine-needle aspiration, with a tumor still present for measurement, chemotherapy and planned removal. The team checks blood work and suitability for sedation and surgery. The published flyer does not specify a stage, grade, size or weight cutoff.",
+      "selection_sha256": "a0fe4ce817f268f4a7103a5e47a4149985a480b98032a6da6f5b4eab64b663a8",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-11T14:03:26.347423+00:00",
+      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
+      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-21-wisconsin-clinical-protocols.json",
+      "cases": [
+        {
+          "name": "Fine-needle confirmed canine mast cell tumor with measurable surgical target",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Unrelated cancer",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Treatment preferences decline required surgery",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unconfirmed diagnosis needs prescreening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        }
+      ]
     }
   ]
 }
