@@ -21,6 +21,9 @@ def detect_access_barrier(http_status, payload):
     body = payload[:150_000].lower()
     if b'id="challenge-form"' in body or b'<title>just a moment' in body:
         return "interactive_challenge"
+    if (b'id="cookie-required"' in body and b'id="cookie-domain"' in body
+            and b'const challengeid' in body):
+        return "cookie_challenge"
     if len(payload) < 2_000 and b'http-equiv="refresh"' in body and b'/.well-known/sgcaptcha/' in body:
         return "siteground_challenge"
     # An ordinary Imperva resource can coexist with real page content. An

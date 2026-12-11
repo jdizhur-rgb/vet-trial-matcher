@@ -45,6 +45,14 @@ class RoutePreflight(unittest.TestCase):
         self.assertIsNone(detect_access_barrier(404, b"Not found"))
         self.assertIsNone(detect_access_barrier(429, b"Try again later"))
 
+    def test_cookie_interstitial_is_not_successful_protocol_content(self):
+        interstitial = (
+            b'<div id="cookie-required"><span id="cookie-domain">example.org</span></div>'
+            b'<script>const challengeId = "sample";</script>'
+        )
+        self.assertEqual(detect_access_barrier(203, interstitial), "cookie_challenge")
+        self.assertIsNone(detect_access_barrier(200, b'<p>Cookies must be enabled for preferences only.</p>'))
+
     def test_overwritten_redirect_capture_is_unusable_for_earlier_attempt(self):
         earlier = b"Clinical protocol for the earlier request"
         later = b'<title>Just a moment...</title>'
