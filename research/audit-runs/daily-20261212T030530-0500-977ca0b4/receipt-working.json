@@ -3,7 +3,7 @@
   "started_at": "2026-12-12T03:06:24.261235-05:00",
   "source_total": 187,
   "attempted_total": 155,
-  "content_sufficient_total": 55,
+  "content_sufficient_total": 56,
   "verify_persisted_source_decisions": true,
   "sources": [
     {
@@ -1609,10 +1609,10 @@
     {
       "source_id": "usa-colorado-state-vth-clinical-trials",
       "master_url": "https://csuveterinaryhealth.org/clinical-trials/",
-      "master_result": "current_partial",
-      "route_used": "https://csuveterinaryhealth.org/clinical-trials/",
+      "master_result": "current_complete",
+      "route_used": "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://csuveterinaryhealth.org/clinical-trials/",
@@ -1892,15 +1892,24 @@
           "exit": 0,
           "capture_id": "a32b3bd92200846733c67efe8c76e7-9032922702fe",
           "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-22-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
+          "method": "web_open",
+          "completed_at": "2026-12-12T10:02:46.832Z",
+          "sha256": "e9edb5f15c8c79349bf6de87c3a83046f94c7f0d938037578dbd1f97d866ddb1",
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/csu-rendered-current-roster.json",
+          "web_result": "usable_primary_content",
+          "rendered_browser": true
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 16,
       "previous_last_checked": "2026-12-11",
       "previous_last_checked_at": "2026-12-11T03:10:03.415000-05:00",
       "exact_holds": [],
       "persisted_last_checked": "2026-12-12",
-      "persisted_last_checked_at": "2026-12-12T04:56:23.698962-05:00",
+      "persisted_last_checked_at": "2026-12-12T05:02:46.832000-05:00",
       "current_content_comparison": [
         {
           "document": "https://csuveterinaryhealth.org/clinical-trials/",
@@ -1991,6 +2000,12 @@
           "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-22-transport.json",
           "whole_text_equal": null,
           "comparison_basis": "Each currently captured named document was read separately."
+        },
+        {
+          "document": "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/csu-rendered-current-roster.json",
+          "whole_text_equal": null,
+          "comparison_basis": "Render current exact filter, scroll to 19/19 names; all matches named separate documents."
         }
       ]
     },
