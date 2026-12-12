@@ -924,23 +924,89 @@
     },
     {
       "source_id": "usa-nc-state-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://cvm.ncsu.edu/research/clinical-trials/; прочитаны видимые заголовки: Clinical Trials; Clinical Trials; Species; Dogs; Cats. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T09:37:26.479114+00:00",
+      "finding": "Три витрины и четыре точных листа сверены. Exact даты текущих STS, mammary и PIVOT-C пока не прочитаны на их листах из-за ограничений по URL; альтернативный поиск ещё открыт.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
       ],
       "remaining_available_steps": [
-        "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
+        "Найти независимые официальные документы (не удержанные точные URL) для подтверждения календарей STS, PIVOT-C и mammary INSPIRE и различий терапевтических веток."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
+      "protocols": [
+        {
+          "url": "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+          "canonical_ids": [
+            "ncsu-feline-cancer-legacy-tissue"
+          ],
+          "finding": "Точная кошачья посмертная биоколлекция, отдельна от лечебного PIVOT-C."
+        },
+        {
+          "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+          "canonical_ids": [
+            "ncsu-canine-ucc-il12"
+          ],
+          "finding": "Точная страница по-прежнему даёт Enrollment Finish 30.09.2026; заголовок Enrolling устарел, продление не подтверждено."
+        },
+        {
+          "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+          "canonical_ids": [
+            "ncsu-liver-inspire"
+          ],
+          "finding": "Точный текущий liver INSPIRE, Enrollment Finish 01.07.2027; не переносить дату на другие когорты."
+        }
+      ],
+      "catalog_comparison": "Три витрины и четыре точных листа сверены. Exact даты текущих STS, mammary и PIVOT-C пока не прочитаны на их листах из-за ограничений по URL; альтернативный поиск ещё открыт.",
       "roster_evidence_refs": [],
-      "change_reviews": [],
+      "change_reviews": [
+        {
+          "document": "https://cvm.ncsu.edu/research/clinical-trials/oncology/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+          "finding": "Онкологическая витрина перечисляет канин и фелин именами и даёт прямые ссылки; equine исключено.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://cvm.ncsu.edu/research/clinical-trials/dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+          "finding": "Собачья видовая витрина подтверждает позиции STS, UCC и собачью биоколлекцию.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://cvm.ncsu.edu/research/clinical-trials/cats/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+          "finding": "Кошачья видовая витрина содержит биоколлекцию и неонкологическое облучение при FCGS.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Точная кошачья посмертная биоколлекция, отдельна от лечебного PIVOT-C.",
+          "catalog_impact": "Сопоставлены: ncsu-feline-cancer-legacy-tissue"
+        },
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+          "finding": "Точная собачья посмертная биоколлекция, не новое лечение.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Точная страница по-прежнему даёт Enrollment Finish 30.09.2026; заголовок Enrolling устарел, продление не подтверждено.",
+          "catalog_impact": "Сопоставлены: ncsu-canine-ucc-il12"
+        },
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Точный текущий liver INSPIRE, Enrollment Finish 01.07.2027; не переносить дату на другие когорты.",
+          "catalog_impact": "Сопоставлены: ncsu-liver-inspire"
+        }
+      ],
       "current_additional_official_route_checks": [
         {
           "url": "https://cvm.ncsu.edu/research/clinical-trials/oncology/",
@@ -1280,42 +1346,189 @@
     },
     {
       "source_id": "usa-florida-oncology-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/; прочитаны видимые заголовки: Oncology; Medical Oncology; Surgical Oncology; Radiation Oncology; IFAS. Из нынешних документов выделено 7 потенциально относящихся ссылок, среди них 4 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T09:37:26.479114+00:00",
+      "finding": "Сверены все отдельные собачьи протоколы текущего UF oncology списка. Florida HSA не реанимирована: общий список противоречит exact Completed, сохранён предыдущий закрытый статус и основание.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Сверены все отдельные собачьи протоколы текущего UF oncology списка. Florida HSA не реанимирована: общий список противоречит exact Completed, сохранён предыдущий закрытый статус и основание.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+          "canonical_ids": [
+            "uf-mct"
+          ],
+          "finding": "Точный MCT анализ приобретённой резистентности; наблюдение на фоне обычной терапии, доступ к новому лечению этим листом не установлен."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+          "canonical_ids": [
+            "uf-osa-vaccine"
+          ],
+          "finding": "Отдельная OSA лечебная вакцина на фоне стандартной терапии; не текущая отдельная RNA ветка."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+          "canonical_ids": [
+            "uf-osa-mrna"
+          ],
+          "finding": "Отдельный OSA комбинированный лечебный протокол; текущий именной лист и заголовок совпали."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+          "canonical_ids": [
+            "uf-hsa-vaccine"
+          ],
+          "finding": "Именной HSA лист соответствует VCT24005800. Master всё ещё приглашает, но точный реестр завершён; расхождение не даёт оснований вновь открыть."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+          "canonical_ids": [
+            "uf-melanoma"
+          ],
+          "finding": "Точная меланома вакцина; не отдельная комбинированная oral melanoma Phase."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+          "canonical_ids": [
+            "uf-hs-trametinib"
+          ],
+          "finding": "Именная Phase II с отдельным диагнозом и несколькими площадками; данные других центров этой страницей не меняются."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+          "canonical_ids": [
+            "uf-appendicular-osa-cementoplasty-after-sbrt"
+          ],
+          "finding": "Лечебная/поддерживающая процедура конкретного OSA протокола после SBRT по текущему UF листу."
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+          "canonical_ids": [
+            "uf-oral-melanoma-vaccine-pd1"
+          ],
+          "finding": "Именная отдельная комбинированная ветка для оральной меланомы не дублирует предыдущую вакцину."
+        }
+      ],
+      "catalog_comparison": "Сверены все отдельные собачьи протоколы текущего UF oncology списка. Florida HSA не реанимирована: общий список противоречит exact Completed, сохранён предыдущий закрытый статус и основание.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 7 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
-      ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
-      "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Восемь именных строчек в собачьей онкологической витрине: диагностика MCT, шесть лечебных веток, исследование боли; добавочно найден отдельный точный комбинированный oral melanoma.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/post-operative-pain-phenotypes-in-dogs-undergoing-abdominal-surgery-versus-a-ct-mri-scan/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+          "finding": "Не лечебная онкология.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Точный MCT анализ приобретённой резистентности; наблюдение на фоне обычной терапии, доступ к новому лечению этим листом не установлен.",
+          "catalog_impact": "Сопоставлены: uf-mct"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Отдельная OSA лечебная вакцина на фоне стандартной терапии; не текущая отдельная RNA ветка.",
+          "catalog_impact": "Сопоставлены: uf-osa-vaccine"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Отдельный OSA комбинированный лечебный протокол; текущий именной лист и заголовок совпали.",
+          "catalog_impact": "Сопоставлены: uf-osa-mrna"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Именной HSA лист соответствует VCT24005800. Master всё ещё приглашает, но точный реестр завершён; расхождение не даёт оснований вновь открыть.",
+          "catalog_impact": "Сопоставлены: uf-hsa-vaccine"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Точная меланома вакцина; не отдельная комбинированная oral melanoma Phase.",
+          "catalog_impact": "Сопоставлены: uf-melanoma"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Именная Phase II с отдельным диагнозом и несколькими площадками; данные других центров этой страницей не меняются.",
+          "catalog_impact": "Сопоставлены: uf-hs-trametinib"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+          "finding": "Лечебная/поддерживающая процедура конкретного OSA протокола после SBRT по текущему UF листу.",
+          "catalog_impact": "Сопоставлены: uf-appendicular-osa-cementoplasty-after-sbrt"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json",
+          "finding": "Именная отдельная комбинированная ветка для оральной меланомы не дублирует предыдущую вакцину.",
+          "catalog_impact": "Сопоставлены: uf-oral-melanoma-vaccine-pd1"
+        }
+      ]
     },
     {
       "source_id": "usa-florida-feline-oncology-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/; прочитаны видимые заголовки: Oncology; IFAS; Scholars Program; Our Hospitals; Utility Links. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 1 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T09:37:26.479114+00:00",
+      "finding": "Два актуальных списка и отдельный точный OSCC лист прочитаны. Историческая LSD1 страница проверена как кандидат отдельно; более свежего подтверждения Florida набора в двух видовых списках нет.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
+      "remaining_available_steps": [],
+      "completion_basis": "Два актуальных списка и отдельный точный OSCC лист прочитаны. Историческая LSD1 страница проверена как кандидат отдельно; более свежего подтверждения Florida набора в двух видовых списках нет.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "canonical_ids": [
+            "uf-feline-oscc"
+          ],
+          "finding": "Именной OSCC лист подтверждает ту же программу; в current master уточнено limited enrollment."
+        }
       ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
-      "roster_evidence_refs": [],
-      "change_reviews": [],
+      "catalog_comparison": "Два актуальных списка и отдельный точный OSCC лист прочитаны. Историческая LSD1 страница проверена как кандидат отдельно; более свежего подтверждения Florida набора в двух видовых списках нет.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+          "finding": "Живой кошачий oncology список: OSCC с ограниченным набором и неонкологический FIC.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+          "finding": "Текущий общий список кошек повторяет эти группы; LSD1 не перечислен.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json",
+          "finding": "Именной OSCC лист подтверждает ту же программу; в current master уточнено limited enrollment.",
+          "catalog_impact": "Сопоставлены: uf-feline-oscc"
+        }
+      ],
       "current_additional_official_route_checks": [
         {
           "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
@@ -1951,20 +2164,48 @@
     },
     {
       "source_id": "switzerland-zurich-clinical-studies",
-      "reviewed_at": "2026-12-12T09:27:32.157591+00:00",
-      "finding": "Хирургический список и две отдельные именные группы подтверждены. Наличие кошек в действующем каталоге согласуется с хирургическим списком и телом официального листа. Ранее нерешённое различие с внешним документом не меняет каталог автоматически.",
+      "reviewed_at": "2026-12-12T09:37:26.479114+00:00",
+      "finding": "Живые хирургический и онкологический списки, четыре радиотерапевтических, две хирургических и отдельная Phase 0 кошачья группы разобраны. Отдельно сохранён документированный контекст заголовков/вида; серия диагностических проектов не слита с лечением.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-09.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/eu-primary-followup-transport.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-14-transport.json"
       ],
-      "remaining_available_steps": [
-        "Разобрать независимый именной иммунологический кошачий проект и остальные ныне доступные oncology ветки, проверяя их точные условия и вид."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "Живые хирургический и онкологический списки, четыре радиотерапевтических, две хирургических и отдельная Phase 0 кошачья группы разобраны. Отдельно сохранён документированный контекст заголовков/вида; серия диагностических проектов не слита с лечением.",
       "current_official_content": true,
-      "roster_complete": false,
+      "roster_complete": true,
       "protocols": [
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+          "canonical_ids": [
+            "ch-zurich-canine-meningioma-genomic-rt"
+          ],
+          "finding": "Именное исследование лучевой терапии для собак с менингиомой, отдельно от глиомы."
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+          "canonical_ids": [
+            "eu-ch-large-tumor-lattice-sbrt"
+          ],
+          "finding": "Именное исследование крупных опухолей с Lattice/SBRT, не общее оказание услуг."
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+          "canonical_ids": [
+            "ch-zurich-feline-oscc-flash-proton-rt"
+          ],
+          "finding": "Точная кошачья OSCC группа сравнивает режимы протонной терапии в отдельной программе."
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "canonical_ids": [
+            "ch-zurich-canine-high-grade-glioma-chemoradiation"
+          ],
+          "finding": "Именная комбинированная программа для высокозлокачественной глиомы собаки."
+        },
         {
           "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
           "canonical_ids": [
@@ -1978,11 +2219,51 @@
             "eu-ch-pnst-plexus-fluorescence-surgery"
           ],
           "finding": "Отдельная собачья PNST когорта с планируемой операцией и собственными критериями; не дубль общей STS ветки."
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+          "canonical_ids": [
+            "ch-uzh-feline-sts-adam12-phase0-2026"
+          ],
+          "finding": "Отдельная Phase 0 кошачья ветка; в лечебном матчинге не показывается."
         }
       ],
-      "catalog_comparison": "Хирургический список и две отдельные именные группы подтверждены. Наличие кошек в действующем каталоге согласуется с хирургическим списком и телом официального листа. Ранее нерешённое различие с внешним документом не меняет каталог автоматически.",
-      "roster_evidence_refs": [],
+      "catalog_comparison": "Живые хирургический и онкологический списки, четыре радиотерапевтических, две хирургических и отдельная Phase 0 кошачья группы разобраны. Отдельно сохранён документированный контекст заголовков/вида; серия диагностических проектов не слита с лечением.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/eu-primary-followup-transport.json"
+      ],
       "change_reviews": [
+        {
+          "document": "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Именной список профильной клиники radiotherapy/oncology: четыре точных исследования.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Именное исследование лучевой терапии для собак с менингиомой, отдельно от глиомы.",
+          "catalog_impact": "Сопоставлены: ch-zurich-canine-meningioma-genomic-rt"
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Именное исследование крупных опухолей с Lattice/SBRT, не общее оказание услуг.",
+          "catalog_impact": "Сопоставлены: eu-ch-large-tumor-lattice-sbrt"
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Точная кошачья OSCC группа сравнивает режимы протонной терапии в отдельной программе.",
+          "catalog_impact": "Сопоставлены: ch-zurich-feline-oscc-flash-proton-rt"
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Именная комбинированная программа для высокозлокачественной глиомы собаки.",
+          "catalog_impact": "Сопоставлены: ch-zurich-canine-high-grade-glioma-chemoradiation"
+        },
         {
           "document": "https://www.tierspital.uzh.ch/kleintiere/kleintierchirurgie/klinische-studien/",
           "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/eu-primary-followup-transport.json",
@@ -2000,6 +2281,12 @@
           "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-14-transport.json",
           "finding": "Отдельная собачья PNST когорта с планируемой операцией и собственными критериями; не дубль общей STS ветки.",
           "catalog_impact": "Сопоставлены: eu-ch-pnst-plexus-fluorescence-surgery"
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/eu-primary-followup-transport.json",
+          "finding": "Отдельная Phase 0 кошачья ветка; в лечебном матчинге не показывается.",
+          "catalog_impact": "Сопоставлены: ch-uzh-feline-sts-adam12-phase0-2026"
         }
       ],
       "current_additional_official_route_checks": [
@@ -3444,22 +3731,48 @@
     },
     {
       "source_id": "italy-bologna-oncology-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria; прочитаны видимые заголовки: Trials clinici in Oncologia Veterinaria; Trials clinici attualmente in corso che prevedono l’arruolamento di pazienti; Contatti; Prof. Laura Marconato. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T09:37:26.479114+00:00",
+      "finding": "Все три Bologna Phase 2 разобраны по отдельным документам; каждый лист и общий список прямо помечены CONCLUSO. Меланома здесь гетерологичная, не аутологичная Portoni Rossi/Oncowaf.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Все три Bologna Phase 2 разобраны по отдельным документам; каждый лист и общий список прямо помечены CONCLUSO. Меланома здесь гетерологичная, не аутологичная Portoni Rossi/Oncowaf.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [],
+      "catalog_comparison": "Все три Bologna Phase 2 разобраны по отдельным документам; каждый лист и общий список прямо помечены CONCLUSO. Меланома здесь гетерологичная, не аутологичная Portoni Rossi/Oncowaf.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
-      ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
-      "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Список из трёх протоколов, все закрыты.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Bologna — закрытая послеоперационная OSA иммунотерапия в отдельной когорте",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Bologna — закрытая адъювантная гетерологичная вакцина Phase 2 при оральной меланоме; не текущая неподтверждённая аутологичная Oncowaf ветка",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Bologna — закрытая адъювантная Phase 2 для висцеральной либо сердечной HSA",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        }
+      ]
     },
     {
       "source_id": "usa-mars-veterinary-health-clinical-trials",
@@ -9066,7 +9379,27 @@
     "https://www.vet.cornell.edu/hospitals/clinical-trials/radiofrequency-therapy-pain-management-dogs",
     "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
     "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
-    "https://www.findimmune.com/woof-01"
+    "https://www.findimmune.com/woof-01",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+    "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+    "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+    "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+    "https://research.vetmed.ufl.edu/post-operative-pain-phenotypes-in-dogs-undergoing-abdominal-surgery-versus-a-ct-mri-scan/",
+    "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+    "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+    "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+    "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/",
+    "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+    "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/"
   ],
   "leads": [
     {
@@ -9860,17 +10193,20 @@
     },
     {
       "url": "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Klinische Studien | Universitäres Tierspital Zürich | Klinische Studien. Из него выделено 6 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Клинический раздел radio-oncology сейчас содержит четыре точных исследования, каждое открыто и сопоставлено.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-04.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Klinische Studien | Universitäres Tierspital Zürich | Klinische Studien: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+        "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/"
       ]
     },
     {
@@ -9938,17 +10274,19 @@
     },
     {
       "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Trials clinici in Oncologia Veterinaria — Ospedale Veterinario Universitario \"Giuseppe Gentile\" | Trials clinici in Oncologia Veterinaria. Из него выделено 1 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Каждая из трёх закрытых групп проверена на именной странице и отделена от прочих итальянских протоколов.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-04.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Trials clinici in Oncologia Veterinaria — Ospedale Veterinario Universitario \"Giuseppe Gentile\" | Trials clinici in Oncologia Veterinaria: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane"
       ]
     },
     {
@@ -10248,18 +10586,19 @@
     },
     {
       "url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Studie zur kombinierten Strahlen- und Chemotherapie bei hochgradigen Gliomen beim Hund | Universitäres Tierspital Zürich | Studie zur kombinierten Strahlen- und Chemotherapie bei hochgradigen Gliomen beim Hund. Из него выделено 2 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная комбинированная программа для высокозлокачественной глиомы собаки.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-04.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Studie zur kombinierten Strahlen- und Chemotherapie bei hochgradigen Gliomen beim Hund | Universitäres Tierspital Zürich | Studie zur kombinierten Str: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
-      ]
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ch-zurich-canine-high-grade-glioma-chemoradiation"
+      ],
+      "identity_comparison": "Именная комбинированная программа для высокозлокачественной глиомы собаки."
     },
     {
       "url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
@@ -10526,35 +10865,40 @@
     },
     {
       "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Clinical Studies for Cats » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida | Clinical Studies for Cats. Из него выделено 8 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Текущая кошачья витрина UF указывает действующую ограниченную OSCC листовку и FIC; новая LSD1 ветка в ней отсутствует.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-01.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Clinical Studies for Cats » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida | Clinical Studies for C: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/"
       ]
     },
     {
       "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Oncology » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida | Oncology. Из него выделено 7 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Florida: свежий общий список и все именные ветки сопоставлены; HSA отмечен конфликтом статуса.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-01.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-03.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-08.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-09.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Oncology » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida | Oncology: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+        "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+        "https://research.vetmed.ufl.edu/post-operative-pain-phenotypes-in-dogs-undergoing-abdominal-surgery-versus-a-ct-mri-scan/"
       ]
     },
     {
@@ -13489,6 +13833,293 @@
         "eu-fr-oral-intratumoral-immunotherapy"
       ],
       "identity_comparison": "Именной VetAgro Sup CICV лист и протокол WOOF-01 спонсора совпали по двум оральным диагнозам собак и центру Marcy-l’Étoile. Нет отдельного второго лечебного протокола."
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna — закрытая послеоперационная OSA иммунотерапия в отдельной когорте; местный университетский именной лист прямо подтверждает завершение, новую запись не открываю.",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna — закрытая адъювантная гетерологичная вакцина Phase 2 при оральной меланоме; не текущая неподтверждённая аутологичная Oncowaf ветка; местный университетский именной лист прямо подтверждает завершение, новую запись не открываю.",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Bologna — закрытая адъювантная Phase 2 для висцеральной либо сердечной HSA; местный университетский именной лист прямо подтверждает завершение, новую запись не открываю.",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Точный MCT анализ приобретённой резистентности; наблюдение на фоне обычной терапии, доступ к новому лечению этим листом не установлен.",
+      "primary_url": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Отдельная OSA лечебная вакцина на фоне стандартной терапии; не текущая отдельная RNA ветка.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-osa-vaccine"
+      ],
+      "identity_comparison": "Отдельная OSA лечебная вакцина на фоне стандартной терапии; не текущая отдельная RNA ветка."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Отдельный OSA комбинированный лечебный протокол; текущий именной лист и заголовок совпали.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-osa-mrna"
+      ],
+      "identity_comparison": "Отдельный OSA комбинированный лечебный протокол; текущий именной лист и заголовок совпали."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной HSA лист соответствует VCT24005800. Master всё ещё приглашает, но точный реестр завершён; расхождение не даёт оснований вновь открыть.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-hsa-vaccine"
+      ],
+      "identity_comparison": "Именной HSA лист соответствует VCT24005800. Master всё ещё приглашает, но точный реестр завершён; расхождение не даёт оснований вновь открыть."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Точная меланома вакцина; не отдельная комбинированная oral melanoma Phase.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-melanoma"
+      ],
+      "identity_comparison": "Точная меланома вакцина; не отдельная комбинированная oral melanoma Phase."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная Phase II с отдельным диагнозом и несколькими площадками; данные других центров этой страницей не меняются.",
+      "primary_url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-hs-trametinib"
+      ],
+      "identity_comparison": "Именная Phase II с отдельным диагнозом и несколькими площадками; данные других центров этой страницей не меняются."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Лечебная/поддерживающая процедура конкретного OSA протокола после SBRT по текущему UF листу.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-appendicular-osa-cementoplasty-after-sbrt"
+      ],
+      "identity_comparison": "Лечебная/поддерживающая процедура конкретного OSA протокола после SBRT по текущему UF листу."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная отдельная комбинированная ветка для оральной меланомы не дублирует предыдущую вакцину.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-and-anti-pd1-study-in-dogs-with-malignant-melanoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "uf-oral-melanoma-vaccine-pd1"
+      ],
+      "identity_comparison": "Именная отдельная комбинированная ветка для оральной меланомы не дублирует предыдущую вакцину."
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/post-operative-pain-phenotypes-in-dogs-undergoing-abdominal-surgery-versus-a-ct-mri-scan/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Фенотипы послеоперационной боли при разных процедурах, не набор на противоопухолевое лечение.",
+      "primary_url": "https://research.vetmed.ufl.edu/post-operative-pain-phenotypes-in-dogs-undergoing-abdominal-surgery-versus-a-ct-mri-scan/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Текущая кошачья витрина UF указывает действующую ограниченную OSCC листовку и FIC; новая LSD1 ветка в ней отсутствует.",
+      "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-16-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/"
+      ]
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именное исследование лучевой терапии для собак с менингиомой, отдельно от глиомы.",
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ch-zurich-canine-meningioma-genomic-rt"
+      ],
+      "identity_comparison": "Именное исследование лучевой терапии для собак с менингиомой, отдельно от глиомы."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именное исследование крупных опухолей с Lattice/SBRT, не общее оказание услуг.",
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "eu-ch-large-tumor-lattice-sbrt"
+      ],
+      "identity_comparison": "Именное исследование крупных опухолей с Lattice/SBRT, не общее оказание услуг."
+    },
+    {
+      "url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Точная кошачья OSCC группа сравнивает режимы протонной терапии в отдельной программе.",
+      "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ch-zurich-feline-oscc-flash-proton-rt"
+      ],
+      "identity_comparison": "Точная кошачья OSCC группа сравнивает режимы протонной терапии в отдельной программе."
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Точная кошачья посмертная биоколлекция, отдельна от лечебного PIVOT-C.",
+      "primary_url": "https://cvm.ncsu.edu/clinical-trial/become-a-feline-cancer-hero/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Точная собачья посмертная биоколлекция, не новое лечение.",
+      "primary_url": "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-17-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Точная страница по-прежнему даёт Enrollment Finish 30.09.2026; заголовок Enrolling устарел, продление не подтверждено.",
+      "primary_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-dogs-with-invasive-bladder-cancer/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Точный текущий liver INSPIRE, Enrollment Finish 01.07.2027; не переносить дату на другие когорты.",
+      "primary_url": "https://cvm.ncsu.edu/clinical-trial/now-enrolling-canine-patients-with-liver-tumors/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-11.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ncsu-liver-inspire"
+      ],
+      "identity_comparison": "Точный текущий liver INSPIRE, Enrollment Finish 01.07.2027; не переносить дату на другие когорты."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/deadline-review.json",
