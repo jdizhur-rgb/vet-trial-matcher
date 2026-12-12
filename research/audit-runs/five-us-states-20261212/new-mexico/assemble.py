@@ -125,11 +125,11 @@ for proposal in proposals:
         row.update({field: pair["new"] for field, pair in proposal["fields"].items()})
         rows_by_id[identity] = row
 
-assert len(rows_by_id) == 26 and len({(row["city"], row["street"], row["phone"]) for row in rows_by_id.values()}) == 26
+assert len(rows_by_id) == 27 and len({(row["city"], row["street"], row["phone"]) for row in rows_by_id.values()}) == 27
 assert sum("Medical oncology" in row["services"] for row in rows_by_id.values()) == 2
 assert sum("Chemotherapy" in row["services"] for row in rows_by_id.values()) == 3
 assert sum("Radiation oncology" in row["services"] for row in rows_by_id.values()) == 1
 assert sum("ECT" in row["services"] for row in rows_by_id.values()) == 1
 save("proposed_changes.json", {"run_id": RUN, "territory": "NM", "base_sha": sha, "review_date": DATE, "proposed_changes": proposals})
 save("preview_rows.json", list(rows_by_id.values()))
-print(f"base {sha[:8]} | 23 additions | 3 reviews | {len(rows_by_id)} exact clinical locations")
+print(f"base {sha[:8]} | 24 additions | 3 reviews | {len(rows_by_id)} exact clinical locations")
