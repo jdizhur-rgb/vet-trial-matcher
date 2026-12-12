@@ -1,16 +1,16 @@
 {
   "original_run_id": "daily-20261212T030530-0500-977ca0b4",
-  "current_at": "2026-12-12T10:21:04.226596+00:00",
+  "current_at": "2026-12-12T10:24:18.821810+00:00",
   "rows": [
     {
       "source_id": "directory-veterinary-cancer-society",
       "category": "roster_unestablished",
       "processing_assessment": "executor_unfinished",
       "question": "directory-veterinary-cancer-society: подтверждён ли полный текущий именной лечебный roster и его доступные exact protocols?",
-      "reason": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений.",
-      "next_action": "Проверить актуальные именные протоколы за официальными клиническими входами Auburn, Louisiana и Kansas State, если есть новые ссылки; остальные самостоятельные учреждения ведутся отдельными строками.",
+      "reason": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений. Последующие официальные протоколы Auburn, LSU и Kansas State разобраны поимённо; прежний список конкретных действий заменён сегодняшним.",
+      "next_action": "Сверить допустимые актуальные ссылки на конкретные исследования Guardian, PetCure, SAGE и WSU; заменить старые каталожные переходы только при точном подтверждении.",
       "unperformed_steps": [
-        "Проверить актуальные именные протоколы за официальными клиническими входами Auburn, Louisiana и Kansas State, если есть новые ссылки; остальные самостоятельные учреждения ведутся отдельными строками."
+        "Сверить допустимые актуальные ссылки на конкретные исследования Guardian, PetCure, SAGE и WSU; заменить старые каталожные переходы только при точном подтверждении."
       ],
       "evidence": {
         "source_id": "directory-veterinary-cancer-society",
@@ -19,7 +19,8 @@
         ],
         "evidence_refs": [
           "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json"
         ],
         "exact_no_request_holds": []
       }
@@ -693,31 +694,6 @@
       }
     },
     {
-      "source_id": "usa-kansas-state-vhc-oncology",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "usa-kansas-state-vhc-oncology: подтверждён ли полный текущий именной лечебный roster и его доступные exact protocols?",
-      "reason": "Сегодня получен https://www.ksvhc.org/services/specialty-services/oncology/; прочитаны видимые заголовки: Veterinary Oncology (Cancer); For owners; Support the VHC Oncology Service!. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
-      "next_action": "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные.",
-      "unperformed_steps": [
-        "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
-      ],
-      "evidence": {
-        "source_id": "usa-kansas-state-vhc-oncology",
-        "attempted_urls": [
-          "https://www.ksvhc.org/services/specialty-services/oncology/",
-          "https://www.ksvhc.org/services/clinical-trials/",
-          "https://www.ksvhc.org/services/clinical-trials/current-trials/index.html"
-        ],
-        "evidence_refs": [
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json"
-        ],
-        "exact_no_request_holds": []
-      }
-    },
-    {
       "source_id": "usa-sage-veterinary-clinical-trials",
       "category": "roster_unestablished",
       "processing_assessment": "executor_unfinished",
@@ -931,20 +907,21 @@
       "category": "roster_unestablished",
       "processing_assessment": "executor_unfinished",
       "question": "usa-barc-clinical-trials: подтверждён ли полный текущий именной лечебный roster и его доступные exact protocols?",
-      "reason": "В текущем BARC полном именном списке 4 Open, 1 Coming soon и 4 Closed. Для FMT/Palladia цель переносимости, а для EGFR присутствует похожий другой протокол с Yale; нужны точное соответствие и охват. Похожие слова терапий идентичность не доказывают.",
-      "next_action": "Получить именную отдельную BARC карточку/ID для EGFR: не приравнивать к MedVet/другому спонсору; проверить точную фазу и подтверждение платы.",
+      "reason": "Текущие девять разделов BARC разобраны по месту. Закрытые HSA/лимфома/кошка не возвращены. BARC EGFR не переносится на другие площадки; FMT не признан отдельной новой лечебной возможностью без доказательства доступа.",
+      "next_action": "Получить однозначное определение локальной BARC ветки EGFR для дополнительных диагнозов, отличающихся от памятки MedVet; проверить внешний именной документ FMT/Palladia с гарантией предоставления базового лечения и текущими условиями.",
       "unperformed_steps": [
-        "Получить именную отдельную BARC карточку/ID для EGFR: не приравнивать к MedVet/другому спонсору; проверить точную фазу и подтверждение платы.",
-        "Проверить отдельный именной документ FMT/Palladia: сейчас неясно, предоставляет ли исследование противоопухолевое лечение или оценивает только переносимость уже выбранного Palladia."
+        "Получить однозначное определение локальной BARC ветки EGFR для дополнительных диагнозов, отличающихся от памятки MedVet; проверить внешний именной документ FMT/Palladia с гарантией предоставления базового лечения и текущими условиями."
       ],
       "evidence": {
         "source_id": "usa-barc-clinical-trials",
         "attempted_urls": [
-          "https://www.barcseattle.com/clinical-trials-index"
+          "https://www.barcseattle.com/clinical-trials-index",
+          "https://www.ccralliance.org/yale-status"
         ],
         "evidence_refs": [
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-13.json",
-          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json",
+          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-26-transport.json"
         ],
         "exact_no_request_holds": []
       }
