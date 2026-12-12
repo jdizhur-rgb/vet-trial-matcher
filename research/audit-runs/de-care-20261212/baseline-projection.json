@@ -1,0 +1,841 @@
+{
+  "run_id": "de-care-20261212",
+  "purpose": "Exact inverse projection of the Delaware care delta for historical regression tests",
+  "collections": {
+    "data/oncology_centers_supplemental.json": {
+      "key": "source_id",
+      "before_count": 1993,
+      "after_count": 2018,
+      "changes": [
+        {
+          "id": "haven-lake-animal-hospital",
+          "before": {
+            "name": "Haven Lake Animal Hospital",
+            "street": "300 Milford Harrington Highway",
+            "city": "Milford",
+            "region": "DE",
+            "postal_code": "19963",
+            "country": "USA",
+            "phone": "302-422-8100",
+            "website": "https://www.havenlakeanimalhospital.com/",
+            "latitude": 38.9218,
+            "longitude": -75.4299,
+            "services": [
+              "Local oncology care",
+              "Chemotherapy",
+              "Surgery"
+            ],
+            "source": "Official branch service, team and contact evidence; P00 reconciliation",
+            "verification_url": "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+            "source_id": "haven-lake-animal-hospital",
+            "last_verified": "2026-10-11",
+            "review_reference": "research/audit-runs/p00-reconciled-20261012/review.json",
+            "clinician_review": "Current local cancer page explicitly injectable/oral chemotherapy and soft-tissue surgery; outside oncologist guides local administration. Current staff/contact/300MilfordHarrington/3024228100 confirmed, no boarded-oncologist claim. Source inaccurately conflates hyperthyroidism with thyroid cancer; I131 page/oncology sentence therefore does not establish malignant thyroid treatment and no anticancer radioiodine/radiation tag added.",
+            "evidence": [
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/contact-us.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:38.809914-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/891818a8c4f2206fba.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+                "quotes": [
+                  "of cancer. We offer both injectable and oral chemotherapy medication options as recommended by the most current oncology protocols.\nIf you have any ques",
+                  "ur pet's care. We will guide you through the referral process to a\nveterinary oncology specialist\nof your choosing. Our doctors will work with your "
+                ],
+                "checked_at": "2026-10-11T16:09:11.373407-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/fd274a3dbc958b4c99.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/veterinarians-staff.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:37.902015-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/887b3123cabdc464df.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/about-us.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:35.293937-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/06af9c1bd771dd8321.json",
+                "method": "shell.urllib"
+              }
+            ]
+          },
+          "after_sha256": "04c6a8a979015fe67077df5bf9e24a098d4b7c4d8c67469bdbe324ca86c06c7a"
+        },
+        {
+          "id": "bluepearl-pet-hospital-christiana",
+          "before": {
+            "name": "BluePearl Pet Hospital — Christiana, Newark",
+            "street": "106 Geoffrey Dr.",
+            "city": "Newark",
+            "region": "DE",
+            "postal_code": "19713",
+            "country": "USA",
+            "phone": "302-322-6933",
+            "services": [
+              "Medical oncology",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Surgery"
+            ],
+            "website": "https://bluepearlvet.com/hospital/christiana-de/",
+            "latitude": 39.6699,
+            "longitude": -75.7151,
+            "source": "B01: official branch contact, services, oncology and team pages; local treatment scope reviewed",
+            "verification_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+            "oncologist_count": 2,
+            "source_id": "bluepearl-pet-hospital-christiana",
+            "last_verified": "2026-10-12",
+            "oncologists": [
+              "Rachael Gaeta — DVM, DACVIM (Oncology); Oncology",
+              "Kristin Kicenuik — DVM, DACVIM (Oncology); Oncology"
+            ],
+            "clinician_review": [
+              {
+                "name": "Alyson Frederick",
+                "credentials": "DVM, DACVS (SA)",
+                "specialty": "Surgery"
+              },
+              {
+                "name": "Rachael Gaeta",
+                "credentials": "DVM, DACVIM (Oncology)",
+                "specialty": "Oncology"
+              },
+              {
+                "name": "Dana Gale",
+                "credentials": "DVM",
+                "specialty": "Surgery"
+              },
+              {
+                "name": "Kristin Kicenuik",
+                "credentials": "DVM, DACVIM (Oncology)",
+                "specialty": "Oncology"
+              }
+            ],
+            "location_type": "physical",
+            "access_note": "Physical specialty appointments; use the branch appointment page or call the hospital. A primary veterinarian can refer. No mobile or remote oncology service was established in the reviewed branch pages.",
+            "verification_evidence": [
+              {
+                "field": "street",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "phone",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "services",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+                "supporting_quote": "Chemotherapy\nRadiation therapy\nSurgery, including tumor removal\nOur board certified specialists and oncology team.",
+                "checked_at": "2026-10-12T00:54:22.060988+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "website",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "oncologists",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/our-vets/",
+                "supporting_quote": "Rachael Gaeta\nDVM, DACVIM (Oncology)\nOncology",
+                "checked_at": "2026-10-12T00:54:21.978979+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              }
+            ]
+          },
+          "after_sha256": "b90a233f398512b2e7ec503262b9d4bed456ebc02428f945496ec6ef9eb0102d"
+        },
+        {
+          "id": "de-humane-animal-partners-wilmington",
+          "before": null,
+          "after_sha256": "184efad67a0b322e5b595c798cc78c00ef89a1466005706e6d0f48fa259c3f64"
+        },
+        {
+          "id": "de-humane-animal-partners-stanton",
+          "before": null,
+          "after_sha256": "3499480dd0b8249894b7d2cc449221ace8023c38510815d3e070b5c15aaa10b5"
+        },
+        {
+          "id": "de-dover-afb-veterinary-treatment-facility",
+          "before": null,
+          "after_sha256": "8247f46abb74cfa4e479f175b4f82c47bd2a004dd6db8cf4be64534fcf738823"
+        },
+        {
+          "id": "de-wilmington-animal-hospital",
+          "before": null,
+          "after_sha256": "815e06e5806c356827217509098e0b3bc4c6533b7b093a7370004e0d82e41d84"
+        },
+        {
+          "id": "de-new-london-veterinary-center",
+          "before": null,
+          "after_sha256": "477601c51eabc7c848215b3fa2185db1badee1194d7352c262fd6f50dc509954"
+        },
+        {
+          "id": "de-summit-bridge-veterinary-hospital",
+          "before": null,
+          "after_sha256": "807672e1cabe881ef89cd44e407cd2526898e19e6704dec94c51ea6d2c4988a6"
+        },
+        {
+          "id": "de-main-street-veterinary-clinic",
+          "before": null,
+          "after_sha256": "51229fc4f8cebe65d53c8b4b8b3ad4458a3b62094c2c00f62df1087554d26204"
+        },
+        {
+          "id": "de-middletown-veterinary-hospital",
+          "before": null,
+          "after_sha256": "b748f5ebf7cb9da94bb05529f372b00d623c398e40c51d6409e352540471edf5"
+        },
+        {
+          "id": "de-rehoboth-beach-animal-hospital",
+          "before": null,
+          "after_sha256": "1ce71fff5d5e973f84cf24a20853defe57effffd8b5040a3dd364582fe739dce"
+        },
+        {
+          "id": "de-vca-pike-creek-animal-hospital",
+          "before": null,
+          "after_sha256": "b279f8ab88158354dc1281cd0935b88c67255d93bc06d2d842a116dd6086db65"
+        },
+        {
+          "id": "de-faithful-friends-animal-society",
+          "before": null,
+          "after_sha256": "249ca9cd09b55937c0fb2670c893fc8230d56306ce1014a795b56f7a425ed2ad"
+        },
+        {
+          "id": "de-vca-newark-animal-hospital",
+          "before": null,
+          "after_sha256": "3fbf6ef361f8072bdda0faebfd401d001e5f1f1074c9e22de12939551179b21f"
+        },
+        {
+          "id": "de-vca-glasgow-animal-hospital",
+          "before": null,
+          "after_sha256": "55c26a74d3288e59eab59dfe450275c847ca589007dd936b9cae75227b48739f"
+        },
+        {
+          "id": "de-vca-kirkwood-animal-hospital",
+          "before": null,
+          "after_sha256": "cf9da4083a5adb6ab128e834ef515e9447a9e42bc8493c3ba99f68309a0fad20"
+        },
+        {
+          "id": "de-vca-dover-animal-hospital",
+          "before": null,
+          "after_sha256": "5f26e2a58a8f8584376cb1dfc8d53bb4e8352de2d0609619c770cf624bb90d84"
+        },
+        {
+          "id": "de-bay-animal-hospital",
+          "before": null,
+          "after_sha256": "41361788c957e3109fb507f3182b1bc19dee3f9fdd55fbe0f3834efe7053ae55"
+        },
+        {
+          "id": "de-peninsula-veterinary-services",
+          "before": null,
+          "after_sha256": "ad2ac194c99b8e1c20e2921baab0d860823f018642693fa29eb2ee9bde12bf2c"
+        },
+        {
+          "id": "de-petvet365-north-wilmington",
+          "before": null,
+          "after_sha256": "b84006743f29781d0effae00af14213575f07252a97eb778938208b6daa03863"
+        },
+        {
+          "id": "de-companion-animal-veterinary-associates",
+          "before": null,
+          "after_sha256": "ba3bba62461d0e7bd91ee7ec62118cc8c71ae147037a84e4fb812d71e05e4fdd"
+        },
+        {
+          "id": "de-animal-haven-veterinary-center",
+          "before": null,
+          "after_sha256": "b9fb3d4687ae3a49c2bff52029e5cbb717d66568ad9ab464345c9dbddaa81a90"
+        },
+        {
+          "id": "de-delaware-veterinary-dental-practice",
+          "before": null,
+          "after_sha256": "85e4c8e9edc5057806a7a839262be193ef53f6adf3103b3031a2d44badc1ed87"
+        },
+        {
+          "id": "de-iris-veterinary-care",
+          "before": null,
+          "after_sha256": "142c049f3a0a16c2645e8697728c486ef4d0631138e4551e443a4ab656b331e7"
+        },
+        {
+          "id": "de-windcrest-animal-hospital",
+          "before": null,
+          "after_sha256": "ff18a2b820b10e6169e35c76905e75890c6932ec05043ca67f6f91421f834082"
+        },
+        {
+          "id": "de-bvspca-surgery-network",
+          "before": null,
+          "after_sha256": "272cdd74314d184a9a9f14d5194aca0c1db53658bcdf173707d9ae1d189a31df"
+        },
+        {
+          "id": "de-willow-grace-surgery-network",
+          "before": null,
+          "after_sha256": "7fd7721f8e7ce60e461ac5249f7b57ba6345e784dbde98af98dcf9f4d8d56896"
+        }
+      ]
+    },
+    "data/oncology_centers.json": {
+      "key": "source_id",
+      "before_count": 2001,
+      "after_count": 2026,
+      "changes": [
+        {
+          "id": "de-bvspca-surgery-network",
+          "before": null,
+          "after_sha256": "272cdd74314d184a9a9f14d5194aca0c1db53658bcdf173707d9ae1d189a31df"
+        },
+        {
+          "id": "de-willow-grace-surgery-network",
+          "before": null,
+          "after_sha256": "7fd7721f8e7ce60e461ac5249f7b57ba6345e784dbde98af98dcf9f4d8d56896"
+        },
+        {
+          "id": "de-animal-haven-veterinary-center",
+          "before": null,
+          "after_sha256": "b9fb3d4687ae3a49c2bff52029e5cbb717d66568ad9ab464345c9dbddaa81a90"
+        },
+        {
+          "id": "de-summit-bridge-veterinary-hospital",
+          "before": null,
+          "after_sha256": "807672e1cabe881ef89cd44e407cd2526898e19e6704dec94c51ea6d2c4988a6"
+        },
+        {
+          "id": "de-vca-dover-animal-hospital",
+          "before": null,
+          "after_sha256": "5f26e2a58a8f8584376cb1dfc8d53bb4e8352de2d0609619c770cf624bb90d84"
+        },
+        {
+          "id": "de-dover-afb-veterinary-treatment-facility",
+          "before": null,
+          "after_sha256": "8247f46abb74cfa4e479f175b4f82c47bd2a004dd6db8cf4be64534fcf738823"
+        },
+        {
+          "id": "de-iris-veterinary-care",
+          "before": null,
+          "after_sha256": "142c049f3a0a16c2645e8697728c486ef4d0631138e4551e443a4ab656b331e7"
+        },
+        {
+          "id": "de-companion-animal-veterinary-associates",
+          "before": null,
+          "after_sha256": "ba3bba62461d0e7bd91ee7ec62118cc8c71ae147037a84e4fb812d71e05e4fdd"
+        },
+        {
+          "id": "de-main-street-veterinary-clinic",
+          "before": null,
+          "after_sha256": "51229fc4f8cebe65d53c8b4b8b3ad4458a3b62094c2c00f62df1087554d26204"
+        },
+        {
+          "id": "de-middletown-veterinary-hospital",
+          "before": null,
+          "after_sha256": "b748f5ebf7cb9da94bb05529f372b00d623c398e40c51d6409e352540471edf5"
+        },
+        {
+          "id": "haven-lake-animal-hospital",
+          "before": {
+            "name": "Haven Lake Animal Hospital",
+            "street": "300 Milford Harrington Highway",
+            "city": "Milford",
+            "region": "DE",
+            "postal_code": "19963",
+            "country": "USA",
+            "phone": "302-422-8100",
+            "website": "https://www.havenlakeanimalhospital.com/",
+            "latitude": 38.9218,
+            "longitude": -75.4299,
+            "services": [
+              "Local oncology care",
+              "Chemotherapy",
+              "Surgery"
+            ],
+            "source": "Official branch service, team and contact evidence; P00 reconciliation",
+            "verification_url": "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+            "source_id": "haven-lake-animal-hospital",
+            "last_verified": "2026-10-11",
+            "review_reference": "research/audit-runs/p00-reconciled-20261012/review.json",
+            "clinician_review": "Current local cancer page explicitly injectable/oral chemotherapy and soft-tissue surgery; outside oncologist guides local administration. Current staff/contact/300MilfordHarrington/3024228100 confirmed, no boarded-oncologist claim. Source inaccurately conflates hyperthyroidism with thyroid cancer; I131 page/oncology sentence therefore does not establish malignant thyroid treatment and no anticancer radioiodine/radiation tag added.",
+            "evidence": [
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/contact-us.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:38.809914-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/891818a8c4f2206fba.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+                "quotes": [
+                  "of cancer. We offer both injectable and oral chemotherapy medication options as recommended by the most current oncology protocols.\nIf you have any ques",
+                  "ur pet's care. We will guide you through the referral process to a\nveterinary oncology specialist\nof your choosing. Our doctors will work with your "
+                ],
+                "checked_at": "2026-10-11T16:09:11.373407-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/fd274a3dbc958b4c99.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/veterinarians-staff.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:37.902015-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/887b3123cabdc464df.json",
+                "method": "shell.urllib"
+              },
+              {
+                "official_url": "https://www.havenlakeanimalhospital.com/about-us.pml",
+                "quotes": [
+                  "\nHospital Tour\nForms\nClient Information Form\nReferral Form\nRequest Appointment\nRx Refill\nI-131 Treatment Overview\nDental Release\nSurgical Release\nCo"
+                ],
+                "checked_at": "2026-10-11T16:10:35.293937-04:00",
+                "branch": {
+                  "name": "Haven Lake Animal Hospital",
+                  "street": "300 Milford Harrington Highway",
+                  "city": "Milford",
+                  "region": "DE",
+                  "postal_code": "19963"
+                },
+                "file": "research/audit-runs/care-batched-20261011T143110-0400/pages/06af9c1bd771dd8321.json",
+                "method": "shell.urllib"
+              }
+            ]
+          },
+          "after_sha256": "04c6a8a979015fe67077df5bf9e24a098d4b7c4d8c67469bdbe324ca86c06c7a"
+        },
+        {
+          "id": "de-peninsula-veterinary-services",
+          "before": null,
+          "after_sha256": "ad2ac194c99b8e1c20e2921baab0d860823f018642693fa29eb2ee9bde12bf2c"
+        },
+        {
+          "id": "de-faithful-friends-animal-society",
+          "before": null,
+          "after_sha256": "249ca9cd09b55937c0fb2670c893fc8230d56306ce1014a795b56f7a425ed2ad"
+        },
+        {
+          "id": "bluepearl-pet-hospital-christiana",
+          "before": {
+            "name": "BluePearl Pet Hospital — Christiana, Newark",
+            "street": "106 Geoffrey Dr.",
+            "city": "Newark",
+            "region": "DE",
+            "postal_code": "19713",
+            "country": "USA",
+            "phone": "302-322-6933",
+            "services": [
+              "Medical oncology",
+              "Chemotherapy",
+              "Immunotherapy",
+              "Surgery"
+            ],
+            "website": "https://bluepearlvet.com/hospital/christiana-de/",
+            "latitude": 39.6699,
+            "longitude": -75.7151,
+            "source": "B01: official branch contact, services, oncology and team pages; local treatment scope reviewed",
+            "verification_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+            "oncologist_count": 2,
+            "source_id": "bluepearl-pet-hospital-christiana",
+            "last_verified": "2026-10-12",
+            "oncologists": [
+              "Rachael Gaeta — DVM, DACVIM (Oncology); Oncology",
+              "Kristin Kicenuik — DVM, DACVIM (Oncology); Oncology"
+            ],
+            "clinician_review": [
+              {
+                "name": "Alyson Frederick",
+                "credentials": "DVM, DACVS (SA)",
+                "specialty": "Surgery"
+              },
+              {
+                "name": "Rachael Gaeta",
+                "credentials": "DVM, DACVIM (Oncology)",
+                "specialty": "Oncology"
+              },
+              {
+                "name": "Dana Gale",
+                "credentials": "DVM",
+                "specialty": "Surgery"
+              },
+              {
+                "name": "Kristin Kicenuik",
+                "credentials": "DVM, DACVIM (Oncology)",
+                "specialty": "Oncology"
+              }
+            ],
+            "location_type": "physical",
+            "access_note": "Physical specialty appointments; use the branch appointment page or call the hospital. A primary veterinarian can refer. No mobile or remote oncology service was established in the reviewed branch pages.",
+            "verification_evidence": [
+              {
+                "field": "street",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "phone",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "services",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+                "supporting_quote": "Chemotherapy\nRadiation therapy\nSurgery, including tumor removal\nOur board certified specialists and oncology team.",
+                "checked_at": "2026-10-12T00:54:22.060988+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "website",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/",
+                "supporting_quote": "106 Geoffrey Dr.\nNewark , DE 19713\n[email protected]",
+                "checked_at": "2026-10-12T00:54:21.972400+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              },
+              {
+                "field": "oncologists",
+                "evidence_url": "https://bluepearlvet.com/hospital/christiana-de/our-vets/",
+                "supporting_quote": "Rachael Gaeta\nDVM, DACVIM (Oncology)\nOncology",
+                "checked_at": "2026-10-12T00:54:21.978979+00:00",
+                "branch_scope": "BluePearl Pet Hospital – Christiana — 106 Geoffrey Dr.; только christiana-de"
+              }
+            ]
+          },
+          "after_sha256": "b90a233f398512b2e7ec503262b9d4bed456ebc02428f945496ec6ef9eb0102d"
+        },
+        {
+          "id": "de-humane-animal-partners-stanton",
+          "before": null,
+          "after_sha256": "3499480dd0b8249894b7d2cc449221ace8023c38510815d3e070b5c15aaa10b5"
+        },
+        {
+          "id": "de-new-london-veterinary-center",
+          "before": null,
+          "after_sha256": "477601c51eabc7c848215b3fa2185db1badee1194d7352c262fd6f50dc509954"
+        },
+        {
+          "id": "de-vca-glasgow-animal-hospital",
+          "before": null,
+          "after_sha256": "55c26a74d3288e59eab59dfe450275c847ca589007dd936b9cae75227b48739f"
+        },
+        {
+          "id": "de-vca-kirkwood-animal-hospital",
+          "before": null,
+          "after_sha256": "cf9da4083a5adb6ab128e834ef515e9447a9e42bc8493c3ba99f68309a0fad20"
+        },
+        {
+          "id": "de-vca-newark-animal-hospital",
+          "before": null,
+          "after_sha256": "3fbf6ef361f8072bdda0faebfd401d001e5f1f1074c9e22de12939551179b21f"
+        },
+        {
+          "id": "de-vca-pike-creek-animal-hospital",
+          "before": null,
+          "after_sha256": "b279f8ab88158354dc1281cd0935b88c67255d93bc06d2d842a116dd6086db65"
+        },
+        {
+          "id": "de-rehoboth-beach-animal-hospital",
+          "before": null,
+          "after_sha256": "1ce71fff5d5e973f84cf24a20853defe57effffd8b5040a3dd364582fe739dce"
+        },
+        {
+          "id": "de-bay-animal-hospital",
+          "before": null,
+          "after_sha256": "41361788c957e3109fb507f3182b1bc19dee3f9fdd55fbe0f3834efe7053ae55"
+        },
+        {
+          "id": "de-delaware-veterinary-dental-practice",
+          "before": null,
+          "after_sha256": "85e4c8e9edc5057806a7a839262be193ef53f6adf3103b3031a2d44badc1ed87"
+        },
+        {
+          "id": "de-humane-animal-partners-wilmington",
+          "before": null,
+          "after_sha256": "184efad67a0b322e5b595c798cc78c00ef89a1466005706e6d0f48fa259c3f64"
+        },
+        {
+          "id": "de-petvet365-north-wilmington",
+          "before": null,
+          "after_sha256": "b84006743f29781d0effae00af14213575f07252a97eb778938208b6daa03863"
+        },
+        {
+          "id": "de-wilmington-animal-hospital",
+          "before": null,
+          "after_sha256": "815e06e5806c356827217509098e0b3bc4c6533b7b093a7370004e0d82e41d84"
+        },
+        {
+          "id": "de-windcrest-animal-hospital",
+          "before": null,
+          "after_sha256": "ff18a2b820b10e6169e35c76905e75890c6932ec05043ca67f6f91421f834082"
+        }
+      ]
+    },
+    "data/oncology_care_source_inventory.json": {
+      "key": "id",
+      "before_count": 2079,
+      "after_count": 2104,
+      "changes": [
+        {
+          "id": "bluepearl-pet-hospital-christiana",
+          "before": {
+            "id": "bluepearl-pet-hospital-christiana",
+            "name": "BluePearl Pet Hospital – Christiana",
+            "source_type": "center",
+            "master_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+            "supporting_urls": [
+              "https://bluepearlvet.com/hospital/christiana-de/",
+              "https://bluepearlvet.com/hospital/christiana-de/specialties-services/",
+              "https://bluepearlvet.com/hospital/christiana-de/our-vets/",
+              "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+              "https://bluepearlvet.com/hospital/christiana-de/specialties-services/surgery/",
+              "https://bluepearlvet.com/hospital/christiana-de/request-appointment/",
+              "https://bluepearlvet.com/hospital/christiana-de/referring-vets/"
+            ],
+            "required_cadence": "weekly",
+            "last_checked": "2026-10-12",
+            "last_checked_at": "2026-10-12T00:54:22.060988+00:00",
+            "last_result": "success",
+            "http_status": 200,
+            "working_url": "https://bluepearlvet.com/hospital/christiana-de/specialties-services/oncology/",
+            "fingerprint_sha256": "8dd974f07997ec6dea587fa626c180529dffef29af2ab616c1873be50bc054c2",
+            "content_sufficient": true,
+            "fingerprint_method": "sha256-visible-text",
+            "last_run_id": "B01-20261012",
+            "last_review_note": "Rachael Gaeta и Kristin Kicenuik — DACVIM (Oncology). Kicenuik обслуживает также Malvern и CyberKnife Center; её биография прямо описывает chemotherapy, targeted therapy, immunotherapy. Alyson Frederick — DACVS (SA), surgical oncology среди текущих интересов. I-131 для гипертиреоза и CT не являются доказательством противоопухолевой лучевой. Applied locally; unconfirmed local radiation/immunotherapy omitted from service filters without asserting absence.",
+            "last_reviewed_at": "2026-10-12T00:56:04.159122+00:00",
+            "last_review_run_id": "B01-20261012"
+          },
+          "after_sha256": "a36aef1fb8a6f3c7ef38f7b003eb45172cd74f3c7af1d582bc9e1413f01358b7"
+        },
+        {
+          "id": "haven-lake-animal-hospital",
+          "before": {
+            "id": "haven-lake-animal-hospital",
+            "name": "Haven Lake Animal Hospital",
+            "source_type": "center",
+            "master_url": "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+            "supporting_urls": [
+              "https://www.havenlakeanimalhospital.com/contact-us.pml",
+              "https://www.havenlakeanimalhospital.com/cancer-care.pml",
+              "https://www.havenlakeanimalhospital.com/veterinarians-staff.pml",
+              "https://www.havenlakeanimalhospital.com/about-us.pml"
+            ],
+            "required_cadence": "weekly",
+            "last_checked": "2026-10-11",
+            "last_checked_at": "2026-10-11T16:10:38.809914-04:00",
+            "last_result": "success",
+            "http_status": 200,
+            "working_url": "https://www.havenlakeanimalhospital.com/contact-us.pml",
+            "fingerprint_sha256": "6b49e9444c484d33a0289235ca4517425305e1910b453e0daa0e96a5c46dd4a7",
+            "content_sufficient": true,
+            "fingerprint_method": "sha256-visible-text",
+            "last_run_id": "care-batched-20261011T143110-0400",
+            "last_review_note": "Current local cancer page explicitly injectable/oral chemotherapy and soft-tissue surgery; outside oncologist guides local administration. Current staff/contact/300MilfordHarrington/3024228100 confirmed, no boarded-oncologist claim. Source inaccurately conflates hyperthyroidism with thyroid cancer; I131 page/oncology sentence therefore does not establish malignant thyroid treatment and no anticancer radioiodine/radiation tag added.",
+            "last_reviewed_at": "2026-10-11T16:11:56.670616-04:00",
+            "last_review_run_id": "care-batched-20261011T143110-0400",
+            "review_reference": "research/audit-runs/p00-reconciled-20261012/review.json",
+            "review_required": true,
+            "review_due": "next-oncology-care-pass",
+            "review_questions": [
+              "Do not map hyperthyroidism I-131 wording to confirmed malignant thyroid treatment."
+            ]
+          },
+          "after_sha256": "36f8c23e52ae89f9ebef30c5f8bf11c959c32ab331669ad8e955982a958d480f"
+        },
+        {
+          "id": "de-humane-animal-partners-wilmington",
+          "before": null,
+          "after_sha256": "d84fe6d1258647ac5dc5f45f4e21b9b665e44944ea48856389cd500b19374657"
+        },
+        {
+          "id": "de-humane-animal-partners-stanton",
+          "before": null,
+          "after_sha256": "219e6841a94e4bc7c739676c6883718d9ce31b2b6442f0b0115defe274a29a9c"
+        },
+        {
+          "id": "de-dover-afb-veterinary-treatment-facility",
+          "before": null,
+          "after_sha256": "db6b7136b2e5a8b6c72ae80fa781873813409ec2e722d1eb2c4831e71379b2bd"
+        },
+        {
+          "id": "de-wilmington-animal-hospital",
+          "before": null,
+          "after_sha256": "e1a1b7ceb7af9be0fe6be1d628d4602e12086ad0f52e063ff897cad61ffdf66e"
+        },
+        {
+          "id": "de-new-london-veterinary-center",
+          "before": null,
+          "after_sha256": "88e8c2096c7171c31085c0f08d73e219109e570fc17d50bfc27c092341c22adc"
+        },
+        {
+          "id": "de-summit-bridge-veterinary-hospital",
+          "before": null,
+          "after_sha256": "a1148d6304c9b1bafc90ac9c0bd655547580d521abe8cd65733669409c9e64a6"
+        },
+        {
+          "id": "de-main-street-veterinary-clinic",
+          "before": null,
+          "after_sha256": "d9b48cb3db71a5994c7eea6e528fe9af53a83c3186242fdc41684fd8477d7bd8"
+        },
+        {
+          "id": "de-middletown-veterinary-hospital",
+          "before": null,
+          "after_sha256": "fa5e1ee1a0e5dc003f558583e9572dca6aad8d036ee898817161c2c5e8c289eb"
+        },
+        {
+          "id": "de-rehoboth-beach-animal-hospital",
+          "before": null,
+          "after_sha256": "53908d704c8609a978be5be4f4a743b5fe4abbc69e194d7e55b10d4ff1706613"
+        },
+        {
+          "id": "de-vca-pike-creek-animal-hospital",
+          "before": null,
+          "after_sha256": "f304063c8dd9e00fb2b3b19b81e49e1951865f1fa8681909ce636fe1cd6de98e"
+        },
+        {
+          "id": "de-faithful-friends-animal-society",
+          "before": null,
+          "after_sha256": "89e98b951a8732f607df40089938485b52514c8334141777506dcbdb0ba6a36e"
+        },
+        {
+          "id": "de-vca-newark-animal-hospital",
+          "before": null,
+          "after_sha256": "f18d36a04b168c150c85e9364a21996caf187f5649dda552d68979be06cb3a75"
+        },
+        {
+          "id": "de-vca-glasgow-animal-hospital",
+          "before": null,
+          "after_sha256": "b9a7eefc47f3e585569983645dea4f37dbe0ad154566987591634dfe240e1c63"
+        },
+        {
+          "id": "de-vca-kirkwood-animal-hospital",
+          "before": null,
+          "after_sha256": "0f9a959b179d9388c653e66d45a8579a9042e527c7e4872c41905307788a8e44"
+        },
+        {
+          "id": "de-vca-dover-animal-hospital",
+          "before": null,
+          "after_sha256": "3ab374463de1137f17df1d3eb73ae3e843a02b80d0281f92c5500fb02577ed22"
+        },
+        {
+          "id": "de-bay-animal-hospital",
+          "before": null,
+          "after_sha256": "0f6962f5b4c311dacf43fc1e91a22cb122e39d0d413a3643528d1f27a3d3c475"
+        },
+        {
+          "id": "de-peninsula-veterinary-services",
+          "before": null,
+          "after_sha256": "b45abae9f2965866ff749b3308c230774e652ce3e52a86c9cb2cbe470cc5ed78"
+        },
+        {
+          "id": "de-petvet365-north-wilmington",
+          "before": null,
+          "after_sha256": "d7cf2288f4314506e4122af9cd2433fb1dd0733e3486cafe8fc729211eb4d935"
+        },
+        {
+          "id": "de-companion-animal-veterinary-associates",
+          "before": null,
+          "after_sha256": "38154e86b86de17a818039378e3ba72d022556958f14b198e6070f7a81ef0907"
+        },
+        {
+          "id": "de-animal-haven-veterinary-center",
+          "before": null,
+          "after_sha256": "fdbb0fbaf64319c579d96c7e871a415ce0b8e7f11a8c17a03957af37e2a1261b"
+        },
+        {
+          "id": "de-delaware-veterinary-dental-practice",
+          "before": null,
+          "after_sha256": "c1b477c16b0be720c73649158291bdec401941d710e0241f86944c12b6c3b918"
+        },
+        {
+          "id": "de-iris-veterinary-care",
+          "before": null,
+          "after_sha256": "0dc162e0b1a7dfc12a519a13f32d4e4d2380ddfe9dcc9d25837c2577dd139e38"
+        },
+        {
+          "id": "de-windcrest-animal-hospital",
+          "before": null,
+          "after_sha256": "71e886d4b89987b3013ab93b7459c23d61f74687c0eafd1446b4d15513150771"
+        },
+        {
+          "id": "de-bvspca-surgery-network",
+          "before": null,
+          "after_sha256": "158cf95a4747e9c3d6bcf1f27c7816d553bd8cd971d605b90c03fa5ff93aa46c"
+        },
+        {
+          "id": "de-willow-grace-surgery-network",
+          "before": null,
+          "after_sha256": "af95b059103e886b8e2967c4a82358a32fe1108bbc061e2005ccfaf96ff4825f"
+        }
+      ]
+    }
+  }
+}

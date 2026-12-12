@@ -12,6 +12,7 @@ DESCRIPTION = ('Browse regional guides to cancer care for dogs and cats, includi
                'oncologists, specialty hospitals and local treatment options.')
 STATES = (
     ('Connecticut', 'connecticut'),
+    ('Delaware', 'delaware'),
     ('Maine', 'maine'),
     ('Massachusetts', 'massachusetts'),
     ('Minnesota', 'minnesota'),

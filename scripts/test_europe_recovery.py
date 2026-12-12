@@ -63,7 +63,7 @@ def before_later_ri_pass(rows, path):
     hashes, dates and branch-identity assertions below remain unchanged.
     """
     for run in (
-        'nh-care-20261211', 'vt-finish-20261125', 'vt-care-20261125',
+        'de-care-20261212', 'nh-care-20261211', 'vt-finish-20261125', 'vt-care-20261125',
         'maine-care-followup-20261109', 'maine-care-20261109',
         'germany-care-20261107', 'ct-care-statewide-20261106',
     ):
@@ -546,6 +546,22 @@ def test_data():
             old_tele[ix][index] = change['old_value']
     assert sha(old_tele) == proof['baseline_tele_reversed_delta_sha256']
     pairs = read(ROOT / 'data/oncology_care_distinct_sites.json')['pairs']
+    delaware_pairs = [pair for pair in pairs
+                     if pair.get('review_reference') == 'research/audit-runs/de-care-20261212/review.json']
+    assert {frozenset(pair['source_ids']) for pair in delaware_pairs} == {
+        frozenset(('bluepearl-pet-hospital-christiana', 'de-humane-animal-partners-stanton')),
+        frozenset(('de-main-street-veterinary-clinic', 'de-companion-animal-veterinary-associates')),
+        frozenset(('de-vca-newark-animal-hospital', 'de-vca-kirkwood-animal-hospital')),
+    }
+    delaware = {row.get('source_id'): row for row in catalog['centers']
+                if row['country'] == 'USA' and row['region'] == 'DE'}
+    for pair in delaware_pairs:
+        first, second = (delaware[identity] for identity in pair['source_ids'])
+        assert first['street'] != second['street'] and first['phone'] != second['phone']
+        assert not center_match(first, second) and not center_match(second, first)
+    assert 'Chemotherapy' in delaware['bluepearl-pet-hospital-christiana']['services']
+    assert delaware['de-humane-animal-partners-stanton']['services'] == ['Surgery']
+    pairs = [pair for pair in pairs if pair not in delaware_pairs]
     vt_pair = [p for p in pairs if set(p['source_ids']) == {
         'mount-anthony-veterinary-hospital', 'vt-west-mountain-animal-hospital'}]
     assert len(vt_pair) == 1
