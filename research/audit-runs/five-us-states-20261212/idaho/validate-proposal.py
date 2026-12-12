@@ -41,6 +41,10 @@ def main():
     rows.extend(edits.values())
     rows.extend(proposal['additions'])
     write(DATA/'oncology_centers_supplemental.json',supplemental)
+    distinct_path=DATA/'oncology_care_distinct_sites.json'
+    distinct=read(distinct_path)
+    distinct['pairs'].extend(read(ROOT/'proposed-distinct-sites.json'))
+    write(distinct_path,distinct)
     final_build=subprocess.run(command,cwd=SANDBOX,text=True,capture_output=True,check=True)
     after=read(DATA/'oncology_centers.json')['centers']
 
