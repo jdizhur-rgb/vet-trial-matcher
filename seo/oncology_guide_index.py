@@ -11,6 +11,7 @@ TITLE = 'Veterinary oncology care guides'
 DESCRIPTION = ('Browse regional guides to cancer care for dogs and cats, including veterinary '
                'oncologists, specialty hospitals and local treatment options.')
 STATES = (
+    ('Alaska', 'alaska'),
     ('Connecticut', 'connecticut'),
     ('Delaware', 'delaware'),
     ('Maine', 'maine'),

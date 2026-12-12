@@ -178,6 +178,7 @@ def main() -> None:
     run("seo/lump_before_surgery_article.py", pythonpath="seo")
     run("seo/article_catalog.py", pythonpath="seo")
     run("seo/oncology_state_pages.py", pythonpath="seo")
+    run("seo/oncology_alaska.py", pythonpath="seo")
     run("seo/oncology_north_dakota.py", pythonpath="seo")
     run("seo/oncology_wyoming.py", pythonpath="seo")
     run("seo/oncology_massachusetts.py", pythonpath="seo")

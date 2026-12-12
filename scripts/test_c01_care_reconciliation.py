@@ -33,7 +33,8 @@ seven = ['vca-aledo-animal-hospital', 'vca-alpine-animal-hospital',
          'vca-boonsboro-animal-hospital']
 for sid in seven:
     r = byid[sid]
-    assert r['services'] == ['Local oncology care'], (sid, r['services'])
+    expected = ['Local oncology care', 'Surgery'] if sid == 'vca-alpine-animal-hospital' else ['Local oncology care']
+    assert r['services'] == expected, (sid, r['services'])
     rendered = card(r)
     filters = re.search(r'data-filters="([^"]*)"', rendered)[1].split('|')
     assert 'local oncology care' in filters and 'chemotherapy' not in filters
