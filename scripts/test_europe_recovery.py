@@ -63,6 +63,7 @@ def before_later_ri_pass(rows, path):
     hashes, dates and branch-identity assertions below remain unchanged.
     """
     for run in (
+        'de-vt-wv-deep-review-20261212',
         'wv-roster-2026-reconciliation', 'wv-followup-20261212', 'wv-care-20261212',
         'vt-followup-20261212',
         'de-care-20261212', 'nh-care-20261211',
@@ -549,6 +550,16 @@ def test_data():
             old_tele[ix][index] = change['old_value']
     assert sha(old_tele) == proof['baseline_tele_reversed_delta_sha256']
     pairs = read(ROOT / 'data/oncology_care_distinct_sites.json')['pairs']
+    morgantown_pair = [pair for pair in pairs if pair.get('review_reference') ==
+                       'research/audit-runs/de-vt-wv-deep-review-20261212/review.json']
+    assert len(morgantown_pair) == 1
+    general, feline = [next(row for row in catalog['centers'] if row.get('source_id') == identity)
+                       for identity in ('morgantown-veterinary-care', 'wv-feline-veterinary-care-morgantown')]
+    assert set(morgantown_pair[0]['source_ids']) == {general['source_id'], feline['source_id']}
+    assert general['phone'] != feline['phone'] and general['street'] != feline['street']
+    assert feline['species'] == ['Cat'] and feline['services'] == ['Surgery']
+    assert not center_match(general, feline) and not center_match(feline, general)
+    pairs = [pair for pair in pairs if pair not in morgantown_pair]
     delaware_pairs = [pair for pair in pairs
                      if pair.get('review_reference') == 'research/audit-runs/de-care-20261212/review.json']
     assert {frozenset(pair['source_ids']) for pair in delaware_pairs} == {
