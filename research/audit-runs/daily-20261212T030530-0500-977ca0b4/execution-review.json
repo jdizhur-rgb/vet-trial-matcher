@@ -667,22 +667,29 @@
     },
     {
       "source_id": "directory-veterinary-cancer-society",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://vetcancersociety.org/resources/clinical-trials/; прочитаны видимые заголовки: Resources; Clinical Trials; Welcome to a resource for information on current research trials in veterinary oncology.; Clinical Research Trial Overview; Reminder for veterinarians managing pets enrolled in clinical trials. Из нынешних документов выделено 28 потенциально относящихся ссылок, среди них 4 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T10:21:03.590421+00:00",
+      "finding": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
       "remaining_available_steps": [
-        "Сверить 28 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
+        "Проверить актуальные именные протоколы за официальными клиническими входами Auburn, Louisiana и Kansas State, если есть новые ссылки; остальные самостоятельные учреждения ведутся отдельными строками."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
+      "catalog_comparison": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vetcancersociety.org/resources/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Прочитан весь каталог ссылок, сохранены 41 внешняя строка в собственном порядке; доступные клинические переходы проверены отдельно.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        }
+      ]
     },
     {
       "source_id": "usa-auburn-vet-clinical-trials",
@@ -5826,22 +5833,57 @@
     },
     {
       "source_id": "directory-dogcancertcc-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://www.dogcancertcc.com/clinical-trials; прочитаны видимые заголовки: Clinical Trials; Study Name; Information. Из нынешних документов выделено 17 потенциально относящихся ссылок, среди них 3 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T10:21:03.590421+00:00",
+      "finding": "Два именных варианта сопоставлены на официальных страницах. Старые ссылки NC State ведут на общий College; нынешний точный новый маршрут UCC имеет календарное ограничение. Для Ohio ProBiome старый линк 404, точный AVMA VCT23005588 помечен Completed; данные нового лечения из индекса не подтверждены. Точная Purdue PCOP страница удержана сохранённым ограничением.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-29-transport.json"
       ],
       "remaining_available_steps": [
-        "Сверить 17 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
+        "Сверить независимые точные документы для веток Purdue CDK9, NIH 972, UW radiopharmaceutical и UMN; раздельно проверить локальные ветки CCRA и NC State, не повторяя точные запреты."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
+      "protocols": [
+        {
+          "url": "https://www.medvet.com/clinical-studies/",
+          "canonical_ids": [
+            "medvet-egfr-her2-vaccine-2026"
+          ],
+          "finding": "Найдены ограничения по сайтам, список DogCancerTCC не учитывает их полноценно."
+        },
+        {
+          "url": "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+          "canonical_ids": [
+            "amc-neobladder-lower-urinary-tract-tumors"
+          ],
+          "finding": "Точное совпадение AMC с canonical, время набора не опубликовано."
+        }
+      ],
+      "catalog_comparison": "Два именных варианта сопоставлены на официальных страницах. Старые ссылки NC State ведут на общий College; нынешний точный новый маршрут UCC имеет календарное ограничение. Для Ohio ProBiome старый линк 404, точный AVMA VCT23005588 помечен Completed; данные нового лечения из индекса не подтверждены. Точная Purdue PCOP страница удержана сохранённым ограничением.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.dogcancertcc.com/clinical-trials",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Прочитаны записи о Purdue, EGFR/HER2, NIH 972, B7H3, NC State, OSU, UMN, UW и AMC; перечисление сторонних центров не является первичными протоколами.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://www.medvet.com/clinical-studies/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Найдены ограничения по сайтам, список DogCancerTCC не учитывает их полноценно.",
+          "catalog_impact": "Сопоставлены: medvet-egfr-her2-vaccine-2026"
+        },
+        {
+          "document": "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-29-transport.json",
+          "finding": "Точное совпадение AMC с canonical, время набора не опубликовано.",
+          "catalog_impact": "Сопоставлены: amc-neobladder-lower-urinary-tract-tumors"
+        }
+      ]
     },
     {
       "source_id": "south-africa-saaca-research-foundation",
@@ -7994,15 +8036,18 @@
       "kind": "full_protocol",
       "question": "Именное подтверждение локального набора или изменение критериев в одной из спорных клиник.",
       "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-12T08:45:53.260691+00:00",
-      "finding": "По привязанному к medvet-egfr-her2-vaccine-2026 URL сегодня открыт Clinical Trials » Consulting & Compassionate Care for Pets with Cancer, код HTTP 200; в наличии 4 читаемых открытий. Требуемый именно для вопроса факт «Именное подтверждение локального набора или изменение критериев в одной из спорных клиник.» проверяется отдельно от наличия текста.",
+      "reviewed_at": "2026-12-12T10:21:03.590421+00:00",
+      "finding": "Именные MedVet, TheraJan и CCRA прочитаны заново. Условия четырёх площадок MedVet подтверждены отдельно, Chicago на паузе. CCRA сохраняет Santa Fe в таблице, в canonical этот статус уже спорный и площадка выключена. Сохранено отдельное ограничение на точный маршрут клиники Santa Fe.",
       "previous_reviewed_at": "2026-12-11T14:00:09.788276+00:00",
       "evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/issue-current-worklist.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-02-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-02-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-26-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-27-transport.json"
       ],
-      "next_action": "Юле: две суммы Stamford остаются явно обозначенными. Брать одну сумму можно только при однозначном новом документе той же площадки. Сверить сегодня отдельно по Experimental EGFR/HER2 tumor vaccine; сохранённые точные запреты не запрашивать.",
+      "next_action": "Проверить независимые именные листы Santa Fe, Boulder, Phoenix и Pullman, без обхода точных ограничений; при сохраняющемся противоречии отделить его от других площадок.",
       "full_protocol_review_complete": false
     },
     {
@@ -10706,7 +10751,13 @@
     "https://www.vet.cornell.edu/research/awards/discovery-diagnosis-validation-recurrently-mutated-genes-canine-diffuse-large-b-cell-lymphoma-larger",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10448017/",
     "https://www.vm.ntu.edu.tw/service_detail/73",
-    "https://bv.fapesp.br/pt/bolsas/242402/monitoramento-de-doenca-residual-minima-por-biopsia-liquida-no-linfoma-multicentrico-canino-uma-abor/"
+    "https://bv.fapesp.br/pt/bolsas/242402/monitoramento-de-doenca-residual-minima-por-biopsia-liquida-no-linfoma-multicentrico-canino-uma-abor/",
+    "https://www.ccralliance.org/yale-status",
+    "https://www.medvet.com/clinical-studies/",
+    "https://therajan.com/joomla/index.php/20-services/108-for-pet-owners.html",
+    "https://www.ccralliance.org/_files/ugd/8f0179_3410c18497764e2c9388fa8095924a92.pdf",
+    "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+    "https://www.amcny.org/current-clinical-trials/pilot-study-of-resiniferatoxin-administered-into-the-bladder-to-manage-lower-urinary-tract-discomfort-in-dogs-with-bladder-transitional-cell-carcinoma/"
   ],
   "leads": [
     {
@@ -16832,6 +16883,98 @@
       "primary_url": "https://bv.fapesp.br/pt/bolsas/242402/monitoramento-de-doenca-residual-minima-por-biopsia-liquida-no-linfoma-multicentrico-canino-uma-abor/",
       "evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-17.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-27-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.ccralliance.org/yale-status",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой.",
+      "primary_url": "https://www.ccralliance.org/yale-status",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-26-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "medvet-egfr-her2-vaccine-2026"
+      ],
+      "identity_comparison": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой."
+    },
+    {
+      "url": "https://www.medvet.com/clinical-studies/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой.",
+      "primary_url": "https://www.medvet.com/clinical-studies/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "medvet-egfr-her2-vaccine-2026"
+      ],
+      "identity_comparison": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой."
+    },
+    {
+      "url": "https://therajan.com/joomla/index.php/20-services/108-for-pet-owners.html",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой.",
+      "primary_url": "https://therajan.com/joomla/index.php/20-services/108-for-pet-owners.html",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-27-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "medvet-egfr-her2-vaccine-2026"
+      ],
+      "identity_comparison": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой."
+    },
+    {
+      "url": "https://www.ccralliance.org/_files/ugd/8f0179_3410c18497764e2c9388fa8095924a92.pdf",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой.",
+      "primary_url": "https://www.ccralliance.org/_files/ugd/8f0179_3410c18497764e2c9388fa8095924a92.pdf",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-27-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "medvet-egfr-her2-vaccine-2026"
+      ],
+      "identity_comparison": "Именной TheraJan/EGFR-HER2 — тот же протокол в MedVet и CCRA. Salt Lake City принимает; Cincinnati и Cleveland — для существующих пациентов; Pittsburgh — для PA; Chicago приостановлен. Список CCRA включает также немедветовские центры, их собственные условия и противоречие по Santa Fe остаются отдельной проверкой."
+    },
+    {
+      "url": "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная хирургическая ветка AMC уже имеется в canonical; совпадение протокола не подтверждает нынешнее окно набора.",
+      "primary_url": "https://www.amcny.org/current-clinical-trials/artificial-neobladder-placement-for-dogs-with-resectable-lower-urinary-tract-tumors/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-29-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "amc-neobladder-lower-urinary-tract-tumors"
+      ],
+      "identity_comparison": "Именная хирургическая ветка AMC уже имеется в canonical; совпадение протокола не подтверждает нынешнее окно набора."
+    },
+    {
+      "url": "https://www.amcny.org/current-clinical-trials/pilot-study-of-resiniferatoxin-administered-into-the-bladder-to-manage-lower-urinary-tract-discomfort-in-dogs-with-bladder-transitional-cell-carcinoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Точная цель — уменьшение дискомфорта нижних мочевых путей; исследование поддерживающего лечения, не противоопухолевый доступ.",
+      "primary_url": "https://www.amcny.org/current-clinical-trials/pilot-study-of-resiniferatoxin-administered-into-the-bladder-to-manage-lower-urinary-tract-discomfort-in-dogs-with-bladder-transitional-cell-carcinoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-27-transport.json"
       ],
       "unperformed_steps": []
