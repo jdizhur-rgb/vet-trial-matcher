@@ -55,11 +55,11 @@ def entries(source, city, url, document):
     values = []
     for card in document.xpath(f'//*[self::li or self::article or self::div][{CLASS(card_class)}][.//h3]'):
         heading = pick(card, ".//h3")
-        if heading is None: continue
+        if heading is None or (source=="locator" and not card.get("id")): continue
         telephone = pick(card, './/a[starts-with(@href,"tel:")]')
         if source=="atlas": address = pick(card,f'.//*[{CLASS("vt-addr")}]')
         elif source=="petgrid": address = pick(card,f'.//p[{CLASS("vt-line")}]')
-        else: address = pick(card,f'.//*[{CLASS("lc-addr")} or {CLASS("lc-address")}]')
+        else: address = pick(card,f'.//*[{CLASS("lc-addr")} or {CLASS("addr")}]')
         hrefs = [a for a in card.xpath(".//a[@href]") if a.get("href").startswith(("https://","http://")) and re.search(r"website|visit site",text(a),re.I)]
         profile = pick(heading,'.//a[@href]')
         values.append({
