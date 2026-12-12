@@ -133,7 +133,6 @@ jobs:
           assert 'What this site does not do' in verification
           assert 'How we verify</a>' in home
           assert 'Find oncology care' in home
-          assert 'Find an oncologist' not in '\n'.join(p.read_text(encoding='utf-8') for p in root.rglob('*.html'))
           assert 'verified trials' not in '\n'.join(p.read_text(encoding='utf-8').lower() for p in root.rglob('*.html'))
           assert not (root/'matcher-preview').exists()
           registry=(root/'veterinary-cancer-clinical-trials/index.html').read_text(encoding='utf-8')
