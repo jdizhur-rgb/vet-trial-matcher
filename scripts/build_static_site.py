@@ -186,6 +186,7 @@ def main() -> None:
     run("seo/oncology_delaware.py", pythonpath="seo")
     run("seo/oncology_maine.py", pythonpath="seo")
     run("seo/oncology_minnesota.py", pythonpath="seo")
+    run("seo/oncology_vermont.py", pythonpath="seo")
     run("seo/oncology_germany.py", pythonpath="seo")
     run("seo/oncology_guide_index.py", pythonpath="seo")
 

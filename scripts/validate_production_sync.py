@@ -150,9 +150,12 @@ def main() -> None:
     assert "vet-cancer-trial-finder.streamlit.app" not in generated_html
     for forbidden in (
         "cloud.umami.is", "window.umami", "data-website-id=",
-        "Find an oncologist", "verified trials", "matcher-preview",
+        "verified trials", "matcher-preview",
     ):
         assert forbidden.lower() not in generated_html.lower(), f"Retired content returned: {forbidden}"
+    # The retired navigation label can still occur in the middle of guide copy.
+    retired_label = r'(?:>\s*Find an oncologist\s*<|(?:aria-label|title)=["\']Find an oncologist["\'])'
+    assert not re.search(retired_label, generated_html, re.I), "Retired oncology label returned"
 
     centers = read(MATCHER / "centers" / "index.html")
     required_directory_notice = (
