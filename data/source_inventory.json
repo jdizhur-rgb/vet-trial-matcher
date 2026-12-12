@@ -1223,11 +1223,13 @@
       "fingerprint_routes": [
         "https://vetcancersociety.org/resources/clinical-trials/"
       ],
-      "last_run_source_finding": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений. Последующие официальные протоколы Auburn, LSU и Kansas State разобраны поимённо; прежний список конкретных действий заменён сегодняшним.",
+      "last_run_source_finding": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений. Последующие официальные протоколы Auburn, LSU и Kansas State разобраны поимённо; прежний список конкретных действий заменён сегодняшним. SAGE и PetCure полностью разобраны отдельно по именным документам; старый Guardian URL даёт 404, три потенциальных отдельных клинических WSU маршрута дали 403, без переноса запрета на весь WSU.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
       ]
     },
     {
@@ -4860,11 +4862,11 @@
       "master_url": "https://www.sagecenters.com/clinical-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-12",
-      "last_checked_at": "2026-12-12T03:07:50.094285-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-12T05:26:09.824854-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:aa9eb81245520a58feaff6f650483b48ff2a359b4349c815002fc052d6106d28",
-      "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
+      "content_fingerprint": "sha256:4f612312b3974093be9b853f42dc0f4d8a2530f4bb9bac03afbbb86b41effb6f",
+      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
       "last_attempts": [
         {
           "url": "https://www.sagecenters.com/clinical-trials",
@@ -4875,23 +4877,86 @@
           "sha256": "d4927e1b2b9e0e24978a5ba8ed31f4df03047d802bb8f4bc056b70c624b120cd",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-12T08:07:51.404077+00:00",
+          "completed_at": "2026-12-12T08:07:53.047012+00:00",
+          "http_status": 200,
+          "sha256": "5e02006c83b2a6a956c3a635a0bae39bd1fc8e38c30254b24355caa365dee643",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:02.337322+00:00",
+          "completed_at": "2026-12-12T10:26:06.484601+00:00",
+          "http_status": 200,
+          "sha256": "f6fd65700d26e07bae4afead5d25a98013eee0b84bfadff4def9eaa9f747bb4a",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:02.341342+00:00",
+          "completed_at": "2026-12-12T10:26:06.526796+00:00",
+          "http_status": 200,
+          "sha256": "a446357601f1c2b96aa96d2c4fa9744e5f6167942425fa3757d787ac792a76c9",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/canine-mast-cell-tumor-research",
+          "method": "http",
+          "attempted_at": "2026-12-12T08:18:17.183452+00:00",
+          "completed_at": "2026-12-12T08:18:18.307087+00:00",
+          "http_status": 200,
+          "sha256": "ee04fff1c56c26a10fc808657bb981665cc3013453e83c6bc0e0d9447cf9b976",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/immunoprofile-feline-lymphoma",
+          "method": "http",
+          "attempted_at": "2026-12-12T08:18:18.138758+00:00",
+          "completed_at": "2026-12-12T08:18:22.320842+00:00",
+          "http_status": 200,
+          "sha256": "c753df068979cc3fe0d5df14bb366202ed337c77bd7b1c7ebe9cef242bb28e1c",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+        },
+        {
+          "url": "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:07.359227+00:00",
+          "completed_at": "2026-12-12T10:26:09.824854+00:00",
+          "http_status": 200,
+          "sha256": "7428768070c1b2f01852f8f0badbcd3c55297bacf11947bc8058174f458153c4",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
         }
       ],
       "last_route_used": "https://www.sagecenters.com/clinical-trials",
       "notes": "SAGE clinical roster has four referrals. The canine osteosarcoma and lung cards both refer to PetCure, whose active clinical-trials successor explicitly has no network recruitment. ImpriMed canine mast cell research is on hold and sample oriented; linked feline research now shows a clinical diagnostic test rather than a public treatment protocol. Four current link targets/redirects reconciled. No claim about independently advertised local protocols.",
       "last_audit_run_id": "daily-20261212T030530-0500-977ca0b4",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: SAGE Veterinary Centers Clinical Trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials | SAGE Veterinary Centers Skip to Primary Content Give Us a Call Emergency Emergency Contact Us Contact Us Who We Are About Us Giving Back Share Your Story Our Team - Campbell Our Team - Concord Our Team  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
+        "https://petcureoncology.com/clinical-trials/",
         "https://www.sagecenters.com/clinical-trials"
       ],
-      "last_run_source_finding": "Сегодня получен https://www.sagecenters.com/clinical-trials; прочитаны видимые заголовки: Clinical Trials; SAGE Veterinary Centers' veterinarians and patients participate in a variety of clinical studies.; PetCure Oncology; Osteosarcoma & Lung Tumor Trial; ImpriMed. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "last_run_source_finding": "Все четыре строки SAGE получили точные выводы. У PetCure в текущем центральном списке нет открытого набора; ImpriMed не предоставляет противоопухолевого лечения.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-11T13:43:21.474975+00:00"
+      "last_sufficient_audit_at": "2026-12-12T05:27:51.098595-05:00"
     },
     {
       "id": "usa-petcure-oncology-clinical-trials",
@@ -4901,7 +4966,7 @@
       "master_url": "https://petcureoncology.com/clinical-trials/",
       "required_cadence": "daily",
       "last_checked": "2026-12-12",
-      "last_checked_at": "2026-12-12T03:07:53.047012-05:00",
+      "last_checked_at": "2026-12-12T05:26:46.090287-05:00",
       "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:92a462d8f6f837ca2e5e23f334d50769eac440367474e217e8101c4d64a019ff",
@@ -4927,6 +4992,36 @@
           "sha256": "5e02006c83b2a6a956c3a635a0bae39bd1fc8e38c30254b24355caa365dee643",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:02.337322+00:00",
+          "completed_at": "2026-12-12T10:26:06.484601+00:00",
+          "http_status": 200,
+          "sha256": "f6fd65700d26e07bae4afead5d25a98013eee0b84bfadff4def9eaa9f747bb4a",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:02.341342+00:00",
+          "completed_at": "2026-12-12T10:26:06.526796+00:00",
+          "http_status": 200,
+          "sha256": "a446357601f1c2b96aa96d2c4fa9744e5f6167942425fa3757d787ac792a76c9",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:26:42.073605+00:00",
+          "completed_at": "2026-12-12T10:26:46.090287+00:00",
+          "http_status": 200,
+          "sha256": "07c06c5858422d4b00e1d1bced2aba61b48dff6c0262274b85133ca56aaebe72",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-35-transport.json"
         }
       ],
       "last_route_used": "https://petcureoncology.com/clinical-trials/",
@@ -4938,12 +5033,14 @@
       "fingerprint_routes": [
         "https://petcureoncology.com/clinical-trials/"
       ],
-      "last_run_source_finding": "Текущий официальный PetCure Clinical Trials & Research прямо сообщает, что активных наборов в национальной сети PetCure сейчас нет. Описание SRS/SRT как услуги не является доступом в исследование.",
+      "last_run_source_finding": "Нынешний первичный национальный список полон в своём публичном объёме. Старые ссылки на PDF сопоставлены с двумя отдельными лечебными фазами, но опровергаются как доказательство нынешнего набора.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-03.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-35-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T03:49:26.541817-05:00"
+      "last_sufficient_audit_at": "2026-12-12T05:27:51.098595-05:00"
     },
     {
       "id": "usa-amcny-current-clinical-trials",
@@ -13800,5 +13897,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261212T030530-0500-977ca0b4",
-  "last_audit_at": "2026-12-12T05:24:18.630459-05:00"
+  "last_audit_at": "2026-12-12T05:27:51.735596-05:00"
 }

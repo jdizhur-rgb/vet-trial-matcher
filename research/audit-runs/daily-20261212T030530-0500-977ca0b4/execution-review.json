@@ -703,15 +703,17 @@
     },
     {
       "source_id": "directory-veterinary-cancer-society",
-      "reviewed_at": "2026-12-12T10:24:18.122653+00:00",
-      "finding": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений. Последующие официальные протоколы Auburn, LSU и Kansas State разобраны поимённо; прежний список конкретных действий заменён сегодняшним.",
+      "reviewed_at": "2026-12-12T10:27:51.098595+00:00",
+      "finding": "На странице VCS перечислены внешние программы без именных протоколов. Старый Cornell ведёт на сверенный текущий список; Colorado — в действующий раздел центра. Несколько старых переходов дают 404, 403 или остаются удержанными. Состояние протоколов не переносится с имен учреждений. Последующие официальные протоколы Auburn, LSU и Kansas State разобраны поимённо; прежний список конкретных действий заменён сегодняшним. SAGE и PetCure полностью разобраны отдельно по именным документам; старый Guardian URL даёт 404, три потенциальных отдельных клинических WSU маршрута дали 403, без переноса запрета на весь WSU.",
       "evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-18.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-19.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
       ],
       "remaining_available_steps": [
-        "Сверить допустимые актуальные ссылки на конкретные исследования Guardian, PetCure, SAGE и WSU; заменить старые каталожные переходы только при точном подтверждении."
+        "Искать разрешённые отдельные именные Guardian и WSU протоколы, прежде всего точный реестр и отсутствие нового исследования вне каталога."
       ],
       "completion_basis": null,
       "current_official_content": true,
@@ -2921,37 +2923,92 @@
     },
     {
       "source_id": "usa-sage-veterinary-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://www.sagecenters.com/clinical-trials; прочитаны видимые заголовки: Clinical Trials; SAGE Veterinary Centers' veterinarians and patients participate in a variety of clinical studies.; PetCure Oncology; Osteosarcoma & Lung Tumor Trial; ImpriMed. Из нынешних документов выделено 3 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T10:27:51.098595+00:00",
+      "finding": "Все четыре строки SAGE получили точные выводы. У PetCure в текущем центральном списке нет открытого набора; ImpriMed не предоставляет противоопухолевого лечения.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Все четыре строки SAGE получили точные выводы. У PetCure в текущем центральном списке нет открытого набора; ImpriMed не предоставляет противоопухолевого лечения.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+          "canonical_ids": [
+            "imprimed-feline-ibd-eatl-2026"
+          ],
+          "finding": "Самостоятельная текущая диагностическая программа образцов, иной URL."
+        }
+      ],
+      "catalog_comparison": "Все четыре строки SAGE получили точные выводы. У PetCure в текущем центральном списке нет открытого набора; ImpriMed не предоставляет противоопухолевого лечения.",
+      "roster_evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 3 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
-      ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
-      "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.sagecenters.com/clinical-trials",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Все четыре именованные строки витрины разобраны: две имеют один и тот же переход PetCure, две — в разные ImpriMed проекты.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Спонсор по текущему национальному списку сообщает отсутствие активных наборов; у SAGE нет отдельной страницы набора OSA или лёгкого.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+          "finding": "Форма описывает остаточную STS; не спутана с заголовком SAGE про osteosarcoma.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+          "finding": "Форма лёгочной ветки старая, не в нынешнем активном списке спонсора.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Мастоцитома, работа с образцами, пауза с января.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://www.imprimedicine.com/feline-lymphoma-research",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Редирект на коммерческую диагностику.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+          "finding": "Самостоятельная текущая диагностическая программа образцов, иной URL.",
+          "catalog_impact": "Сопоставлены: imprimed-feline-ibd-eatl-2026"
+        }
+      ]
     },
     {
       "source_id": "usa-petcure-oncology-clinical-trials",
-      "reviewed_at": "2026-12-12T08:49:26.541817+00:00",
-      "finding": "Текущий официальный PetCure Clinical Trials & Research прямо сообщает, что активных наборов в национальной сети PetCure сейчас нет. Описание SRS/SRT как услуги не является доступом в исследование.",
+      "reviewed_at": "2026-12-12T10:27:51.098595+00:00",
+      "finding": "Нынешний первичный национальный список полон в своём публичном объёме. Старые ссылки на PDF сопоставлены с двумя отдельными лечебными фазами, но опровергаются как доказательство нынешнего набора.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-03.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-35-transport.json"
       ],
-      "completion_basis": "Текущий официальный PetCure Clinical Trials & Research прямо сообщает, что активных наборов в национальной сети PetCure сейчас нет. Описание SRS/SRT как услуги не является доступом в исследование.",
+      "completion_basis": "Нынешний первичный национальный список полон в своём публичном объёме. Старые ссылки на PDF сопоставлены с двумя отдельными лечебными фазами, но опровергаются как доказательство нынешнего набора.",
       "remaining_available_steps": [],
       "current_official_content": true,
       "roster_complete": true,
       "protocols": [],
-      "catalog_comparison": "Текущий официальный PetCure Clinical Trials & Research прямо сообщает, что активных наборов в национальной сети PetCure сейчас нет. Описание SRS/SRT как услуги не является доступом в исследование.",
+      "catalog_comparison": "Нынешний первичный национальный список полон в своём публичном объёме. Старые ссылки на PDF сопоставлены с двумя отдельными лечебными фазами, но опровергаются как доказательство нынешнего набора.",
       "roster_evidence_refs": [
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
       ],
@@ -2959,8 +3016,26 @@
         {
           "document": "https://petcureoncology.com/clinical-trials/",
           "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-          "finding": "Текущий официальный PetCure Clinical Trials & Research прямо сообщает, что активных наборов в национальной сети PetCure сейчас нет. Описание SRS/SRT как услуги не является доступом в исследование.",
-          "catalog_impact": "Точные протоколы и исключения приведены отдельными строками."
+          "finding": "Текущий первичный национальный список прямо сообщает об отсутствии активного набора.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+          "finding": "Историческая форма STS после резекции.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json",
+          "finding": "Историческая форма исследователя по первичной опухоли лёгкого.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-35-transport.json",
+          "finding": "Тот же отдельный лёгочный протокол; форма для владельца.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
         }
       ]
     },
@@ -10872,7 +10947,15 @@
     "https://www.ksvhc.org/services/clinical-trials/current-trials/pain-activity-monitoring-dogs.html",
     "https://www.ksvhc.org/services/clinical-trials/current-trials/probiotic-prevention-of-gi-hyperpermeability.html",
     "https://www.ksvhc.org/services/clinical-trials/current-trials/evaluation-serum-amyloid-a-cats.html",
-    "https://www.ksvhc.org/services/clinical-trials/current-trials/"
+    "https://www.ksvhc.org/services/clinical-trials/current-trials/",
+    "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+    "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+    "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf",
+    "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+    "https://www.imprimedicine.com/feline-lymphoma-research",
+    "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+    "https://www.sagecenters.com/clinical-trials",
+    "https://petcureoncology.com/clinical-trials/"
   ],
   "leads": [
     {
@@ -11304,17 +11387,17 @@
     },
     {
       "url": "https://pettrials.com.au/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Pet Clinical Trials Australia | Match Your Dog or Cat to Veterinary Research | PetTrials | Match your pet to real veterinary research.. Из него выделено 1 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://pettrials.com.au/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Переход ведёт к уже прочитанной полной витрине из семи собственных записей. Необъявленная Murdoch ветка сохранена отдельным unresolved lead, UQ совпал с точным первичным листом.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-06.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Pet Clinical Trials Australia | Match Your Dog or Cat to Veterinary Research | PetTrials | Match your pet to real veterinary research.: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://pettrials.com.au/trials/"
       ]
     },
     {
@@ -17182,6 +17265,128 @@
         "https://www.ksvhc.org/services/clinical-trials/current-trials/pain-activity-monitoring-dogs.html",
         "https://www.ksvhc.org/services/clinical-trials/current-trials/probiotic-prevention-of-gi-hyperpermeability.html",
         "https://www.ksvhc.org/services/clinical-trials/current-trials/evaluation-serum-amyloid-a-cats.html"
+      ]
+    },
+    {
+      "url": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Остаточная саркома мягких тканей после резекции, не остеосаркома. Старый PDF приглашает, но текущая официальная витрина спонсора исключает активный набор во всей сети; это не утверждение о дате окончания исследования.",
+      "primary_url": "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://petcureoncology.com/clinical-trials/"
+      ]
+    },
+    {
+      "url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Именная ветеринарная версия по первичным опухолям лёгкого. Старый PDF приглашает, но текущая официальная витрина спонсора исключает активный набор во всей сети; это не утверждение о дате окончания исследования.",
+      "primary_url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://petcureoncology.com/clinical-trials/"
+      ]
+    },
+    {
+      "url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Именная версия для владельцев того же проекта по первичным опухолям лёгкого. Старый PDF приглашает, но текущая официальная витрина спонсора исключает активный набор во всей сети; это не утверждение о дате окончания исследования.",
+      "primary_url": "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-35-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://petcureoncology.com/clinical-trials/"
+      ]
+    },
+    {
+      "url": "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Именное ImpriMed исследование образцов мастоцитомы: пауза с января 2026, не доступ к лечению.",
+      "primary_url": "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.imprimedicine.com/feline-lymphoma-research",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Прежняя ссылка SAGE теперь ведёт к коммерческой диагностической странице, не к лечебному клиническому исследованию.",
+      "primary_url": "https://www.imprimedicine.com/feline-lymphoma-research",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Самостоятельное именованное исследование диагностических образцов IBD/EATL кошек уже в canonical. Август 2026 — дата обновления страницы; не cutoff и не дата открытия.",
+      "primary_url": "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-34-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "imprimed-feline-ibd-eatl-2026"
+      ],
+      "identity_comparison": "Самостоятельное именованное исследование диагностических образцов IBD/EATL кошек уже в canonical. Август 2026 — дата обновления страницы; не cutoff и не дата открытия."
+    },
+    {
+      "url": "https://www.sagecenters.com/clinical-trials",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Разобраны оба PetCure направления и два различных ImpriMed. Старые приглашения не открывают набор автоматически.",
+      "primary_url": "https://www.sagecenters.com/clinical-trials",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://petcureoncology.com/clinical-trials/",
+        "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+        "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+        "https://www.imprimedicine.com/canine-mast-cell-tumor-research",
+        "https://www.imprimedicine.com/feline-lymphoma-research",
+        "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study"
+      ]
+    },
+    {
+      "url": "https://petcureoncology.com/clinical-trials/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Текущий спонсорский список прямо указывает, что сеть сейчас не набирает в активные исследования; формы STS и лёгкого — исторические.",
+      "primary_url": "https://petcureoncology.com/clinical-trials/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-20.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://petcureoncology.com/wp-content/uploads/Trial-Announcement-Enrollment-Form-Pet-Owners.pdf",
+        "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
+        "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf"
       ]
     }
   ],
