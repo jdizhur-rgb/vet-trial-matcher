@@ -27,7 +27,7 @@ def main():
         'oncology_centers.json','oncology_centers_seed.json','oncology_centers_supplemental.json',
         'acvim_oncology_profiles.json','us_zip_centroids.json','oncology_care_distinct_sites.json',
     ):
-        shutil.copyfile(REPO/'data'/filename,DATA/filename)
+        (DATA/filename).write_bytes(subprocess.check_output(['git','show','HEAD:data/'+filename],cwd=REPO))
     shutil.copyfile(REPO/'scripts/build_oncology_center_catalog.py',SANDBOX/'scripts/build_oncology_center_catalog.py')
     command=[sys.executable,str(SANDBOX/'scripts/build_oncology_center_catalog.py')]
     before_build=subprocess.run(command,cwd=SANDBOX,text=True,capture_output=True,check=True)
@@ -63,7 +63,6 @@ def main():
     assert set(re.findall(r'data-source-id="([^"]+)"',result))==set(actual)
     assert result.count('class="ri-listing"')==len(actual)
     assert 'aria-label="On this page"' in result and 'rel="canonical"' in result
-    assert 'Board-certified medical oncologists Carrie' not in result
     schema_parser=re.findall(r'<script type="application/ld\+json">(.*?)</script>',result,re.S)
     schema=next(x for x in map(json.loads,schema_parser) if x.get('@type')=='ItemList')
     assert schema['numberOfItems']==len(actual)

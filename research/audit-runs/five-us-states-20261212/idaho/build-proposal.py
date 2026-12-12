@@ -14,6 +14,9 @@ REVIEW = f'research/audit-runs/{RUN_ID}/review.json'
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
+def baseline(path):
+    return json.loads(subprocess.check_output(['git','show','HEAD:'+path],cwd=REPO,text=True))
+
 def write(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
@@ -21,11 +24,12 @@ def normalized_url(url):
     return url.rstrip('/').replace('://www.', '://')
 
 def native_receipts():
-    path = ROOT / 'receipts/primary-branch-reads.json'
-    return {normalized_url(r['url']): r for r in load(path) if r.get('status') == 200} if path.exists() else {}
+    names = ('primary-branch-reads.json','directory-owned-homepages.json','directory-discovered-services.json')
+    entries = [r for name in names if (path:=ROOT/'receipts'/name).exists() for r in load(path)]
+    return {normalized_url(r['url']): r for r in entries if r.get('status') == 200}
 
 def additions(native):
-    centroids = load(REPO / 'data/us_zip_centroids.json')['zips']
+    centroids = baseline('data/us_zip_centroids.json')['zips']
     result = []
     with (ROOT / 'clinic-rows.tsv').open(encoding='utf-8') as source_file:
         for identity, name, street, city, zip_code, phone, URL, related, services, note in csv.reader(source_file, delimiter='\t'):
@@ -116,7 +120,7 @@ def updates(current, native):
     return results
 
 def main():
-    current = load(REPO / 'data/oncology_centers.json')['centers']
+    current = baseline('data/oncology_centers.json')['centers']
     native = native_receipts()
     inserts = additions(native)
     edits = updates(current, native)
