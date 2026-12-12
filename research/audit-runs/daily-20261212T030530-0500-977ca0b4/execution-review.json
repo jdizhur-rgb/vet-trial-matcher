@@ -1481,23 +1481,64 @@
     },
     {
       "source_id": "usa-penn-vet-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "На текущем маршруте https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/: held. Основной список не прочитан. Учёт попыток и точных ограничений сохранён по отдельным адресам.",
+      "reviewed_at": "2026-12-12T10:36:42.100827+00:00",
+      "finding": "Разрешённая Penn CPC витрина и Penn Dogs подтверждают названия уже известных программ. 17 ноября — дата размещения материала о метастатической OSA, не дата открытия набора. Exact листы метастатической OSA, глиомы, саркомы конечностей и feline OSCC удержаны согласно индивидуальным ограничениям; краткие витрины не закрывают полный протокол.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-22.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-38-transport.json"
       ],
       "remaining_available_steps": [
-        "Из разрешённых публичных официальных материалов найти текущий именованный протокол/список этого учреждения; закрытый URL не запрашивать снова."
+        "Найти самостоятельные точные документы по метастатической OSA и extremity STS, пригодные для calendar/independent eligibility; читать только разрешённые точки и отдельно проверить текущий вопрос о наборе CAR-iNKT."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
+      "protocols": [
+        {
+          "url": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+          "canonical_ids": [
+            "penn-flash-metastatic-osa-gilvetmab-2026",
+            "penn-oral-scc-nir-margin-2026",
+            "penn-glioma-flash-gilvetmab-2026",
+            "penn-flash-rt-extremity-sts",
+            "penn-psma-theranostic-prostate",
+            "penn-feline-oscc"
+          ],
+          "finding": "Допустимая сравнительно-патологическая витрина перечисляет отдельные программы; метастатическая OSA датирована 17.11.2026. Глиома, саркома конечностей, простата и кошачья OSCC — разные местные программы."
+        },
+        {
+          "url": "https://www.vet.upenn.edu/species/dogs/",
+          "canonical_ids": [
+            "penn-flash-metastatic-osa-gilvetmab-2026",
+            "penn-oral-scc-nir-margin-2026",
+            "penn-glioma-flash-gilvetmab-2026"
+          ],
+          "finding": "Отдельная локальная видовая витрина подтверждает те же названия и даты публикаций."
+        }
+      ],
+      "catalog_comparison": "Разрешённая Penn CPC витрина и Penn Dogs подтверждают названия уже известных программ. 17 ноября — дата размещения материала о метастатической OSA, не дата открытия набора. Exact листы метастатической OSA, глиомы, саркомы конечностей и feline OSCC удержаны согласно индивидуальным ограничениям; краткие витрины не закрывают полный протокол.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json",
+          "finding": "Допустимая сравнительно-патологическая витрина перечисляет отдельные программы; метастатическая OSA датирована 17.11.2026. Глиома, саркома конечностей, простата и кошачья OSCC — разные местные программы.",
+          "catalog_impact": "Сопоставлены: penn-flash-metastatic-osa-gilvetmab-2026, penn-oral-scc-nir-margin-2026, penn-glioma-flash-gilvetmab-2026, penn-flash-rt-extremity-sts, penn-psma-theranostic-prostate, penn-feline-oscc"
+        },
+        {
+          "document": "https://www.vet.upenn.edu/species/dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json",
+          "finding": "Отдельная локальная видовая витрина подтверждает те же названия и даты публикаций.",
+          "catalog_impact": "Сопоставлены: penn-flash-metastatic-osa-gilvetmab-2026, penn-oral-scc-nir-margin-2026, penn-glioma-flash-gilvetmab-2026"
+        },
+        {
+          "document": "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-38-transport.json",
+          "finding": "Наблюдение неврологических заболеваний без отдельного противоопухолевого назначения.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        }
+      ]
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
@@ -3556,15 +3597,14 @@
     },
     {
       "source_id": "usa-wsu-vth-clinical-studies",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "На текущем маршруте https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/: held. Основной список не прочитан. Учёт попыток и точных ограничений сохранён по отдельным адресам.",
+      "reviewed_at": "2026-12-12T10:36:42.100827+00:00",
+      "finding": "Три отдельных официальных предполагаемых клинических маршрута WSU получили явные 403. Исходный запрещённый URL не повторялся. Это не означает общего запрета учреждения; точный совместный VCT и независимая клиническая площадка проверяются отдельно.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-22.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
       ],
       "remaining_available_steps": [
-        "Из разрешённых публичных официальных материалов найти текущий именованный протокол/список этого учреждения; закрытый URL не запрашивать снова."
+        "Найти отдельный разрешённый протокольный документ WSU для новых местных веток и публикацию о наборе; не обращаться повторно к трём отказавшим URL."
       ],
       "completion_basis": null,
       "current_official_content": false,
@@ -10956,7 +10996,10 @@
     "https://www.imprimedicine.com/feline-lymphoma-research",
     "https://www.imprimedicine.com/veterinary/feline-ibd-vs-eatl-study",
     "https://www.sagecenters.com/clinical-trials",
-    "https://petcureoncology.com/clinical-trials/"
+    "https://petcureoncology.com/clinical-trials/",
+    "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+    "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+    "https://leahlabs.com/"
   ],
   "leads": [
     {
@@ -17389,6 +17432,49 @@
         "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Vets-091019.pdf",
         "https://petcureoncology.com/wp-content/uploads/Enrollment-Form-Pet-Owners-091019.pdf"
       ]
+    },
+    {
+      "url": "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Именной научный лист по неврологическим заболеваниям, без предоставления противоопухолевой терапии.",
+      "primary_url": "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-22.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-38-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Разрешённая независимая витрина CPC сопоставлена с отдельными canonical ID. Непрочитанные удержанные именные страницы не посчитаны подтверждёнными протоколами.",
+      "primary_url": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-22.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://www.vet.upenn.edu/species/dogs/"
+      ]
+    },
+    {
+      "url": "https://leahlabs.com/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Ровно тот же спонсорский многоцентровый набор LEAH по B-cell lymphoma. Missouri локально подтвердил собственный набор отдельно; сроки не названы.",
+      "primary_url": "https://leahlabs.com/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-22.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "leah-bcell-cart-2026"
+      ],
+      "identity_comparison": "Ровно тот же спонсорский многоцентровый набор LEAH по B-cell lymphoma. Missouri локально подтвердил собственный набор отдельно; сроки не названы."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/deadline-review.json",

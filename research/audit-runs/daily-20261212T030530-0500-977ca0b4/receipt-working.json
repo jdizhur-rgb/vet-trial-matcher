@@ -2,7 +2,7 @@
   "run_id": "daily-20261212T030530-0500-977ca0b4",
   "started_at": "2026-12-12T03:06:24.261235-05:00",
   "source_total": 187,
-  "attempted_total": 155,
+  "attempted_total": 157,
   "content_sufficient_total": 63,
   "verify_persisted_source_decisions": true,
   "sources": [
@@ -3114,11 +3114,54 @@
     {
       "source_id": "usa-penn-vet-clinical-trials",
       "master_url": "https://www.vet.upenn.edu/clinical-trials/",
-      "master_result": "current_unavailable_or_held",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "current_partial",
+      "route_used": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:33:47.520310+00:00",
+          "completed_at": "2026-12-12T10:33:54.322918+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "081547bf452c8834e7c8747b299e0e290ae7fd51424ae57f515d4237f8c90b9e",
+          "bytes": 204633,
+          "barrier": null,
+          "exit": 0,
+          "capture_id": "1975ac820896aecc01d24e7c4bdb19-081547bf452c",
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/species/dogs/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:33:47.522282+00:00",
+          "completed_at": "2026-12-12T10:33:54.305116+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "8d6531507fce58c8f3bc4610ae645f8c79e467870c824ee4a3c4ab30160c276d",
+          "bytes": 217740,
+          "barrier": null,
+          "exit": 0,
+          "capture_id": "360dbe23f8b463a4bd1c0bdcb30987-8d6531507fce",
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:34:32.887108+00:00",
+          "completed_at": "2026-12-12T10:34:36.313432+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "sha256": "efb16b7afa3169a3386969b3fbced83fb392f7bf2582a8ece2a3df2ced518678",
+          "bytes": 178870,
+          "barrier": null,
+          "exit": 0,
+          "capture_id": "140fb896cc682075b0de4c3b8e404a-efb16b7afa31",
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-38-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-11",
@@ -3159,7 +3202,29 @@
           "observed_at": "2026-12-11T12:16:12.171461+00:00",
           "origin": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-06-regional-protocols.json"
         }
-      ]
+      ],
+      "current_content_comparison": [
+        {
+          "document": "https://www.vet.upenn.edu/research/core-labs/comparative-pathology-core/about-comparative-pathology-core-and-clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json",
+          "whole_text_equal": null,
+          "comparison_basis": "Each currently captured named document was read separately."
+        },
+        {
+          "document": "https://www.vet.upenn.edu/species/dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-37-transport.json",
+          "whole_text_equal": null,
+          "comparison_basis": "Each currently captured named document was read separately."
+        },
+        {
+          "document": "https://www.vet.upenn.edu/clinical-trial/examination-of-neurologic-disease-in-companion-animals/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-38-transport.json",
+          "whole_text_equal": null,
+          "comparison_basis": "Each currently captured named document was read separately."
+        }
+      ],
+      "persisted_last_checked": "2026-12-12",
+      "persisted_last_checked_at": "2026-12-12T05:34:36.313432-05:00"
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
@@ -7003,11 +7068,51 @@
     {
       "source_id": "usa-wsu-vth-clinical-studies",
       "master_url": "https://hospital.vetmed.wsu.edu/appointments/",
-      "master_result": "current_unavailable_or_held",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "current_exact_alternates_denied",
+      "route_used": "https://hospital.vetmed.wsu.edu/clinical-trials/",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://vetmed.wsu.edu/research/clinical-studies/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:25:10.972844+00:00",
+          "completed_at": "2026-12-12T10:25:15.465840+00:00",
+          "http_status": 403,
+          "content_type": "text/html",
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "bytes": 118,
+          "barrier": "explicit_http_denial",
+          "exit": 0,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
+        },
+        {
+          "url": "https://hospital.vetmed.wsu.edu/clinical-studies/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:25:10.976738+00:00",
+          "completed_at": "2026-12-12T10:25:14.861574+00:00",
+          "http_status": 403,
+          "content_type": "text/html",
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "bytes": 118,
+          "barrier": "explicit_http_denial",
+          "exit": 0,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
+        },
+        {
+          "url": "https://hospital.vetmed.wsu.edu/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-12T10:25:10.977386+00:00",
+          "completed_at": "2026-12-12T10:25:14.878794+00:00",
+          "http_status": 403,
+          "content_type": "text/html",
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "bytes": 118,
+          "barrier": "explicit_http_denial",
+          "exit": 0,
+          "evidence_file": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/targeted-33-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-10",
@@ -7027,7 +7132,9 @@
           "observed_at": null,
           "origin": "daily-20261017/inherited-gates.json"
         }
-      ]
+      ],
+      "persisted_last_checked": "2026-12-12",
+      "persisted_last_checked_at": "2026-12-12T05:25:15.465840-05:00"
     },
     {
       "source_id": "usa-tamu-hayburn-oncology-studies",
