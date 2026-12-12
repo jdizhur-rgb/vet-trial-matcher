@@ -63,6 +63,7 @@ def before_later_ri_pass(rows, path):
     hashes, dates and branch-identity assertions below remain unchanged.
     """
     for run in (
+        'five-us-states-20261212',
         'ak-care-20261212', 'de-vt-wv-deep-review-20261212',
         'wv-roster-2026-reconciliation', 'wv-followup-20261212', 'wv-care-20261212',
         'vt-followup-20261212',
@@ -550,6 +551,16 @@ def test_data():
             old_tele[ix][index] = change['old_value']
     assert sha(old_tele) == proof['baseline_tele_reversed_delta_sha256']
     pairs = read(ROOT / 'data/oncology_care_distinct_sites.json')['pairs']
+    current_run_pairs = [pair for pair in pairs if pair.get('review_reference') ==
+                         'research/audit-runs/five-us-states-20261212/review.json']
+    assert len(current_run_pairs) == 4
+    for pair in current_run_pairs:
+        a, b = [next(row for row in catalog['centers'] if row.get('source_id') == identity)
+                for identity in pair['source_ids']]
+        assert a['region'] == b['region'] and a['region'] in {'ID', 'MT', 'NM'}
+        assert a['phone'] != b['phone'] and a['street'] != b['street']
+        assert not center_match(a, b) and not center_match(b, a)
+    pairs = [pair for pair in pairs if pair not in current_run_pairs]
     morgantown_pair = [pair for pair in pairs if pair.get('review_reference') ==
                        'research/audit-runs/de-vt-wv-deep-review-20261212/review.json']
     assert len(morgantown_pair) == 1
