@@ -991,23 +991,73 @@
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "На текущем маршруте https://vet.purdue.edu/ctr/clinical-research/feline.php: held. Основной список не прочитан. Учёт попыток и точных ограничений сохранён по отдельным адресам.",
+      "reviewed_at": "2026-12-12T09:23:28.237071+00:00",
+      "finding": "Четыре точные университетские страницы разобраны отдельно. У шести названных групп установлено каноническое соответствие; общий oncology roster удержан ограничением, полноту всех Purdue групп не подтверждает.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json"
       ],
       "remaining_available_steps": [
-        "Из разрешённых публичных официальных материалов найти текущий именованный протокол/список этого учреждения; закрытый URL не запрашивать снова."
+        "Установить отдельные разрешённые официальные источники для exact Biodynamic Imaging DLBCL и UCC combination/closed branches; не переносить CHOP статус на BDI.",
+        "Проверить отдельную актуальную институциональную выдачу, где перечислены все Purdue oncology проекты, не повторяя точные удержанные маршруты."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
+      "protocols": [
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php",
+          "canonical_ids": [
+            "purdue-hfire-liver-cancer",
+            "purdue-hifu-lymphoma",
+            "purdue-hifu-osteosarcoma"
+          ],
+          "finding": "Три отдельные ветки абляции идентичны по лечению, заболеванию и Purdue. Отдельный исследовательский протокол New Cancer Vaccine прямо закрыт."
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+          "canonical_ids": [
+            "purdue-osa-functional-imaging-treatment-access",
+            "purdue-osa-biodynamic-imaging-treatment-access"
+          ],
+          "finding": "Обе именные ветки imaging имеют отдельную метку Actively Recruiting и отражены как treatment-access. Третья ветка characterization/amputation only приостановлена."
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
+          "canonical_ids": [
+            "purdue-m029-shp1-inhibitor"
+          ],
+          "finding": "Именная исследовательская Phase I страница M029 прямо помечена Actively Recruiting. Каталожное ограничение treatment matching не меняется."
+        }
+      ],
+      "catalog_comparison": "Четыре точные университетские страницы разобраны отдельно. У шести названных групп установлено каноническое соответствие; общий oncology roster удержан ограничением, полноту всех Purdue групп не подтверждает.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json",
+          "finding": "Три отдельные ветки абляции идентичны по лечению, заболеванию и Purdue. Отдельный исследовательский протокол New Cancer Vaccine прямо закрыт.",
+          "catalog_impact": "Сопоставлены: purdue-hfire-liver-cancer, purdue-hifu-lymphoma, purdue-hifu-osteosarcoma"
+        },
+        {
+          "document": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json",
+          "finding": "Обе именные ветки imaging имеют отдельную метку Actively Recruiting и отражены как treatment-access. Третья ветка characterization/amputation only приостановлена.",
+          "catalog_impact": "Сопоставлены: purdue-osa-functional-imaging-treatment-access, purdue-osa-biodynamic-imaging-treatment-access"
+        },
+        {
+          "document": "https://www.vet.purdue.edu/wcorc/clinical-trials/canine-b-cell-lymphoma.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json",
+          "finding": "Enrollment Complete относится к текущей фазе увеличения интенсивности CHOP. С этой страницы невозможно перенести closure на отдельное исследование Biodynamic Imaging.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json",
+          "finding": "Именная исследовательская Phase I страница M029 прямо помечена Actively Recruiting. Каталожное ограничение treatment matching не меняется.",
+          "catalog_impact": "Сопоставлены: purdue-m029-shp1-inhibitor"
+        }
+      ]
     },
     {
       "source_id": "usa-tennessee-vet-clinical-trials",
@@ -1556,30 +1606,108 @@
     },
     {
       "source_id": "canada-ovc-active-oncology-trials",
-      "reviewed_at": "2026-12-12T09:14:53.913158+00:00",
-      "finding": "Прочитаны отдельные актуальные OVC canine/feline страницы. HIFU OSA, Palladia melanoma и Porphysome oral PDT имеют разные протоколы. Точный T-cell лист Prognostication — исследование исходов, не новый доступ к лечению; blood-test relapse и телефонное измерение тоже выделены отдельно. Срок/локальные кошачьи детали ещё проверяются.",
+      "reviewed_at": "2026-12-12T09:23:28.237071+00:00",
+      "finding": "Две видовые страницы и все именные лечебные и диагностические ветки разобраны по отдельности. Четыре действующие или приостановленные лечебные ветки совпадают по точной программе; данных для изменения каталога нет.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-07.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
       ],
-      "completion_basis": null,
-      "remaining_available_steps": [
-        "Сверить фактический OVC кошачий раздел и локальные клинические даты/условия Porphysome; не переносить на него собачью приостановку.",
-        "Сохранить individual result по трём canine OVC листам и считать scope of results, не открывать observational группы как лечение."
-      ],
+      "completion_basis": "Две видовые страницы и все именные лечебные и диагностические ветки разобраны по отдельности. Четыре действующие или приостановленные лечебные ветки совпадают по точной программе; данных для изменения каталога нет.",
+      "remaining_available_steps": [],
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Прочитаны отдельные актуальные OVC canine/feline страницы. HIFU OSA, Palladia melanoma и Porphysome oral PDT имеют разные протоколы. Точный T-cell лист Prognostication — исследование исходов, не новый доступ к лечению; blood-test relapse и телефонное измерение тоже выделены отдельно. Срок/локальные кошачьи детали ещё проверяются.",
+      "roster_complete": true,
+      "protocols": [
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+          "canonical_ids": [
+            "ca-ovc-feline-oscc-porphysome-pdt"
+          ],
+          "finding": "Именной кошачий Porphysome OSCC оценивает лечение; отдельный Tumour Sample Bank не является лечением. Собачья пауза к кошкам не относится."
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+          "canonical_ids": [
+            "ca-ovc-osa-hifu"
+          ],
+          "finding": "Именная пилотная лечебная группа MRI-guided HIFU для OSA конечности совпадает по виду, показанию и учреждению."
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+          "canonical_ids": [
+            "ca-ovc-oral-melanoma-palladia"
+          ],
+          "finding": "Именной протокол Palladia для подтверждённой оральной меланомы; наличие измеримой болезни и частичное финансирование указаны отдельно."
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+          "canonical_ids": [
+            "ca-ovc-canine-oral-porphysome-pdt"
+          ],
+          "finding": "Лечебная собачья ветка; именная страница описывает участие, но текущий canine master прямо помечает набор на паузе."
+        }
+      ],
+      "catalog_comparison": "Две видовые страницы и все именные лечебные и диагностические ветки разобраны по отдельности. Четыре действующие или приостановленные лечебные ветки совпадают по точной программе; данных для изменения каталога нет.",
       "roster_evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
       ],
       "change_reviews": [
         {
           "document": "https://ovcclinicaltrials.uoguelph.ca/",
           "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
-          "finding": "Прочитаны отдельные актуальные OVC canine/feline страницы. HIFU OSA, Palladia melanoma и Porphysome oral PDT имеют разные протоколы. Точный T-cell лист Prognostication — исследование исходов, не новый доступ к лечению; blood-test relapse и телефонное измерение тоже выделены отдельно. Срок/локальные кошачьи детали ещё проверяются.",
-          "catalog_impact": "Точные протоколы и исключения приведены отдельными строками."
+          "finding": "Основная страница указывает отдельные клинические списки видов.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json",
+          "finding": "В текущем полном списке: 3 лечебных протокола (из них один на паузе), blood-test, фотоизмерение, T-cell prognosis и приостановленная диагностическая работа по thyroid staining.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json",
+          "finding": "Именной кошачий Porphysome OSCC оценивает лечение; отдельный Tumour Sample Bank не является лечением. Собачья пауза к кошкам не относится.",
+          "catalog_impact": "Сопоставлены: ca-ovc-feline-oscc-porphysome-pdt"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Именная пилотная лечебная группа MRI-guided HIFU для OSA конечности совпадает по виду, показанию и учреждению.",
+          "catalog_impact": "Сопоставлены: ca-ovc-osa-hifu"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Именной протокол Palladia для подтверждённой оральной меланомы; наличие измеримой болезни и частичное финансирование указаны отдельно.",
+          "catalog_impact": "Сопоставлены: ca-ovc-oral-melanoma-palladia"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Лечебная собачья ветка; именная страница описывает участие, но текущий canine master прямо помечает набор на паузе.",
+          "catalog_impact": "Сопоставлены: ca-ovc-canine-oral-porphysome-pdt"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Ранняя детекция рецидива OSA по анализу крови, без предоставления противоопухолевого лечения.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Оценка фотоизмерения ротовых опухолей, без лечебного вмешательства.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Сопоставление исходов T-cell лимфомы, без включения в отдельный лечебный протокол.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
         }
       ]
     },
@@ -2453,23 +2581,49 @@
     },
     {
       "source_id": "canada-saskatchewan-wcvm-research-requests",
-      "reviewed_at": "2026-12-12T08:28:26.819949+00:00",
-      "finding": "Сегодня получен https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php; прочитаны видимые заголовки: Veterinarians; WCVM seeking cats with FIP for research study; WCVM scientists seeking dogs with spreading cancer for clinical trial; Urethral obstruction in male cats; Researcher seeks newly imported dogs for study. Из нынешних документов выделено 4 потенциально относящихся ссылок, среди них 0 с точным URL каталога. Это этап перечисления, клиническая полнота ещё не установлена.",
+      "reviewed_at": "2026-12-12T09:23:28.237071+00:00",
+      "finding": "Проверена текущая WCVM витрина исследовательских запросов и обе онкологические ветки на именных страницах. Нового лечебного набора не установлено.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-reconciliation-queue.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 4 сохранённых именных/неоднозначных ссылок и отдельные страницы 1 текущих документов этого источника с каноническими когортами; отличить закрытые, поддерживающие и лечебные."
-      ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
+      "remaining_available_steps": [],
+      "completion_basis": "Проверена текущая WCVM витрина исследовательских запросов и обе онкологические ветки на именных страницах. Нового лечебного набора не установлено.",
+      "current_official_content": true,
+      "roster_complete": true,
       "protocols": [],
-      "catalog_comparison": "Текущие URL и exact-маркеры сохранены в индивидуальной строке, полноценное сопоставление ещё не засчитано.",
-      "roster_evidence_refs": [],
-      "change_reviews": [],
+      "catalog_comparison": "Проверена текущая WCVM витрина исследовательских запросов и обе онкологические ветки на именных страницах. Нового лечебного набора не установлено.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json",
+          "finding": "Именной текущий roster запросов: FIP, урология и исследование привезённых собак исключены; остаются две онкологические ссылки.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Два проекта: планирование RT носовой опухоли сравнением КТ и стадирование оральной меланомы снимками. Покрытие КТ или часть счёта не устанавливают доступ к исследуемому противоопухолевому лечению.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json",
+          "finding": "Отдельный именной лист для врачей: визуализация/посмертное исследование; не лечебный протокол.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        },
+        {
+          "document": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+          "current_evidence": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json",
+          "finding": "Именной лист для владельцев подтверждает диагностическую визуализацию и посмертное исследование, а не лечение.",
+          "catalog_impact": "Отдельно определён характер источника; автоматической публикации нет."
+        }
+      ],
       "current_additional_official_route_checks": [
         {
           "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
@@ -8663,7 +8817,19 @@
     "https://www.massey.ac.nz/documents/1881/2011-Massey-News-archive.pdf#page=688",
     "https://www.massey.ac.nz/study/courses/canine-and-feline-oncology-118753/",
     "https://pubmed.ncbi.nlm.nih.gov/29781671/",
-    "https://pcvma.org/request-for-help/"
+    "https://pcvma.org/request-for-help/",
+    "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+    "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+    "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+    "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+    "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+    "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+    "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+    "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+    "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+    "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php",
+    "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+    "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php"
   ],
   "leads": [
     {
@@ -8967,17 +9133,22 @@
     },
     {
       "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Canine Oncology Clinical Trials – OVC Clinical Trials | Canine Oncology Clinical Trials. Из него выделено 16 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "В текущем полном списке: 3 лечебных протокола (из них один на паузе), blood-test, фотоизмерение, T-cell prognosis и приостановленная диагностическая работа по thyroid staining.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-02.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-fallbacks-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Canine Oncology Clinical Trials – OVC Clinical Trials | Canine Oncology Clinical Trials: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+        "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+        "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+        "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+        "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+        "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/"
       ]
     },
     {
@@ -9553,33 +9724,27 @@
     },
     {
       "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Radiation oncology trials - Veterinary Medical Centre - Western College of Veterinary Medicine | University of Saskatchewan | Radiation oncology trials. Из него выделено 0 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Два проекта: планирование RT носовой опухоли сравнением КТ и стадирование оральной меланомы снимками. Покрытие КТ или часть счёта не устанавливают доступ к исследуемому противоопухолевому лечению.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-02.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Radiation oncology trials - Veterinary Medical Centre - Western College of Veterinary Medicine | University of Saskatchewan | Radiation oncology trial: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ WCVM scientists seeking dogs with spreading cancer for clinical trial - Veterinary Medical Centre - Western College of Veterinary Medicine | University of Saskatchewan | WCVM scientists seeking dogs with spreading cancer for clinical trial. Из него выделено 1 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Именной лист для владельцев подтверждает диагностическую визуализацию и посмертное исследование, а не лечение.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-02.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-transport.json"
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/remaining-source-fallbacks-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать WCVM scientists seeking dogs with spreading cancer for clinical trial - Veterinary Medical Centre - Western College of Veterinary Medicine | Universit: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://www.acspublisher.com/journals/index.php/ijvsbt/article/download/19756/17330/32778#page=2",
@@ -11894,18 +12059,15 @@
     },
     {
       "url": "https://actrec.gov.in/node/1401",
-      "primary_url": null,
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Открыт текущий документ Advanced Centre for Treatment Research & Education in Cancer | Does your dog have cancer? Don't lose heart | Does your dog have cancer? Don't lose heart. Из него выделено 0 потенциальных именных ссылок/индикаторов; требуется точное решение о доступе и совпадении.",
+      "primary_url": "https://actrec.gov.in/node/1401",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Новостной материал о платной плановой онкологической помощи и отдельной истории пациента, без объявления исследовательского набора, расписания или именной когорты.",
       "missing_primary_reason": "В выдаче есть только сигнал/индекс; именной текущий протокол ещё не проверен.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-direct-reconciliation.json",
-        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-search-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
         "research/audit-runs/daily-20261212T030530-0500-977ca0b4/discovery-expansion-direct-transport.json"
       ],
-      "unperformed_steps": [
-        "Разобрать Advanced Centre for Treatment Research & Education in Cancer | Does your dog have cancer? Don't lose heart | Does your dog have cancer? Don't lose hea: exact первичный протокол, либо дискретно оценить именованные ссылки и документировать пробел."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://grca.org/wp-content/uploads/2025/03/About-Clinical-Trials-2025-update.pdf#page=1",
@@ -12709,6 +12871,184 @@
         "BluePearl Tampa / PCVMA: Blue Pearl Looking for Dogs with Mammary Carcinoma: Сопоставить именной первичный BluePearl Tampa документ мимо точных запрещённых действий; без подтверждения не добавлять.",
         "BluePearl Tampa / PCVMA: Blue Pearl Looking for Dogs with Lymphoma - Clinical Treatment Trial: Сопоставить именной первичный BluePearl Tampa документ мимо точных запрещённых действий; без подтверждения не добавлять."
       ]
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная пилотная лечебная группа MRI-guided HIFU для OSA конечности совпадает по виду, показанию и учреждению.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ca-ovc-osa-hifu"
+      ],
+      "identity_comparison": "Именная пилотная лечебная группа MRI-guided HIFU для OSA конечности совпадает по виду, показанию и учреждению."
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной протокол Palladia для подтверждённой оральной меланомы; наличие измеримой болезни и частичное финансирование указаны отдельно.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ca-ovc-oral-melanoma-palladia"
+      ],
+      "identity_comparison": "Именной протокол Palladia для подтверждённой оральной меланомы; наличие измеримой болезни и частичное финансирование указаны отдельно."
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Лечебная собачья ветка; именная страница описывает участие, но текущий canine master прямо помечает набор на паузе.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ca-ovc-canine-oral-porphysome-pdt"
+      ],
+      "identity_comparison": "Лечебная собачья ветка; именная страница описывает участие, но текущий canine master прямо помечает набор на паузе."
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Ранняя детекция рецидива OSA по анализу крови, без предоставления противоопухолевого лечения.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Оценка фотоизмерения ротовых опухолей, без лечебного вмешательства.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Сопоставление исходов T-cell лимфомы, без включения в отдельный лечебный протокол.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именной кошачий Porphysome OSCC оценивает лечение; отдельный Tumour Sample Bank не является лечением. Собачья пауза к кошкам не относится.",
+      "primary_url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-priority-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "ca-ovc-feline-oscc-porphysome-pdt"
+      ],
+      "identity_comparison": "Именной кошачий Porphysome OSCC оценивает лечение; отдельный Tumour Sample Bank не является лечением. Собачья пауза к кошкам не относится."
+    },
+    {
+      "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "NOT_TREATMENT",
+      "reason": "Отдельный именной лист для врачей: визуализация/посмертное исследование; не лечебный протокол.",
+      "primary_url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/institution-protocols-01-transport.json"
+      ],
+      "unperformed_steps": []
+    },
+    {
+      "url": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Именной текущий roster запросов: FIP, урология и исследование привезённых собак исключены; остаются две онкологические ссылки.",
+      "primary_url": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/masters-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+        "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
+        "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php"
+      ]
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Три отдельные ветки абляции идентичны по лечению, заболеванию и Purdue. Отдельный исследовательский протокол New Cancer Vaccine прямо закрыт.",
+      "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json"
+      ],
+      "unperformed_steps": [],
+      "protocol_links_examined": [
+        "https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php",
+        "https://vet.purdue.edu/wcorc/clinical-trials/emerging-canine-cancer.php#immunotherapy"
+      ]
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Обе именные ветки imaging имеют отдельную метку Actively Recruiting и отражены как treatment-access. Третья ветка characterization/amputation only приостановлена.",
+      "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "purdue-osa-functional-imaging-treatment-access",
+        "purdue-osa-biodynamic-imaging-treatment-access"
+      ],
+      "identity_comparison": "Обе именные ветки imaging имеют отдельную метку Actively Recruiting и отражены как treatment-access. Третья ветка characterization/amputation only приостановлена."
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
+      "original_discovery_basis": "Individual primary source read during clinical reconciliation",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Именная исследовательская Phase I страница M029 прямо помечена Actively Recruiting. Каталожное ограничение treatment matching не меняется.",
+      "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/source-decisions-08.json",
+        "research/audit-runs/daily-20261212T030530-0500-977ca0b4/calendar-other-transport.json"
+      ],
+      "unperformed_steps": [],
+      "canonical_ids": [
+        "purdue-m029-shp1-inhibitor"
+      ],
+      "identity_comparison": "Именная исследовательская Phase I страница M029 прямо помечена Actively Recruiting. Каталожное ограничение treatment matching не меняется."
     }
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261212T030530-0500-977ca0b4/deadline-review.json",
