@@ -236,6 +236,16 @@ actual start. At most three owned attempts are recorded for a day.
    writes to main are allowed to compete. A conflict with another owner means
    stop work on this audit. The connector can publish blobs, one tree, one
    commit and a non-force branch update when shell push is unavailable.
+   For every file in a connector publication, calculate the expected blob ID
+   with `git hash-object --no-filters -- PATH` on the validated local file.
+   Transport exact bytes. For large files, read byte chunks whose output fits
+   the tool limit and verify each returned chunk's length before joining them.
+   Treat any truncation marker or length mismatch as a failed transfer.
+   Compare every uploaded blob ID to its expected local ID before building the
+   tree. Reference only those verified blob IDs from the candidate tree and
+   check the candidate commit before moving main. After the update, read back
+   the published commit and the changed file blob IDs. An accepted upload or
+   a local validation pass alone does not establish a valid publication.
 3. `START` or `RESTART`: use the returned run_id. Initialize via the execution
    gate, with `--scheduled` only for the primary. Use the verified previous
    audit plan as context without importing earlier days' visits. Save the

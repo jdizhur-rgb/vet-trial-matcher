@@ -1065,3 +1065,17 @@ Use the per-day GitHub journal described in the Daily recovery journal section o
 ## Daily trial discovery blind spots and publication lag — 2026-12-11
 
 The December 11 audit found Dallas canine melanoma VCT26006002 labeled Recruiting in the general AVMA oncology results but missing from the dedicated Recruiting filter. The December 10 Wisconsin evidence did not reconcile the full institutional roster; the exact Madison preoperative mast-cell study was confirmed on December 11 from named institutional materials. An October study-start label does not prove public recruiting visibility in October. The daily audit now requires both AVMA views, exact differences, per-clinic protocol inventory comparison and a checkpointed `discovery-intake.json`. Keep the existing clinical threshold, and report discovery time separately from confirmation and verified live publication. See [Daily task](data/DAILY_AUDIT_TASK.md) and [audit algorithm](data/DAILY_AUDIT_ALGORITHM.md).
+
+## Validate connector transfers before moving main — 2026-12-12
+
+Recovery publication `8f45e9fa` introduced a truncated tool output into
+`data/source_inventory.json`. After re-encoding the damaged blob, its
+Base64 prefix and suffix match the intended file around an embedded
+`280268bytesomitted` marker. The stored blob consequently had invalid
+UTF-8 and stopped the full catalog audit. The validated 996631-byte file
+was reconstructed from the preceding inventory and the saved recovery
+decisions, matched the recorded SHA-256 prefix, and was restored by
+`e5f73b8e`. All 187 source identities and the 118 recovery review updates
+were preserved. The publication contract now requires a per-file local
+and remote blob-ID match before a connector branch update, followed by
+remote readback.
