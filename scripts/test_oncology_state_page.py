@@ -26,6 +26,37 @@ class Guide(HTMLParser):
         if tag == 'time': self.dates.append(attrs.get('datetime'))
 
 
+class BoldMarkup(HTMLParser):
+    bold_tags = {'b', 'strong'}
+    block_tags = {'article', 'div', 'h1', 'h2', 'h3', 'h4', 'li', 'main',
+                  'nav', 'ol', 'p', 'section', 'td', 'th', 'ul'}
+
+    def __init__(self, route):
+        super().__init__()
+        self.route = route
+        self.open_bold = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.bold_tags:
+            self.open_bold.append(tag)
+        if tag in self.block_tags:
+            self.check_boundary(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.bold_tags:
+            assert self.open_bold and self.open_bold[-1] == tag, (
+                f'{self.route}:{self.getpos()[0]} has an unmatched </{tag}>'
+            )
+            self.open_bold.pop()
+        if tag in self.block_tags:
+            self.check_boundary(f'/{tag}')
+
+    def check_boundary(self, tag):
+        assert not self.open_bold, (
+            f'{self.route}:{self.getpos()[0]} has unclosed bold markup at <{tag}>'
+        )
+
+
 def check_guide_index(site):
     index_path = '/veterinary-oncology/'
     index_url = 'https://vettrialfinder.com' + index_path
@@ -40,6 +71,11 @@ def check_guide_index(site):
         if page.parent != index_root
     }
     assert len(listed) == len(published) and set(listed) == published
+    for route in [index_path, *listed]:
+        markup = BoldMarkup(route)
+        markup.feed((site / route.strip('/') / 'index.html').read_text())
+        markup.close()
+        markup.check_boundary('end of file')
     assert parser.headings == 1
     assert '/matcher/centers/' in parser.links
     assert f'<link rel="canonical" href="{index_url}">' in source

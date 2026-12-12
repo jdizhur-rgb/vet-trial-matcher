@@ -66,7 +66,7 @@ def generate(root):
 <a href="/veterinary-oncology/">Care guides</a> / Vermont</p>
 <h1>{TITLE}</h1>
 <p class="lead">Find an oncologist, local chemotherapy or tumor surgery for dogs and cats in Vermont. The listings show what each clinic publishes about its services and how to reach it.</p>
-<div class="ri-summary"><p><strong>{' · '.join(counts)}</p>
+<div class="ri-summary"><p>{' · '.join(counts)}</p>
 <nav aria-label="On this page">{''.join(links)}<a href="#radiation">Radiation therapy and clinical trials</a></nav></div>
 <section><h2>Where to start</h2>
 <p>Peak Veterinary Referral Center in Williston lists board-certified oncologist Courtney Zwahlen and publishes a limited list of diagnoses it currently accepts for new oncology consultations. The list includes lymphoma, high-grade mast cell tumors, myeloma, histiocytic sarcoma, hemangiosarcoma, osteosarcoma and melanoma. If your pet has a different diagnosis, ask the hospital where it is referring new cases. <a href="https://www.peakveterinary.com/services/oncology">Peak oncology and intake</a></p>
