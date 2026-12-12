@@ -20,6 +20,7 @@ STATES = (
     ('Rhode Island', 'rhode-island'),
     ('South Dakota', 'south-dakota'),
     ('Vermont', 'vermont'),
+    ('West Virginia', 'west-virginia'),
     ('Wyoming', 'wyoming'),
 )
 
