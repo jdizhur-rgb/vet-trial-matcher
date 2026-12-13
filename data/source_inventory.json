@@ -1315,11 +1315,11 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-13",
-      "last_checked_at": "2026-12-13T03:01:56.277149-05:00",
-      "last_result": "unreachable",
-      "last_http_status": 0,
+      "last_checked_at": "2026-12-13T03:06:19.470754-05:00",
+      "last_result": "reachable",
+      "last_http_status": 200,
       "content_fingerprint": "sha256:df4c89d61043636cdf973799e6a470820e119886791802305b89cab668c9dd47",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
@@ -1342,22 +1342,33 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:15.214368+00:00",
+          "completed_at": "2026-12-13T08:06:19.470754+00:00",
+          "http_status": 200,
+          "sha256": "6a8b2df00145230aaf347d070a4037ea4c6794692cd2e5bc680a3e7c788346f4",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "last_route_used": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
       "notes": "Missouri current official owner study list six blocks individually read: BI705564 treatment-naive B-cell; COTC033 VPL at Columbia with its published 15–60 kg and size scope; spontaneous feline high-grade GI lymphoma WART/COP-dox, distinct from CSU/TAMU small-cell; canine primary lung carcinoma gilvetmab; local adverse-event/funding terms in LEAH xCAR-T; and thyroid tissue study outside treatment. COTC033 global roster criteria remain separate; current Missouri exact site terms compared. No unpublished deadline filled.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Missouri Veterinary Health Center Oncology: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Current Clinical Trials Emergencies Menu About About the VHC Faculty and Staff Directory Our Mission Our Location Contact Us Academic Department Close Clients Client Information Make an Appointment FAQs Client Billing Cl 10 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
       ],
-      "last_run_source_finding": "Сегодняшние попытки: 0 ошибка транспорта, 0 ошибка транспорта. Полный текущий список не установлен.",
+      "last_run_source_finding": "По всему открытому официальному Missouri roster проведена сверка шести точных местных программ; OSA carboplatin timing отдельно не появляется. Прежняя кишечная наблюдательная строка отсутствует, что само по себе не закрывает протокол.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T05:30:48.476777-05:00"
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "usa-nc-state-clinical-trials",
@@ -6123,10 +6134,10 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-13",
       "last_checked_at": "2026-12-13T03:02:51.537792-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:a47a4c14922b2ce1836391b72eb181c626c9c29275bb411e7e41da8986920b4b",
-      "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
+      "content_fingerprint": "sha256:9be3b5aabb2a89e539a7076c59e2f96f06c7e3f326269021a6f6cf979fdea075",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://www.evvivax.com/clinical-trials.html",
@@ -6142,17 +6153,18 @@
       "last_route_used": "https://www.evvivax.com/clinical-trials.html",
       "notes": "EVVIVAX cancer vaccine clinical trials: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 5 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: EVVIVAX cancer vaccine clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical trials Engineered Veterinary Vectored Immunotherapy and Vaccines: EVVIVAX Home Our Vision Our Technologies Genetic vaccines In vivo Electroporation Electro-Gene-Transfer Electrochemotherapy Vet-ePorator Our Vacc 5 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.evvivax.com/clinical-trials.html"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: Clinical trials (14 строк, 0 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Текущий официальный спонсорский список целиком прочитан, четыре кода сопоставлены с существующими записями. Местные сроки/набор не объявлены и сохранены как неопределённые.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
-      ]
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+      ],
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "sponsor-curelab-veterinary-research",
@@ -6755,11 +6767,11 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-13",
-      "last_checked_at": "2026-12-13T03:06:19.662334-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-13T04:15:23.507042-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:355dedb20df238bcb2b12d983b05045bbc45a1b3984169ca292969b2b238e14a",
-      "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
+      "content_fingerprint": "sha256:d75b7aaf3f4599fd7958472a604c0ab510469102fb02767e9c3519a5a5beb707",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://leahlabs.com/",
@@ -6811,26 +6823,35 @@
           "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/sites/default/files/documents/rdvm-trial-flyer-7.31.26.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T09:15:19.463437+00:00",
+          "completed_at": "2026-12-13T09:15:23.507042+00:00",
+          "http_status": 200,
+          "sha256": "920ad64cfe070016f32ec408418be199f585ee6c1c9a0e26aff09f048a4d4ab8",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/focused-sites-and-announcement-19-transport.json"
         }
       ],
       "last_route_used": "https://leahlabs.com/",
       "notes": "Exact University of Minnesota protocol currently open for the same xenogeneic CD20+ canine B-cell program already in sponsor record leah-bcell-cart-2026; earlier umn-car-t-bcell-lymphoma has same exact study URL and historical On hold, remains inactive as confirmed duplicate. Site medical center and clinical research contacts 1365 Gortner Ave St. Paul, not Minneapolis; confirmed current funding includes screening, $2,000 downstream UMN-only cancer care credit and up to $4,000 local complications. Missouri current exact institutional protocol and known costs remain; Ohio named by sponsor but current Columbus trial roster did not corroborate detailed local intake/terms. No expansion or automatic third-site closure.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: LEAH Labs — funded canine B-cell lymphoma CAR-T clinical trial: 4 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=4. Current excerpt: LEAH Labs — LifEngine Animal Health Laboratories LEAH LABORATORIES Mission Science Clinical Trial Team Contact LifEngine Animal Health Laboratories Fighting cancer at both ends of the leash We engineer living immune cell 19 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
-        "https://leahlabs.com/",
-        "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
-        "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
-        "https://vmc.vet.osu.edu/clinical-trials-office/current-trials"
+        "https://leahlabs.com/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: LEAH Labs — LifEngine Animal Health Laboratories (109 строк, 0 клинических/неоднозначных ссылок); CAR-T cell therapy for canines with B-cell lymphoma | College of Veterinary Medicine (54 строк, 0 клинических/неоднозначных ссылок); Current Clinical Trials (138 строк, 3 клинических/неоднозначных ссылок); Current Clinical Trials | Veterinary Medical Center (39 строк, 21 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Полностью разобран собственный LEAH список и отдельные официальные документы мест. Вопрос Ohio не переносится на Minnesota/Missouri.",
       "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
         "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
         "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
-      ]
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/focused-sites-and-announcement-19-transport.json"
+      ],
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "usa-oklahoma-state-clinical-trials",
@@ -11323,10 +11344,10 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-13",
       "last_checked_at": "2026-12-13T03:04:22.460985-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:fe084cfea525504d5663d3614c3ebdd2fa631ada85739f62c41fe62a6d6b2d7a",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "content_fingerprint": "sha256:8f63e6554c329aa49af063658c69df0b5f8ae13adf6a75b9b08377489f7d7647",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://vsec.jp/hospital/clinical-research/",
@@ -11353,18 +11374,18 @@
       "last_route_used": "https://vsec.jp/hospital/clinical-research/",
       "notes": "VSEC clinical research has three listed protocols: canine chronic enteropathy, feline CKD diet, and exact canine lower UCC radiation plus mogamulizumab vs placebo, both on RT baseline. Site Kawaguchi with official protocol contact. Suspected UCC may be screened; prior anticancer treatment/RT/surgery, obstructive urinary findings and advanced CKD criteria stated. Costs and numeric cutoff not published; no inferred change.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: VSEC Animal Medical Center clinical research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: 臨床研究 | どうぶつの総合病院 専門医療＆救急センター 救急診療について 専門診療のご予約 病院見学 採用情報 当院について 当院について ABOUT US 当院の特長 ごあいさつ 病院概要 沿革 アクセス 施設紹介 献血ドナープログラム ご家族様へ ご家族様へ OWNER 専門診療のご案内 救急診療のご案内 よくある質問 動物病院様へ 動物病院様へ HOSPITAL 予約案内 病理診断 臨床研究 学会発表 学術論文 出版 診療科目  1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vsec.jp/hospital/clinical-research/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: 臨床研究 | どうぶつの総合病院 専門医療＆救急センター (110 строк, 0 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Японский roster: собачья хроническая энтеропатия, кошачья диета CKD и отдельная лечебная собачья UCC. Именная UCC секция, клиническая группа и контакт совпадают с существующим exact ID; опубликованные исследовательские недели не являются cutoff.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T04:11:37.013095-05:00"
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "spain-instituto-voc-clinical-trials",
@@ -11522,10 +11543,10 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-13",
       "last_checked_at": "2026-12-13T03:04:23.348191-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:3666cd61b162d4af09bebcccff79607c4d12358d0cf16ce849f4b878a0cb12ba",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://envt.fr/recherche/recherche-clinique/",
@@ -11552,18 +11573,18 @@
       "last_route_used": "https://envt.fr/recherche/recherche-clinique/",
       "notes": "Toulouse ENVT current companion clinical projects: the sole oncology invitation studies association between age of sterilization and feline mammary neoplasia in cats born before 2020; no assigned antitumor therapy. Other directly listed dog/cat trials are noncancer, diagnostic reference data, urological/dermatology or metabolism.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: École nationale vétérinaire de Toulouse — recherche clinique: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Recherche clinique - ENVT Futurs étudiants Vétérinaires Chercheurs Entreprises Propriétaires d’animaux Urgences vétérinaires 05 61 19 38 62 L’ENVT recrute Intranet FR FR EN ES Search for: Search Button L’ENVT Stratégie P 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://envt.fr/recherche/recherche-clinique/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: Recherche clinique - ENVT (101 строк, 0 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Проверены действующие разделы Chiens/Chats ENVT: поведенческий опрос, бактериальный цистит, два исследования атопии, референсные лабораторные показатели, гликемия и обследование связи ранней стерилизации с опухолями молочной железы. Последнее исследует причинность, но не предоставляет лечение опухоли.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T05:08:58.123280-05:00"
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "hungary-lisanext-canine-vaccine-study",
@@ -12964,17 +12985,17 @@
       "master_url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-13",
-      "last_result": "partial",
-      "content_fingerprint": "sha256:7f677fc1fa74f5597adf1d9e1e05b392d955f288d85f64a71f8ecac6cf2eec75",
+      "last_result": "reachable",
+      "content_fingerprint": "sha256:9b3614e7747c58fef12a9ea4c45e2c1a11741cdebc1658d7a69fe00786614cfd",
       "notes": "Official present status for the laboratory’s own protocol roster; complementary to the University of Minnesota Clinical Investigation Center master. ORBIT known, LYRA/COED not new treatments.",
-      "fingerprint_method": "current normalized visible documents, sha256 of sorted [exact URL, normalized text sha]",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "fingerprint_routes": [
         "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials"
       ],
-      "last_checked_at": "2026-12-13T03:04:51.633058-05:00",
+      "last_checked_at": "2026-12-13T04:11:55.477999-05:00",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_http_status": 200,
       "last_route_used": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
       "last_attempts": [
@@ -12998,13 +13019,24 @@
           "sha256": "c43dd4d53cb2ad04c90b99fa7b15055dfa9e2e10a0fdc1bb35736cb980d2d21f",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
+          "method": "http",
+          "attempted_at": "2026-12-13T09:11:51.547134+00:00",
+          "completed_at": "2026-12-13T09:11:55.477999+00:00",
+          "http_status": 200,
+          "sha256": "ec21716f3b9a84fc36c5dff72d77a8e5802683494db144a1e822818b0e6062ef",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/focused-recruitment-16-transport.json"
         }
       ],
-      "last_run_source_finding": "Открыто в этом проходе: Canine Cancer Clinical Trials (17 строк, 5 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Прочитан весь официальный Modiano текущий roster; ORBIT уже известен, LYRA3 — диагностический сбор, старые COED/LYRA1 не объявлены набором.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
-      ]
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-rosters-and-four-local-programs-o.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/focused-recruitment-16-transport.json"
+      ],
+      "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00"
     },
     {
       "id": "usa-vsh-north-county-clinical-studies",
@@ -13182,5 +13214,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-  "last_audit_at": "2026-12-13T04:01:47.999322-05:00"
+  "last_audit_at": "2026-12-13T04:17:06.369530-05:00"
 }
