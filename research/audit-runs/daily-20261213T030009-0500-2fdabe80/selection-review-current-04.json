@@ -1,0 +1,195 @@
+{
+  "run_id": "daily-20261213T030009-0500-2fdabe80",
+  "checked_at": "2026-12-13T10:10:46.044295+00:00",
+  "rows": [
+    {
+      "trial_id": "jp-nihon-mutation-positive-lung-cancer",
+      "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+      "full_protocol_reverified": false,
+      "criteria": "ANMEC native source: current lesion, canine primary lung cancer, center-determined mutation positive, 4 kg threshold; costs not itemized, so independent selection evidence only.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "MRI or cancer suspicion still needs center mutation screening",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Primary lung tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 8.8184904872
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required Nihon diagnosis and a qualifying positive tumor-mutation test",
+              "Nihon University must confirm a qualifying tumor mutation and that lung-tumor surgery is unsuitable or declined. Dogs with no remaining lesion after surgery cannot enroll; visits are weekly for three weeks."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "below source weight minimum",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Primary lung tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 8.59802822502
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unmeasured weight remains a question",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Primary lung tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": false
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "weight"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required Nihon diagnosis and a qualifying positive tumor-mutation test",
+              "minimum weight of 8.8 lb",
+              "Nihon University must confirm a qualifying tumor mutation and that lung-tumor surgery is unsuitable or declined. Dogs with no remaining lesion after surgery cannot enroll; visits are weekly for three weeks."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-nihon-head-neck-alternating-magnetic-field",
+      "source_url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+      "full_protocol_reverified": true,
+      "criteria": "ANMEC exact functional field protocol lists small or middle-sized dogs, matching for a qualifying head/neck lesion by the investigator. Clinic examinations and treatment in the study are free; study dates and ancillary costs separate.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "dog with an oral lesion may reach prescreen",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: anesthesia contraindicated",
+              "Small to medium-sized dogs with a malignant tumor of the head, mouth or neck. The study team must confirm device fit, tumor location and anesthesia suitability; the source gives no numeric weight cutoff."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "feline diagnosis is a separate species",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unknown exact tumor position requires prescreen",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "tumor_status": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: anesthesia contraindicated",
+              "whether an active treatment target is present",
+              "Small to medium-sized dogs with a malignant tumor of the head, mouth or neck. The study team must confirm device fit, tumor location and anesthesia suitability; the source gives no numeric weight cutoff."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-multicenter-oral-melanoma-anti-pd1-2026",
+      "source_url": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
+      "supporting_url": "https://www.kamogawa-ac.jp/wp-content/uploads/2026/09/melanoma_2609.pdf",
+      "full_protocol_reverified": false,
+      "criteria": "Canine oral melanoma registration study: release month September 2026 and launch month August 2026; three exact sites. Detailed stage, selection, study charges, and local cutoff not fully published.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "specific oral melanoma reaches screening",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "nonoral tumor is not this published protocol",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Melanoma — skin or other",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unconfirmed diagnosis is not a guaranteed match",
+          "patient": {
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "case_total": 9,
+  "method": "Fresh Japanese protocol-derived independent patient cases; only one records full source review, others selection scope only."
+}
