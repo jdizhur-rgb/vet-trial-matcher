@@ -2,15 +2,15 @@
   "run_id": "daily-20261213T030009-0500-2fdabe80",
   "started_at": "2026-12-13T03:00:55.755141-05:00",
   "source_total": 187,
-  "attempted_total": 151,
-  "content_sufficient_total": 0,
+  "attempted_total": 155,
+  "content_sufficient_total": 6,
   "verify_persisted_source_decisions": false,
   "sources": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
       "master_url": "https://veterinaryclinicaltrials.org/",
       "master_result": "unreconciled_transport_failure",
-      "route_used": "https://veterinaryclinicaltrials.org/",
+      "route_used": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -39,6 +39,83 @@
           "barrier": null,
           "capture_id": "f070c14075c93816401bee4e0.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:29.031811+00:00",
+          "completed_at": "2026-12-13T08:05:34.048042+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:34.048298+00:00",
+          "completed_at": "2026-12-13T08:05:39.066144+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:29.034164+00:00",
+          "completed_at": "2026-12-13T08:05:34.051371+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:34.051400+00:00",
+          "completed_at": "2026-12-13T08:05:39.071032+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.072989+00:00",
+          "completed_at": "2026-12-13T08:05:44.092893+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.092918+00:00",
+          "completed_at": "2026-12-13T08:05:46.152434+00:00",
+          "http_status": 400,
+          "content_type": "application/json",
+          "bytes": 35,
+          "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -203,6 +280,135 @@
           "barrier": null,
           "capture_id": "70292b062982a12ac2c9a4c7b.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:29.046843+00:00",
+          "completed_at": "2026-12-13T08:05:34.059691+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/studies/?term~sc_paths=primary-field_cancer",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:34.059729+00:00",
+          "completed_at": "2026-12-13T08:05:39.079956+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5004 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/current-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:29.045982+00:00",
+          "completed_at": "2026-12-13T08:05:34.074487+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/current-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:34.074572+00:00",
+          "completed_at": "2026-12-13T08:05:39.087699+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:29.052576+00:00",
+          "completed_at": "2026-12-13T08:05:34.069400+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trial/clinical-testing-of-canine-t-cells-engineered-to-target-osteosarcoma-and-soft-tissue-sarcoma-in-combination-with-oral-immunotherapy/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:34.069482+00:00",
+          "completed_at": "2026-12-13T08:05:39.084972+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/csuvet/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.070293+00:00",
+          "completed_at": "2026-12-13T08:05:44.091977+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/csuvet/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.092187+00:00",
+          "completed_at": "2026-12-13T08:05:46.530572+00:00",
+          "http_status": 400,
+          "content_type": "application/json",
+          "bytes": 35,
+          "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.072598+00:00",
+          "completed_at": "2026-12-13T08:05:44.090028+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.090103+00:00",
+          "completed_at": "2026-12-13T08:05:46.246125+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 41907,
+          "sha256": "1f0bc9d65f8f13dadfd1b22d8ddd04233ff31744f9fcf183ac5e1808f58ebb79",
+          "barrier": null,
+          "capture_id": "2641482d19b13e146ed4f751e.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -312,16 +518,23 @@
           "original_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
           "observed_at": "2026-10-16T19:00:31.465749+00:00",
           "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.hopkinsmedicine.org/radiology/vctn",
+          "decision": "do_not_request",
+          "original_url": "https://www.hopkinsmedicine.org/radiology/vctn",
+          "observed_at": "2026-10-16T19:05:31.471550+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
         }
       ]
     },
     {
       "source_id": "usa-lsu-vet-clinical-trials",
       "master_url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
-      "master_result": "partial_current_roster_review",
+      "master_result": "current_complete",
       "route_used": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
@@ -348,10 +561,36 @@
           "barrier": null,
           "capture_id": "99d535eb2003522e3ee4becef.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.lsu.edu/vetmed/clinical_innovation/index.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.084304+00:00",
+          "completed_at": "2026-12-13T08:05:44.101826+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.lsu.edu/vetmed/clinical_innovation/index.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.101879+00:00",
+          "completed_at": "2026-12-13T08:05:46.914773+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 68291,
+          "sha256": "413c24e692c87fb32888f6d1011060fc1db173d2814443962f2116e86a27324f",
+          "barrier": null,
+          "capture_id": "66149b2feb97b9e94f2b74d2b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 0,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T05:22:34.325016-05:00",
       "exact_holds": []
@@ -444,8 +683,8 @@
     {
       "source_id": "usa-nc-state-clinical-trials",
       "master_url": "https://cvm.ncsu.edu/research/clinical-trials/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://cvm.ncsu.edu/research/clinical-trials/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://cvm.ncsu.edu/research/clinical-trials/oncology/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -474,6 +713,32 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://cvm.ncsu.edu/research/clinical-trials/oncology/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.087138+00:00",
+          "completed_at": "2026-12-13T08:05:44.105088+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://cvm.ncsu.edu/research/clinical-trials/oncology/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.105135+00:00",
+          "completed_at": "2026-12-13T08:05:46.532513+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 167842,
+          "sha256": "9d5b42a52b94123d9b42dc7585720717ec7a10cae882d660fc8b43e247c80b70",
+          "barrier": null,
+          "capture_id": "7c9356976d29a35842d535f8d.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -526,10 +791,10 @@
     {
       "source_id": "usa-oregon-state-oncology-trials",
       "master_url": "https://vetmed.oregonstate.edu/research/oncology-clinical-trials",
-      "master_result": "partial_current_roster_review",
+      "master_result": "current_complete",
       "route_used": "https://vetmed.oregonstate.edu/research/oncology-clinical-trials",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://vetmed.oregonstate.edu/research/oncology-clinical-trials",
@@ -558,8 +823,8 @@
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 1,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:07:42.889601-05:00",
       "exact_holds": []
@@ -583,6 +848,34 @@
           "original_url": "https://www.vet.upenn.edu/clinical-trials/",
           "observed_at": "2026-10-16T19:05:31.472712+00:00",
           "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/clinical-trial/",
+          "observed_at": "2026-10-16T19:05:31.473231+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/veterinary_specialty/oncology/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/veterinary_specialty/oncology/",
+          "observed_at": "2026-10-16T19:05:31.473938+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/ryan-hospital/clinical-trials/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/ryan-hospital/clinical-trials/",
+          "observed_at": "2026-10-16T19:05:31.477451+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+          "observed_at": "2026-12-11T12:16:12.171461+00:00",
+          "origin": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-06-regional-protocols.json"
         }
       ]
     },
@@ -604,6 +897,27 @@
           "decision": "do_not_request",
           "original_url": "https://www.vet.purdue.edu/wcorc/clinical-trials",
           "observed_at": "2026-12-03T03:00:05.129512-05:00",
+          "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+        },
+        {
+          "url": "https://vet.purdue.edu/ctr/clinical-research/veterinary-clinical-trials.php",
+          "decision": "do_not_request",
+          "original_url": "https://vet.purdue.edu/ctr/clinical-research/veterinary-clinical-trials.php",
+          "observed_at": "2026-12-03T03:00:04.962028-05:00",
+          "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+        },
+        {
+          "url": "https://vet.purdue.edu/ctr/clinical-research/canine.php",
+          "decision": "do_not_request",
+          "original_url": "https://vet.purdue.edu/ctr/clinical-research/canine.php",
+          "observed_at": "2026-12-03T03:00:08.421763-05:00",
+          "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+        },
+        {
+          "url": "https://vet.purdue.edu/ctr/clinical-research/feline.php",
+          "decision": "do_not_request",
+          "original_url": "https://vet.purdue.edu/ctr/clinical-research/feline.php",
+          "observed_at": "2026-12-03T03:00:08.437804-05:00",
           "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
         }
       ]
@@ -693,11 +1007,50 @@
     {
       "source_id": "usa-uc-davis-vcct",
       "master_url": "https://clinicaltrials.vetmed.ucdavis.edu/",
-      "master_result": "saved_route_hold_no_request",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "unreconciled_transport_failure",
+      "route_used": "https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:39.101425+00:00",
+          "completed_at": "2026-12-13T08:05:44.115030+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:44.115071+00:00",
+          "completed_at": "2026-12-13T08:05:46.513199+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 16777,
+          "sha256": "7c3c2cd6ea105184d65d9a88f3b2775e8abee8a741538bcefb937b86d10ee071",
+          "barrier": null,
+          "capture_id": "eafa4f3e34e7fb626a2946854.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://studypages.com/ucdavisvet/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.154043+00:00",
+          "completed_at": "2026-12-13T08:05:50.480214+00:00",
+          "http_status": 400,
+          "content_type": "application/json",
+          "bytes": 35,
+          "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
@@ -708,6 +1061,13 @@
           "decision": "do_not_request",
           "original_url": "https://clinicaltrials.vetmed.ucdavis.edu/",
           "observed_at": "2026-12-05T07:03:41.767658-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://clinicaltrials.vetmed.ucdavis.edu/clinical-trial-articles-news",
+          "decision": "do_not_request",
+          "original_url": "https://clinicaltrials.vetmed.ucdavis.edu/clinical-trial-articles-news",
+          "observed_at": "2026-12-05T07:06:02.291307-05:00",
           "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
         }
       ]
@@ -786,6 +1146,19 @@
           "barrier": null,
           "capture_id": "bdf96fd14b7b8b72b1b5114c1.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.247812+00:00",
+          "completed_at": "2026-12-13T08:05:50.136973+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 139835,
+          "sha256": "4193e7a0ee1b9ba5adbeea79246209d147b5ce6538d3ad39362be8ba86b7583a",
+          "barrier": null,
+          "capture_id": "627e2b3fac552b8ba001cfac0.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -813,6 +1186,13 @@
           "original_url": "https://vet.uga.edu/research/clinical-trials/",
           "observed_at": "2026-10-27T04:52:21-04:00",
           "origin": "research/audit-runs/daily-20261027T030001-0400/webremaining9.json"
+        },
+        {
+          "url": "https://vet.uga.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "original_url": "https://vet.uga.edu/clinical-trial/",
+          "observed_at": "2026-10-19T03:27:25-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-04-independent-fallbacks.json"
         }
       ]
     },
@@ -994,6 +1374,20 @@
           "original_url": "https://www.ethosvet.com/clinical-studies/",
           "observed_at": null,
           "origin": null
+        },
+        {
+          "url": "https://www.ethosvet.com/medical-professionals/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosvet.com/medical-professionals/",
+          "observed_at": "2026-10-19T03:31:58-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json"
+        },
+        {
+          "url": "https://www.ethosvet.com/faqs-clinical-studies-at-ethos/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosvet.com/faqs-clinical-studies-at-ethos/",
+          "observed_at": "2026-10-19T03:31:58-04:00",
+          "origin": "research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json"
         }
       ]
     },
@@ -1015,6 +1409,27 @@
           "decision": "do_not_request",
           "original_url": "https://www.ethosdiscovery.org/clinical-studies/",
           "observed_at": "2026-10-16T19:05:34.171248+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosdiscovery.org/scientific-programs/",
+          "observed_at": "2026-10-16T19:05:34.796801+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/page/2/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosdiscovery.org/scientific-programs/page/2/",
+          "observed_at": "2026-10-16T19:05:36.364282+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/scientific-programs/page/3/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosdiscovery.org/scientific-programs/page/3/",
+          "observed_at": "2026-10-16T19:05:36.381957+00:00",
           "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
         }
       ]
@@ -1108,6 +1523,30 @@
           "barrier": null,
           "capture_id": "6ff92dcba2382cd1d5c27d265.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://anivivelifesciences.com/trials",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.527408+00:00",
+          "completed_at": "2026-12-13T08:05:50.999089+00:00",
+          "http_status": 525,
+          "content_type": "text/plain; charset=UTF-8",
+          "bytes": 16,
+          "sha256": "f28010ee4bebf3921c03ddd425fdde6c937c24298bd0888b701a71ad53030a0e",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://anivivelifesciences.com/treatments",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.532043+00:00",
+          "completed_at": "2026-12-13T08:05:50.973215+00:00",
+          "http_status": 525,
+          "content_type": "text/plain; charset=UTF-8",
+          "bytes": 16,
+          "sha256": "f28010ee4bebf3921c03ddd425fdde6c937c24298bd0888b701a71ad53030a0e",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1136,6 +1575,32 @@
           "barrier": null,
           "capture_id": "9440f13aaa70b65e9c829f15d.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-canine-clinical-trials-oncology/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.534102+00:00",
+          "completed_at": "2026-12-13T08:05:51.359150+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 87901,
+          "sha256": "ad2b3b425b822134e4eef6a4af74f1272a2c21a694e3559950e0a52e24be8520",
+          "barrier": null,
+          "capture_id": "85f9a63668ef6d13040802bd5.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/all-active-feline-clinical-trials-onco/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:46.918173+00:00",
+          "completed_at": "2026-12-13T08:05:51.351499+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 66024,
+          "sha256": "75afa81bd7c701c1c0180c6b817ed0fbd810e89145e3a7a58b29e9f81e619ed7",
+          "barrier": null,
+          "capture_id": "85b3b0e5578252af11c5779cb.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1242,6 +1707,32 @@
           "barrier": null,
           "capture_id": "3a1f8c513976050931901ab80.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:50.139467+00:00",
+          "completed_at": "2026-12-13T08:05:55.155592+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:55.155634+00:00",
+          "completed_at": "2026-12-13T08:05:59.587303+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 259770,
+          "sha256": "e2ac95103a9b10899297e7908f6fba379eb66cdf5d7ba369ed7dc12c1801df08",
+          "barrier": null,
+          "capture_id": "10628e112fc1cb25cde330d41.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1297,6 +1788,13 @@
           "original_url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
           "observed_at": null,
           "origin": "explicit_prior_master_denial_narrative"
+        },
+        {
+          "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects",
+          "decision": "do_not_request",
+          "original_url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
         }
       ]
     },
@@ -1320,6 +1818,58 @@
           "barrier": null,
           "capture_id": "76c82e9d0c9540b46a600ffee.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:50.482983+00:00",
+          "completed_at": "2026-12-13T08:05:55.506784+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:55.507324+00:00",
+          "completed_at": "2026-12-13T08:05:59.727542+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 49951,
+          "sha256": "e702c098d0dfc85c2fa482678e79868d5e65d5cde34195c3b30b4f4752ceb598",
+          "barrier": null,
+          "capture_id": "a0c33a1ccc05c9c14a4bac680.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/index.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:50.975069+00:00",
+          "completed_at": "2026-12-13T08:05:55.990378+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ksvhc.org/services/clinical-trials/current-trials/index.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:55.990486+00:00",
+          "completed_at": "2026-12-13T08:05:59.781035+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 50902,
+          "sha256": "a5b2e72842001e724d1a566d51ffecd9886bdfdb3332610a91328c53dfb01808",
+          "barrier": null,
+          "capture_id": "35b549969908f104218d1e993.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1372,10 +1922,10 @@
     {
       "source_id": "usa-petcure-oncology-clinical-trials",
       "master_url": "https://petcureoncology.com/clinical-trials/",
-      "master_result": "partial_current_roster_review",
+      "master_result": "current_complete",
       "route_used": "https://petcureoncology.com/clinical-trials/",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://petcureoncology.com/clinical-trials/",
@@ -1389,10 +1939,23 @@
           "barrier": null,
           "capture_id": "4885d43a38a7ee5ab4d49a5f0.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://petcureoncology.com/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:08:14.571523+00:00",
+          "completed_at": "2026-12-13T08:08:20.669084+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 83405,
+          "sha256": "62650a571f638b3d893512086726a864774ec7b077c9394523607e2cd24b4892",
+          "barrier": null,
+          "capture_id": "44ab70aca90b20b89c36049c9.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-a-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 0,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T05:26:46.090287-05:00",
       "exact_holds": []
@@ -1438,14 +2001,28 @@
           "original_url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
           "observed_at": "2026-10-16T19:00:38.046703+00:00",
           "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+          "observed_at": "2026-10-16T19:00:42.635965+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/clinical-trial/",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.upenn.edu/clinical-trial/",
+          "observed_at": "2026-10-16T19:05:31.473231+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
         }
       ]
     },
     {
       "source_id": "australia-uq-school-veterinary-clinical-trials",
       "master_url": "https://veterinary-science.uq.edu.au/community/clinical-trials",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://veterinary-science.uq.edu.au/community/clinical-trials",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -1461,6 +2038,32 @@
           "barrier": null,
           "capture_id": "12c5fc06a7b337062d594329d.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:51.004448+00:00",
+          "completed_at": "2026-12-13T08:05:56.021148+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:56.021190+00:00",
+          "completed_at": "2026-12-13T08:05:59.140549+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 47905,
+          "sha256": "9511c9b171603bb045bcd200a149f6bddea17f927b2088992961015e47c2ae67",
+          "barrier": null,
+          "capture_id": "a5add8331d4468f5a9aaaf23b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1803,6 +2406,32 @@
           "barrier": null,
           "capture_id": "61ebe055b54890e40c154f643.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.ccralliance.org/yale-status",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:51.354929+00:00",
+          "completed_at": "2026-12-13T08:05:56.368582+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5001 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ccralliance.org/yale-status",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:56.368630+00:00",
+          "completed_at": "2026-12-13T08:05:59.676909+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 1073377,
+          "sha256": "f1a62a0f1b09f6685f96dc4b4f82127ec20a6834a6a81aa6117222ef9226248c",
+          "barrier": null,
+          "capture_id": "9ebaf1ac3b887830f423ba15b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -1852,6 +2481,13 @@
           "original_url": "https://hospital.vetmed.wsu.edu/appointments/",
           "observed_at": "2026-10-17T02:57:21.571139-04:00",
           "origin": null
+        },
+        {
+          "url": "https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/",
+          "decision": "do_not_request",
+          "original_url": "https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
         }
       ]
     },
@@ -1922,11 +2558,64 @@
     {
       "source_id": "china-petcura-mrna-iit",
       "master_url": "https://www.petcura.cn/zh/mrna-vaccine/study/",
-      "master_result": "saved_route_hold_no_request",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:51.362174+00:00",
+          "completed_at": "2026-12-13T08:05:56.375037+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:56.375090+00:00",
+          "completed_at": "2026-12-13T08:05:59.250333+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 11444,
+          "sha256": "c4b8ffcb7e24182cf8afac56ded84ae525d8e7c0ba4d0cc68b7ef091f47a17ea",
+          "barrier": null,
+          "capture_id": "c32e44f07f1f34ea046aedc62.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/for-vets/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.142306+00:00",
+          "completed_at": "2026-12-13T08:06:03.382216+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 15919,
+          "sha256": "6cffcc67b017686b62357f3ec0f86b004d71b69c4c50fcb5fa624f9d4a53b77e",
+          "barrier": null,
+          "capture_id": "425dc120457614f348f1c031d.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.252750+00:00",
+          "completed_at": "2026-12-13T08:06:03.424884+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 22919,
+          "sha256": "91639c65d748ab067029dfc921e36bdd946eceae08eb4b82472df318b55e3f47",
+          "barrier": null,
+          "capture_id": "8353e8a5c4af0cd06df3ab425.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
@@ -2065,6 +2754,19 @@
           "barrier": null,
           "capture_id": "bf0267ecb075ba4dec8f782a0.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.589643+00:00",
+          "completed_at": "2026-12-13T08:06:06.386834+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 91124,
+          "sha256": "f39e012b9942433f3bc46b0a662e0f090b140f50d98adb738063cdea72d86af2",
+          "barrier": null,
+          "capture_id": "3b5bb8b50d445d607e3e1062f.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2106,6 +2808,19 @@
           "barrier": null,
           "capture_id": "e534762d5499fc1bcc32bd240.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.678351+00:00",
+          "completed_at": "2026-12-13T08:06:04.777088+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 23713,
+          "sha256": "4a825e780bd1ffee744c9de807cc89f875914d0b2722bff3153aa11623047968",
+          "barrier": null,
+          "capture_id": "a6cb07bf69719948dc216cdb7.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2158,11 +2873,25 @@
     {
       "source_id": "japan-jsamc-current-clinical-trials",
       "master_url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
-      "master_result": "saved_route_hold_no_request",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://www.cure-cancer.jp/",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://www.cure-cancer.jp/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.729115+00:00",
+          "completed_at": "2026-12-13T08:06:04.433649+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 22565,
+          "sha256": "ee044dff3375356ea907ba2ce39d89ab4d0ddca303f2702e51b703e3aae1aea1",
+          "barrier": null,
+          "capture_id": "43b1fa596edb64672cfa337b7.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-11",
@@ -2210,6 +2939,45 @@
           "barrier": null,
           "capture_id": "34fd372d8741e26c160bd99f5.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://vettrials.org/api/trials?limit=100&page=2",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:05:59.783439+00:00",
+          "completed_at": "2026-12-13T08:06:05.957830+00:00",
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 170364,
+          "sha256": "ce8b9d6337c5508a22492f09cde04ab935ca6606a085004800fafd4c82208008",
+          "barrier": null,
+          "capture_id": "67141b694d0b5c759102b6ebf.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vettrials.org/api/trials?limit=100&page=3",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:03.384471+00:00",
+          "completed_at": "2026-12-13T08:06:05.907730+00:00",
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 147529,
+          "sha256": "d49b21c2f0664ae17306e64069884a59ee9e917257ad6a93dbadf6fad2791f22",
+          "barrier": null,
+          "capture_id": "beeb8da9e2ceb44ef78dcc027.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vettrials.org/api/trials?limit=1000",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:05.909932+00:00",
+          "completed_at": "2026-12-13T08:06:10.637449+00:00",
+          "http_status": 200,
+          "content_type": "application/json; charset=utf-8",
+          "bytes": 195066,
+          "sha256": "151c76a815513f17975601e7eb00b23ce23da8d2d26fce8daad99f4a6dc526ff",
+          "barrier": null,
+          "capture_id": "ff1e52046c84aee31b2855017.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2251,6 +3019,45 @@
           "barrier": null,
           "capture_id": "3b60344a095b83b7d07b12ec2.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:04.435299+00:00",
+          "completed_at": "2026-12-13T08:06:08.877777+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 124088,
+          "sha256": "695f4f91602279ad3c84d7978d333d50b6ff09092e1bbfce94587d1a7c0f445d",
+          "barrier": null,
+          "capture_id": "d1f6a2778c285b288982ec2f7.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vmctest.usask.ca/care/research-requests/list-research-requests-vets.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:04.778541+00:00",
+          "completed_at": "2026-12-13T08:06:09.026438+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 108682,
+          "sha256": "ace855e68925e9af519b6027f6ca4eb5630abf24a29d404680353b07a4c0316d",
+          "barrier": null,
+          "capture_id": "7fe6997f3462470bfe1d86b4c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:05.909485+00:00",
+          "completed_at": "2026-12-13T08:06:09.128933+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 114569,
+          "sha256": "b54c0b62cf1971500f3f8bc929acbfb3ce12b831d6e3d4ab541602f8d8c97e14",
+          "barrier": null,
+          "capture_id": "0af105413ad9d55b96f375535.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2284,11 +3091,51 @@
     {
       "source_id": "japan-jvcog-current-clinical-trials",
       "master_url": "https://www.jvcog.jp/clinical/index.html",
-      "master_result": "saved_route_hold_no_request",
-      "route_used": null,
-      "opened_this_run": false,
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://www.jvcog.jp/clinical/clinic-note.html",
+      "opened_this_run": true,
       "content_sufficient": false,
-      "attempted_urls": [],
+      "attempted_urls": [
+        {
+          "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:05.960787+00:00",
+          "completed_at": "2026-12-13T08:06:11.062885+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 9498,
+          "sha256": "9bcc9b0bf794df3f89fb39c8aba88ca9c9ddbb8e4d64bb61efac1bd639bbe4cb",
+          "barrier": null,
+          "capture_id": "86eca0038920ed7ddb5130afd.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/images/document.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:06.389194+00:00",
+          "completed_at": "2026-12-13T08:06:12.540388+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 4340722,
+          "sha256": "38e8a0e5204158461507363151104726d43249e64fcff97231bb392aada36381",
+          "barrier": null,
+          "capture_id": "0585714d92f58b632e6d27535.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:11.064708+00:00",
+          "completed_at": "2026-12-13T08:06:15.320666+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 7824,
+          "sha256": "98d672daa5b58e7f46762d4f3c636ba4664aa4de44f5372036700ec001a7a29c",
+          "barrier": null,
+          "capture_id": "4d6fca222d3d6406f67c8f75a.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        }
+      ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
@@ -2300,6 +3147,13 @@
           "original_url": "https://www.jvcog.jp/clinical/index.html",
           "observed_at": null,
           "origin": "explicit_prior_master_denial_narrative"
+        },
+        {
+          "url": "https://www.jvcog.jp/clinical/03rinsho.html",
+          "decision": "do_not_request",
+          "original_url": "https://www.jvcog.jp/clinical/03rinsho.html",
+          "observed_at": null,
+          "origin": "daily-20261017/inherited-gates.json"
         }
       ]
     },
@@ -2440,6 +3294,58 @@
           "barrier": null,
           "capture_id": "1716a73baa98cbffa60b76e94.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://studypages.com/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:09.028312+00:00",
+          "completed_at": "2026-12-13T08:06:14.042470+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://studypages.com/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:14.042601+00:00",
+          "completed_at": "2026-12-13T08:06:14.581594+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 43586,
+          "sha256": "fa72311671ec27dd73f9cf01faf192a7cab20a3eafe6bbf2c7c4649185d062de",
+          "barrier": null,
+          "capture_id": "c0c1795a12ed85579aa8ecb2c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.unleashtx.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:09.130797+00:00",
+          "completed_at": "2026-12-13T08:06:14.144167+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.unleashtx.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:14.144207+00:00",
+          "completed_at": "2026-12-13T08:06:15.212811+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 625715,
+          "sha256": "06126f5b019f16eed32af3cfd8fe296f284897a9a0dd7c72de85650e0f518ffa",
+          "barrier": null,
+          "capture_id": "5905442ce433797c7f721444f.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2580,6 +3486,19 @@
           "barrier": null,
           "capture_id": "c4e9884d5f2929639e129c368.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.curelabveterinary.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:10.639388+00:00",
+          "completed_at": "2026-12-13T08:06:15.979880+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 287367,
+          "sha256": "547de8a2bd85fd375524bd12564e4d79489ffec27acb960cd8d5835744b49cdf",
+          "barrier": null,
+          "capture_id": "aae23f2f3232318b1ba10ca1f.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2673,10 +3592,10 @@
     {
       "source_id": "japan-gifu-oncology-clinical-trials",
       "master_url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
-      "master_result": "unreconciled_transport_failure",
+      "master_result": "current_complete",
       "route_used": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
@@ -2690,10 +3609,36 @@
           "barrier": null,
           "capture_id": "d682f26839c33e35b47ffcf70.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:11.064365+00:00",
+          "completed_at": "2026-12-13T08:06:16.077726+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:16.077778+00:00",
+          "completed_at": "2026-12-13T08:06:17.833553+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 6037,
+          "sha256": "1cc33d9212fed44961ba90721b67c00fa574e6406cd6cfb779361c81f52485b1",
+          "barrier": null,
+          "capture_id": "51c207c7e2e784008e50e7069.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 1,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:47:44.295505-05:00",
       "exact_holds": []
@@ -2841,6 +3786,19 @@
           "barrier": null,
           "capture_id": "3bad853645a627585a7b3696f.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.acibiosciences.com/oral-melanoma",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:12.542443+00:00",
+          "completed_at": "2026-12-13T08:06:17.631051+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 150871,
+          "sha256": "ebf70c1751c5b4e0cf6d0b3be4c5ed5ded51524b9f885ff8a9093e4bc534d8ca",
+          "barrier": null,
+          "capture_id": "c55c494ba33d6708c01e51a4b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2964,6 +3922,45 @@
           "barrier": null,
           "capture_id": "2e827020057d9a0fd8d127eb4.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:14.583232+00:00",
+          "completed_at": "2026-12-13T08:06:18.997312+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 89401,
+          "sha256": "8dd25dd40731d99d5ecce848d55a8897bac4edf464900d04b32db33441158c95",
+          "barrier": null,
+          "capture_id": "3e5fab57732320d7cc0e304ca.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:15.214368+00:00",
+          "completed_at": "2026-12-13T08:06:19.470754+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 139828,
+          "sha256": "6a8b2df00145230aaf347d070a4037ea4c6794692cd2e5bc680a3e7c788346f4",
+          "barrier": null,
+          "capture_id": "3957a7f34355e58b81f1b03f3.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:15.322120+00:00",
+          "completed_at": "2026-12-13T08:06:19.662334+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 300937,
+          "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
+          "barrier": null,
+          "capture_id": "0d9eddde5c946c1b2f222e311.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -2990,6 +3987,34 @@
           "decision": "do_not_request",
           "original_url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
           "observed_at": "2026-12-05T07:04:34.185540-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials",
+          "decision": "do_not_request",
+          "original_url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials",
+          "observed_at": "2026-12-05T07:06:24.667239-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vetmed.okstate.edu/clinical-trials",
+          "decision": "do_not_request",
+          "original_url": "https://vetmed.okstate.edu/clinical-trials",
+          "observed_at": "2026-12-05T07:05:46.664989-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital.okstate.edu/",
+          "decision": "do_not_request",
+          "original_url": "https://vethospital.okstate.edu/",
+          "observed_at": "2026-12-05T07:07:07.516300-05:00",
+          "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
+        },
+        {
+          "url": "https://vethospital-cs.okstate.edu/info-for-researchers",
+          "decision": "do_not_request",
+          "original_url": "https://vethospital-cs.okstate.edu/info-for-researchers",
+          "observed_at": "2026-12-05T07:05:53.701449-05:00",
           "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json"
         }
       ]
@@ -3082,7 +4107,7 @@
       "source_id": "usa-mars-veterinary-health-clinical-trials",
       "master_url": "https://studypages.com/marsveterinaryclinicaltrials/home/",
       "master_result": "unreconciled_transport_failure",
-      "route_used": "https://studypages.com/marsveterinaryclinicaltrials/home/",
+      "route_used": "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -3098,13 +4123,33 @@
           "barrier": null,
           "capture_id": "3473b88ca5f173e3cbdc941c1.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?skip=0&take=500",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:16.002821+00:00",
+          "completed_at": "2026-12-13T08:06:20.044657+00:00",
+          "http_status": 400,
+          "content_type": "application/json",
+          "bytes": 35,
+          "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:25:38.657905-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://bluepearlvet.com/current-clinical-studies/",
+          "decision": "do_not_request",
+          "original_url": "https://bluepearlvet.com/current-clinical-studies/",
+          "observed_at": "2026-12-05T18:53:51.053211+00:00",
+          "origin": "research/audit-runs/manual-20261205T135251-0500/master-attempts.json"
+        }
+      ]
     },
     {
       "source_id": "uk-valirx-animal-health",
@@ -3126,6 +4171,32 @@
           "barrier": null,
           "capture_id": "3e22902b5aed60050af90b8cc.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.valirxanimalhealth.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:17.632762+00:00",
+          "completed_at": "2026-12-13T08:06:21.681987+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 69488,
+          "sha256": "3143a4db8ac3afe045607e0836b39ecf950ebb7a01302195fa2285f5af3ccf27",
+          "barrier": null,
+          "capture_id": "f6ea6bf6e9df6869bd3684088.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.valirxanimalhealth.com/news-and-resources",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:17.835470+00:00",
+          "completed_at": "2026-12-13T08:06:21.685447+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 47901,
+          "sha256": "f4cd80cbfc8cb61c6405d7a7e9e9d547f06d974701a1823c25dae3183c3edd32",
+          "barrier": null,
+          "capture_id": "2bd2dc0279ff15d6c922ca6c8.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3167,6 +4238,97 @@
           "barrier": null,
           "capture_id": "7978e76b760aecf1b26642a65.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:19.001291+00:00",
+          "completed_at": "2026-12-13T08:06:23.405403+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 22935,
+          "sha256": "829b6658b8f1cfd6cbe1dbb219af145368b3f569e0bc530d44bb4d6fed049463",
+          "barrier": null,
+          "capture_id": "a5fd41bb03a1d07cd9fa3e3bf.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/plone_portal/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:19.472352+00:00",
+          "completed_at": "2026-12-13T08:06:22.985205+00:00",
+          "http_status": 301,
+          "content_type": "text/html; charset=iso-8859-1",
+          "bytes": 330,
+          "sha256": "4dee551d758a8642bf45e1ec722ecc57db95e05fb1630235004bd32dcce6cde3",
+          "barrier": null,
+          "redirect_present": true,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:22.986896+00:00",
+          "completed_at": "2026-12-13T08:06:27.288842+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 23807,
+          "sha256": "3d844f498fb3b7b03cbff21f94f5d23989a87d36bff1325a7b22a3fe770c5b7d",
+          "barrier": null,
+          "capture_id": "406fa9008085a91835bb1b8df.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/plone_portal/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.402816+00:00",
+          "completed_at": "2026-12-13T08:06:31.314336+00:00",
+          "http_status": 301,
+          "content_type": "text/html; charset=iso-8859-1",
+          "bytes": 325,
+          "sha256": "d135df2f35f4d98679dd2c479484a44151cc9bbd1bc668933345ffd8c7d46631",
+          "barrier": null,
+          "redirect_present": true,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:31.317859+00:00",
+          "completed_at": "2026-12-13T08:06:37.300758+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 26777,
+          "sha256": "64c823c02eca3e313641331c60fb4bd0580a2ce84daa5b94441478eca851d1eb",
+          "barrier": null,
+          "capture_id": "e500d6f205dfcaf3a254bb9f6.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:23.407578+00:00",
+          "completed_at": "2026-12-13T08:06:27.401088+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 27529,
+          "sha256": "58420441a9f5d22e45f6683d7aecea31f7e243ff60b0224c427faede2c559e22",
+          "barrier": null,
+          "capture_id": "423b8f933fa4cf74797952566.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.290418+00:00",
+          "completed_at": "2026-12-13T08:06:32.180250+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 27485,
+          "sha256": "9af5d4ef98f724d57fd9397dc0d872f1b7208259cfe2fb2348c03b0af16cdef9",
+          "barrier": null,
+          "capture_id": "8e8e669153f8fa5d5d411409c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3195,6 +4357,58 @@
           "barrier": null,
           "capture_id": "da6bcb0f3b13b6f08ef307b3c.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:21.687324+00:00",
+          "completed_at": "2026-12-13T08:06:27.515882+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 325625,
+          "sha256": "efeee8a7e2d39522b5dc0dda3cd377a84646f919540b8c41ab9ae4518d3d2ac1",
+          "barrier": null,
+          "capture_id": "94cda33074145f320d7e8e315.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:23.407277+00:00",
+          "completed_at": "2026-12-13T08:06:27.518915+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 324975,
+          "sha256": "71125c95b55dbbdaf8fa1fba09f8ad72ac2fedc271e6ab7e337d652d3c3bd794",
+          "barrier": null,
+          "capture_id": "972cbdc6acca35fb0f52d18d6.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.517931+00:00",
+          "completed_at": "2026-12-13T08:06:34.421729+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 322656,
+          "sha256": "7e0dd11c7e4b28317471bf9c5558c0cdf4fe2bea314c4051ba9a37df041c9e77",
+          "barrier": null,
+          "capture_id": "35d540ab3af216a43f7889c69.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.521146+00:00",
+          "completed_at": "2026-12-13T08:06:33.832806+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 317518,
+          "sha256": "48155c4de28dfa99c0f61ab01f3098cd95ad12d328f84250ec2188d0b081a0a6",
+          "barrier": null,
+          "capture_id": "ae8df8a1bffb21ecdbf07f51c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3236,6 +4450,32 @@
           "barrier": null,
           "capture_id": "ad660c05b000f4496e73b5391.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.517630+00:00",
+          "completed_at": "2026-12-13T08:06:32.602010+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 23928,
+          "sha256": "449908501d5dad00869ae2642b945e7a9606b595cf9d99753675e79971cdebd6",
+          "barrier": null,
+          "capture_id": "1f947167dd5576b5864b6c754.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:27.520579+00:00",
+          "completed_at": "2026-12-13T08:06:32.810928+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 23858,
+          "sha256": "e507d2bebf62201fe1f1f3cfc6e15bacb4aa6f3d4bd37c064a79d31d09f97bd4",
+          "barrier": null,
+          "capture_id": "207cb8ba23dd58639ded83dc6.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3264,6 +4504,31 @@
           "barrier": null,
           "capture_id": "5a26d9b57bc6ad610890b16ba.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/kleintierklinik/kleintierchirurgie/studien-fluoreszenzfarbstoffe-tumorpatienten/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:32.182639+00:00",
+          "completed_at": "2026-12-13T08:06:37.512737+00:00",
+          "http_status": 404,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 139286,
+          "sha256": "49520f8be2c746c0a7ea0fc510d4f273c8d08911339a7048484837c5cb29faaa",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:32.603711+00:00",
+          "completed_at": "2026-12-13T08:06:36.737936+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 259770,
+          "sha256": "e2ac95103a9b10899297e7908f6fba379eb66cdf5d7ba369ed7dc12c1801df08",
+          "barrier": null,
+          "capture_id": "ad62f821dcf40e9d56a11f6b1.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3304,7 +4569,7 @@
       "source_id": "sponsor-akston-oncology-pipeline",
       "master_url": "https://www.akstonbio.com/pipeline/",
       "master_result": "unreconciled_transport_failure",
-      "route_used": "https://www.akstonbio.com/pipeline/",
+      "route_used": "https://www.akstonbio.com/in-the-news/akston-pioneers-a-new-generation-of-cancer-therapy-for-dogs-in-clinical-trial-launch/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -3320,6 +4585,32 @@
           "barrier": null,
           "capture_id": "395681508527a472ffc73f0f6.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.akstonbio.com/news/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:32.812392+00:00",
+          "completed_at": "2026-12-13T08:06:36.709013+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 56191,
+          "sha256": "fce93c98accf956fa3e5b877bde9a29caa1553eca9421c919ccf35178efe6d82",
+          "barrier": null,
+          "capture_id": "8751082ed4239d4975450c8b1.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.akstonbio.com/in-the-news/akston-pioneers-a-new-generation-of-cancer-therapy-for-dogs-in-clinical-trial-launch/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:33.838722+00:00",
+          "completed_at": "2026-12-13T08:06:36.699883+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 55103,
+          "sha256": "d491021077f493346659c6c3dcf3f65c1a128d7fc969eaeda880fe8beb6aa8f4",
+          "barrier": null,
+          "capture_id": "96664e575e15d1ed0f2ba768e.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3367,13 +4658,21 @@
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:08:07.682092-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
+          "decision": "do_not_request",
+          "original_url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
+          "observed_at": "2026-10-16T19:00:07.177324+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        }
+      ]
     },
     {
       "source_id": "sponsor-elias-clinical-studies",
       "master_url": "https://eliasanimalhealth.com/clinical-studies/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://eliasanimalhealth.com/clinical-studies/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -3402,13 +4701,47 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5003 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:34.425482+00:00",
+          "completed_at": "2026-12-13T08:06:39.441938+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/canine-osteosarcoma-combined-immunotherapy/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:39.442080+00:00",
+          "completed_at": "2026-12-13T08:06:41.008031+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 67671,
+          "sha256": "6a1ee5767d61f02e146b5c69fc5328beabf47a76cfc2ef43b865cf19ba6c5e7b",
+          "barrier": null,
+          "capture_id": "ea8b1a7ee8eadf70482271fac.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:47:44.170037-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/",
+          "decision": "do_not_request",
+          "original_url": "https://eliasanimalhealth.com/clinical-studies/eci-combined-with-chemotherapy/",
+          "observed_at": "2026-10-16T19:00:07.472440+00:00",
+          "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        }
+      ]
     },
     {
       "source_id": "fr-armonia-current-clinical-studies",
@@ -3435,8 +4768,8 @@
     {
       "source_id": "fr-vetagro-cicv-current-studies",
       "master_url": "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://chuvac.vetagro-sup.fr/etudes-cliniques/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://www.findimmune.com/woof-01",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -3465,6 +4798,45 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5003 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.findimmune.com/woof-01",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:36.702676+00:00",
+          "completed_at": "2026-12-13T08:06:41.598597+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 371161,
+          "sha256": "5c22c70380e5760e95cb43254db52bc74cb254c89f4e31155c52f4eb007d8c26",
+          "barrier": null,
+          "capture_id": "1319db0b802e73ef446fef5d8.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:36.710628+00:00",
+          "completed_at": "2026-12-13T08:06:42.849860+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 153003,
+          "sha256": "633c3b19c77db6650c3eb782c22c4972337248b0bfaf2a47c95575ad39b7755e",
+          "barrier": null,
+          "capture_id": "2435fa84b753effff1e9553e7.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:36.741392+00:00",
+          "completed_at": "2026-12-13T08:06:43.189485+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 132566,
+          "sha256": "ad0c471c2c5a772dfd22db3ba3c7ce8b5d6f6f414f7e3b2bb9a8a32a06b020c9",
+          "barrier": null,
+          "capture_id": "b2d6d8877a89a2fad9649f918.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3640,10 +5012,10 @@
     {
       "source_id": "new-zealand-kode-veterinary-sciences-trials",
       "master_url": "https://www.kodevet9.com/clinical-trial",
-      "master_result": "partial_current_roster_review",
+      "master_result": "current_complete",
       "route_used": "https://www.kodevet9.com/clinical-trial",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://www.kodevet9.com/clinical-trial",
@@ -3670,10 +5042,49 @@
           "barrier": null,
           "capture_id": "44dbf070438ab945f4a499d20.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.kodevet9.com/faq?appDefId=14c92d28-031e-7910-c9a8-a670011e062d&categoryId=2c502639-939c-4d02-bc2a-28112a328450",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:37.302818+00:00",
+          "completed_at": "2026-12-13T08:06:42.198249+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 1153627,
+          "sha256": "3c7e312818bbc417efc95644f126d3a9029af662abedf99c922c6d9d447eaa2d",
+          "barrier": null,
+          "capture_id": "1dc881c5faf05843126cded1a.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.kodevet9.com/clinical-trial-referral-form",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:37.514218+00:00",
+          "completed_at": "2026-12-13T08:06:42.132139+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 663523,
+          "sha256": "fc23ebd75f57f68c022e6da2838b72409c4ce206073d777934dcd1aca057ee63",
+          "barrier": null,
+          "capture_id": "7a7a3e12e771f7991b7f340be.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.kodevet9.com/contact-9",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:42.134352+00:00",
+          "completed_at": "2026-12-13T08:06:47.294674+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 625831,
+          "sha256": "de569ca04f0f8253841d6e6d360204355fd9950079601f752309be91ba6dd5f9",
+          "barrier": null,
+          "capture_id": "252c911b59300d8880df9740c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 1,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:47:47.130831-05:00",
       "exact_holds": []
@@ -3717,7 +5128,15 @@
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:08:12.736199-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://vet.upm.edu.my/berita/exchanging_memorandum_of_understanding_between_upm_and_nus_paves_the_way_for_revolutionary_companion_animal_cancer_treatment-76111?L=en",
+          "decision": "do_not_request",
+          "original_url": "https://vet.upm.edu.my/berita/exchanging_memorandum_of_understanding_between_upm_and_nus_paves_the_way_for_revolutionary_companion_animal_cancer_treatment-76111?L=en",
+          "observed_at": "2026-11-02T10:33:15.403400+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/523ef209ab01e54eba.json"
+        }
+      ]
     },
     {
       "source_id": "uk-ukri-antigenesis-canine-immunotherapy-project",
@@ -3760,6 +5179,13 @@
           "original_url": "https://www.vet.cam.ac.uk/research/clinical-trials",
           "observed_at": "2026-10-19T03:24:37-04:00",
           "origin": "research/audit-runs/daily-20261019T032107-0400/web-02.json"
+        },
+        {
+          "url": "https://www.vet.cam.ac.uk/node/2971",
+          "decision": "do_not_request",
+          "original_url": "https://www.vet.cam.ac.uk/node/2971",
+          "observed_at": "2026-10-30",
+          "origin": "research/audit-runs/daily-20261030T030022-0400/web-3.json"
         }
       ]
     },
@@ -3801,7 +5227,15 @@
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:08:11.181923-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+          "decision": "do_not_request",
+          "original_url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+          "observed_at": "2026-10-18T04:01:20-04:00",
+          "origin": "research/audit-runs/daily-20261018T030540-0400/discovery-primary-recovery-3.json"
+        }
+      ]
     },
     {
       "source_id": "sponsor-vetigenics-clinical-trials",
@@ -3877,6 +5311,32 @@
           "barrier": null,
           "capture_id": "48ccae31629168c7731c5fe3e.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vmdsciences.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:41.604211+00:00",
+          "completed_at": "2026-12-13T08:06:46.083809+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 335547,
+          "sha256": "967da771905d689fa34fadc04ab7e6005952c2659dbfcac6ac6ab556cd282969",
+          "barrier": null,
+          "capture_id": "8c7ab7da7ca7816dd10d41d35.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vmdsciences.com/managed-access",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:42.134127+00:00",
+          "completed_at": "2026-12-13T08:06:46.238762+00:00",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "bytes": 502270,
+          "sha256": "e7b3f61a1291cd96a8480c2115430c079e5ce767c450a9c3cfe8b8c8dc1dc51e",
+          "barrier": null,
+          "capture_id": "10e4193e46db14f9ac09b1464.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3905,6 +5365,32 @@
           "barrier": null,
           "capture_id": "ae575dbf9705d87f5edf6359f.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.slu.se/profilsidor/r/henrik-ronnberg/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:42.199866+00:00",
+          "completed_at": "2026-12-13T08:06:46.606835+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 68120,
+          "sha256": "480d12b7524f3d3a190e165979712ceb9680227298906f8d46600098fe837e23",
+          "barrier": null,
+          "capture_id": "c6bbe8f2ce87057624bc2afa6.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:42.852143+00:00",
+          "completed_at": "2026-12-13T08:06:49.292973+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 60677,
+          "sha256": "6dfb69441de8889620527d5bacf0469c69507358dbd559ad5410362bbcd988a0",
+          "barrier": null,
+          "capture_id": "786270cac025da9277297db86.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3916,8 +5402,8 @@
     {
       "source_id": "australia-dog-oncology-group-cancv",
       "master_url": "https://dogoncologygroup.com.au/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://dogoncologygroup.com.au/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://cve.edu.au/Common/Uploaded%20files/CT/Canine%20Cancer%20Vaccine%20CnT%206027%20June%202024.pdf",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -3946,6 +5432,19 @@
           "barrier": null,
           "capture_id": "809188e47860ef108b2910e61.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://cve.edu.au/Common/Uploaded%20files/CT/Canine%20Cancer%20Vaccine%20CnT%206027%20June%202024.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:43.191189+00:00",
+          "completed_at": "2026-12-13T08:06:49.493564+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 184018,
+          "sha256": "caa9d78cdd322436327be39c711ba50e955e9ead6ce555dea678099c1ad93a06",
+          "barrier": null,
+          "capture_id": "39ade41fdfa67ca49482ef42c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -3987,6 +5486,19 @@
           "barrier": null,
           "capture_id": "34094af735abce12999737600.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:46.086255+00:00",
+          "completed_at": "2026-12-13T08:06:49.881166+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 38294,
+          "sha256": "d91e0941a8e6129868deda835015919819b37d50245e96c22edf7476bb4ac09a",
+          "barrier": null,
+          "capture_id": "bb6a415b5244f739e80bd24e8.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4043,6 +5555,32 @@
           "barrier": null,
           "capture_id": "d38ec05c4538262096432eef6.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-inflamatorio-de-mama",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:46.241053+00:00",
+          "completed_at": "2026-12-13T08:06:51.613894+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 17900,
+          "sha256": "591f50c4bc2bd620af3d1c935f61dbef068f9c3040a0f7ba9da51532339d66e3",
+          "barrier": null,
+          "capture_id": "08204d3c3a0c3d0b81daae8c1.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ucm.es/hcv/noticias/inmunoterapia-para-tratar-el-cancer-de-mama-en-perras-y-gatas",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:46.608403+00:00",
+          "completed_at": "2026-12-13T08:06:51.701312+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 54243,
+          "sha256": "0cba775ed171e6b613194b51c294de6f9d11863532afdd3b4c7c50c394d5e451",
+          "barrier": null,
+          "capture_id": "19def98def7d4a59c782e640e.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4076,8 +5614,8 @@
     {
       "source_id": "sponsor-therajan-egfr-her2-trial",
       "master_url": "https://therajan.com/joomla/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://therajan.com/joomla/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://therajan.com/joomla/index.php/for-pet-owners.html",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -4093,6 +5631,97 @@
           "barrier": null,
           "capture_id": "e5c05f4e9a6518bc68463d14d.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/for-pet-owners.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:47.297085+00:00",
+          "completed_at": "2026-12-13T08:06:52.311644+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/for-pet-owners.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:52.311687+00:00",
+          "completed_at": "2026-12-13T08:06:53.150644+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 15352,
+          "sha256": "5c635ac88054bb1a688d14f8fa9fa9044d600f6759b3cd2ae9b2738773c82bf7",
+          "barrier": null,
+          "capture_id": "3c7b61ec1ae1314d15c8a2659.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/for-veterinarians.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:49.295225+00:00",
+          "completed_at": "2026-12-13T08:06:53.180685+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 13365,
+          "sha256": "ae8c3eb0941c96662d9e9d66c86be73b0b0a5ad5fc6912c65e02067417067ead",
+          "barrier": null,
+          "capture_id": "c35c904b30de41bcf20cd2098.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/faqs.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:53.155909+00:00",
+          "completed_at": "2026-12-13T08:06:58.167824+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/faqs.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:58.167866+00:00",
+          "completed_at": "2026-12-13T08:07:03.293441+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 23665,
+          "sha256": "07366365a8bf3651766708cb6c586f471853a3b1eb16eeca1575d9871c95b213",
+          "barrier": null,
+          "capture_id": "e4210e0c2e668cb35f2f8d078.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/find-a-clinic.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:53.182221+00:00",
+          "completed_at": "2026-12-13T08:06:58.194155+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://therajan.com/joomla/index.php/find-a-clinic.html",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:58.194197+00:00",
+          "completed_at": "2026-12-13T08:07:03.304773+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 13341,
+          "sha256": "919b60b0eb04db5365c4df0b16f2202cece46d9e56e371feedb66b8a23e1d75f",
+          "barrier": null,
+          "capture_id": "90d13eed94a574f5a44d83089.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4143,6 +5772,19 @@
           "barrier": null,
           "capture_id": "6ca6ac8924256765dd740fdc1.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://mizutakuvet.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:51.619715+00:00",
+          "completed_at": "2026-12-13T08:06:56.960166+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 97611,
+          "sha256": "0b2979352390fdc736bc464f639d5fc38a20a0fc4673f206de2b74f7a4571498",
+          "barrier": null,
+          "capture_id": "3d9cba1af59bbc8bcafd4a310.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4171,6 +5813,19 @@
           "barrier": null,
           "capture_id": "0f263983e8b64bc1f8fe0fc1e.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vm.a.u-tokyo.ac.jp/vmc/download/research/poster_TCC.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:51.702851+00:00",
+          "completed_at": "2026-12-13T08:06:57.008247+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 336345,
+          "sha256": "26f51a11fc818c0e215bbd912a468de87e585eadbd7248f868de6b239b53de9d",
+          "barrier": null,
+          "capture_id": "b091a928c67ca7d671c8847ec.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4347,6 +6002,27 @@
           "original_url": "https://www.gongwinbiopharm.com/pipeline",
           "observed_at": "2026-11-02T09:12:31.637182+01:00",
           "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/29ab7dcb371b5c5c79.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-432714",
+          "decision": "do_not_request",
+          "original_url": "https://www.gongwinbiopharm.com/data-432714",
+          "observed_at": "2026-11-02T09:12:31.496250+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/a5ae2d8fd0c510390d.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/data-188976",
+          "decision": "do_not_request",
+          "original_url": "https://www.gongwinbiopharm.com/data-188976",
+          "observed_at": "2026-11-02T09:12:34.670609+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/56e5424b9a284a0cc2.json"
+        },
+        {
+          "url": "https://www.gongwinbiopharm.com/all-investors",
+          "decision": "do_not_request",
+          "original_url": "https://www.gongwinbiopharm.com/all-investors",
+          "observed_at": "2026-11-02T09:12:34.681318+01:00",
+          "origin": "research/audit-runs/daily-20261102T030506-0500/evidence/20ebe9fbcf3283e25d.json"
         }
       ]
     },
@@ -4376,7 +6052,7 @@
       "source_id": "in-ivri-oncology-research",
       "master_url": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
       "master_result": "unreconciled_transport_failure",
-      "route_used": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+      "route_used": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -4404,6 +6080,31 @@
           "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:53.155690+00:00",
+          "completed_at": "2026-12-13T08:07:00.964834+00:00",
+          "http_status": 503,
+          "content_type": "text/plain",
+          "bytes": 98,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:00.965007+00:00",
+          "completed_at": "2026-12-13T08:07:05.979740+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4590,6 +6291,58 @@
           "barrier": null,
           "capture_id": "80dc2c9ecafb6d0ba17e10bc0.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://familiartx.com/pipeline",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:53.182117+00:00",
+          "completed_at": "2026-12-13T08:06:58.674362+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 41050,
+          "sha256": "5eaa6fc56f0e57d09e4017c80c8d9e2bc31e69d86b3d2a7b065867971ca744d3",
+          "barrier": null,
+          "capture_id": "b16b45448b10346625e4ff0f5.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://familiartx.com/studies/fam-010",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:56.962160+00:00",
+          "completed_at": "2026-12-13T08:06:58.649199+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 37432,
+          "sha256": "08e78a8718523d52e32dddb5fb10e9138d4228cd44676ce47f99c59141158a9f",
+          "barrier": null,
+          "capture_id": "cef5faea7bb9d606b0d438733.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://familiartx.com/for-vets",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:58.676591+00:00",
+          "completed_at": "2026-12-13T08:07:03.195321+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 30846,
+          "sha256": "5f088c0f55c9bcbfd971743c45e1fa3f18aed67d8b3865c438cbc4b2922238ed",
+          "barrier": null,
+          "capture_id": "f70585167df44bf569170a836.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://familiartx.com/news/familiar-launches",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:58.651386+00:00",
+          "completed_at": "2026-12-13T08:07:03.246581+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 40816,
+          "sha256": "931899fe4a1b040d6564f96a66e635d09e94aea6cf4ee28faa30e5c5ffddd341",
+          "barrier": null,
+          "capture_id": "c72b8edb08b68a575e4ff8754.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4601,8 +6354,8 @@
     {
       "source_id": "sponsor-cimcure-clinical-news",
       "master_url": "https://cimcure.com/news/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://cimcure.com/news/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://cimcure.com/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -4631,6 +6384,71 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://cimcure.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:06:58.676149+00:00",
+          "completed_at": "2026-12-13T08:07:04.050892+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 177614,
+          "sha256": "7d090a1217b7ffc5031da95810d3349ea1b1405d3ae6abd37dba8cbd06ddb5b6",
+          "barrier": null,
+          "capture_id": "3a7cf67b79e17fc46d2b62ffe.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://cimcure.com/technology/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:03.197018+00:00",
+          "completed_at": "2026-12-13T08:07:08.242200+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://cimcure.com/technology/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:08.245699+00:00",
+          "completed_at": "2026-12-13T08:07:11.754846+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 144431,
+          "sha256": "803cdd522bceb00db63b6d37d1e9e45362f7dd4f91a6908ac578a30072884c29",
+          "barrier": null,
+          "capture_id": "81e88f78566bf11331f3cc74e.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://cimcure.com/roadmap/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:04.053721+00:00",
+          "completed_at": "2026-12-13T08:07:09.071513+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://cimcure.com/roadmap/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:09.071576+00:00",
+          "completed_at": "2026-12-13T08:07:11.230723+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 109441,
+          "sha256": "43c55398bf2e3153156a9fc632f42cba25ee0d08590c8f6aeb35d8bc7ec2a31e",
+          "barrier": null,
+          "capture_id": "3970df4a9f7f13daef2ffa765.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4642,8 +6460,8 @@
     {
       "source_id": "denmark-copenhagen-veterinary-research",
       "master_url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -4672,6 +6490,32 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:03.295029+00:00",
+          "completed_at": "2026-12-13T08:07:08.312165+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:08.312213+00:00",
+          "completed_at": "2026-12-13T08:07:10.609511+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 36403,
+          "sha256": "e9627bfc0de5fd1a89facc89b4c630f9a678e8967e811fcb02c837ddff156b39",
+          "barrier": null,
+          "capture_id": "231ca328f363446bf7ba562e2.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4684,7 +6528,7 @@
       "source_id": "korea-vaxcell-animal-oncology-platform",
       "master_url": "https://www.vaxcell-bio.com/en/",
       "master_result": "unreconciled_transport_failure",
-      "route_used": "https://www.vaxcell-bio.com/en/",
+      "route_used": "https://www.vaxcell-bio.com/en/animal01.php",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -4713,6 +6557,31 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/animal01.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:03.306266+00:00",
+          "completed_at": "2026-12-13T08:07:08.333683+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vaxcell-bio.com/en/animal01.php",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:08.333727+00:00",
+          "completed_at": "2026-12-13T08:07:12.521787+00:00",
+          "http_status": 503,
+          "content_type": "text/plain",
+          "bytes": 98,
+          "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4795,6 +6664,32 @@
           "barrier": null,
           "capture_id": "c3f3f4e70e95426f0df0bdad1.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.saaca.org.za/our-partners/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:04.053371+00:00",
+          "completed_at": "2026-12-13T08:07:09.069775+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.saaca.org.za/our-partners/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:09.069816+00:00",
+          "completed_at": "2026-12-13T08:07:13.712626+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 122745,
+          "sha256": "d7af5321ac32af62dd19e401f33f2f2c991c3b44a2c88c07c7d02bad93d90e39",
+          "barrier": null,
+          "capture_id": "938a27fc9051e1e26b503c1d2.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -4836,13 +6731,34 @@
           "barrier": null,
           "capture_id": "521132ed3a8678108e236b0f0.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.cure-cancer.jp/research/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:05.981180+00:00",
+          "completed_at": "2026-12-13T08:07:11.961367+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 12788,
+          "sha256": "51ecb18405275b725fdf6438f0c2797e5d00ad3dd9a01aa3b6e7061911c2c9ff",
+          "barrier": null,
+          "capture_id": "458cd317b88525c47bcaf56c2.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
       "protocols_seen": null,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:11:40.240955-05:00",
-      "exact_holds": []
+      "exact_holds": [
+        {
+          "url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
+          "decision": "do_not_request",
+          "original_url": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
+          "observed_at": null,
+          "origin": "research/audit-runs/daily-20261029T030505-0400/discovery-primary-2.json"
+        }
+      ]
     },
     {
       "source_id": "brazil-ufpel-electroporation-oncology-project",
@@ -4862,6 +6778,20 @@
           "decision": "do_not_request",
           "original_url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
           "observed_at": "2026-11-18 09:16:53 UTC",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        },
+        {
+          "url": "https://institucional.ufpel.edu.br/servidores/id/21596",
+          "decision": "do_not_request",
+          "original_url": "https://institucional.ufpel.edu.br/servidores/id/21596",
+          "observed_at": "2026-11-18T09:39:28+00:00",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+        },
+        {
+          "url": "https://institucional.ufpel.edu.br/projetos/id/u7937",
+          "decision": "do_not_request",
+          "original_url": "https://institucional.ufpel.edu.br/projetos/id/u7937",
+          "observed_at": "2026-11-18T09:39:28+00:00",
           "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
         }
       ]
@@ -5063,6 +6993,32 @@
           "barrier": null,
           "capture_id": "dcdfa888962f110f232af37ab.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:10.616505+00:00",
+          "completed_at": "2026-12-13T08:07:15.632673+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vetmeduni.ac.at/fileadmin/v/oeuk/Magazin/2020/vetmed_2020_04_WEB.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:15.632723+00:00",
+          "completed_at": "2026-12-13T08:07:19.120055+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 3597137,
+          "sha256": "6dee74c0fb1fef3f00c51670f9ddb19544cf06c19acc46502654efc0c7952a9b",
+          "barrier": null,
+          "capture_id": "73db913f676dc8ea73c64b738.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5104,6 +7060,45 @@
           "barrier": null,
           "capture_id": "cd93cccad937acc82ae239cc5.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://hifasvet.com/productos/#oncopet",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:11.232478+00:00",
+          "completed_at": "2026-12-13T08:07:16.245027+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://hifasvet.com/productos/#oncopet",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:16.245070+00:00",
+          "completed_at": "2026-12-13T08:07:18.903326+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 286716,
+          "sha256": "8d664da963d4dcf9abb3b9a765d01aa73a4100a256a28f02a1878c741767fa6e",
+          "barrier": null,
+          "capture_id": "5ece1fc9591062d7d1a30a3ec.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://hifasvet.com/wp-content/uploads/2025/03/Hifas_Onco_Pet_6.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:11.757488+00:00",
+          "completed_at": "2026-12-13T08:07:17.950562+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 3279834,
+          "sha256": "6c3eab2a9167c96e5023a916d2d87e30af1ed2c50d988a7010284240eb54ffb3",
+          "barrier": null,
+          "capture_id": "6cca8a712aa1de12da5fa9257.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5145,6 +7140,84 @@
           "barrier": null,
           "capture_id": "b4c290a56b10468097de55d56.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:11.965193+00:00",
+          "completed_at": "2026-12-13T08:07:16.982827+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:16.982869+00:00",
+          "completed_at": "2026-12-13T08:07:20.916651+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 449577,
+          "sha256": "a8cf66c3a9bb3af050035b7e135b412fe8bf2042df404cf3b1087a7f05de3477",
+          "barrier": null,
+          "capture_id": "7a63efde8150c6d7d63c2cb5e.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news/immuvera-therapeutics-and-omica-biomed-strengthen-collaboration-in-veterinary-oncology",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:12.525121+00:00",
+          "completed_at": "2026-12-13T08:07:17.545109+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news/immuvera-therapeutics-and-omica-biomed-strengthen-collaboration-in-veterinary-oncology",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:17.545152+00:00",
+          "completed_at": "2026-12-13T08:07:20.887174+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 386600,
+          "sha256": "0250ce4aa395180f62429bdac41b8575bf497bfcf739963ead5b6e1ff5586f1e",
+          "barrier": null,
+          "capture_id": "2f7255e9a9b6ce03372b92c1b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news/successful-capital-raise-paves-the-way-for-pet-cancer-treatment",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:20.890790+00:00",
+          "completed_at": "2026-12-13T08:07:25.909028+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.immuvera.com/news/successful-capital-raise-paves-the-way-for-pet-cancer-treatment",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:25.909070+00:00",
+          "completed_at": "2026-12-13T08:07:27.955270+00:00",
+          "http_status": 200,
+          "content_type": "text/html",
+          "bytes": 391004,
+          "sha256": "ebd2cbeab75e96aadf64141c0d96bdd13950d1882e8bf81bad0802bf4bef7127",
+          "barrier": null,
+          "capture_id": "961676ddbe8dfe1f521d29ba0.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5212,6 +7285,58 @@
           "barrier": null,
           "capture_id": "9c9466e5f0b7cf28af66cd629.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:17.953066+00:00",
+          "completed_at": "2026-12-13T08:07:23.003247+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5004 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:23.004344+00:00",
+          "completed_at": "2026-12-13T08:07:27.915497+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 152337,
+          "sha256": "315ba2964989b59c450570bf23eb8863100b9f608567bf978caf5eeb36ea90ea",
+          "barrier": null,
+          "capture_id": "525bc892979ab136b577a8798.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/laboratorium-nanoonkologii-doswiadczalnej-i-klinicznej/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:18.905114+00:00",
+          "completed_at": "2026-12-13T08:07:23.923120+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://archiwumimw.sggw.edu.pl/laboratorium-nanoonkologii-doswiadczalnej-i-klinicznej/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:23.923181+00:00",
+          "completed_at": "2026-12-13T08:07:27.929038+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 112489,
+          "sha256": "d83785e2bdca42b9a39216c989434fbe214cfb40e341e8e13e9e4acf098f1444",
+          "barrier": null,
+          "capture_id": "1c0118028a7edcadda88d9e30.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5307,6 +7432,71 @@
           "barrier": null,
           "capture_id": "ea8981d68d9ee4d6645045667.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.cuvs.org/clinical_trials/canine_studies",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:19.121610+00:00",
+          "completed_at": "2026-12-13T08:07:24.135726+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.cuvs.org/clinical_trials/canine_studies",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:24.135770+00:00",
+          "completed_at": "2026-12-13T08:07:26.333208+00:00",
+          "http_status": 301,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "redirect_present": true,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.cuvs.org/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:26.335771+00:00",
+          "completed_at": "2026-12-13T08:07:29.401236+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 116413,
+          "sha256": "40c70e0906cf04773b8355c7b8b48b3b50a8dfb68e5828608f411aea5b6af8bd",
+          "barrier": null,
+          "capture_id": "caab8d20e71a7f21b7f2f7eaf.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.cuvs.org/clinical_trials/feline_studies",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:20.890375+00:00",
+          "completed_at": "2026-12-13T08:07:25.743261+00:00",
+          "http_status": 301,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "redirect_present": true,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.cuvs.org/clinical-trials/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:25.745979+00:00",
+          "completed_at": "2026-12-13T08:07:29.404979+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 116413,
+          "sha256": "97cc7f3b675cf73df165dcf0a2d0aa71378b95d538ae518d9e76f9292fa3e683",
+          "barrier": null,
+          "capture_id": "da0cbd88de50c3353067fde8f.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5318,10 +7508,10 @@
     {
       "source_id": "japan-tottori-vmc-clinical-research",
       "master_url": "https://vth-tottori-u.jp/clinical-research/3571/",
-      "master_result": "partial_current_roster_review",
+      "master_result": "current_complete",
       "route_used": "https://vth-tottori-u.jp/clinical-research/3571/",
       "opened_this_run": true,
-      "content_sufficient": false,
+      "content_sufficient": true,
       "attempted_urls": [
         {
           "url": "https://vth-tottori-u.jp/clinical-research/3571/",
@@ -5350,8 +7540,8 @@
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
         }
       ],
-      "processing_complete": false,
-      "protocols_seen": null,
+      "processing_complete": true,
+      "protocols_seen": 1,
       "previous_last_checked": "2026-12-12",
       "previous_last_checked_at": "2026-12-12T03:08:26.766187-05:00",
       "exact_holds": []
@@ -5430,6 +7620,110 @@
           "barrier": null,
           "capture_id": "2e558e730b9ef6ca23042fdc2.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-con-palladia-y-aine-en-carcinomas-inflamatorios-de-mama/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:20.920218+00:00",
+          "completed_at": "2026-12-13T08:07:25.936290+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-con-palladia-y-aine-en-carcinomas-inflamatorios-de-mama/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:25.936334+00:00",
+          "completed_at": "2026-12-13T08:07:28.266998+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 39557,
+          "sha256": "7bbefa5d614195325416a22636abc72ab7f29d1ce40fdfbcf9e016c1537cc375",
+          "barrier": null,
+          "capture_id": "a2fc7794e82567db68deee85d.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-internacional-para-el-tratamiento-de-mastocitomas-con-terapias-dirigidas-masitinib/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:27.917192+00:00",
+          "completed_at": "2026-12-13T08:07:33.288051+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 46614,
+          "sha256": "9579451641a2a649c6e5cde5b30fbee32630ff03fd75c4c48f95dc4d3daef05e",
+          "barrier": null,
+          "capture_id": "bd62d83d6ab4f82b2a1e5323c.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-clinico-en-tumores-mamarios-felinos-con-terapias-dirigidas-palladia/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:33.290237+00:00",
+          "completed_at": "2026-12-13T08:07:38.309234+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-clinico-en-tumores-mamarios-felinos-con-terapias-dirigidas-palladia/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:38.309283+00:00",
+          "completed_at": "2026-12-13T08:07:39.749727+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 47268,
+          "sha256": "590645f6be9f4cb51a7be332f348e00bd65da8594234989a3aa1730cbd2032f4",
+          "barrier": null,
+          "capture_id": "1bf82b01c3b90623c4e32db7b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-clinico-fase-ii-sobre-la-administracion-de-trocoxil-mevacoxib-en-pacientes-con-neoplasias-malignas/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:33.235981+00:00",
+          "completed_at": "2026-12-13T08:07:38.258665+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-clinico-fase-ii-sobre-la-administracion-de-trocoxil-mevacoxib-en-pacientes-con-neoplasias-malignas/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:38.259081+00:00",
+          "completed_at": "2026-12-13T08:07:39.383290+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 51020,
+          "sha256": "a2ce936879d302ce5dc062f2b1a7ff6c5111d6e24eb91bb0f263f110450c87d2",
+          "barrier": null,
+          "capture_id": "d35187daaddc6a086baf5201a.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.institutovoc.com/estudio-sobre-la-analgesia-multimodal-en-pacientes-con-tumores-oseos/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:28.268951+00:00",
+          "completed_at": "2026-12-13T08:07:33.231841+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 52128,
+          "sha256": "23112d239c0e55152711b9d6be35798688dd502aefefaa31883a9813f5e96d9f",
+          "barrier": null,
+          "capture_id": "8cdb80ce50894747457b2cd79.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5676,6 +7970,58 @@
           "barrier": null,
           "capture_id": "d7433c45397efab4610c16c40.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://canivax.com/dog-owners/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:29.404560+00:00",
+          "completed_at": "2026-12-13T08:07:34.136895+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 127785,
+          "sha256": "496fcda082afc8c542746353634c9a5161bbc388a4c8a0bc22a54266b5d2b7eb",
+          "barrier": null,
+          "capture_id": "391fe4edff4ba8037713c6c36.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://canivax.com/vets/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:29.406247+00:00",
+          "completed_at": "2026-12-13T08:07:34.127094+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 131190,
+          "sha256": "afc1fe15b8ed6ac81f78987bfa768c4aa4d085289596a68734b1c4fbfebb06a1",
+          "barrier": null,
+          "capture_id": "c0e4a583c3c0850c0ddc087e0.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://canivax.com/pipeline/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:34.129207+00:00",
+          "completed_at": "2026-12-13T08:07:39.143760+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://canivax.com/pipeline/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:39.143810+00:00",
+          "completed_at": "2026-12-13T08:07:40.265783+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 139059,
+          "sha256": "f3f91056f410ee17e76b36d3dbad8543f0ad572aba7d4a19d27dfbdb9107826f",
+          "barrier": null,
+          "capture_id": "df142f442bfbcdfacdf70afb1.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5739,6 +8085,32 @@
           "barrier": null,
           "capture_id": "3fa0645bfeca2cb968c68a524.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:33.289929+00:00",
+          "completed_at": "2026-12-13T08:07:38.310488+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:38.310622+00:00",
+          "completed_at": "2026-12-13T08:07:42.779303+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 82118,
+          "sha256": "bd1bb22f726a63b98187a71d825c1b985b37a1cbb55d994fef67dc88c616bfbc",
+          "barrier": null,
+          "capture_id": "08d559a6aaa498841e4c0ce6f.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5780,6 +8152,32 @@
           "barrier": null,
           "capture_id": "73e6d3e34c9635e364bd81181.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:34.128772+00:00",
+          "completed_at": "2026-12-13T08:07:39.144537+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:39.144560+00:00",
+          "completed_at": "2026-12-13T08:07:40.275609+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 43024,
+          "sha256": "b36eda8c6e216c9152bc5f113112adf719a1f9cde0e05d9d17907aaaf3a07766",
+          "barrier": null,
+          "capture_id": "b2ce53826e6e12e18e026f405.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -5849,6 +8247,45 @@
           "barrier": null,
           "capture_id": "eeb20a42f6adea9f7b018df67.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/page/2/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:34.139623+00:00",
+          "completed_at": "2026-12-13T08:07:39.153943+00:00",
+          "http_status": 0,
+          "content_type": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/page/2/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:39.153983+00:00",
+          "completed_at": "2026-12-13T08:07:40.866176+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 42156,
+          "sha256": "7f17fa320d2be7727e64809c8e1a3bbee8a5582582b5a7160583ca81c9f1ca4d",
+          "barrier": null,
+          "capture_id": "1eed6e09a66c9575491db442b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://diergeneeskunde.nl/onderzoek/huidkanker-kat/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:39.387856+00:00",
+          "completed_at": "2026-12-13T08:07:40.917240+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 52729,
+          "sha256": "8b7745358e9e8cd0a7f4a52ee6af118379c475116f1c605b914d9c977c77649e",
+          "barrier": null,
+          "capture_id": "72a81d3b209db996bdafbc21b.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -6057,8 +8494,8 @@
     {
       "source_id": "australia-selvax-veterinary-clinical-development",
       "master_url": "https://selvaximmun.com/about-selvax/",
-      "master_result": "unreconciled_transport_failure",
-      "route_used": "https://selvaximmun.com/about-selvax/",
+      "master_result": "partial_current_roster_review",
+      "route_used": "https://selvaximmun.com/",
       "opened_this_run": true,
       "content_sufficient": false,
       "attempted_urls": [
@@ -6087,6 +8524,19 @@
           "barrier": null,
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://selvaximmun.com/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:39.752416+00:00",
+          "completed_at": "2026-12-13T08:07:49.564984+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 71318,
+          "sha256": "a7dd42546d3885b7fae39d7aa5eb14f48a1ddc97356eb254250948a419935b3c",
+          "barrier": null,
+          "capture_id": "7300dda6e1cdfa960ce2b3592.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -6115,6 +8565,19 @@
           "barrier": null,
           "capture_id": "a756f565b07a46de0ec69a10a.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.qbiotics.com/investors/announcements",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:40.267897+00:00",
+          "completed_at": "2026-12-13T08:07:47.041548+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 96828,
+          "sha256": "3cc7fe782bdd8aac82cfd9ff8d3700f29c925119ecb98dfec4ed44f7b0f20d86",
+          "barrier": null,
+          "capture_id": "22f81dcb3037d84bc5e75f508.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -6156,6 +8619,32 @@
           "barrier": null,
           "capture_id": "64626afb407607c4e5c3d9739.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.vetarys.com/cancer/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:40.277298+00:00",
+          "completed_at": "2026-12-13T08:07:44.825241+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 140450,
+          "sha256": "d45119d144a4dabba48a8fa83cc0473b6d60b4dba25ba9ca38abb0281f2ffca5",
+          "barrier": null,
+          "capture_id": "20fb816aa11b79c6d26e56461.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://www.vetarys.com/news/antigenesis-biologics-partnership/",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:40.869863+00:00",
+          "completed_at": "2026-12-13T08:07:45.017179+00:00",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "bytes": 127816,
+          "sha256": "44318650ee40a90a3c5b309efe456ae442f28244acb95d9dd00d4be27f459b27",
+          "barrier": null,
+          "capture_id": "513f7a84c192a2657e10142d2.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
@@ -6197,6 +8686,19 @@
           "barrier": null,
           "capture_id": "1dc5a5eb36f823bfe628f72da.bin",
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.nagai-animal-hospital.com/asset/chiken_2023.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:07:40.918766+00:00",
+          "completed_at": "2026-12-13T08:07:46.051810+00:00",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "bytes": 171417,
+          "sha256": "339dabf2452fc90aeebece6b22b0ebb61d65a6aa595a7efb69895d683f365b06",
+          "barrier": null,
+          "capture_id": "7fee530eef51405b8383662b7.bin",
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
         }
       ],
       "processing_complete": false,
