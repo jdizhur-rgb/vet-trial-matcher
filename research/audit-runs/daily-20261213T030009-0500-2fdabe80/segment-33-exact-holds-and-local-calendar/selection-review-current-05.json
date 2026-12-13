@@ -1,0 +1,160 @@
+{
+  "run_id": "daily-20261213T030009-0500-2fdabe80",
+  "checked_at": "2026-12-13T10:19:27.455462+00:00",
+  "rows": [
+    {
+      "trial_id": "osu-sts-mic-nk",
+      "source_url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+      "full_protocol_reverified": true,
+      "criteria": "Ohio State current named anti-MIC plus NK-cell trial for confirmed localized canine STS, with no prior local radiotherapy, no immunodeficiency requiring immunosuppression. Trial procedures covered and $700 at completion.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "localized and confirmed dog STS can reach trial screening",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "Yes",
+            "metastasis": "No known metastases",
+            "radiation": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "known clinically incompatible immunosuppression",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "Yes",
+            "metastasis": "No known metastases",
+            "immunosuppressive": "Yes"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unconfirmed stage cannot be assumed localized",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "I don't know",
+            "metastasis": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "whether prior local radiation is excluded",
+              "whether immunosuppressive medication is excluded",
+              "whether the disease is localized",
+              "Localized cytology/histology-confirmed soft tissue sarcoma; no immune deficiency or need for immunosuppressive medication. Previous local radiation to the primary tumor excludes enrollment; the study team must assess general health."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "osu-oral-melanoma",
+      "source_url": "https://vmc.vet.osu.edu/clinical-trials/immunotherapy-canine-oral-melanoma",
+      "full_protocol_reverified": true,
+      "criteria": "Named Ohio primary: localized canine oral melanoma with measurable accessible tumor, candidate for surgery, no prior local RT or immunodeficiency. Published support separates biopsy, study costs and assistance for palliative surgery.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "localized melanoma and surgery preference",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "Yes",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Immunotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required tumor safely accessible for intratumoral injections",
+              "exclusion: current immunosuppressive medications",
+              "exclusion: immunodeficiency",
+              "whether prior local radiation is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "Localized oral melanoma accessible for percutaneous injection and needle biopsy; surgical removal follows study treatment one week later. Immune deficiency, immunosuppressive medication and previous local radiation exclude enrollment."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "confirmed refusal of study surgery",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "Yes",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "accessible injection target and prior care not yet established",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "tumor_status": "I don't know",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "localized": "Yes",
+            "metastasis": "No known metastases",
+            "radiation": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required tumor safely accessible for intratumoral injections",
+              "exclusion: current immunosuppressive medications",
+              "exclusion: immunodeficiency",
+              "whether an active treatment target is present",
+              "whether prior local radiation is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "whether measurable disease is present",
+              "Localized oral melanoma accessible for percutaneous injection and needle biopsy; surgical removal follows study treatment one week later. Immune deficiency, immunosuppressive medication and previous local radiation exclude enrollment."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "case_total": 6,
+  "method": "Fresh two complete Ohio protocol scopes and separate patient checks."
+}
