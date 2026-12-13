@@ -1,0 +1,338 @@
+{
+  "run_id": "daily-20261213T030009-0500-2fdabe80",
+  "captured_result_file_time": "2026-12-13T03:26:06.252399-05:00",
+  "case_total": 18,
+  "rows": [
+    {
+      "trial_id": "spain-puchol-reachglio-2026",
+      "criteria": "The named Puchol protocol permits a high-grade presumptive canine glioma and explicitly permits weight at 7 kg. Unknown weight remains a screening matter, not a rejection or automatic acceptance.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "country": "Spain",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 15.4323583526
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "country": "Spain",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 15.211896090420002
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "country": "Spain",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": false
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "minimum weight of 15.4 lb"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "cornell-oscc-trametinib",
+      "criteria": "The named Cornell study is for dogs with an oral SCC diagnosis; unconfirmed oral mass can be clinically screened but is not established enrollment and a different species is out.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "wisc-mct-preoperative-vinblastine-2026",
+      "criteria": "The current Wisconsin flyer specifies dogs with aspirate-confirmed mast cell tumor and surgery after visits; absence of a surgery preference is incompatible; unconfirmed disease requires screening.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required adequate organ function",
+              "required study surgery/amputation has not yet been confirmed",
+              "Dogs with mast cell tumor confirmed by fine-needle aspiration, with a tumor still present for measurement, chemotherapy and planned removal. The team checks blood work and suitability for sedation and surgery. The published flyer does not specify a stage, grade, size or weight cutoff."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required adequate organ function",
+              "pathology/cytology confirmation of the diagnosis",
+              "required study surgery/amputation has not yet been confirmed",
+              "Dogs with mast cell tumor confirmed by fine-needle aspiration, with a tumor still present for measurement, chemotherapy and planned removal. The team checks blood work and suitability for sedation and surgery. The published flyer does not specify a stage, grade, size or weight cutoff."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "ethos-epush-hsa",
+      "criteria": "CASE and VCT21005266: pre-splenectomy canine splenic mass/hemangiosarcoma, with confirmed nonmetastatic disease required for treatment phase. Previous splenectomy conflicts with first screening; unknown diagnosis is insufficient to confirm enrollment.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "surgery": "No",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "weight strictly above 5 kg",
+              "weight strictly below 45 kg",
+              "required study surgery/amputation has not yet been confirmed",
+              "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Splenectomy"
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "surgery": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "weight strictly above 5 kg",
+              "weight strictly below 45 kg",
+              "required primary splenic hemangiosarcoma",
+              "required study surgery/amputation has not yet been confirmed",
+              "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "au-gamgee-personalized-mrna-vaccine",
+      "criteria": "The Australian named current cohort is in dogs with mast cell tumors; feline mast cell tumor is excluded, and diagnosis details can require prescreen.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "country": "Australia",
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "country": "Australia",
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "species": "Cat",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "country": "Australia",
+            "cancer": "Mast cell tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "tufts-z007-broad-solid-2026",
+      "criteria": "The named solid-tumor trial considers canine solid lesions with assessment of accessibility; leukemia is outside scope; missing staging or target details require screening.",
+      "cases": [
+        {
+          "kind": "positive",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "tumor_status": "Tumor still present / measurable",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "required min expected survival weeks: 8",
+              "whether prior immunotherapy is excluded",
+              "minimum weight of 15.4 lb",
+              "Tumor generally 2–7 cm and accessible for repeated biopsy; life expectancy at least eight weeks; no significant underlying heart, kidney or liver disease, abnormal blood cell or platelet counts, or autoimmune disease. Lung metastases are not automatically exclusionary. For hepatocellular carcinoma, Tufts must confirm eligibility: the public protocol accepts carcinomas but does not clarify whether a primary liver tumor falls under its liver-disease exclusion. Liver function and repeated-biopsy feasibility require study-team assessment.",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "patient": {
+            "cancer": "Acute myeloid leukemia",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "tumor_status": "I don't know",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "required min expected survival weeks: 8",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether prior immunotherapy is excluded",
+              "whether measurable disease is present",
+              "minimum weight of 15.4 lb",
+              "Tumor generally 2–7 cm and accessible for repeated biopsy; life expectancy at least eight weeks; no significant underlying heart, kidney or liver disease, abnormal blood cell or platelet counts, or autoimmune disease. Lung metastases are not automatically exclusionary. For hepatocellular carcinoma, Tufts must confirm eligibility: the public protocol accepts carcinomas but does not clarify whether a primary liver tumor falls under its liver-disease exclusion. Liver function and repeated-biopsy feasibility require study-team assessment.",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
