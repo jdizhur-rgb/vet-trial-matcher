@@ -40,20 +40,26 @@ def state_rows():
                   key=lambda r: (r['city'], r['name']))
 
 
-def listing(row):
+def listing(row, *, service_labels=None):
     identity = row['source_id']
     labels = {'Surgery': 'Tumor surgery', 'ECT': 'Electrochemotherapy (ECT)'}
+    labels.update(service_labels or {})
     services = ''.join(f'<li>{esc(labels.get(s, s))}</li>' for s in row['services'])
     note = f'<p>{esc(row["availability_note"])}</p>' if row.get('availability_note') else ''
     address = ', '.join(str(row[key]) for key in ('street', 'city', 'region', 'postal_code') if row.get(key))
+    mobile = row.get('location_type') == 'mobile'
+    if mobile:
+        address = row.get('service_area') or address
+    website_label = 'Official service website' if mobile else 'Official clinic website'
     # Keep inherited source dates; generating this guide is not a new clinic check.
     checked = f'<p class="ri-source-date">Directory record checked: <time datetime="{esc(row["last_verified"])}">{esc(row["last_verified"])}</time></p>' if row.get('last_verified') else ''
     phone = str(row.get('phone') or '')
     dial = ''.join(c for c in phone if c.isdigit() or c == '+')
+    phone_link = f'<a href="tel:{esc(dial)}">{esc(phone)}</a>' if dial else ''
     return f'''<article class="ri-listing" id="{esc(identity)}" data-source-id="{esc(identity)}">
 <h3>{esc(row['name'])}</h3><p class="ri-address">{esc(address)}</p>
 <ul class="ri-services" aria-label="Listed services">{services}</ul>{note}
-<p class="ri-contacts"><a href="tel:{esc(dial)}">{esc(phone)}</a><a href="{esc(row['website'])}" target="_blank" rel="noopener">Official clinic website</a></p>{checked}</article>'''
+<p class="ri-contacts">{phone_link}<a href="{esc(row['website'])}" target="_blank" rel="noopener">{website_label}</a></p>{checked}</article>'''
 
 
 def generate(root):
