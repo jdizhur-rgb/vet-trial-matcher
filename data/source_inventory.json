@@ -218,11 +218,11 @@
       "master_url": "https://www.veterinarystudiesregistry.co.uk/studies",
       "required_cadence": "daily",
       "last_checked": "2026-12-13",
-      "last_checked_at": "2026-12-13T03:01:51.370329-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-13T03:22:14.301477-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:41005292a77ab660dfc2f43b37ed000da1c631a2e534707724b2a9b4ed625b41",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://www.veterinarystudiesregistry.co.uk/studies",
@@ -244,23 +244,64 @@
           "sha256": "3070d500de3f38097e07ac90eefdd54142ce3f94dd29c8a05f269832d64eec3e",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        },
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:22:12.535875+00:00",
+          "completed_at": "2026-12-13T08:22:14.297428+00:00",
+          "http_status": 200,
+          "sha256": "6b8cba1d3a46f207bfebc84016de33bf2bad73116f96ad5fcc66c93957cd90a8",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json"
+        },
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00003",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:22:12.535111+00:00",
+          "completed_at": "2026-12-13T08:22:14.301477+00:00",
+          "http_status": 200,
+          "sha256": "0039465ea2fd1ab8b9cd515ab6bd8b74f5a3cb83a31fc0bc6a1176d6d62e680b",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json"
+        },
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00006",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:22:02.635733+00:00",
+          "completed_at": "2026-12-13T08:22:07.515072+00:00",
+          "http_status": 200,
+          "sha256": "bdf35ac86fff9bc184f2ee4da86bc6e55aa80aebe41d770d66c5fb9a7f01122d",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json"
+        },
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00013",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:22:02.634957+00:00",
+          "completed_at": "2026-12-13T08:22:07.523166+00:00",
+          "http_status": 200,
+          "sha256": "1ba1572f8c1af3df2c698247a71b69bb28ed2ac18c81260c41d5eef5c8204ba3",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json"
         }
       ],
       "last_route_used": "https://www.veterinarystudiesregistry.co.uk/studies",
       "notes": "Official VCSR browse lists exactly four public study rows. The only oncology row is explicitly labeled both AI-generated sample and not a real recruiting study on its exact detailed primary page. Two equine records and one feline kidney condition are out of oncology scope; samples not counted as trials. No current treatment cohort at this roster.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The current registry roster contains four entries: one real equine-allergy study outside oncology and three entries explicitly labelled AI-generated samples; the lymphoma sample is not a real trial. No real current oncology-treatment protocol remains after the registry's own sample labels are applied; no catalog change. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.veterinarystudiesregistry.co.uk/studies"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: Browse studies | UK-VCSR (28 строк, 2 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Во всём текущем реестре прочитаны четыре карточки. Единственная карточка онкологии имеет явную маркировку искусственного примера; нет релевантного реального набора.",
       "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-and-issue-decisions-c.json",
         "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T03:21:35.997599-05:00"
+      "last_sufficient_audit_at": "2026-12-13T03:24:05.441198-05:00"
     },
     {
       "id": "directory-veterinary-cancer-society",
@@ -3298,10 +3339,10 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-13",
       "last_checked_at": "2026-12-13T03:02:19.185777-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:6b872227d633164c084fb882d0455d4318bcf689fd47ddbb1ba5bb9e03d49dad",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://www.gamgee.io/trial/",
@@ -3317,18 +3358,18 @@
       "last_route_used": "https://www.gamgee.io/trial/",
       "notes": "The official study landing page describes study screening for mast cell cancer only. Current independent sponsor FAQ says osteosarcoma is being considered for case-by-case registration, and same general interest form offers both indications; explicitly no guarantee of screening/enrolment and no published added-arm criteria, sites, fees or written protocol. Former vet route redirects in its HTML to partner intake, not a separate recruiting study. Direct registration route read only. One existing Gamgee primary programme verified; osteosarcoma cohort unresolved, not separately public.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Gamgee Australian canine cancer vaccine trial: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Register Interest in Our Dog Cancer Trial | Gamgee GAMGEE Our mission Our story In the media Partnership Register interest Our mission Our story In the media Partnership Register interest Trial now recruiting · Australia 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.gamgee.io/trial/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: Register Interest in Our Dog Cancer Trial | Gamgee (44 строк, 2 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "На точной витрине прочитана вся опубликованная текущая когорта Gamgee для мастоцитомы. Другой набор на странице не опубликован; отдельный вопрос локальных мест и цены не закрыт.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-and-issue-decisions-c.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T04:01:59.522413-05:00"
+      "last_sufficient_audit_at": "2026-12-13T03:24:05.441198-05:00"
     },
     {
       "id": "australia-pettrials-directory",
@@ -4057,10 +4098,10 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-13",
       "last_checked_at": "2026-12-13T03:02:30.813808-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:4381a92853757fefbbc1c32f0e0357c4221ae2e9ad3a532f179cba6c993766c6",
-      "fingerprint_method": "SHA-256 of sorted URL/exact response digest pairs linked to the current individually reviewed roster evidence; raw response comparison only",
+      "fingerprint_method": "SHA-256 of current roster evidence URLs and exact capture hashes; independent named dispositions required",
       "last_attempts": [
         {
           "url": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/",
@@ -4076,18 +4117,18 @@
       "last_route_used": "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/",
       "notes": "Exact Spanish Puchol clinical protocol dated Sept17 2026 matches existing ReachGlio in Madrid: presumptive high-grade glioma in dogs ≥7 kg, six treatment cycles SNGR-TNF with temozolomide, funded protocol drug and follow-up MRI/labs. Project oversight and AEMPS authorization are not recruitment cutoff. No new exact sites or date; fresh source indicates recruitment announcement, no contrary closure found in searched primary routes.",
       "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Hospital Veterinario Puchol oncology clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: ReachGlio: ensayo clínico para perros con glioma cerebral +34 912 90 06 40 Abierto 24h esta web es exclusiva para profesionales veterinarios Remitir un caso veterinario Carrito Facebook Instagram Youtube Formación Formac 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: ReachGlio: ensayo clínico para perros con glioma cerebral (172 строк, 2 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "Фиксированный одноисследовательский источник: проверены место Puchol, опухоль, порог, покрытие протокольных расходов и обращение к неврологу. Это существующий canonical.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-and-issue-decisions-c.json",
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
       ],
-      "last_sufficient_audit_at": "2026-12-12T04:11:37.013095-05:00"
+      "last_sufficient_audit_at": "2026-12-13T03:24:05.441198-05:00"
     },
     {
       "id": "usa-nci-comparative-oncology-trials",
@@ -10702,7 +10743,7 @@
         "https://canivax.com/pipeline/"
       ],
       "last_checked": "2026-12-13",
-      "last_checked_at": "2026-12-13T03:07:40.265783-05:00",
+      "last_checked_at": "2026-12-13T03:21:26.680406-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:e21d5ebaddbebce23e9713fce0353d7e50f7eca0cfaf4c96aec3d49c8395651a",
@@ -10769,6 +10810,16 @@
           "sha256": "f3f91056f410ee17e76b36d3dbad8543f0ad572aba7d4a19d27dfbdb9107826f",
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json"
+        },
+        {
+          "url": "https://canivax.com/wp-content/uploads/2026/11/CaniVax-in-Clinical-Studies-for-Dogs-with-Advanced-Cancers.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-13T08:21:21.959356+00:00",
+          "completed_at": "2026-12-13T08:21:26.680406+00:00",
+          "http_status": 200,
+          "sha256": "e8a20e4f2fecbf047c98e41a93dcf4a9ae6a5f9fd69c265311129945360179dc",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-b-transport.json"
         }
       ],
       "last_route_used": "https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/",
@@ -10783,11 +10834,11 @@
         "https://canivax.com/pipeline/",
         "https://canivax.com/vets/"
       ],
-      "last_run_source_finding": "Открыто в этом проходе: CaniVax begins clinical studies for dogs with advanced cancer – CaniVax (15 строк, 1 клинических/неоднозначных ссылок); Dog Owners – CaniVax (39 строк, 0 клинических/неоднозначных ссылок); Vets – CaniVax (41 строк, 0 клинических/неоднозначных ссылок); Pipeline – CaniVax (57 строк, 0 клинических/неоднозначных ссылок). Окончательная семантическая сверка состава и доступных именных протоколов ещё выполняется.",
+      "last_run_source_finding": "CaniVive — точный терапевтический lead, но не подтверждённая доступная возможность; формального названия протокола, принимающей площадки и бюджета нет.",
       "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/source-and-issue-decisions-c.json",
         "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-fallbacks-roster-capture-index.json"
+        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-b-transport.json"
       ]
     },
     {
@@ -11883,5 +11934,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
-  "last_audit_at": "2026-12-13T03:15:11.168511-05:00"
+  "last_audit_at": "2026-12-13T03:24:14.914127-05:00"
 }
