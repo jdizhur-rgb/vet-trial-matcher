@@ -4854,8 +4854,8 @@
     {
       "trial_id": "ch-zurich-sts-fluorescence-guided-surgery",
       "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
-      "reviewed_at": "2026-12-05T16:05:47.748926-05:00",
-      "criteria": "Dogs and cats with confirmed STS requiring excision or re-excision, with investigator staging and surgical suitability. University-supported fluorescence guidance can alter actual tumor removal. Research funding pays the main portion of surgery. This general STS study is separate from the canine nerve plexus cohort.",
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "criteria": "Zurich native document compares fluorescence-guided surgical approaches for dogs and cats with STS. A staged, surgically removable tumor is evaluated by the Zurich group; Swiss funding covers the main share of surgery, exact diagnostics/remaining fees unknown.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -5009,6 +5009,47 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "feline fibrosarcoma surgery can be reviewed",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": []
+        },
+        {
+          "name": "explicit decision against surgery",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": []
+        },
+        {
+          "name": "unconfirmed disease at screening",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirm"
+          ]
         }
       ],
       "selection_sha256": "34b901693dad8e5c2b21b31a40da58203097fda6c3d2b7833aedcef9f1bc94b6",
@@ -5021,7 +5062,9 @@
       "primary_evidence_key": "50d48372daec6e06d1cf",
       "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
       "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
-      "source_read_at": "2026-12-05T19:54:24.409979+00:00"
+      "source_read_at": "2026-12-05T19:54:24.409979+00:00",
+      "previous_protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00",
+      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-02.json"
     },
     {
       "trial_id": "penn-flash-rt-extremity-sts",
@@ -8947,8 +8990,8 @@
     {
       "trial_id": "ch-zurich-feline-oscc-flash-proton-rt",
       "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
-      "reviewed_at": "2026-12-05T16:05:47.748926-05:00",
-      "criteria": "Confirmed feline oral squamous cell carcinoma, including oral tongue sites. Randomized FLASH/conventional proton therapy at Paul Scherrer Institute while Zurich manages inpatient care. Study flyer specifies a half share of screening costs and no further fees after inclusion. Clinic page describes discounted treatment and follow-up more broadly.",
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "criteria": "Native Zurich owner study and independent DVG flyer: cat with oral squamous cell carcinoma. Both arms receive proton radiation; Zurich enrolls, PSI delivers. Half of the initial workup is owner paid; flyer says no study charges after enrollment.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -8985,6 +9028,44 @@
             "cancer": "Oral squamous cell carcinoma"
           },
           "expected": "screen"
+        },
+        {
+          "name": "pathologically confirmed feline oral SCC",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": []
+        },
+        {
+          "name": "cutaneous SCC is not oral SCC",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "unknown_contains": []
+        },
+        {
+          "name": "unknown tumor confirmation",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirm"
+          ]
         }
       ],
       "selection_sha256": "5172faf540592b7e79ead0ba55fb46daae121039bbaab2af636891dbea004ab3",
@@ -8996,7 +9077,9 @@
       "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
       "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
-      "source_read_at": "2026-12-05T19:54:32.097930+00:00"
+      "source_read_at": "2026-12-05T19:54:32.097930+00:00",
+      "previous_protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00",
+      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-02.json"
     },
     {
       "trial_id": "taiwan-evergreen-il15-melanoma-osa",
@@ -10313,8 +10396,8 @@
     {
       "trial_id": "dk-copenhagen-flash-superficial-tumors",
       "source_url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
-      "reviewed_at": "2026-11-17T09:46:23.727Z",
-      "criteria": "Current University of Copenhagen treatment body and separate patient intake row 23d189a6ee5e9c4977fb: dogs with superficial or oral malignant tumors and expected participation benefit. One to four radiotherapy sessions, FLASH or conventional comparison, treatment/followup grant-funded, owners handle EU pet passport and rabies for Swedish delivery. Frederiksberg enrolment, Lund cooperation, no independent Oxford intakes. Project period 2020–2027 only, no month/day.",
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "criteria": "Named Copenhagen protocol read in full through Web after native timeout, with current native owners roster list. Dog with skin, superficial or oral malignancy, may have incompletely removed disease if benefit expected. Radiation/anesthesia required; care and follow-up funded, travel documentation paid by owner. 2020–27 describes project, no day cutoff.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -10409,6 +10492,45 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "dog with a superficial malignancy for radiation review",
+          "patient": {
+            "country": "Denmark",
+            "species": "Dog",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": []
+        },
+        {
+          "name": "different species despite same location",
+          "patient": {
+            "country": "Denmark",
+            "species": "Cat",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "unknown_contains": []
+        },
+        {
+          "name": "location and anesthesia suitability need screening",
+          "patient": {
+            "country": "Denmark",
+            "species": "Dog",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "superficial or oral tumor",
+            "anesthesia fit"
+          ]
         }
       ],
       "selection_sha256": "d757691a5ef77835f419de80b2f9dbbe0610fae6432caa3db7666bffecda4458",
@@ -10421,7 +10543,9 @@
       "primary_evidence_key": "3931f3512e062eed0468",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
+      "previous_protocol_reviewed_at": "2026-11-17T09:46:23.727Z",
+      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-02.json"
     },
     {
       "trial_id": "vt-canine-glioma-ced",
@@ -13447,9 +13571,9 @@
     },
     {
       "trial_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
-      "source_url": "https://www.tierspital.uzh.ch/wp-content/uploads/2025/09/250916_Information_Study_english.pdf",
-      "reviewed_at": "2026-12-05T16:05:47.748926-05:00",
-      "criteria": "Dogs screened for high-grade glioma and tissue sampling. Radiotherapy is mandatory and temozolomide plus lomustine or placebo is assigned. Biopsy, study drugs and labs are covered. Radiation is discounted. Exact English owner sheet and institutional page agree.",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "criteria": "University owner page and exact study English PDF: dog with MRI-suspected high-grade glioma screened with a biopsy; both arms receive radiation at Zurich, with chemo versus placebo. Biopsy, study chemo and labs are supported and radiotherapy discounted.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -13627,6 +13751,46 @@
             "brain_present": "Yes"
           },
           "expected": "screen"
+        },
+        {
+          "name": "MRI suspected glioma can reach biopsy screening",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "brain tumor biopsy"
+          ]
+        },
+        {
+          "name": "patient will not pursue radiotherapy",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": []
+        },
+        {
+          "name": "uncertain lesion or biopsy",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "brain tumor biopsy"
+          ]
         }
       ],
       "selection_sha256": "e031eecc5c8eb8a09e83595260828341878c92d0570be37b01f626d035465113",
@@ -13640,7 +13804,9 @@
       "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
       "previous_primary_evidence_ref": "research/audit-runs/daily-20261118T030402-0500/protocol-decisions-003.json",
       "source_read_at": "2026-12-05T19:54:28.473017+00:00",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json"
+      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
+      "previous_protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00",
+      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-02.json"
     },
     {
       "trial_id": "be-ghent-fluorescence-lifetime-cancer-surgery",

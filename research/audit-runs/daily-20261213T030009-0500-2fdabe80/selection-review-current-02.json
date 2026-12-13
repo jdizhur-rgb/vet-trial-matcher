@@ -1,0 +1,383 @@
+{
+  "run_id": "daily-20261213T030009-0500-2fdabe80",
+  "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+  "verified_case_total": 15,
+  "rows": [
+    {
+      "trial_id": "ch-zurich-feline-oscc-flash-proton-rt",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+      "supporting_url": "https://www.dvg.de/wp-content/uploads/2026/05/26-05-11_260509-Flyer-FLASH-Studie.pdf",
+      "full_protocol_reverified": true,
+      "criteria": "Native Zurich owner study and independent DVG flyer: cat with oral squamous cell carcinoma. Both arms receive proton radiation; Zurich enrolls, PSI delivers. Half of the initial workup is owner paid; flyer says no study charges after enrollment.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "pathologically confirmed feline oral SCC",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "cutaneous SCC is not oral SCC",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unknown tumor confirmation",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirm"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "previous_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+    },
+    {
+      "trial_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "supporting_url": "https://www.tierspital.uzh.ch/wp-content/uploads/2025/09/250916_Information_Study_english.pdf",
+      "full_protocol_reverified": true,
+      "criteria": "University owner page and exact study English PDF: dog with MRI-suspected high-grade glioma screened with a biopsy; both arms receive radiation at Zurich, with chemo versus placebo. Biopsy, study chemo and labs are supported and radiotherapy discounted.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "MRI suspected glioma can reach biopsy screening",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "brain tumor biopsy"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required brain tumor biopsy",
+              "required study radiation has not yet been confirmed",
+              "MRI-suspected high-grade glioma may enter screening. The study confirms the diagnosis with a minimally invasive tumor biopsy before treatment; biopsy costs are covered. All dogs receive ten radiation sessions and are randomized to temozolomide plus lomustine or placebo. Neurologic, organ-function, anesthesia and study-treatment suitability require Zurich assessment."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "patient will not pursue radiotherapy",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "uncertain lesion or biopsy",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "brain tumor biopsy"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required brain tumor biopsy",
+              "whether an active treatment target is present",
+              "required study radiation has not yet been confirmed",
+              "MRI-suspected high-grade glioma may enter screening. The study confirms the diagnosis with a minimally invasive tumor biopsy before treatment; biopsy costs are covered. All dogs receive ten radiation sessions and are randomized to temozolomide plus lomustine or placebo. Neurologic, organ-function, anesthesia and study-treatment suitability require Zurich assessment."
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "previous_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+    },
+    {
+      "trial_id": "ch-zurich-sts-fluorescence-guided-surgery",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "full_protocol_reverified": true,
+      "criteria": "Zurich native document compares fluorescence-guided surgical approaches for dogs and cats with STS. A staged, surgically removable tumor is evaluated by the Zurich group; Swiss funding covers the main share of surgery, exact diagnostics/remaining fees unknown.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "feline fibrosarcoma surgery can be reviewed",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "required study surgery/amputation has not yet been confirmed",
+              "Confirmed soft tissue sarcoma requiring surgery, or an incompletely removed tumor needing re-excision; gross tumor is not required in every case. Zurich must confirm histology, surgical suitability and anesthesia risk. Mild, controlled heart/kidney disease is not an automatic exclusion.",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "explicit decision against surgery",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unconfirmed disease at screening",
+          "patient": {
+            "country": "Switzerland",
+            "species": "Cat",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirm"
+          ],
+          "actual": {
+            "confidence": "Potential broad-treatment trial — prescreening required",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "required study surgery/amputation has not yet been confirmed",
+              "Confirmed soft tissue sarcoma requiring surgery, or an incompletely removed tumor needing re-excision; gross tumor is not required in every case. Zurich must confirm histology, surgical suitability and anesthesia risk. Mild, controlled heart/kidney disease is not an automatic exclusion.",
+              "investigator must confirm diagnosis-specific eligibility"
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "previous_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+    },
+    {
+      "trial_id": "dk-copenhagen-flash-superficial-tumors",
+      "source_url": "https://dyrehospitalet.ku.dk/forskning/forskningsprojekter/",
+      "supporting_url": "https://dyrehospitalet.ku.dk/forskning/patienter_til_projekter/",
+      "full_protocol_reverified": true,
+      "criteria": "Named Copenhagen protocol read in full through Web after native timeout, with current native owners roster list. Dog with skin, superficial or oral malignancy, may have incompletely removed disease if benefit expected. Radiation/anesthesia required; care and follow-up funded, travel documentation paid by owner. 2020–27 describes project, no day cutoff.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "dog with a superficial malignancy for radiation review",
+          "patient": {
+            "country": "Denmark",
+            "species": "Dog",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required superficial or oral tumor",
+              "required anesthesia fit",
+              "required study radiation has not yet been confirmed",
+              "Repeated anesthesia and no other serious illness; expected benefit from radiotherapy. Dogs traveling to Sweden need rabies vaccination and an EU pet passport."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "different species despite same location",
+          "patient": {
+            "country": "Denmark",
+            "species": "Cat",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "location and anesthesia suitability need screening",
+          "patient": {
+            "country": "Denmark",
+            "species": "Dog",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "superficial or oral tumor",
+            "anesthesia fit"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required superficial or oral tumor",
+              "required anesthesia fit",
+              "whether an active treatment target is present",
+              "required study radiation has not yet been confirmed",
+              "Repeated anesthesia and no other serious illness; expected benefit from radiotherapy. Dogs traveling to Sweden need rabies vaccination and an EU pet passport."
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "previous_reviewed_at": "2026-11-17T09:46:23.727Z"
+    },
+    {
+      "trial_id": "jp-vsec-ucc-mogamulizumab-radiation",
+      "source_url": "https://vsec.jp/hospital/clinical-research/",
+      "full_protocol_reverified": false,
+      "criteria": "VSEC native Japanese protocol: dog with suspected or diagnosed lower urinary tract UCC; both groups have radiotherapy with differing study medication. Prior chemotherapy, radiation or surgery precludes the published pathway. Exact itemized payment terms not published in the reviewed text.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "dogs with lower urinary lesion may be referred without existing therapy",
+          "patient": {
+            "country": "Japan",
+            "species": "Dog",
+            "cancer": "Bladder cancer",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "surgery": "No"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: severe systemic disease",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "prior radiation conflicts with eligibility",
+          "patient": {
+            "country": "Japan",
+            "species": "Dog",
+            "cancer": "Bladder cancer",
+            "tumor_status": "Tumor still present / measurable",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "prior local management unknown",
+          "patient": {
+            "country": "Japan",
+            "species": "Dog",
+            "cancer": "Bladder cancer",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "prior surgery"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: prior radiation",
+              "exclusion: severe systemic disease",
+              "whether prior surgery is excluded",
+              "whether prior chemotherapy is excluded",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "reviewed_at": "2026-12-13T04:30:26.538202-05:00",
+      "previous_reviewed_at": "2026-12-05T11:08:09.118560-05:00"
+    }
+  ],
+  "actual_primary_evidence": [
+    "catalog-public-transport.json",
+    "catalog-archive-a-transport.json",
+    "japan-named-transport.json",
+    "independent-reconciliation-28-transport.json",
+    "copenhagen-web-study-evidence.json",
+    "northern-europe-primary-29-transport.json"
+  ]
+}
