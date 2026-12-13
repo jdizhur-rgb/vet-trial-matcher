@@ -1,0 +1,315 @@
+{
+  "run_id": "daily-20261213T030009-0500-2fdabe80",
+  "checked_at": "2026-12-13T09:48:52.154884+00:00",
+  "rows": [
+    {
+      "trial_id": "csu-glioma-verdinexor-only-2026",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/api/v1/studycontent-latest-version/836628/en",
+      "full_protocol_reverified": true,
+      "criteria": "Named CSU IACUC 6276: MRI brain tumor in an otherwise healthy dog, at least 10 kg, without prior tumor chemo or radiation. Breonna Kusick, Fort Collins. USD 700 enrollment drug payment, exams and follow-up primary tests covered.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "weight at the minimum qualifies for study screening",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "weight_known": true,
+            "weight_lb": 22.046226218
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required study chemotherapy",
+              "A brain tumor confirmed on MRI is sufficient for screening; pathology is not listed as mandatory. Otherwise healthy, no previous chemotherapy or radiation for this tumor; owners give oral verdinexor twice weekly and attend neurologic/MRI follow-up."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "9.8 kg is under minimum",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "weight_known": true,
+            "weight_lb": 21.60530169364
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "body weight unknown",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "weight_known": false
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "weight"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required study chemotherapy",
+              "minimum weight of 22.0 lb",
+              "A brain tumor confirmed on MRI is sufficient for screening; pathology is not listed as mandatory. Otherwise healthy, no previous chemotherapy or radiation for this tumor; owners give oral verdinexor twice weekly and attend neurologic/MRI follow-up."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "tamu-feline-small-cell-gi-lymphoma-wart",
+      "source_url": "https://studypages.com/api/v1/studycontent-latest-version/358215/en",
+      "full_protocol_reverified": true,
+      "criteria": "Native Texas A&M feline small-cell lymphoma page explicitly requires a seven-day gap after chemotherapy or corticosteroids before radiation; owner pays eligibility labs and possible overnight costs. Biopsy confirmed, difficult initial medication or relapse, within six-hour drive.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "biopsy confirmed feline candidate in screening",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "steroids": "Never",
+            "chemo": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required chemo washout days: 7",
+              "required steroid washout days: 7",
+              "required biopsy-confirmed small-cell gastrointestinal lymphoma",
+              "required residence within a six-hour drive of College Station",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "no radiation in treatment choices",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "steroids": "Never",
+            "chemo": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "ongoing corticosteroids need review rather than a seven-day assumption",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "steroids": "Currently taking",
+            "chemo": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "steroid washout"
+          ],
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required chemo washout days: 7",
+              "required steroid washout days: 7",
+              "required biopsy-confirmed small-cell gastrointestinal lymphoma",
+              "required residence within a six-hour drive of College Station",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "purdue-osa-functional-imaging-treatment-access",
+      "source_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "full_protocol_reverified": true,
+      "criteria": "Purdue current Functional Imaging arm recruits nonmetastatic appendicular OSA before amputation; imaging and study anesthesia funded and $2,000 hospital credit. It is neither paused COTC034 nor BDI.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "appendicular OSA preparing for surgery",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required anesthesia fit",
+              "exclusion: current immunosuppressive medications",
+              "whether prior local radiation is excluded",
+              "whether prior chemotherapy is excluded",
+              "whether prior immunotherapy is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "declines surgery",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "unknown metastasis requires screening",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "I don't know",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required anesthesia fit",
+              "exclusion: current immunosuppressive medications",
+              "whether prior local radiation is excluded",
+              "whether prior chemotherapy is excluded",
+              "whether prior immunotherapy is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "whether staging confirms no metastasis",
+              "Purdue must confirm pathology or cytology, absence of metastasis, ability to undergo anesthesia and amputation, and previous or current medicines including bisphosphonates and immune-modifying drugs."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "trial_id": "purdue-osa-biodynamic-imaging-treatment-access",
+      "source_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+      "full_protocol_reverified": true,
+      "criteria": "Purdue current BDI arm recruits for standard carboplatin five doses after amputation and a $1,000 hospital credit. Planned amputation and follow-up are part of arm-specific eligibility; variant diagnostic allowance is clinical review.",
+      "cases": [
+        {
+          "kind": "positive",
+          "name": "appendicular OSA for planned surgery and carboplatin",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required anesthesia fit",
+              "required study chemotherapy",
+              "whether prior local radiation is excluded",
+              "whether prior chemotherapy is excluded",
+              "whether prior immunotherapy is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "name": "declines both surgery and chemotherapy",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "osa_location": "Appendicular — limb bone",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude",
+          "unknown_contains": [],
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "name": "uncertain staging needs clinical evaluation",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "I don't know",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review",
+          "unknown_contains": [],
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required anesthesia fit",
+              "required study chemotherapy",
+              "whether prior local radiation is excluded",
+              "whether prior chemotherapy is excluded",
+              "whether prior immunotherapy is excluded",
+              "required study surgery/amputation has not yet been confirmed",
+              "whether staging confirms no metastasis",
+              "Purdue must review the diagnosis, compatible limb imaging and any biopsy result, anesthesia and amputation suitability, planned carboplatin, prior treatments and ability to return for follow-up for up to one year."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "case_total": 12,
+  "method": "Independently derived cases against native primary eligibility; existing matcher called once per patient. Input labels use the real form vocabulary."
+}
