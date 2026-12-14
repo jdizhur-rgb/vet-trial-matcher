@@ -1,0 +1,117 @@
+{
+  "run_id": "daily-20261214T030209-0500-a184f411",
+  "canonical_id": "csu-osa-car-t-met",
+  "evidence_read_at": [
+    "2026-12-14T08:22:09.046554+00:00",
+    "2026-12-14T08:33:15.506252+00:00"
+  ],
+  "actual_reads": [
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
+      "method": "http",
+      "attempted_at": "2026-12-14T08:22:05.725877+00:00",
+      "completed_at": "2026-12-14T08:22:09.046554+00:00",
+      "http_status": 200,
+      "sha256": "94236a23e34bf3f34c6e14c3ab9e686268a985ec1f820b2bf6afecb1a63b12ad",
+      "barrier": null,
+      "error": null,
+      "capture_id": "718f0ab0153755e1d88b",
+      "bytes": 41253,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named.json"
+    },
+    {
+      "url": "https://clinicaltrials.csuveterinaryhealth.org/s/car-t-cell-immunotherapy-for-metastatic-osteosarcoma-in-dogs-888207/?ref=gallery",
+      "method": "http",
+      "attempted_at": "2026-12-14T08:33:13.530153+00:00",
+      "completed_at": "2026-12-14T08:33:15.506252+00:00",
+      "http_status": 200,
+      "sha256": "30ba550067e09567c2945c6f395a9a2560802329e8904a5c717a7af98498bd11",
+      "barrier": null,
+      "error": null,
+      "capture_id": "02620490cee4ebf9f365",
+      "bytes": 38836,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-02.json"
+    }
+  ],
+  "identities": {
+    "AVMA_code": "VCT23005734",
+    "AVMA_public_id": 450020,
+    "LOCAL_IACUC": "3398",
+    "local_public_id": 888207
+  },
+  "status_site_funding": {
+    "registry_current_recruiting": true,
+    "fort_collins_address_match": true,
+    "local_funding_scope_read": true,
+    "current_contact_published": true
+  },
+  "previous_requires": {
+    "min_weight_kg": 20
+  },
+  "current_requires": {
+    "min_weight_kg_exclusive": 20
+  },
+  "finding": "Confirmed primary numeric comparator corrected; current local funded scope does not state a differing numeric cut. Old clinical dates retained.",
+  "unresolved": "Do not change interpretation of minimally measurable lung nodule diameter or assume all possible clinical eligibility information was confirmed.",
+  "independent_cases": [
+    {
+      "name": "2026-12-14 primary AVMA below 20 kg",
+      "patient": {
+        "country": "USA",
+        "species": "Dog",
+        "cancer": "Osteosarcoma",
+        "metastasis": "Confirmed metastases",
+        "surgery": "Yes",
+        "osa_location": "Appendicular — limb bone",
+        "weight_known": true,
+        "weight_lb": 44.070406209782
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "2026-12-14 primary AVMA exactly 20 kg",
+      "patient": {
+        "country": "USA",
+        "species": "Dog",
+        "cancer": "Osteosarcoma",
+        "metastasis": "Confirmed metastases",
+        "surgery": "Yes",
+        "osa_location": "Appendicular — limb bone",
+        "weight_known": true,
+        "weight_lb": 44.092452436
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "2026-12-14 primary AVMA just above 20 kg",
+      "patient": {
+        "country": "USA",
+        "species": "Dog",
+        "cancer": "Osteosarcoma",
+        "metastasis": "Confirmed metastases",
+        "surgery": "Yes",
+        "osa_location": "Appendicular — limb bone",
+        "weight_known": true,
+        "weight_lb": 44.114498662218004
+      },
+      "expected": "review"
+    },
+    {
+      "name": "2026-12-14 primary AVMA weight unknown",
+      "patient": {
+        "country": "USA",
+        "species": "Dog",
+        "cancer": "Osteosarcoma",
+        "metastasis": "Confirmed metastases",
+        "surgery": "Yes",
+        "osa_location": "Appendicular — limb bone",
+        "weight_known": false
+      },
+      "expected": "screen",
+      "unknown_contains": [
+        "weight strictly above 20 kg"
+      ]
+    }
+  ],
+  "selection_signature": "fe9f4db743819ff6e4107cf57fe84f23a8e1e97155c6c84fbb65f1b652f69e88"
+}
