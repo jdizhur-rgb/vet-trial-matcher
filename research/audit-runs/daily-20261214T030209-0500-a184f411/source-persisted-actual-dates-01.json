@@ -1,13 +1,13 @@
 {
   "run_id": "daily-20261214T030209-0500-a184f411",
-  "recorded_at": "2026-12-14T09:52:10.508553+00:00",
+  "recorded_at": "2026-12-14T09:57:43.831269+00:00",
   "unique_sources": 187,
-  "sources_with_observed_current_request": 154,
-  "unvisited_sources_retained": 33,
+  "sources_with_observed_current_request": 155,
+  "unvisited_sources_retained": 32,
   "status_counts": {
-    "reachable": 17,
+    "reachable": 18,
     "partial": 130,
-    "NO_CURRENT_REQUEST": 33,
+    "NO_CURRENT_REQUEST": 32,
     "unreachable": 7
   },
   "decisions": [
@@ -462,7 +462,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ]
     },
     {
@@ -700,19 +701,28 @@
     },
     {
       "source_id": "usa-wisconsin-oncology-studies",
-      "status": "NO_CURRENT_REQUEST",
-      "retained": {
+      "status": "partial",
+      "previous": {
         "last_checked": "2026-12-13",
         "last_checked_at": "2026-12-13T03:02:05.162459-05:00"
       },
-      "exact_holds": [
-        {
-          "url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
-          "decision": "do_not_request",
-          "original_url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
-          "observed_at": "2026-12-13T08:02:05.162459+00:00",
-          "origin": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
-        }
+      "current": {
+        "last_checked": "2026-12-14",
+        "last_checked_at": "2026-12-14T04:49:39.687270-05:00",
+        "last_check_time_basis": "exact_actual_attempt",
+        "last_result": "partial",
+        "last_http_status": 200,
+        "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
+        "content_sufficient": false,
+        "processing_complete": false
+      },
+      "actual_latest_route": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/10/Dec-2026-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
+      "current_successful_responses": 3,
+      "fingerprint_current": true,
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/wisconsin-institutional-alt-scope.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-02.json"
       ]
     },
     {
@@ -1891,7 +1901,8 @@
       "fingerprint_current": false,
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ]
     },
     {
@@ -2403,13 +2414,15 @@
         "processing_complete": false
       },
       "actual_latest_route": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/",
-      "current_successful_responses": 4,
+      "current_successful_responses": 5,
       "fingerprint_current": true,
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
       ]
     },
     {
@@ -2691,12 +2704,14 @@
         "processing_complete": false
       },
       "actual_latest_route": "https://www.tierspital.uzh.ch/kleintierklinik/kleintierchirurgie/studien-fluoreszenzfarbstoffe-tumorpatienten/",
-      "current_successful_responses": 1,
+      "current_successful_responses": 2,
       "fingerprint_current": true,
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
       ]
     },
     {
@@ -3181,30 +3196,29 @@
     },
     {
       "source_id": "usa-midwestern-animal-clinical-studies",
-      "status": "partial",
+      "status": "reachable",
       "previous": {
         "last_checked": "2026-12-13",
         "last_checked_at": "2026-12-13T03:06:49.881166-05:00"
       },
       "current": {
         "last_checked": "2026-12-14",
-        "last_checked_at": "2026-12-14T03:15:25.614677-05:00",
+        "last_checked_at": "2026-12-14T04:03:15.653300-05:00",
         "last_check_time_basis": "exact_actual_attempt",
-        "last_result": "partial",
+        "last_result": "reachable",
         "last_http_status": 200,
         "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
-        "content_sufficient": false,
-        "processing_complete": false
+        "content_sufficient": true,
+        "processing_complete": true
       },
-      "actual_latest_route": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
-      "current_successful_responses": 2,
+      "actual_latest_route": "https://clinics.midwestern.edu/animal-health-institute/companion-animal-clinic",
+      "current_successful_responses": 3,
       "fingerprint_current": true,
       "evidence_refs": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/midwestern-exact-roster-and-protocol.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
       ]
     },
     {

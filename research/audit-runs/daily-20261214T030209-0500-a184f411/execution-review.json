@@ -854,10 +854,11 @@
       "finding": "Маршрут https://www.jvcog.jp/clinical/index.html не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ],
       "remaining_available_steps": [
-        "Прочитать записанные разрешённые альтернативы: https://www.jvcog.jp/clinical/03rinsho.html, https://www.jvcog.jp/clinical/clinic-note.html, https://www.jvcog.jp/clinical/images/document.pdf, https://www.jvcog.jp/clinical/01rinsho.html"
+        "Разобрать только доступные отдельно опубликованные страницы JVCOG clinic-note, 01rinsho и PDF; index и точный 03rinsho удержаны независимо."
       ],
       "completion_basis": null,
       "current_official_content": false,
@@ -1849,11 +1850,12 @@
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
       "reviewed_at": "2026-12-14T08:44:00.825231+00:00",
-      "finding": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster.",
+      "finding": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster. Три запасных общих Purdue /ctr клинических адреса также удержаны точно; Purdue melanoma и другие свои индивидуальные маршруты не приравниваются к этим запретам.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ],
       "remaining_available_steps": [
         "Сверить другие разрешённые именные Purdue протоколы и официальные запасные индексы; master под точным запретом."
@@ -2102,15 +2104,17 @@
     {
       "source_id": "sponsor-leah-labs-clinical-trial",
       "reviewed_at": "2026-12-14T08:19:55.754561+00:00",
-      "finding": "Две подтверждённые площадки LEAH B-cell читаются по отдельности, Ohio из них не следует. Не переносились местные критерии и расходы на все площадки.",
+      "finding": "Две подтверждённые площадки LEAH B-cell читаются по отдельности, Ohio из них не следует. Не переносились местные критерии и расходы на все площадки. На доступном официальном Ohio State текущем перечне восьми онкологических записей именного LEAH CAR-T нет; смежные Ohio протоколы STS/OSA не подтверждают локальный слот. Missouri и Minnesota остаются отдельными подтверждениями из своих учреждений.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
       ],
       "remaining_available_steps": [
-        "Найти текущие клинические подтверждения Ohio отдельно от спонсорского общенационального предложения; проверить даты UMN/Missouri по локальным долям."
+        "Найти прямой дополнительный Ohio LEAH протокол, календарь и оплату у Ohio; не объявлять закрытие из неполного списка."
       ],
       "completion_basis": null,
       "current_official_content": true,
@@ -3052,21 +3056,21 @@
     },
     {
       "source_id": "usa-wisconsin-oncology-studies",
-      "reviewed_at": "2026-12-14T08:22:47.385382+00:00",
-      "finding": "У источника University of Wisconsin Veterinary Care Oncology маршрут https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology не дал сохранённого клинического текста. Точный итог транспорта: {'url': 'https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology', 'decision': 'do_not_request', 'original_url': 'https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology', 'observed_at': '2026-12-13T08:02:05.162459+00:00', 'origin': 'research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json'}. Декабрьский именной лист UW 01.12.2026 дополнительно подтверждает предоперационную MCT когорту; два именных документа прочитаны отдельно.",
+      "reviewed_at": "2026-12-14T09:53:30.446703+00:00",
+      "finding": "Разрешённый именной декабрьский список UW прочитан полностью: 7 онкологических строк. MCT (новое предоперационное), HBL/CHOP, 90Y-NM600 и FLASH — конкретные отдельные именные ветви; диагностика по крови, исследование носовой опухоли и поддерживающее исследование пробиотика остаются отдельными строками. Сведения MCT подтверждены ещё памяткой и согласием; точный master удержан. Полный независимый статус каждой строки институционального списка не считается доказанным.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/wisconsin-institutional-alt-scope.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-02.json"
       ],
       "remaining_available_steps": [
-        "Проверить отдельный разрешённый официальный именной маршрут University of Wisconsin Veterinary Care Oncology; удержанные точные адреса не повторять."
+        "Индивидуально сверить открытые условия остальных 6 строк актуального декабрьского PDF UW, в том числе актуальный статус исследований диагностики, бесплатные процедуры и выбор места; доступный PDF и imенные документы проверять раздельно."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
-      "catalog_comparison": "У источника University of Wisconsin Veterinary Care Oncology маршрут https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology не дал сохранённого клинического текста. Точный итог транспорта: {'url': 'https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology', 'decision': 'do_not_request', 'original_url': 'https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology', 'observed_at': '2026-12-13T08:02:05.162459+00:00', 'origin': 'research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json'}.",
+      "catalog_comparison": "Разрешённый именной декабрьский список UW прочитан полностью: 7 онкологических строк. MCT (новое предоперационное), HBL/CHOP, 90Y-NM600 и FLASH — конкретные отдельные именные ветви; диагностика по крови, исследование носовой опухоли и поддерживающее исследование пробиотика остаются отдельными строками. Сведения MCT подтверждены ещё памяткой и согласием; точный master удержан. Полный независимый статус каждой строки институционального списка не считается доказанным.",
       "roster_evidence_refs": [],
       "change_reviews": []
     },
@@ -4461,14 +4465,16 @@
     {
       "source_id": "germany-dvg-veterinary-clinical-studies",
       "reviewed_at": "2026-12-14T08:22:47.479457+00:00",
-      "finding": "Прочитан документ Klinische Studien in der Veterinärmedizin - dvg.de (https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/): 5 видимых строк, 39 сохранённых подписанных адресов.",
+      "finding": "Прочитан документ Klinische Studien in der Veterinärmedizin - dvg.de (https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/): 5 видимых строк, 39 сохранённых подписанных адресов. Швейцарская официальная fallback страница Zürich содержит свой общий клинический список; её собственные кошачьи/собачьи пункты сверяются отдельно и не доказывают текущую полноту реестра немецкой DVG.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
       ],
       "remaining_available_steps": [
-        "Сверить 3 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.dvg.de/wp-content/uploads/2026/05/26-05-11_260509-Flyer-FLASH-Studie.pdf."
+        "Сопоставить отдельные клинические DVG FLASH и названные листы с актуальными немецкими и швейцарскими площадками."
       ],
       "completion_basis": null,
       "current_official_content": true,
@@ -4769,44 +4775,28 @@
     },
     {
       "source_id": "usa-midwestern-animal-clinical-studies",
-      "reviewed_at": "2026-12-14T08:22:47.494231+00:00",
-      "finding": "Прочитан документ Animal Clinical Studies (https://www.midwestern.edu/research/CRS/clinical-studies-animals): 33 видимых строк, 81 сохранённых подписанных адресов. Именные разделы: Clinical Studies for Animals / Veterinary Clinic Trials / Completed Veterinary Clinical Studies / Clinical Research Services.",
+      "reviewed_at": "2026-12-14T09:55:49.694622+00:00",
+      "finding": "Текущий официальный Midwestern список содержит одну именованную каноническую лечебную онкологическую ветвь — Glendale chemotherapy. Свежая именная карточка совпадает по статусу приглашения, критериям и оплате. Опухолевые biomarkers/imaging в списке отдельно завершены и не являются набором. Дата и номер свободного слота не опубликованы.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/midwestern-exact-roster-and-protocol.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
       ],
-      "remaining_available_steps": [
-        "Сверить 1 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "Весь собственный текущий Midwestern список и единственный лечебный онкологический лист разобраны; отдельно сопоставлены архивные диагностические публикации.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": "Прочитан документ Animal Clinical Studies (https://www.midwestern.edu/research/CRS/clinical-studies-animals): 33 видимых строк, 81 сохранённых подписанных адресов. Именные разделы: Clinical Studies for Animals / Veterinary Clinic Trials / Completed Veterinary Clinical Studies / Clinical Research Services.",
-      "roster_evidence_refs": [],
-      "change_reviews": [
-        {
-          "document": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
-          "finding": "Именной Midwestern лист клинической химиотерапии собак; условия и ограничения должны относиться к местной когорте, а не другой группе.",
-          "catalog_impact": "Существующая запись; график визитов не календарный срок.",
-          "real_current_read_at": "2026-12-14T08:15:25.614677+00:00",
-          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
-        },
-        {
-          "document": "https://www.midwestern.edu/research/CRS/clinical-studies-animals",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
-          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
-          "finding": "Midwestern список разделяет veterinary study от общего research; есть отдельный canine chemotherapy leaf.",
-          "catalog_impact": "Выводы лечения только в именном протоколе, не по странице всех видов.",
-          "real_current_read_at": "2026-12-14T08:10:46.619350+00:00",
-          "basis": "read distinct current document and compared scope; an unresolved wider program remains possible"
-        }
-      ]
+      "roster_complete": true,
+      "protocols": [
+        "midwestern-glendale-canine-cancer-chemotherapy"
+      ],
+      "catalog_comparison": "Текущий официальный Midwestern список содержит одну именованную каноническую лечебную онкологическую ветвь — Glendale chemotherapy. Свежая именная карточка совпадает по статусу приглашения, критериям и оплате. Опухолевые biomarkers/imaging в списке отдельно завершены и не являются набором. Дата и номер свободного слота не опубликованы.",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
+      ],
+      "change_reviews": []
     },
     {
       "source_id": "spain-auna-oncology-clinical-studies",

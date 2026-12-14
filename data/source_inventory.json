@@ -4930,11 +4930,12 @@
       "fingerprint_routes": [
         "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php"
       ],
-      "last_run_source_finding": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster.",
+      "last_run_source_finding": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster. Три запасных общих Purdue /ctr клинических адреса также удержаны точно; Purdue melanoma и другие свои индивидуальные маршруты не приравниваются к этим запретам.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ],
       "last_check_time_basis": "exact_actual_attempt"
     },
@@ -6466,35 +6467,85 @@
       "master_url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
       "required_cadence": "daily",
       "recheck_after": "2026-10-20",
-      "last_checked": "2026-12-13",
-      "last_checked_at": "2026-12-13T03:02:05.162459-05:00",
-      "last_result": "unreachable",
-      "last_http_status": 403,
-      "content_fingerprint": "sha256:7b3d285724cb9c9c5312b16c82a0ad84ff5d1bbe41157dc5c3405c9c6d2384e4",
-      "fingerprint_method": "SHA-256 of the current official master response body; protocol-level comparison is separate.",
+      "last_checked": "2026-12-14",
+      "last_checked_at": "2026-12-14T04:49:39.687270-05:00",
+      "last_result": "partial",
+      "last_http_status": 200,
+      "content_fingerprint": "sha256:9ef36d6d7585595e04086e0af36b13a7c085b97ee691814dc44f1a511c49ad66",
+      "fingerprint_method": "SHA-256 of sorted exact successful response URLs and payload digests. Transport fingerprint is not current roster sufficiency.",
       "last_attempts": [
         {
-          "url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/MCT-Flyer.pdf",
           "method": "http",
-          "attempted_at": "2026-12-13T08:02:00.974365+00:00",
-          "completed_at": "2026-12-13T08:02:05.162459+00:00",
-          "http_status": 403,
-          "sha256": "4b799723a691611f23e5b41c11e31540752b65515ad1ad92000f45c842fae0f9",
-          "barrier": "explicit_http_denial",
-          "evidence_file": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+          "attempted_at": "2026-12-14T09:03:29.768293+00:00",
+          "completed_at": "2026-12-14T09:03:35.175484+00:00",
+          "http_status": 200,
+          "sha256": "a09e1d95dfc629d541d456494f04de90230c3c24d839d0092ced66b943277f86",
+          "barrier": null,
+          "error": null,
+          "capture_id": "f1dfce8b108dd1191908",
+          "bytes": 367781,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-02.json"
+        },
+        {
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/K9-MCT-Client-Consent-1.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:03:40.202456+00:00",
+          "completed_at": "2026-12-14T09:03:43.614636+00:00",
+          "http_status": 200,
+          "sha256": "e101e62967b64b59d1a194d3609e5d290d4d8a04268e583fb826c73dfde5a2b3",
+          "barrier": null,
+          "error": null,
+          "capture_id": "ff91e28e9e4e94be608c",
+          "bytes": 167315,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-02.json"
+        },
+        {
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/10/Dec-2026-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:49:34.008966+00:00",
+          "completed_at": "2026-12-14T09:49:39.020247+00:00",
+          "http_status": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "capture_id": "57538bd50c6c2ee477c8",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json"
+        },
+        {
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/10/Dec-2026-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:49:39.020544+00:00",
+          "completed_at": "2026-12-14T09:49:39.687270+00:00",
+          "http_status": 200,
+          "sha256": "bdeb7a5dad021c5511fbf52fe8744cc352fef2bc6f49683156225f6f51b87d73",
+          "barrier": null,
+          "error": null,
+          "capture_id": "3939990ca0f9f125d877",
+          "bytes": 259958,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json"
         }
       ],
-      "last_route_used": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
+      "last_route_used": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/10/Dec-2026-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
       "notes": "University of Wisconsin Veterinary Care Oncology: reviewed 1 configured current routes; readable=0, exact restrictions preserved=1. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "daily-20261213T030009-0500-2fdabe80",
+      "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
       "content_sufficient": false,
-      "processing_complete": true,
-      "last_run_source_finding": "Сегодняшние попытки: 403 explicit_http_denial. Полный текущий список не установлен.",
+      "processing_complete": false,
+      "last_run_source_finding": "Разрешённый именной декабрьский список UW прочитан полностью: 7 онкологических строк. MCT (новое предоперационное), HBL/CHOP, 90Y-NM600 и FLASH — конкретные отдельные именные ветви; диагностика по крови, исследование носовой опухоли и поддерживающее исследование пробиотика остаются отдельными строками. Сведения MCT подтверждены ещё памяткой и согласием; точный master удержан. Полный независимый статус каждой строки институционального списка не считается доказанным.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/wisconsin-institutional-alt-scope.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-02.json"
       ],
       "last_sufficient_audit_at": "2026-12-11T14:06:01.656830+00:00",
-      "previous_master_url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/"
+      "previous_master_url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/",
+      "last_check_time_basis": "exact_actual_attempt",
+      "fingerprint_routes": [
+        "https://www.vetmed.wisc.edu/wp-content/uploads/2026/10/Dec-2026-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
+        "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/K9-MCT-Client-Consent-1.pdf",
+        "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/MCT-Flyer.pdf"
+      ]
     },
     {
       "id": "usa-utsw-vroc-clinical-trials",
@@ -11002,7 +11053,8 @@
       "last_run_source_finding": "Маршрут https://www.jvcog.jp/clinical/index.html не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json"
       ],
       "last_sufficient_audit_at": "2026-12-07T04:11:37.780596-05:00",
       "last_check_time_basis": "exact_actual_attempt",
@@ -12452,9 +12504,35 @@
       "last_checked_at": "2026-12-14T03:34:04.575894-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:2af95b6a40625aadd783ee302d81bd443971cfdf56803428b9430febd754707a",
+      "content_fingerprint": "sha256:ea3a09078ac503303cc1d97d4cbc2dd73a4d2b7294cfd3068261ec5e80f5db7e",
       "fingerprint_method": "SHA-256 of sorted exact successful response URLs and payload digests. Transport fingerprint is not current roster sufficiency.",
       "last_attempts": [
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+          "method": "http",
+          "attempted_at": "2026-12-14T08:07:46.745548+00:00",
+          "completed_at": "2026-12-14T08:07:51.758257+00:00",
+          "http_status": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "capture_id": "bb810fc7b87d8a89de7c",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+          "method": "http",
+          "attempted_at": "2026-12-14T08:07:51.758405+00:00",
+          "completed_at": "2026-12-14T08:07:53.355163+00:00",
+          "http_status": 200,
+          "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
+          "barrier": null,
+          "error": null,
+          "capture_id": "c95b161dc9b6cd33100e",
+          "bytes": 300937,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+        },
         {
           "url": "https://leahlabs.com/",
           "method": "http",
@@ -12544,14 +12622,17 @@
         "https://leahlabs.com/",
         "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
         "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/",
-        "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+        "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+        "https://vmc.vet.osu.edu/clinical-trials-office/current-trials"
       ],
-      "last_run_source_finding": "Две подтверждённые площадки LEAH B-cell читаются по отдельности, Ohio из них не следует. Не переносились местные критерии и расходы на все площадки.",
+      "last_run_source_finding": "Две подтверждённые площадки LEAH B-cell читаются по отдельности, Ohio из них не следует. Не переносились местные критерии и расходы на все площадки. На доступном официальном Ohio State текущем перечне восьми онкологических записей именного LEAH CAR-T нет; смежные Ohio протоколы STS/OSA не подтверждают локальный слот. Missouri и Minnesota остаются отдельными подтверждениями из своих учреждений.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
       ],
       "last_sufficient_audit_at": "2026-12-13T04:16:55.432882-05:00",
       "last_check_time_basis": "exact_actual_attempt"
@@ -13744,7 +13825,7 @@
       "last_checked_at": "2026-12-14T03:54:05.561000-05:00",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:91036aab3e1666fc577640658e1c3ff27396204bad09d31607a3dd6e9887d8dc",
+      "content_fingerprint": "sha256:950cba61824d38fc9e7a2fd215872b300faf52a65990b60904fa7af5dc5bd494",
       "fingerprint_method": "SHA-256 of sorted exact successful response URLs and payload digests. Transport fingerprint is not current roster sufficiency.",
       "last_attempts": [
         {
@@ -13772,6 +13853,32 @@
           "capture_id": "da2eba2d613ab78fad1b",
           "bytes": 190505,
           "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "method": "http",
+          "attempted_at": "2026-12-14T08:13:08.895351+00:00",
+          "completed_at": "2026-12-14T08:13:13.904902+00:00",
+          "http_status": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "capture_id": "3cf28dc36ea70b3f5d65",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
+        },
+        {
+          "url": "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "method": "http",
+          "attempted_at": "2026-12-14T08:13:13.904966+00:00",
+          "completed_at": "2026-12-14T08:13:18.487281+00:00",
+          "http_status": 200,
+          "sha256": "91089bae02168a825a57248651ba67809b87172ccafc1b4ece421f6fe9505295",
+          "barrier": null,
+          "error": null,
+          "capture_id": "59c9a74c05113d012a78",
+          "bytes": 259692,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
         },
         {
           "url": "https://www.tierspital.uzh.ch/kleintierklinik/kleintierchirurgie/studien-fluoreszenzfarbstoffe-tumorpatienten/",
@@ -13818,13 +13925,16 @@
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: German Veterinary Medical Society clinical-study registry: 4 current route decisions; HTTP statuses [200, 404, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Klinische Studien in der Veterinärmedizin - dvg.de Skip to content Toggle Navigation Start Die DVG Der Verein Mitglied werden Fachgruppen Team Preise und Stiftungen Organigramm Desinfektion Konsiliarlabore Tagungen Indus 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
-        "https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/"
+        "https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/",
+        "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/"
       ],
-      "last_run_source_finding": "Прочитан документ Klinische Studien in der Veterinärmedizin - dvg.de (https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/): 5 видимых строк, 39 сохранённых подписанных адресов.",
+      "last_run_source_finding": "Прочитан документ Klinische Studien in der Veterinärmedizin - dvg.de (https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/): 5 видимых строк, 39 сохранённых подписанных адресов. Швейцарская официальная fallback страница Zürich содержит свой общий клинический список; её собственные кошачьи/собачьи пункты сверяются отдельно и не доказывают текущую полноту реестра немецкой DVG.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/strict-fallback-reconciliation-plan.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
       ],
       "last_sufficient_audit_at": "2026-12-13T05:03:50.731875-05:00",
       "last_check_time_basis": "exact_actual_attempt"
@@ -17115,10 +17225,10 @@
       ],
       "source_role": "Official trial/research discovery source; not a care location directory. Clinical access requires separate protocol-level qualification.",
       "last_checked": "2026-12-14",
-      "last_checked_at": "2026-12-14T03:15:25.614677-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-14T04:03:15.653300-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:117017af4730bd71addb415321870c6dffaa1774fc144a61310babf796c3785e",
+      "content_fingerprint": "sha256:060402fc5c46a4660c05144e6ddcf511af9d6722273e1949d03979aeb8c258bb",
       "fingerprint_method": "SHA-256 of sorted exact successful response URLs and payload digests. Transport fingerprint is not current roster sufficiency.",
       "last_attempts": [
         {
@@ -17172,25 +17282,38 @@
           "capture_id": "660c291ab0190fc832e1",
           "bytes": 38294,
           "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        },
+        {
+          "url": "https://clinics.midwestern.edu/animal-health-institute/companion-animal-clinic",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:03:11.812712+00:00",
+          "completed_at": "2026-12-14T09:03:15.653300+00:00",
+          "http_status": 200,
+          "sha256": "8289ad61ff4424ef558ae108b8e4cae658d98d6869448e73f5fef9156a1e66ce",
+          "barrier": null,
+          "error": null,
+          "capture_id": "d2776ec8fc8a49cfeac8",
+          "bytes": 77377,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
         }
       ],
       "last_route_used": "https://www.midwestern.edu/research/CRS/clinical-studies-animals",
       "notes": "Exact Midwestern 2026-rendered university clinical roster and chemotherapy study are distinct documents. Exact treatment after confirmed melanoma, hemangiosarcoma, mammary cancer, soft tissue sarcoma or spindle-cell carcinoma at Glendale is existing midwestern-glendale-canine-cancer-chemotherapy, includes exam, bloodwork and chemo; no hard calendar close. The named canine Ki-67 and blood biomarkers are sample/diagnostic. The imaging study expressly Completed, 2018; $200 toward its independently planned surgery is historical and cannot create a current surgical access route. Other posted studies are unrelated to anticancer treatment.",
       "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Midwestern University — Animal Clinical Studies: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Animal Clinical Studies Skip to main site navigation Skip to main content Open the search panel Search News & Stories Events Give to MWU Midwestern Clinics Directories Faculty & Staff Directory Offices, Departments & Cen 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
+        "https://clinics.midwestern.edu/animal-health-institute/companion-animal-clinic",
         "https://www.midwestern.edu/research/CRS/clinical-studies-animals",
         "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study"
       ],
-      "last_run_source_finding": "Прочитан документ Animal Clinical Studies (https://www.midwestern.edu/research/CRS/clinical-studies-animals): 33 видимых строк, 81 сохранённых подписанных адресов. Именные разделы: Clinical Studies for Animals / Veterinary Clinic Trials / Completed Veterinary Clinical Studies / Clinical Research Services.",
+      "last_run_source_finding": "Текущий официальный Midwestern список содержит одну именованную каноническую лечебную онкологическую ветвь — Glendale chemotherapy. Свежая именная карточка совпадает по статусу приглашения, критериям и оплате. Опухолевые biomarkers/imaging в списке отдельно завершены и не являются набором. Дата и номер свободного слота не опубликованы.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/midwestern-exact-roster-and-protocol.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
       ],
       "last_sufficient_audit_at": "2026-12-13T03:51:14.302149-05:00",
       "last_check_time_basis": "exact_actual_attempt"

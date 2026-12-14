@@ -1,0 +1,129 @@
+{
+  "run_id": "daily-20261214T030209-0500-a184f411",
+  "canonical_id": "osu-sts-mic-nk",
+  "current_open_ref": "turn269666163view1",
+  "current_roster_ref": "turn269666163view0",
+  "current_named_docs": [
+    {
+      "url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+      "method": "http",
+      "attempted_at": "2026-12-14T08:30:44.215029+00:00",
+      "completed_at": "2026-12-14T08:30:48.420780+00:00",
+      "http_status": 200,
+      "sha256": "975ba0bc4ce967f71822d82c62d2df51b45e54a67a4e67b46cc083d6beca7551",
+      "barrier": null,
+      "error": null,
+      "capture_id": "fbf078348bbb05400874",
+      "bytes": 277197,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json"
+    },
+    {
+      "url": "https://vmc.vet.osu.edu/sites/default/files/documents/7.14.2026-bracha_k9-sts_web-posting_as.pdf#page=1",
+      "method": "http",
+      "attempted_at": "2026-12-14T09:49:45.226183+00:00",
+      "completed_at": "2026-12-14T09:49:50.402562+00:00",
+      "http_status": 200,
+      "sha256": "3d55483046757ddb05f7fcd36bcc8152bf3091da508dbf30ecf83c1a248d371d",
+      "barrier": null,
+      "error": null,
+      "capture_id": "0ef847b11917c1f39c12",
+      "bytes": 234896,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json"
+    },
+    {
+      "url": "https://vmc.vet.osu.edu/sites/default/files/documents/12.17.2025-bracha_k9-sts_web-posting_as.pdf",
+      "method": "http",
+      "attempted_at": "2026-12-14T09:17:36.358886+00:00",
+      "completed_at": "2026-12-14T09:17:40.671764+00:00",
+      "http_status": 200,
+      "sha256": "71cf4825680e3239757b90cb809a5812a4821abc67a9c6d188c9767c1b1b5744",
+      "barrier": null,
+      "error": null,
+      "capture_id": "5cb16747e0e19530adeb",
+      "bytes": 265076,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-03.json"
+    },
+    {
+      "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+      "method": "http",
+      "attempted_at": "2026-12-14T08:07:51.758405+00:00",
+      "completed_at": "2026-12-14T08:07:53.355163+00:00",
+      "http_status": 200,
+      "sha256": "19f6d463aad0f1cfc10161fb284fc97cc9919ccd0471a1d222cbb74fa5fa1014",
+      "barrier": null,
+      "error": null,
+      "capture_id": "c95b161dc9b6cd33100e",
+      "bytes": 300937,
+      "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+    }
+  ],
+  "previous_excludes": {
+    "prior_local_radiation": true,
+    "immunosuppressive": true
+  },
+  "current_excludes": {
+    "prior_local_radiation": true,
+    "immunosuppressive": true,
+    "immunodeficiency": true
+  },
+  "clinical_change": "An explicit protocol exclusion for a history of immune deficiency is now represented separately from immunosuppressant use. The existing intake has no patient question for a diagnosis of immune deficiency; the matcher lists this for prescreen. No claim of an automated immune-deficiency yes/no input.",
+  "location": "Ohio State University Veterinary Medical Center, Columbus, OH",
+  "funding": "Trial-related procedures after enrollment, plus $700 on completion; older flyer $800 superseded by displayed July 2026 PDF/current named page.",
+  "contact": "Bracha and Ohio State Clinical Trials Office; unchanged",
+  "independent_cases": [
+    {
+      "name": "2026-12-14 Ohio State: no immunosuppressive medications does not answer history of immune deficiency",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "localized": "Yes",
+        "radiation": "Never",
+        "immunosuppressive": "No"
+      },
+      "expected": "review",
+      "unknown_contains": [
+        "immunodeficiency"
+      ]
+    },
+    {
+      "name": "2026-12-14 Ohio State: known immunosuppressive medication is independently exclusionary",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "localized": "Yes",
+        "radiation": "Never",
+        "immunosuppressive": "Yes"
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "2026-12-14 Ohio State: unknown immune history remains prescreen, no likely match",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Soft tissue sarcoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "localized": "Yes",
+        "radiation": "Never",
+        "immunosuppressive": "I don't know"
+      },
+      "expected": "review",
+      "unknown_contains": [
+        "immunodeficiency",
+        "immunosuppressive medication"
+      ]
+    }
+  ],
+  "previous_review": {
+    "reviewed_at": "2026-12-13T05:19:27.455462-05:00",
+    "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/uf-virginia-ohio-barc-review.json",
+    "primary_evidence_review_run": "daily-20261213T030009-0500-2fdabe80"
+  }
+}

@@ -2099,9 +2099,9 @@
     },
     {
       "trial_id": "osu-sts-mic-nk",
-      "source_url": "https://vmc.vet.osu.edu/sites/default/files/documents/7.14.2026-bracha_k9-sts_web-posting_as.pdf",
-      "reviewed_at": "2026-12-13T05:19:27.455462-05:00",
-      "criteria": "OSU Columbus/Bracha: cytology/histology локализованная STS, исключены иммунодефицит, иммуносупрессия и прежняя RT на очаг. Анти-MIC + NK, покрыты процедуры после отбора и $700 по завершении. Отдельно от FAP CAR-T. Точная дата cutoff не опубликована.",
+      "source_url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+      "reviewed_at": "2026-12-14T09:55:24.006280+00:00",
+      "criteria": "Current Ohio State Columbus protocol: otherwise healthy dogs with localized cytology- or histology-confirmed soft tissue sarcoma. Immune deficiency and a need for immunosuppressants are separate exclusions; prior local radiation to the tumor also excludes. The clinical team confirms history of immune deficiency. The trial pays study procedures and $700 on completion; official local contacts verified; no calendar cutoff.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -2296,21 +2296,83 @@
             "radiation": "Never"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-14 Ohio State: no immunosuppressive medications does not answer history of immune deficiency",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "immunodeficiency"
+          ]
+        },
+        {
+          "name": "2026-12-14 Ohio State: known immunosuppressive medication is independently exclusionary",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-14 Ohio State: unknown immune history remains prescreen, no likely match",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "immunodeficiency",
+            "immunosuppressive medication"
+          ]
         }
       ],
-      "selection_sha256": "a6798ce5cf62c6b1ccd438e02a56df83b7688cad53284a63d2d8274c5681061a",
+      "selection_sha256": "bc60c7b672b53bef374d0fe665b3482f8471fb970f2ed8d1d848932b59991c78",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261213T030009-0500-2fdabe80",
+      "primary_evidence_review_run": "daily-20261214T030209-0500-a184f411",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "manual-20261205T143841-0500",
       "previous_reviewed_at": "2026-12-08T05:23:18.013148-05:00",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/ohio-reachglio-current-protocol-reconciliation.json",
       "primary_evidence_key": "560c738712850710a03d",
-      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/uf-virginia-ohio-barc-review.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/ohio-sts-immune-status-current-decision.json",
       "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/ohio-reachglio-current-protocol-reconciliation.json",
-      "source_read_at": "2026-12-08T03:17:21.755460-05:00",
+      "source_read_at": "2026-12-14T09:49:50.402562+00:00",
       "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/uf-virginia-ohio-barc-review.json",
-      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-05.json"
+      "current_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/ohio-sts-immune-status-current-decision.json",
+      "previous_review": {
+        "reviewed_at": "2026-12-13T05:19:27.455462-05:00",
+        "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/uf-virginia-ohio-barc-review.json",
+        "primary_evidence_review_run": "daily-20261213T030009-0500-2fdabe80"
+      },
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/ohio-sts-immune-status-current-decision.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/ohio-jvcog-public-open-capsules.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/clinical-calendar-f14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+      ]
     },
     {
       "trial_id": "ethos-gilvetmab-melanoma",
@@ -18675,7 +18737,7 @@
     {
       "trial_id": "midwestern-glendale-canine-cancer-chemotherapy",
       "source_url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
-      "reviewed_at": "2026-12-10T03:46:10.833337-05:00",
+      "reviewed_at": "2026-12-14T09:55:49.688902+00:00",
       "criteria": "Midwestern University Glendale canine cancer chemotherapy, active owner route in clinical index. Dogs ≥12 months and validated one of the named malignant cancers; prior corticosteroids, chemotherapy, immunotherapy or radiation ineligible; no planned anesthetic procedure during study; assess concurrent disease. Exam, bloodwork and chemotherapy covered, other costs unpublished. Contacts Dr. Kara Thomas and Dr. Natacha Montalvo are on the exact page. No calendar cutoff.",
       "full_protocol_reverified": true,
       "cases": [
@@ -19151,23 +19213,24 @@
       "previous_reviewed_at": "2026-12-05T16:05:47.748926-05:00",
       "source_evidence_file": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
       "primary_evidence_key": "f5b7ae90dfd2446848af",
-      "primary_evidence_review_run": "daily-20261209T030015-0500-d964460f",
+      "primary_evidence_review_run": "daily-20261214T030209-0500-a184f411",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261209T030015-0500-d964460f",
-      "primary_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/midwestern-exact-roster-and-protocol.json",
       "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/zurich-northeast-full-protocol-review.json",
-      "source_read_at": "2026-12-09T04:09:06.174881-05:00",
+      "source_read_at": "2026-12-14T08:15:25.614677+00:00",
       "current_primary_evidence": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
       "evidence_refs": [
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-09.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/mainwave07-06-d9-transport.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/independent-cases-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/issue-decisions-wave-13.json",
-        "research/audit-runs/daily-20261209T030015-0500-d964460f/completed-protocol-date-sync-18.json",
-        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/clinical-individual-findings-04.json",
-        "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/independent-current-cases-02.json"
-      ]
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/midwestern-exact-roster-and-protocol.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/calendar-alt-01.json"
+      ],
+      "previous_review": {
+        "reviewed_at": "2026-12-10T03:46:10.833337-05:00",
+        "primary_evidence_ref": "research/audit-runs/daily-20261209T030015-0500-d964460f/direct08-01-d9-transport.json",
+        "primary_evidence_review_run": "daily-20261209T030015-0500-d964460f"
+      }
     },
     {
       "trial_id": "csu-feline-scgl-radiotherapy-iacuc8528",
