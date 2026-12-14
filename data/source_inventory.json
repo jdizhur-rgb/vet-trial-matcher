@@ -7256,10 +7256,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-14",
-      "last_checked_at": "2026-12-14T03:33:36.253850-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-14T05:10:21.396406-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:b89a51817562cbbc79b87de72483a540a2de4c6e9c2c8d36af7f3365c72247d9",
+      "content_fingerprint": "sha256:906709d7ad645b0bf899c5bad4eb01895a3c927f960a661d7385fbec4159574a",
       "fingerprint_method": "SHA-256 of sorted exact successful response URLs and payload digests. Transport fingerprint is not current roster sufficiency.",
       "last_attempts": [
         {
@@ -7482,13 +7482,78 @@
           "capture_id": "f4deed3e523e4f2cddec",
           "bytes": 49069,
           "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json"
+        },
+        {
+          "url": "https://www.ovchsc.ca/contact-ovc-health-sciences-centre/",
+          "method": "http",
+          "attempted_at": "2026-12-14T10:09:24.926241+00:00",
+          "completed_at": "2026-12-14T10:09:29.950100+00:00",
+          "http_status": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "capture_id": "f815805aacd094ade567",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-geo14.json"
+        },
+        {
+          "url": "https://www.ovchsc.ca/files/2026/02/451365-What-to-Expect-when-Visiting-the-OVC-Companion-Animal-Hospital-Jan-2026.pdf#page=2",
+          "method": "http",
+          "attempted_at": "2026-12-14T10:09:24.928789+00:00",
+          "completed_at": "2026-12-14T10:09:29.951262+00:00",
+          "http_status": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "error": "curl: (28) Connection timed out after 5003 milliseconds",
+          "capture_id": "5c97f989e3984bd161f3",
+          "bytes": 0,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-geo14.json"
+        },
+        {
+          "url": "https://www.ovchsc.ca/contact-ovc-health-sciences-centre/",
+          "method": "http",
+          "attempted_at": "2026-12-14T10:09:29.950666+00:00",
+          "completed_at": "2026-12-14T10:09:30.868062+00:00",
+          "http_status": 403,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "barrier": "explicit_http_denial",
+          "error": null,
+          "capture_id": "2baf5d934900612ab860",
+          "bytes": 118,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-geo14.json"
+        },
+        {
+          "url": "https://www.ovchsc.ca/files/2026/02/451365-What-to-Expect-when-Visiting-the-OVC-Companion-Animal-Hospital-Jan-2026.pdf#page=2",
+          "method": "http",
+          "attempted_at": "2026-12-14T10:09:29.951647+00:00",
+          "completed_at": "2026-12-14T10:09:30.867623+00:00",
+          "http_status": 403,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "barrier": "explicit_http_denial",
+          "error": null,
+          "capture_id": "d6d18b12b6b9c9d5e004",
+          "bytes": 118,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-geo14.json"
+        },
+        {
+          "url": "https://ovcclinicaltrials.uoguelph.ca/location-of-facilities/",
+          "method": "http",
+          "attempted_at": "2026-12-14T10:10:17.024389+00:00",
+          "completed_at": "2026-12-14T10:10:21.396406+00:00",
+          "http_status": 200,
+          "sha256": "7d42cb20f3ffd90a4a92430c5d592db8acbd23c65730213866a39eaf59f0cfdc",
+          "barrier": null,
+          "error": null,
+          "capture_id": "68fef37214f6117342f2",
+          "bytes": 45283,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/uog-facilities14.json"
         }
       ],
       "last_route_used": "https://ovcclinicaltrials.uoguelph.ca/",
       "notes": "Current native Ontario Veterinary College root and both species rosters; three active treatment entries already canonical, separate canine PDT on hold, observational studies filtered out. Five source-level decisions, independent per-trial requirements separately tracked.",
       "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Current OVC canine and feline oncology rosters were read. HIFU osteosarcoma, Palladia oral melanoma, and feline porphysome PDT reconcile to catalog IDs; diagnostic/prognostic studies are not treatments and the canine porphysome oral-tumor study is explicitly ON HOLD. Active treatment identities are already canonical. The canine porphysome study is held and is recorded as a closed lead rather than added to matching. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://ovcclinicaltrials.uoguelph.ca/",
@@ -7499,17 +7564,17 @@
         "https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/",
         "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
         "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
-        "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/"
+        "https://ovcclinicaltrials.uoguelph.ca/exploring-a-novel-nanoparticle-combined-with-light-therapy-to-treat-oral-tumours-in-dogs/",
+        "https://ovcclinicaltrials.uoguelph.ca/location-of-facilities/"
       ],
-      "last_run_source_finding": "Прочитан документ OVC Clinical Trials (https://ovcclinicaltrials.uoguelph.ca/): 10 видимых строк, 27 сохранённых подписанных адресов. Именные разделы: OVC Clinical Trials / OVC Clinical Trials / Actively Recruiting Participants / Impact on Human Health Research.",
+      "last_run_source_finding": "Два официальных видовых OVC списка разобраны по каждому имени: canine Palladia и HIFU, feline porphysome PDT остаются текущими; canine porphysome PDT on hold; canine thyroid staining on hold. Biobank, OSA blood test, mobile app and T-cell prognosis не подменяют лечебный набор. Независимый AVMA VCT24005799 подтверждает Guelph для кошек. Основной удержанный внутренний маршрут не запрашивался.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-current-sites-and-roster.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/uog-facilities14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-geo14.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/ovc-postals14.json"
       ],
       "last_sufficient_audit_at": "2026-12-13T03:58:26.859297-05:00",
       "last_check_time_basis": "exact_actual_attempt"

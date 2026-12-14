@@ -1,0 +1,82 @@
+{
+  "run_id": "daily-20261214T030209-0500-a184f411",
+  "checked_at": "2026-12-14T10:13:04.429465+00:00",
+  "scope": "Three known OVC trials, structured physical sites, no change in trial treatment or matchable cardinality.",
+  "preliminary_build_attempts": [
+    {
+      "log": "ovc14-matcher.log",
+      "outcome": "FAIL_ADDRESS_PREFLIGHT",
+      "evidence": [
+        "ADDRESS_PREFLIGHT {\"centers\": 87, \"coverage_placeholders\": 10, \"missing_centers\": 0, \"missing_sites\": 2, \"physical_sites\": 104}",
+        "AssertionError: Address preflight failed: {\"centers\": [], \"sites\": [{\"country\": \"Canada\", \"name\": \"Ontario Veterinary College Health Sciences Centre\", \"region\": \"North America\", \"trial_id\": \"ca-ovc-oral-melanoma-palladia\"}, {\"country\": \"Canada\", \"name\": \"The Hospital for Sick Children (SickKids)\", \"region\": \"North America\", \"trial_id\": \"ca-ovc-osa-hifu\"}]}"
+      ]
+    },
+    {
+      "log": "ovc14-matcher-r2.log",
+      "outcome": "FAIL_ADDRESS_PREFLIGHT",
+      "evidence": [
+        "ADDRESS_PREFLIGHT {\"centers\": 87, \"coverage_placeholders\": 10, \"missing_centers\": 0, \"missing_sites\": 2, \"physical_sites\": 104}",
+        "AssertionError: Address preflight failed: {\"centers\": [], \"sites\": [{\"country\": \"Canada\", \"name\": \"Ontario Veterinary College Health Sciences Centre\", \"region\": \"North America\", \"trial_id\": \"ca-ovc-oral-melanoma-palladia\"}, {\"country\": \"Canada\", \"name\": \"The Hospital for Sick Children (SickKids)\", \"region\": \"North America\", \"trial_id\": \"ca-ovc-osa-hifu\"}]}"
+      ]
+    }
+  ],
+  "address_preflight_corrected": "Retained approved Guelph postcode on separately reverified street and center; official Toronto hospital map and accessibility compliance form give Toronto street and postcode. All three current source-derived selection signatures updated before publication.",
+  "actual_validator_lines": [
+    "RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py",
+    "MATCHER_TAXONOMY_SYNC_OK",
+    "MATCHER_DATA_OK total=169 treatment=162 access=7",
+    "RUN node scripts/test_matcher_catalog_loading.js",
+    "RUN node scripts/test_matcher_selection.js",
+    "SOURCE_DERIVED_SELECTION_OK public_reviewed=169/169 pending=0 retained_reviews=189 cases=1770",
+    "MATCHER_SELECTION_OK canonical=346 public=169 checks=1622 criteria=227",
+    "RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py",
+    "MATCHER_SELECTION_PARITY_OK public=169 disease_checks=20280",
+    "TUFTS_OSA_COHORT_PARITY_OK cases=17",
+    "PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK",
+    "TARGETED_ACCESS_AND_HISTORY_PARITY_OK",
+    "RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py",
+    "ADDRESS_PREFLIGHT {\"centers\": 87, \"coverage_placeholders\": 10, \"missing_centers\": 0, \"missing_sites\": 0, \"physical_sites\": 104}",
+    "MATCHER_TAXONOMY_SYNC_OK",
+    "MATCHER_DATA_OK total=169 treatment=162 access=7",
+    "PRODUCTION_SYNC_OK total=169 treatment=162 access=7 matcher_ids=169 internal_links=7755",
+    "MATCHER_LOGIC_OK trials=169 mct=6 yasha=0 mammary=5 osteosarcoma=17 bladder=6 brain=8",
+    "SOURCE_DERIVED_SELECTION_OK public_reviewed=169/169 pending=0 retained_reviews=189 cases=1770",
+    "MATCHER_SELECTION_OK canonical=346 public=169 checks=1622 criteria=227",
+    "MATCHER_SELECTION_PARITY_OK public=169 disease_checks=20280",
+    "TUFTS_OSA_COHORT_PARITY_OK cases=17",
+    "PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK",
+    "TARGETED_ACCESS_AND_HISTORY_PARITY_OK",
+    "RUN node scripts/test_matcher_logic.js",
+    "MATCHER_LOGIC_OK trials=169 mct=6 yasha=0 mammary=5 osteosarcoma=17 bladder=6 brain=8",
+    "RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/validate_production_sync.py",
+    "PRODUCTION_SYNC_OK total=169 treatment=162 access=7 matcher_ids=169 internal_links=7755",
+    "DAILY_MATCHER_CHECKS_PASS"
+  ],
+  "sanitation": {
+    "records": 346,
+    "partial_records": 5,
+    "known_unresolved": 5,
+    "new_partial_records": [],
+    "resolved_but_still_queued": [
+      "au-uq-enzistat-solid-tumors-2026",
+      "eu-ch-sinonasal-heterogeneous-rt",
+      "fr-fregis-chemodectoma-thermoablation",
+      "fr-fregis-hepatic-embolization",
+      "fr-fregis-hepatic-tumor-thermoablation",
+      "nl-utrecht-osteosarcoma-oncolytic-virus-access",
+      "uk-rvc-insulinoma-toceranib"
+    ]
+  },
+  "probable_duplicate_audit": {
+    "mode": "audit",
+    "effective_matchable_treatments": 162,
+    "probable_duplicates": 0,
+    "pairs": []
+  },
+  "generated_site_sha256": {
+    "seo/site/matcher/trials.json": "0da5605135ccc9cfb46ba094ede2a7c190491119a1de8dd6561671bf0499f956",
+    "seo/site/matcher/matcher.js": "510a0f63e8403b959f052d259c54b2f1d1afff7df531cc52f002d20229bdc68c",
+    "seo/static/matcher/trials.json": "0da5605135ccc9cfb46ba094ede2a7c190491119a1de8dd6561671bf0499f956"
+  },
+  "production_readback": "pending as of local validation"
+}
