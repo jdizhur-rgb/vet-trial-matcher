@@ -1,0 +1,559 @@
+{
+  "run_id": "daily-20261214T030209-0500-a184f411",
+  "source_decisions": [
+    {
+      "source_id": "directory-dogcancertcc-clinical-trials",
+      "document": "https://www.dogcancertcc.com/clinical-trials",
+      "finding": "В индексе TCC отражены отдельные исследования мочевого пузыря и ссылки на организаторов; каталог поддержки не является текущим реестром протоколов.",
+      "next_step": "Разобрать именные ссылки как отдельные когорты, особенно Purdue и NC State, вместо вывода о статусе всей группы TCC.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "directory-veterinary-cancer-society",
+      "document": "https://vetcancersociety.org/resources/clinical-trials/",
+      "finding": "Свежая VCS страница — перечень учреждений и ссылка на AVMA, а не самостоятельный набор VCS. Общие названия клиник не дают статусов их протоколов.",
+      "next_step": "Сверить фактические исходящие адреса с текущими официальными реестрами и не повторять удержанные старые ссылки.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "es-hifasvet-oncology-research",
+      "document": "https://hifasvet.com/id/",
+      "finding": "На странице I+D видны собственные истории и исследования добавок; конкретный приведённый клинический случай относится к воспалительной носовой патологии, а одна из работ — к атопии. Не считаю их онкологическим набором.",
+      "next_step": "Найти именной ветеринарный протокол Hifas Vet по конкретной опухоли и клинике; текст о переносимости не подтверждает набор.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "foundation-dog-cancer-foundation-trial-directory",
+      "document": "https://www.dogcancerfoundation.org/clinical-trials-for-dogs-with-cancer",
+      "finding": "В сегодняшнем справочнике перечислены клинические индексы, а отличимая прямая именная ветка — Familiar FAM‑010 в Urbana, Illinois. Формулировка не превращает каждый центр из списка в новый набор.",
+      "next_step": "Перечитать точную карточку Familiar и сопоставить окно после операции и оплату с illinois-fam010-splenic-hemangiosarcoma.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "foundation-morris-penn-urothelial-gilvetmab-rt",
+      "document": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
+      "finding": "Маршрут https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined не запрашивался по точному ограничению из research/audit-runs/manual-20261205T070233-0500/segment-0848/exact-route-control.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Morris Animal Foundation — Penn canine bladder cancer RT/gilvetmab project.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "foundation-perseus-clinical-trial-discovery",
+      "document": "https://www.theperseusfoundation.com/clinical-trials",
+      "finding": "Страница объясняет фазы испытаний и отсылает в исследовательские учреждения; собственные именные текущие когорты из прочитанного вводного текста не следуют.",
+      "next_step": "Сопоставить групповые ссылки Missouri и Wisconsin с доступными текущими именными списками и их точными ограничениями.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "fr-armonia-current-clinical-studies",
+      "document": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+      "finding": "Маршрут https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/ не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов CHV AniCura Armonia current clinical studies.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "global-pettrialfinder-secondary",
+      "document": "https://www.pettrialfinder.com/",
+      "finding": "На домашней странице отображается интерфейс подбора, но полноценного списка текущих карточек в захваченном HTML нет. Это вторичный источник.",
+      "next_step": "Сверить разрешённый публичный browse/index, если есть; найденное учреждение не доказательство дубля протокола.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "global-vettrials-directory",
+      "document": "https://vettrials.org/",
+      "finding": "На основном адресе VetTrials доступна оболочка каталога собак, кошек и лошадей; видимого именного онкологического списка в главной нет.",
+      "next_step": "Проверить предусмотренный публичный oncology/browse маршрут и первичные карточки найденных лидов.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "in-ivri-oncology-research",
+      "document": "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+      "finding": "Точный PDF IVRI — объявление о вакансии на финансируемый проект по собачьим маммарным опухолям; квалификация сотрудников не является критериями животных и приглашением владельцев.",
+      "next_step": "Проверить разрешённую официальную клиническую публикацию IVRI, отдельно от кадрового объявления.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "japan-icat-translational-cancer-research",
+      "document": "https://www.cure-cancer.jp/",
+      "finding": "Точный маршрут https://www.cure-cancer.jp/ не дал читаемого клинического списка: 0 curl: (28) Connection timed out after 5005 milliseconds; 503. Это результат этой попытки, не изменение статуса протокола.",
+      "next_step": "Проверить точный Web-маршрут https://www.cure-cancer.jp/, если нет отказа действия, и допустимые первичные альтернативы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "japan-jsamc-current-clinical-trials",
+      "document": "https://www.jsamc.jp/dr_info/clinical/clinical07.html",
+      "finding": "Маршрут https://www.jsamc.jp/dr_info/clinical/clinical07.html не запрашивался по точному ограничению из research/audit-runs/daily-20261029T030505-0400/discovery-primary-2.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.cure-cancer.jp/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "japan-jvcog-current-clinical-trials",
+      "document": "https://www.jvcog.jp/clinical/index.html",
+      "finding": "Маршрут https://www.jvcog.jp/clinical/index.html не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.jvcog.jp/clinical/03rinsho.html, https://www.jvcog.jp/clinical/clinic-note.html, https://www.jvcog.jp/clinical/images/document.pdf, https://www.jvcog.jp/clinical/01rinsho.html",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "japan-nagai-clinical-announcements",
+      "document": "https://www.nagai-animal-hospital.com/news/",
+      "finding": "Японский список Nagai показывает отдельные публикации о желудочной аденокарциноме, остеосаркоме, HSA, HS и новый препарат. В нём есть отдельная именная ссылка с формулировкой о наборе.",
+      "next_step": "Прочитать именное объявление 824021 и отличающиеся названные страницы без вывода о текущем наборе по заголовку.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "japan-vmdp-clinical-development",
+      "document": "https://www.vmdp.jp/development/",
+      "finding": "Маршрут https://www.vmdp.jp/development/ не запрашивался по точному ограничению из research/audit-runs/daily-20261118T030402-0500/public-evidence.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов VMDP — public veterinary clinical-development programmes.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json"
+      ]
+    },
+    {
+      "source_id": "japan-yamaguchi-vmc-clinical-trials",
+      "document": "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html",
+      "finding": "В текущем именном меню Anti‑CD20 для собак с лимфоидной опухолью отделён от PD‑1, неонкологической программы и забора крови для диагностики. Когорты не объединены.",
+      "next_step": "Сверить актуальные PD‑1 условия, доступность центра и отличия от Kamogawa; подтвердить jp-yamaguchi-canine-lymphoid-anti-cd20 на уровне точной когорты.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "jp-jasmine-oncology-studies",
+      "document": "https://jasmine-vet.co.jp/ref/study/",
+      "finding": "Публичное описание JASMINE называет отдельное исследование лучевой терапии собачьей назальной аденокарциномы, проводимое Azabu и Nihon; JASMINE описывает путь направления, а не третью доказанную площадку.",
+      "next_step": "Найти разрешённые именные документы Azabu/Nihon, чтобы отличить локальные лучевые протоколы и актуальный приём.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+      ]
+    },
+    {
+      "source_id": "kr-namc-solid-tumor-study",
+      "document": "https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23",
+      "finding": "Маршрут https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23 не запрашивался по точному ограничению из research/audit-runs/daily-20261022T030531-0400/web-13.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Nowon Animal Medical Center solid-tumour invitation.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "netherlands-utrecht-interventional-oncology",
+      "document": "https://vetoncology.sites.uu.nl/research/interventional/",
+      "finding": "Маршрут https://vetoncology.sites.uu.nl/research/interventional/ не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Utrecht University Veterinary Oncology Group.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "netherlands-utrecht-owner-trial-index",
+      "document": "https://diergeneeskunde.nl/onderzoek/",
+      "finding": "В пациентском списке отдельно видны вирусная терапия OSA, лимфома, мозг, феохромоцитома и Flatcoated Retriever. Не все пять являются лечебными когортами.",
+      "next_step": "Прочитать пять отдельных карточек и сверить клетки доступа/даты до оценки статуса или нового добавления.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "pl-sggw-nanooncology-research",
+      "document": "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
+      "finding": "Исходный англоязычный URL перенаправляется на общий факультет SGGW; в прочитанном результате нет первичного именного пациентского набора.",
+      "next_step": "Искать новый разрешённый официальный именной материал лаборатории; не переносить прежнее описание нанопроектов на текущий набор.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
+      "document": "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/",
+      "finding": "Маршрут https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/ не запрашивался по точному ограничению из research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов NUS engineered MSC/5-flucytosine canine cancer study report.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-akston-oncology-pipeline",
+      "document": "https://www.akstonbio.com/pipeline/",
+      "finding": "Получена общая страница Pipeline Akston, но в видимой части нет отдельного авторитетного набора точной онкологической когорты; риск оболочки нужно проверить.",
+      "next_step": "Проверить отдельные официальные страницы Akston и точные Purdue/AVMA по AKS‑701d, сохранив различия разрабатываемых когорт.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-curelab-veterinary-research",
+      "document": "https://www.curelaboncology.com/comparative-medicine-and-veterinary-research/",
+      "finding": "Спонсор описывает прежний Elenagen pilot у собак и кошек с разными опухолями. Названные прежние эффекты и общая биомедицинская навигация не открывают новый набор.",
+      "next_step": "Сверить раздел Dogs & Cats и отдельное настоящее приглашение на лечение, если опубликовано.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-elias-clinical-studies",
+      "document": "https://eliasanimalhealth.com/clinical-studies/",
+      "finding": "ELIAS на актуальном списке явно показывает закрытый набор для двух отдельных OSA проектов. Не переношу это на коммерческий ECI и не объявляю новое закрытие без сверки ID.",
+      "next_step": "Прочитать точную именную OSA карточку, сопоставить обе когорты с каноническими, проверив отдельные виды доступа к ECI.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-paccal-vet-owner-trials",
+      "document": "https://www.paccalvet.com/",
+      "finding": "Точный маршрут https://www.paccalvet.com/ не дал читаемого клинического списка: 503; 503. Это результат этой попытки, не изменение статуса протокола.",
+      "next_step": "Проверить точный Web-маршрут https://www.paccalvet.com/, если нет отказа действия, и допустимые первичные альтернативы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-therajan-egfr-her2-trial",
+      "document": "https://therajan.com/joomla/",
+      "finding": "Заголовок TheraJan называет Canine EGFR/HER2, но основной HTML практически пуст; из него нельзя вывести новую площадку, дату или доступность.",
+      "next_step": "Разобрать доступную точную карточку и места набора из официальных альтернатив, отдельно от экспериментальной разработки.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "sponsor-vivesto-paccal-status",
+      "document": "https://www.vivesto.com/en/section/media/press-releases/",
+      "finding": "Текущая лента Vivesto отдельно перечисляет результаты Paccal Vet у котов/собак, завершение наборов и ноябрьское исследование Cantrixil в клетках. Заголовок о результатах не возобновляет набор.",
+      "next_step": "Прочитать отдельные ноябрьскую публикацию Cantrixil и первичные датированные отчёты об обоих Paccal Vet проектах.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "tw-gongwin-animal-oncology",
+      "document": "https://www.gongwinbiopharm.com/pipeline",
+      "finding": "Маршрут https://www.gongwinbiopharm.com/pipeline не запрашивался по точному ограничению из research/audit-runs/daily-20261102T030506-0500/evidence/29ab7dcb371b5c5c79.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.gongwinbiopharm.com/data-432714, https://www.gongwinbiopharm.com/data-188976, https://www.gongwinbiopharm.com/all-investors",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "uk-cambridge-veterinary-clinical-trials",
+      "document": "https://www.vet.cam.ac.uk/research/clinical-trials",
+      "finding": "Маршрут https://www.vet.cam.ac.uk/research/clinical-trials не запрашивался по точному ограничению из research/audit-runs/daily-20261019T032107-0400/web-02.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.vet.cam.ac.uk/node/2971",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "uk-edinburgh-small-animal-clinical-trials",
+      "document": "https://vet.ed.ac.uk/clinical/small-animal/our-research/better-treatments/clinical-trials-programme",
+      "finding": "Основная страница Edinburgh восстановилась с большим навигационным меню, но центральный текст программы в захвате не перечисляет доступную онкологическую когорту.",
+      "next_step": "Читать ясные официальные индивидуальные клинические карточки и разрешённый roster доступным способом, не засчитывая меню.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03-index.json"
+      ]
+    },
+    {
+      "source_id": "uk-rvc-clinical-investigation-centre",
+      "document": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+      "finding": "Маршрут https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "uk-ukri-antigenesis-canine-immunotherapy-project",
+      "document": "https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title",
+      "finding": "Маршрут https://gtr.ukri.org/project/80B7529B-502A-425F-9157-7085409A4AF0?fetchSize=50&pn=0&selectedSortOrder=DESC&selectedSortableField=title не запрашивался по точному ограничению из research/audit-runs/daily-20261210T030000-0500-dd5c2abe/web-official-fallback-05.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов UKRI — Antigenesis veterinary immunotherapy project.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "usa-amcny-current-clinical-trials",
+      "document": "https://www.amcny.org/current-clinical-trials/",
+      "finding": "Маршрут https://www.amcny.org/current-clinical-trials/ не запрашивался по точному ограничению из research/audit-runs/daily-20261210T030000-0500-dd5c2abe/web-official-fallback-05.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Schwarzman Animal Medical Center Clinical Trials.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "usa-bluepearl-science-clinical-studies",
+      "document": "https://bluepearlvet.com/current-clinical-studies/",
+      "finding": "Маршрут https://bluepearlvet.com/current-clinical-studies/ не запрашивался по точному ограничению из research/audit-runs/manual-20261205T135251-0500/master-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов BluePearl Science Clinical Studies.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-03.json"
+      ]
+    },
+    {
+      "source_id": "usa-calusa-uconn-study-signal",
+      "document": "https://www.facebook.com/cvcboca/posts/advancing-the-future-of-veterinary-cancer-care-in-collaboration-with-uconn-cance/1599013032239137/",
+      "finding": "Точный маршрут https://www.facebook.com/cvcboca/posts/advancing-the-future-of-veterinary-cancer-care-in-collaboration-with-uconn-cance/1599013032239137/ не дал читаемого клинического списка: 0 curl: (28) Connection timed out after 5002 milliseconds; 0 curl: (28) Connection timed out after 5003 milliseconds. Это результат этой попытки, не изменение статуса протокола.",
+      "next_step": "Проверить точный Web-маршрут https://www.facebook.com/cvcboca/posts/advancing-the-future-of-veterinary-cancer-care-in-collaboration-with-uconn-cance/1599013032239137/, если нет отказа действия, и допустимые первичные альтернативы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-colorado-state-vth-clinical-trials",
+      "document": "https://csuveterinaryhealth.org/clinical-trials/",
+      "finding": "Корневой Veterinary Health System ведёт к отдельному поиску, но исходная страница перечисляет клинический сервис и новости, а не исчерпывающий онкологический roster.",
+      "next_step": "Читать виджет/действующий именной список Flint и по отдельности проверять точные протоколы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+      ]
+    },
+    {
+      "source_id": "usa-ethos-clinical-studies",
+      "document": "https://www.ethosvet.com/clinical-studies/",
+      "finding": "Маршрут https://www.ethosvet.com/clinical-studies/ не запрашивался по точному ограничению из сохранённый реестр точных ограничений; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.ethosvet.com/medical-professionals/, https://www.ethosvet.com/faqs-clinical-studies-at-ethos/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-ethos-discovery-studies",
+      "document": "https://www.ethosdiscovery.org/clinical-studies/",
+      "finding": "Маршрут https://www.ethosdiscovery.org/clinical-studies/ не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.ethosdiscovery.org/scientific-programs/, https://www.ethosdiscovery.org/scientific-programs/page/2/, https://www.ethosdiscovery.org/scientific-programs/page/3/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-familiar-therapeutics-pipeline",
+      "document": "https://familiartx.com/",
+      "finding": "Домашняя Familiar в основном захватилась как оболочка; трек FAM‑010 нужно оценить по конкретной первичной карточке и Illinois документу.",
+      "next_step": "Прочитать собственное приглашение FAM‑010 и отдельно университетский флаер; сверить дату после операции и покрытие.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+      ]
+    },
+    {
+      "source_id": "usa-georgia-clinical-trials",
+      "document": "https://vet.uga.edu/research/clinical-trials/",
+      "finding": "Маршрут https://vet.uga.edu/research/clinical-trials/ не запрашивался по точному ограничению из research/audit-runs/daily-20261027T030001-0400/webremaining9.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://vet.uga.edu/clinical-trial/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-johns-hopkins-cigat",
+      "document": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
+      "finding": "Маршрут https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.hopkinsmedicine.org/radiology/vctn",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-kansas-state-vhc-oncology",
+      "document": "https://www.ksvhc.org/services/specialty-services/oncology/",
+      "finding": "Метаданные Oncology K-State дают сервисный контекст и контакты, но самостоятельные текущие наборы не перечислены на родительской странице.",
+      "next_step": "Проверить только клинический список Kansas State и именные онкологические карточки, без обхода каталогов услуг.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+      ]
+    },
+    {
+      "source_id": "usa-mars-veterinary-health-clinical-trials",
+      "document": "https://studypages.com/marsveterinaryclinicaltrials/home/",
+      "finding": "Основная организационная страница Mars в нативном ответе отдаёт клиентскую оболочку StudyPages без текста roster. Достаточность не установлена.",
+      "next_step": "Читать разрешённый именованный каталог/индивидуальные исходные протоколы, независимо от HTTP 200 оболочки.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+      ]
+    },
+    {
+      "source_id": "usa-michigan-state-oncology-trials",
+      "document": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
+      "finding": "Маршрут https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2 не запрашивался по точному ограничению из research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Michigan State University Veterinary Medical Center Oncology.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-minnesota-current-clinical-trials",
+      "document": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials",
+      "finding": "Маршрут https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов University of Minnesota Clinical Investigation Center.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-nci-comparative-oncology-trials",
+      "document": "https://ccr.cancer.gov/comparative-oncology-program/trials",
+      "finding": "Маршрут https://ccr.cancer.gov/comparative-oncology-program/trials не запрашивался по точному ограничению из explicit_prior_master_denial_narrative; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов NCI Comparative Oncology Program open trials.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-oklahoma-state-clinical-trials",
+      "document": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
+      "finding": "Маршрут https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html не запрашивался по точному ограничению из research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://vethospital.okstate.edu/info-for-researchers/clinical-trials, https://vetmed.okstate.edu/clinical-trials, https://vethospital.okstate.edu/, https://vethospital-cs.okstate.edu/info-for-researchers",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-penn-atherton-laboratory",
+      "document": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+      "finding": "Маршрут https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/ не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Проверить отдельный разрешённый официальный источник текущих клинических протоколов Penn Vet Atherton Laboratory clinical trials.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-penn-comparative-immunotherapy-trials",
+      "document": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
+      "finding": "Маршрут https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/ не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/, https://www.vet.upenn.edu/clinical-trial/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-purdue-wcorc-clinical-trials",
+      "document": "https://www.vet.purdue.edu/wcorc/clinical-trials/",
+      "finding": "Маршрут https://www.vet.purdue.edu/wcorc/clinical-trials не запрашивался по точному ограничению из research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://vet.purdue.edu/ctr/clinical-research/veterinary-clinical-trials.php, https://vet.purdue.edu/ctr/clinical-research/canine.php, https://vet.purdue.edu/ctr/clinical-research/feline.php",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    },
+    {
+      "source_id": "usa-tufts-clinical-trials",
+      "document": "https://vet.tufts.edu/clinical-trials",
+      "finding": "Публичный список Tufts различает состояния и отдельно показывает BG34‑200 при melanoma, COTC034, легочную SBRT, Z‑007, FAP‑CAR‑T и отдельный OSA комбинированный протокол. Совпадения названия недостаточно для площадки и сроков.",
+      "next_step": "Прочитать прямые именные протоколы, сопоставить каждый с точным каноническим ID и не переоткрывать ограниченную SBRT ссылку.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+      ]
+    },
+    {
+      "source_id": "usa-penn-vet-clinical-trials",
+      "document": "https://www.vet.upenn.edu/clinical-trials/",
+      "finding": "Маршрут https://www.vet.upenn.edu/clinical-trials/ не запрашивался по точному ограничению из research/audit-runs/selection-restart-20261016/source-attempts.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "next_step": "Прочитать записанные разрешённые альтернативы: https://www.vet.upenn.edu/clinical-trial/, https://www.vet.upenn.edu/veterinary_specialty/oncology/, https://www.vet.upenn.edu/ryan-hospital/clinical-trials/, https://www.vet.upenn.edu/clinical-trial/proton-flash-rt-in-canine-metastatic-osteosarcoma/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+      ]
+    }
+  ]
+}
