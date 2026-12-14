@@ -671,15 +671,17 @@
         "original_basis": {},
         "cutoff_source": null,
         "timezone": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "current_scope_result": "Старый URL контроля дал 404; собственного именного current cutoff нет. Другая ветвь January 2027 имеет отдельный ID."
       },
       "sites": [],
       "processing_assessment": "executor_unfinished",
       "actual_current_attempts": [],
       "unperformed_steps": [
-        "Читать текущий точный первичный протокол и проверять крайний срок отдельно по когорте и площадке."
+        "Найти доступный именной первичный лист текущего контрольного набора или подтвердить отсутствие нового публичного источника. Канонический адрес вернул 404; текущий master не называет старую контрольную когорту, соседняя January 2027 недопустима как замена."
       ],
-      "matching_before": false
+      "matching_before": false,
+      "decision_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/regional-current-decisions-07.json"
     },
     {
       "record_id": "penn-feline-oscc",
@@ -2716,7 +2718,7 @@
         "cutoff_source": null,
         "timezone": null,
         "evidence_status": "executor_unfinished_current_date_reconciliation",
-        "current_scope_result": "Ссылка прежнего контроля переиспользована новой ветвью Jan 2027. Новая дата не доказательство старого контроля amputation+chemotherapy.",
+        "current_scope_result": "Старый URL контроля дал 404; собственного именного current cutoff нет. Другая ветвь January 2027 имеет отдельный ID.",
         "current_primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
         "current_read_at": "2026-12-14T08:26:05.090954+00:00",
         "compared_at": "2026-12-14T09:30:40.177875+00:00"
@@ -2739,10 +2741,10 @@
         }
       ],
       "unperformed_steps": [
-        "Сверить самостоятельную текущую страницу стандартного контроля VT; не переносить условия новой комбинации."
+        "Найти доступный именной первичный лист текущего контрольного набора или подтвердить отсутствие нового публичного источника. Канонический адрес вернул 404; текущий master не называет старую контрольную когорту, соседняя January 2027 недопустима как замена."
       ],
       "matching_before": false,
-      "decision_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/deadline-current-evidence-07.json"
+      "decision_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/regional-current-decisions-07.json"
     },
     {
       "record_id": "isu-lymphoma-cerumen",
@@ -10574,15 +10576,63 @@
         },
         "cutoff_source": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
         "timezone": "Asia/Tokyo",
-        "evidence_status": "pending_current_protocol_check"
+        "evidence_status": "current_protocol_date_decision",
+        "current_observed_date": "2027-03-31",
+        "current_study_label_start": "2021-09-01",
+        "current_date_scope": "exact published clinical research period end, no more specific entry cutoff established, existing policy upper bound retained",
+        "current_scope_result": "Точный NVLU 05 и отдельный календарь официального master: именная canine personalized cancer cohort ведёт с 01.09.2021 по 31.03.2027 как период исследования. Принятая граница сохраняется; свободные места или новое открытие не заявлены.",
+        "current_read_at": "2026-12-14T08:08:28.393705+00:00",
+        "current_primary_url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html"
       },
       "sites": [],
-      "processing_assessment": "executor_unfinished",
-      "actual_current_attempts": [],
-      "unperformed_steps": [
-        "Читать текущий точный первичный протокол и проверять крайний срок отдельно по когорте и площадке."
+      "processing_assessment": "current_decision",
+      "actual_current_attempts": [
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html",
+          "method": "http",
+          "attempted_at": "2026-12-14T08:08:22.624003+00:00",
+          "completed_at": "2026-12-14T08:08:28.393705+00:00",
+          "http_status": 200,
+          "sha256": "c78c15398532bfc249c3dcbde7f4e0e9e9999e92d2ef0f8b0c1d3f2cd33c9403",
+          "barrier": null,
+          "error": null,
+          "capture_id": "341b46e55feab7b0e843",
+          "bytes": 90853,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json",
+          "identity_url": "https://www.nvlu.ac.jp/amedical/clinical-research/index.html"
+        },
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:32:07.053711+00:00",
+          "completed_at": "2026-12-14T09:32:12.559180+00:00",
+          "http_status": 200,
+          "sha256": "5e00ccdd2c5d9b333f7c5df552a6d6323f307a8988d5218d8396b37bfa77e305",
+          "barrier": null,
+          "error": null,
+          "capture_id": "87851f54f8aa6fa33ca8",
+          "bytes": 91181,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-04.json",
+          "identity_url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html"
+        },
+        {
+          "url": "https://www.nvlu.ac.jp/amedical/wp-content/uploads/sites/8/2024/11/clinical-research05-02.pdf",
+          "method": "http",
+          "attempted_at": "2026-12-14T09:38:10.948656+00:00",
+          "completed_at": "2026-12-14T09:38:18.291749+00:00",
+          "http_status": 200,
+          "sha256": "a21834dba6066b6d84a96b782c70b6309e51c460f350e0f9a600eaecf3ce74b5",
+          "barrier": null,
+          "error": null,
+          "capture_id": "41edc8e50f4d53c88a2a",
+          "bytes": 410663,
+          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-05.json",
+          "identity_url": "https://www.nvlu.ac.jp/amedical/wp-content/uploads/sites/8/2024/11/clinical-research05-02.pdf"
+        }
       ],
-      "matching_before": true
+      "unperformed_steps": [],
+      "matching_before": true,
+      "decision_evidence_ref": "research/audit-runs/daily-20261214T030209-0500-a184f411/regional-current-decisions-07.json"
     },
     {
       "record_id": "jp-gifu-feline-oscc-radiotherapy-lavurchin",
