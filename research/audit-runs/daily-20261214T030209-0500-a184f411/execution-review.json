@@ -303,7 +303,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-02.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Первичный анонс, его PDF и все три официальные альтернативы рассмотрены; для включения нужен независимо опубликованный локальный протокол с реальным набором.",
@@ -314,34 +315,46 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
-          "document": "https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-01.json",
-          "finding": "Анонс сообщает начало исследовательской когорты 3 ноября без опубликованного именного списка центров.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
-        },
-        {
           "document": "https://canivax.com/wp-content/uploads/2026/11/CaniVax-in-Clinical-Studies-for-Dogs-with-Advanced-Cancers.pdf",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
           "finding": "Датированный PDF подтверждает исходную когорту позднего метастатического заболевания и не добавляет площадку текущего приёма.",
           "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
         },
         {
-          "document": "https://canivax.com/dog-owners/",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "Страница для владельцев предлагает обращение по потенциальным возможностям; нет отдельного актуального списка набора.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "document": "https://canivax.com/canivax-begins-clinical-studies-for-dogs-with-advanced-cancer/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Новость о начатой разработке CaniVax не даёт отдельного актуального именного intake у раскрытой площадки.",
+          "catalog_impact": "Не публиковать лечебную карточку по этому объявлению.",
+          "real_current_read_at": "2026-12-14T08:04:31.546996+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         },
         {
           "document": "https://canivax.com/vets/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "Текущая страница врача различает clinical study, потенциальный compassionate access и разработку; одно не подтверждает другое.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Страница CaniVax ветеринарам предлагает обращаться за информацией, но не даёт текущих named trial sites.",
+          "catalog_impact": "Сигнал спонсора, не подтверждённая возможность.",
+          "real_current_read_at": "2026-12-14T08:06:02.063121+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://canivax.com/dog-owners/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Страница CaniVax владельцам — информация о разработке/обращении, без подтверждённой клинической возможности по центру.",
+          "catalog_impact": "Не присваивать дату набора.",
+          "real_current_read_at": "2026-12-14T08:06:02.088313+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         },
         {
           "document": "https://canivax.com/pipeline/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "План разработки и регуляторных целей не является календарём набора.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Текущий pipeline отображает этапы разработки; пациентского протокола с intake и адресом нет в этой странице.",
+          "catalog_impact": "Не назначать дату открытия.",
+          "real_current_read_at": "2026-12-14T08:06:09.073648+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -387,7 +400,8 @@
       "finding": "Совпадает с china-petcura-personalized-mrna-iit-2026 по организатору, показаниям, виду, режиму исследовательского доступа и опубликованным городам. Имена центров нельзя дополнять догадкой; точный study-адрес удержан.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-02.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Точный study-адрес удержан, все три разрешённые страницы прочитаны. Имена больниц и отдельные календарные квоты официально не опубликованы.",
@@ -403,22 +417,31 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
-          "document": "https://www.petcura.cn/zh/mrna-vaccine/",
+          "document": "https://www.petcura.cn/zh/mrna-vaccine/for-vets/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "Первичная общедоступная страница сообщает ограниченный набор исследования для собак со злокачественными опухолями; не даёт календарного конца.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "PetCura размещает интерфейс для ветеринарных партнёров, а не список пациентов/активных мест каждой больницы.",
+          "catalog_impact": "В существующей записи сохраняется ограничение по непубличным центрам.",
+          "real_current_read_at": "2026-12-14T08:06:11.567536+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         },
         {
           "document": "https://www.petcura.cn/zh/mrna-vaccine/cities/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "Перечислены девять городов и двенадцать больниц, но имена клиник выдаются в индивидуальном подборе и в открытом списке отсутствуют.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "На именной карте сеть 9 городов/12 партнёров, названия 12 принимающих больниц публично не перечислены.",
+          "catalog_impact": "Не превращать города в 12 подтверждённых локальных площадок.",
+          "real_current_read_at": "2026-12-14T08:06:11.614422+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         },
         {
-          "document": "https://www.petcura.cn/zh/mrna-vaccine/for-vets/",
+          "document": "https://www.petcura.cn/zh/mrna-vaccine/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/detail-01.json",
-          "finding": "Страница врача повторяет условия клинического обследования пациента и исследовательский характер программы; не подтверждает иную когорту.",
-          "catalog_impact": "Различия источника отражены в текущем решении; без доказанного нового доступа каталог не изменён."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной текущий китайский IIT при опухолях собак; клинические этапы описаны, но конкретное место/окончание не изобретены.",
+          "catalog_impact": "Существующая запись, отдельный scope для городов.",
+          "real_current_read_at": "2026-12-14T08:06:17.632306+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -508,7 +531,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02-index.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить фактические исходящие адреса с текущими официальными реестрами и не повторять удержанные старые ссылки."
@@ -519,7 +543,17 @@
       "protocols": [],
       "catalog_comparison": "Свежая VCS страница — перечень учреждений и ссылка на AVMA, а не самостоятельный набор VCS. Общие названия клиник не дают статусов их протоколов.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vetcancersociety.org/resources/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-02.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Справочник Veterinary Cancer Society направляет к внешним учреждениям и реестрам; разные links сами не являются новыми лечебными протоколами.",
+          "catalog_impact": "Сведения о странах и источниках, без изменений конкретных карточек.",
+          "real_current_read_at": "2026-12-14T08:05:18.602364+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "es-hifasvet-oncology-research",
@@ -1229,7 +1263,9 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04-index.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json"
       ],
       "remaining_available_steps": [
         "Читать виджет/действующий именной список Flint и по отдельности проверять точные протоколы."
@@ -1240,7 +1276,26 @@
       "protocols": [],
       "catalog_comparison": "Корневой Veterinary Health System ведёт к отдельному поиску, но исходная страница перечисляет клинический сервис и новости, а не исчерпывающий онкологический roster.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://csuveterinaryhealth.org/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-archive-a-transport.json",
+          "finding": "Общая CSU страница направляет к открытым именным карточкам, но собственная оболочка не подтверждает доступность конкретного набора.",
+          "catalog_impact": "Разбор конкретных CSU 836628 и закрытых AVMA проходит отдельно.",
+          "real_current_read_at": "2026-12-14T08:06:51.258268+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.csuanimalcancercenter.org/current-clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/late-confirmable-entries-87-transport.json",
+          "finding": "Официальный Flint онкологический список сопоставлен с листами CSU и AVMA; уже учтены активная монотерапия glioma и отдельная AML, архивные MCT и COTC проверены по собственным страницам.",
+          "catalog_impact": "Сама вывеска списка не изменяет календарь местной и AVMA AML.",
+          "real_current_read_at": "2026-12-14T08:12:34.812573+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-ethos-clinical-studies",
@@ -1295,7 +1350,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Прочитать текущий университетский декабрьский флаер и сверить отдельную смету скрининга, операции и осложнений."
@@ -1313,12 +1369,6 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
-          "document": "https://familiartx.com/studies/fam-010",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
-          "finding": "Первичный Familiar объявляет приём собак с HSA селезёнки на одну площадку Illinois Urbana, с относительным окном 21 день после операции; это не календарный срок набора.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
           "document": "https://familiartx.com/pipeline",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
           "finding": "Отдельная pipeline страница описывает планы и другие ранние программы; они не превращаются в активные trial-позиции.",
@@ -1329,6 +1379,24 @@
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
           "finding": "Сайт партнёрства для врачей не является приглашением владельцам в отдельный протокол.",
           "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+        },
+        {
+          "document": "https://familiartx.com/studies/fam-010",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной FAM‑010 спонсора при гемангиосаркоме собак, не то же, что ePUSH или Paccal.",
+          "catalog_impact": "Не повторять как новое; дата/площадки сверяются отдельно.",
+          "real_current_read_at": "2026-12-14T08:16:08.614800+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://familiartx.com/news/familiar-launches",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Новость о финансировании запуска компании не является датой открытия клинического FAM‑010.",
+          "catalog_impact": "Не менять календарь и coverage.",
+          "real_current_read_at": "2026-12-14T08:16:19.043850+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -1597,7 +1665,8 @@
       "finding": "Ghent: два точных существующих направления и третья отдельная хирургическая исследовательская ветка; не смешаны препарат, вид и оплачиваемые компоненты.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить точное исследование Nayra Valle против всей хирургической номенклатуры и объёма оплачиваемого лечения; убедиться, что это не самостоятельный диагностический сервис."
@@ -1619,34 +1688,49 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
-          "document": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Точная кошачья маммарная когорта Ghent: доступ определяет хирургический отбор, исследуемый препарат предоставляется без дополнительной платы; оплата операции отдельно не установлена.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
           "document": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-dierenartsen_eng",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Версия для врачей: хирургическая пригодность, организатор Ghent и отдельное наблюдение совпадают; не другое исследование.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
-          "document": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Другая программа Ghent FLT для лечения при уже запланированной опухолевой операции, со сравнительной визуализацией и покрытием гистопатологии.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
-          "document": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Опубликован отдельный набор собак с операбельной карциномой без дальних метастазов; нанотело/контраст и участие Nayra Valle не равны FLT Janssens.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Гент: GCN2 и операция у кошек с маммарной карциномой; отдельная памятка врача связывает именной протокол с текущим местом.",
+          "catalog_impact": "Точный be-ghent-feline-mammary-gcn2-inhibitor, без переноса из surgery-only.",
+          "real_current_read_at": "2026-12-14T08:14:26.322842+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         },
         {
           "document": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-eigenaars.html",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Для отдельной canine головы/шеи покрыты гистология и первый визит, а не стоимость самой операции; заявлена запись через команду.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Гент: собственная памятка владельца об операции при опухолях головы и шеи с оценкой визуализации.",
+          "catalog_impact": "Существующая хирургическая возможность, методы маркировки отдельно от лечения.",
+          "real_current_read_at": "2026-12-14T08:14:38.190415+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/katten_met_borstkanker-info-eigenaars_eng",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Памятка для владельца той же кошачьей маммарной программы Ghent; сопоставима с листом направляющим ветеринарам.",
+          "catalog_impact": "Один протокол, не две процедуры в каталоге.",
+          "real_current_read_at": "2026-12-14T08:14:38.270695+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Гент именует исследование fluorescence lifetime imaging, измерение и визуализация.",
+          "catalog_impact": "Не добавлять самостоятельное лечение.",
+          "real_current_read_at": "2026-12-14T08:14:48.215669+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.ugent.be/di/khd/nl/onderzoek/hoofd-halskanker-info-dierenartsen.html",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной Ghent врачебный лист по хирургической когорте головы/шеи; это альтернативная инструкция одного набора.",
+          "catalog_impact": "Не дублировать с листом владельца.",
+          "real_current_read_at": "2026-12-14T08:14:48.259693+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -1656,7 +1740,8 @@
       "finding": "Прямое приглашение VetAgro Sup совпадает с eu-fr-oral-intratumoral-immunotherapy; WOOF не дублируется отдельной карточкой без иной идентичности.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сопоставить календарную длительность WOOF с официальной датой начала когорты, не выводя даты от запуска сайта."
@@ -1674,12 +1759,6 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
-          "document": "https://www.findimmune.com/woof-01",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-          "finding": "Спонсорский WOOF описывает 12 месяцев приёма; стартовый день и действительная крайняя дата не следуют из одной длительности.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
           "document": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
           "finding": "Институциональный CICV определяет собственный перечень, включая и неонкологические проекты.",
@@ -1688,8 +1767,20 @@
         {
           "document": "https://www.vetagro-sup.fr/recherche-expertise/cicv-centre-investigation-clinique-veterinaire/etude-pour-developper-un-nouveau-medicament-pour-traiter-les-melanomes-et-carcinomes-epidermoides-buccaux/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
-          "finding": "Точная страница VetAgro Sup приглашает собак с оральной меланомой или SCC, указывает запись в онкологию и покрывает лечение/наблюдение по протоколу.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной VetAgro лист указывает терапевтические опухоли полости рта, клинический приём и границы покрытия.",
+          "catalog_impact": "Точная французская запись; не смешивать с Alfort или Purdue.",
+          "real_current_read_at": "2026-12-14T08:15:05.940569+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.findimmune.com/woof-01",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Спонсор WOOF‑01 / F1901 подтверждает отдельный протокол у собак с оральным OSCC/melanoma; продолжительность проекта не равна лимиту набора.",
+          "catalog_impact": "Существующий VetAgro протокол; ещё проверить календарные различия при текущем источнике.",
+          "real_current_read_at": "2026-12-14T08:15:07.344416+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -1699,7 +1790,9 @@
       "finding": "Именная работа идентична au-peninsula-distal-sts-synchrotron по клинике, исследователю, отделу конечности и виду лучевой терапии. Историческое число свободных мест не обновлено.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Публикация первичной группы проверена; дальнейшая актуальная квота и разбивка стоимости не опубликованы, врачам и клинике не писали.",
@@ -1715,10 +1808,22 @@
       "roster_evidence_refs": [],
       "change_reviews": [
         {
+          "document": "https://www.drarthurhouse.com.au/saving-dogs-legs",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/remaining-named-clinical-and-scope-82-transport.json",
+          "finding": "Именная Peninsula distal limb STS синхротрон-терапия; видимый сигнал вместимости относится только к этой местной группе.",
+          "catalog_impact": "Существующий au-peninsula, реальное число мест не выводить из рекламы.",
+          "real_current_read_at": "2026-12-14T08:11:40.787294+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
           "document": "https://penvetreferral.com.au/saving-limbs-changing-lives/",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-05.json",
-          "finding": "Peninsula приглашает собак с дистальной STS на органосохраняющую лучевую терапию. Число 12 — дизайн пилота/всего, не 12 свободных мест. Страница не сообщает текущую квоту или покрытие.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Собственная Peninsula страница той же терапии конечностей.",
+          "catalog_impact": "Не дублировать; финансирование и занятость мест не подтверждены.",
+          "real_current_read_at": "2026-12-14T08:16:58.994670+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -1728,7 +1833,8 @@
       "finding": "Две подтверждённые площадки LEAH B-cell читаются по отдельности, Ohio из них не следует. Не переносились местные критерии и расходы на все площадки.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Найти текущие клинические подтверждения Ohio отдельно от спонсорского общенационального предложения; проверить даты UMN/Missouri по локальным долям."
@@ -1748,14 +1854,11 @@
         {
           "document": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
           "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Minnesota прямо пишет Open and enrolling; отдельные требования первичной высокозлокачественной B-клеточной лимфомы, вес и субстадия описаны в этой карточке.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
-        },
-        {
-          "document": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/car-t-cell",
-          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
-          "finding": "Missouri в текущем списке отдельно описывает соответствующую B‑клеточную CAR‑T когорту и отдельные условия местного набора; BI705564 не тот протокол.",
-          "catalog_impact": "Сравнение с точным существующим протоколом и следующее действие указаны в текущем индивидуальном решении."
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Содержательный UMN лист CAR‑T — отдельные условия B-cell и собственные финансирование/контакт, не подтверждает автоматически третий сайт Ohio.",
+          "catalog_impact": "Существующий Leah протокол сохранён с вопросом по отдельной площадке.",
+          "real_current_read_at": "2026-12-14T08:14:16.414049+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
         }
       ]
     },
@@ -1766,7 +1869,9 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-current-identity-decisions.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-roster-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Все 26 сегодня опубликованных страниц обоих представлений, 450 уникальных результатов и 61 текущая именная карточка сопоставлены; статусы не выдаются за полный клинический доступ.",
@@ -2080,7 +2185,17 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-pages.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://veterinaryclinicaltrials.org/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Главная AVMA служит оболочкой; отдельно проверены 23 страницы общего онкологического списка и 3 страницы Recruiting, расхождения двух множеств разрешались именными документами.",
+          "catalog_impact": "Реестр и metadata: четыре VCT подтверждены отдельно; из байтов оболочки выводов нет.",
+          "real_current_read_at": "2026-12-14T08:07:42.278303+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "registry-uk-vcsr",
@@ -2090,7 +2205,8 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-05.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Именные четыре карточки прочитаны независимо от метки Recruiting; scope касается текущего наблюдаемого реестра.",
@@ -2103,7 +2219,26 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json",
+          "finding": "Именная карточка lymphoma сама обозначает AI-generated demonstration, после чтения остальных трёх записей ни одна не подтверждает реальный лечебный oncology trial в этом регистре.",
+          "catalog_impact": "Демо не добавлено.",
+          "real_current_read_at": "2026-12-14T08:43:59.526580+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00003",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/clinical-c-transport.json",
+          "finding": "Кошачья CKD diet intervention — явно почечное заболевание и питание.",
+          "catalog_impact": "Вне онкологического лечения.",
+          "real_current_read_at": "2026-12-14T08:49:48.788638+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-auburn-vet-clinical-trials",
@@ -2111,7 +2246,8 @@
       "finding": "Прочитан документ Clinical Trials | Auburn University College of Veterinary Medicine (https://www.vetmed.auburn.edu/research/clinical-trials/): 6 видимых строк, 53 сохранённых подписанных адресов. Именные разделы: Clinical Trials / Ongoing Clinical Trials / Clinical Services / Research.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 1 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.vetmed.auburn.edu/research/clinical-trials/mammary-carcinoma-squamous-cell-carcinoma-agasaca-and-melanoma-clinical-trial/."
@@ -2122,7 +2258,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials | Auburn University College of Veterinary Medicine (https://www.vetmed.auburn.edu/research/clinical-trials/): 6 видимых строк, 53 сохранённых подписанных адресов. Именные разделы: Clinical Trials / Ongoing Clinical Trials / Clinical Services / Research.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vetmed.auburn.edu/research/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Auburn объясняет интерес владельцев к исследованиям; найденные новые подписанные ссылки относятся к разделам исследования/диабету/рабочим собакам, не к названной онкологической когорте.",
+          "catalog_impact": "Текущего отдельного лечебного протокола из этой страницы нет.",
+          "real_current_read_at": "2026-12-14T08:07:44.184720+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-cornell-vet-clinical-trials",
@@ -2130,7 +2276,10 @@
       "finding": "Прочитан документ Clinical Trials | Cornell University College of Veterinary Medicine (https://www.vet.cornell.edu/hospitals/clinical-trials): 14 видимых строк, 57 сохранённых подписанных адресов. Именные разделы: Clinical Trials / Cornell Veterinary Clinical Trials / Canine / Canine, Equine.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json"
       ],
       "remaining_available_steps": [
         "Сверить 4 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.vet.cornell.edu/hospitals/clinical-trials/new-drug-oral-squamous-cell-carcinoma-dogs."
@@ -2141,7 +2290,35 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials | Cornell University College of Veterinary Medicine (https://www.vet.cornell.edu/hospitals/clinical-trials): 14 видимых строк, 57 сохранённых подписанных адресов. Именные разделы: Clinical Trials / Cornell Veterinary Clinical Trials / Canine / Canine, Equine.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vet.cornell.edu/hospitals/clinical-trials/smart-start-therapy-canine-b-cell-lymphoma",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-a-transport.json",
+          "finding": "Именная Cornell Smart Start сравнивает начальные варианты B‑cell терапии; не то же, что Madison B‑cell исследования либо NC State NHL протоколы.",
+          "catalog_impact": "Каноническая Cornell Smart Start; сам список не подтверждает места или расходы после включения.",
+          "real_current_read_at": "2026-12-14T08:31:13.686911+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.vet.cornell.edu/hospitals/clinical-trials/effects-clonidine-stress-dogs-veterinary-visits",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-a-transport.json",
+          "finding": "Cornell: исследование поведения и стресса во время визита, не лечение опухоли.",
+          "catalog_impact": "Не добавлено в oncology.",
+          "real_current_read_at": "2026-12-14T08:43:56.527051+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.vet.cornell.edu/hospitals/clinical-trials/studying-electrophysiology-sinus-node-dogs-who-need-pacemakers",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-a-transport.json",
+          "finding": "Cornell: именная процедура кардиостимуляции; цель охарактеризовать синусовый узел.",
+          "catalog_impact": "Вне oncology.",
+          "real_current_read_at": "2026-12-14T08:44:13.106739+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-iowa-state-vmc-clinical-trials",
@@ -2149,7 +2326,9 @@
       "finding": "Прочитан документ Clinical Trials - Lloyd Veterinary Medical Center (https://vetmed.iastate.edu/vmc/clinical-trials/): 26 видимых строк, 75 сохранённых подписанных адресов. Именные разделы: Clinical Trial Service / Active Trials / Oncology.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json"
       ],
       "remaining_available_steps": [
         "Сверить 3 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://vetmed.iastate.edu/vmc/clinical-trials/dog-aging-project/."
@@ -2160,7 +2339,26 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials - Lloyd Veterinary Medical Center (https://vetmed.iastate.edu/vmc/clinical-trials/): 26 видимых строк, 75 сохранённых подписанных адресов. Именные разделы: Clinical Trial Service / Active Trials / Oncology.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vetmed.iastate.edu/vmc/clinical-trials/dog-aging-project/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "Многоцентровый наблюдательный Dog Aging Project на Iowa State, не эксперимент лечения опухоли на этом листе.",
+          "catalog_impact": "Не добавлен.",
+          "real_current_read_at": "2026-12-14T08:46:52.662760+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://vetmed.iastate.edu/vmc/clinical-trials/cerumen-as-a-biomatrix-for-canine-lymphoma-screening/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "Именное Iowa State исследование ушной серы как биоматериала скрининга лимфомы.",
+          "catalog_impact": "Диагностика, не переводить в лечебный matching.",
+          "real_current_read_at": "2026-12-14T08:47:00.005126+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-lsu-vet-clinical-trials",
@@ -2208,7 +2406,9 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-05.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json"
       ],
       "remaining_available_steps": [
         "Сверить 13 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://cvm.ncsu.edu/research/areas-of-emphasis/infectious-disease/."
@@ -2219,7 +2419,26 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials | College of Veterinary Medicine (https://cvm.ncsu.edu/research/clinical-trials/): 55 видимых строк, 214 сохранённых подписанных адресов. Именные разделы: Clinical Trials / Clinical Trials / Clinical Studies Core / What You Need to Know About Clinical Trials.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/latest-ncsu-and-ohio-named-rosters-74-transport.json",
+          "finding": "Форма/программа научного донорства NC State не устанавливает лечение, даты или места клинического набора.",
+          "catalog_impact": "Отдельно от именных INSPIRE.",
+          "real_current_read_at": "2026-12-14T08:33:37.890577+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://cvm.ncsu.edu/clinical-trial/radiation-therapy-for-feline-chronic-gingivostomatitis-fcgs/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/latest-ncsu-and-ohio-named-rosters-74-transport.json",
+          "finding": "Облучение при хроническом кошачьем гингивостоматите; объект не рак полости рта.",
+          "catalog_impact": "Не лечебная онкология.",
+          "real_current_read_at": "2026-12-14T08:33:44.640435+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-ohio-state-current-trials",
@@ -2303,7 +2522,10 @@
       "finding": "Прочитан документ Oncology »  Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida (https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/): 13 видимых строк, 90 сохранённых подписанных адресов. Именные разделы: Oncology / Medical Oncology / Surgical Oncology / Radiation Oncology.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/protocols-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json"
       ],
       "remaining_available_steps": [
         "Сверить 6 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://research.vetmed.ufl.edu/graduate-education/resources-for-grad-students/graduate-student-directory/."
@@ -2314,7 +2536,53 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Oncology »  Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida (https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/): 13 видимых строк, 90 сохранённых подписанных адресов. Именные разделы: Oncology / Medical Oncology / Surgical Oncology / Radiation Oncology.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://research.vetmed.ufl.edu/comparative-molecular-analysis-for-acquired-toceranib-resistance-in-dogs-with-mast-cell-tumors-mcts/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/protocols-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-archive-a-transport.json",
+          "finding": "Именной UF 667475/VCT25005906 изучает образцы при резистентности к toceranib; текущая первичная карточка привязана к MCT.",
+          "catalog_impact": "Уточнён VCT, не изменена скрытая доступность.",
+          "real_current_read_at": "2026-12-14T08:27:16.860746+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/protocols-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "UF именует Phase II при гистиоцитарной саркоме; есть пороги washout, не переносить их из другой когорты.",
+          "catalog_impact": "Существующий uf-hs-trametinib; отдельно сохранены условия и календарный scope.",
+          "real_current_read_at": "2026-12-14T08:27:16.912874+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-archive-a-transport.json",
+          "finding": "UF именует спленическую HSA вакцину; условия спленэктомии и стандартного сопровождения проверяются отдельно от Vivesto Paccal и Ethos.",
+          "catalog_impact": "Существующий протокол UF; Paccal не тот же.",
+          "real_current_read_at": "2026-12-14T08:47:04.109354+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/mrna-vaccine-study-for-dogs-with-appendicular-osteosarcoma-currently-enrolling/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "UF текущая листовка открыта для appendicular OSA; клинические условия биопсии и облучения отделяют этот протокол от послеоперационного.",
+          "catalog_impact": "Существующий uf-osa-mrna; не присваивать календарь обычной UF вакцины.",
+          "real_current_read_at": "2026-12-14T08:47:04.137989+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Именная UF страница вакцины предусматривает оплату владельцем; это не Purdue gene transfer.",
+          "catalog_impact": "Существующий uf-melanoma; точный AVMA отдельно.",
+          "real_current_read_at": "2026-12-14T08:47:25.166634+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-florida-feline-oncology-trials",
@@ -2323,7 +2591,10 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/protocols-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json"
       ],
       "remaining_available_steps": [
         "Сверить 3 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://research.vetmed.ufl.edu/graduate-education/resources-for-grad-students/graduate-student-directory/."
@@ -2334,7 +2605,26 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Oncology »  Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida (https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/): 4 видимых строк, 85 сохранённых подписанных адресов. Именные разделы: Oncology.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/protocols-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Точный UF лист кошачьего OSCC, возможное ограничение набора; не смешивать с Penn frunevetmab или Zürich RT.",
+          "catalog_impact": "Существующий uf-feline-oscc.",
+          "real_current_read_at": "2026-12-14T08:27:27.312272+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/prospective-clinical-trial-of-cats-undergoing-thoracoscopic-thoracic-duct-ligation-for-idiopathic-chylothorax/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "Именной UF протокол при идиопатическом хилотораксе.",
+          "catalog_impact": "Не oncology.",
+          "real_current_read_at": "2026-12-14T08:33:29.584650+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-illinois-clinical-trials",
@@ -2361,7 +2651,9 @@
       "finding": "Прочитан документ Current Studies  | Research | Virginia Tech (https://research.vetmed.vt.edu/clinical-trials/current-studies.html): 162 видимых строк, 107 сохранённых подписанных адресов. Именные разделы: Current clinical trials and translational research studies at VMCVM / General Inquiries: vettrials@vt.edu / Research and Graduate Studies.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 10 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://research.vetmed.vt.edu/pathogenic-microbiology-infectious-diseases-research.html."
@@ -2372,7 +2664,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Current Studies  | Research | Virginia Tech (https://research.vetmed.vt.edu/clinical-trials/current-studies.html): 162 видимых строк, 107 сохранённых подписанных адресов. Именные разделы: Current clinical trials and translational research studies at VMCVM / General Inquiries: vettrials@vt.edu / Research and Graduate Studies.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://research.vetmed.vt.edu/clinical-trials/current-studies/liver-tumor-pdt.html",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Точный VT Liver PDT: сведения о планах и prescreening не подтверждают текущий открытый набор.",
+          "catalog_impact": "Не поднимать будущую VT когорту по текущему HTML.",
+          "real_current_read_at": "2026-12-14T08:31:22.200610+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-wisconsin-oncology-studies",
@@ -2477,7 +2779,10 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json"
       ],
       "remaining_available_steps": [
         "Сверить 6 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://ovcclinicaltrials.uoguelph.ca/evaluating-a-non-invasive-heat-therapy-for-the-treatment-of-bone-cancer-in-dogs-2/."
@@ -2488,7 +2793,44 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ OVC Clinical Trials (https://ovcclinicaltrials.uoguelph.ca/): 10 видимых строк, 27 сохранённых подписанных адресов. Именные разделы: OVC Clinical Trials / OVC Clinical Trials / Actively Recruiting Participants / Impact on Human Health Research.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/evaluating-palladia-for-the-treatment-of-canine-oral-melanoma/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Именной Guelph Palladia при оральной меланоме собак; отдельное исследование от локальной gene transfer или HIFU.",
+          "catalog_impact": "Существующий протокол; календарные поля не брать со страницы списка.",
+          "real_current_read_at": "2026-12-14T08:30:48.662840+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/developing-a-blood-test-for-early-detection-of-bonecancer-relapse/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "Именно кровяной тест обнаружения рецидива опухоли кости, отдельно от Guelph OSA HIFU.",
+          "catalog_impact": "Не лечебное вмешательство.",
+          "real_current_read_at": "2026-12-14T08:33:24.070394+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/can-we-use-a-mobile-app-to-measure-oral-tumours-in-dogs/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "Guelph сравнивает измерение размера опухоли приложением.",
+          "catalog_impact": "Измерение, не новая терапия.",
+          "real_current_read_at": "2026-12-14T08:33:24.122519+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://ovcclinicaltrials.uoguelph.ca/evaluating-the-clinical-outcome-of-dogs-diagnosed-with-t-cell-lymphoma/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-major-transport.json",
+          "finding": "В названии и текущем тексте исследование исходов при T‑cell lymphoma; не тот же randomized CHOP/LOPP у MSU.",
+          "catalog_impact": "Не добавлять без отделённого терапевтического протокола Guelph.",
+          "real_current_read_at": "2026-12-14T08:33:36.253850+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "europe-esvonc-ongoing-trials",
@@ -2535,7 +2877,9 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 5 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.tierspital.uzh.ch/forschungsprojekte/studie-der-kleintierkardiologie-the-aging-heart-project/."
@@ -2546,7 +2890,26 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Klinische Studien | Universitäres Tierspital Zürich (https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/): 13 видимых строк, 57 сохранённых подписанных адресов.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Именная Zürich/DVG когорты опухолей сплетения имеет хирургический этап; разный город и узкий scope ошибки не менялись.",
+          "catalog_impact": "Существующий еврошвейцарский PNST; даты из актуального PDF только по этому набору.",
+          "real_current_read_at": "2026-12-14T08:30:49.744562+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/catalog-public-transport.json",
+          "finding": "Именная Zürich страница combined chemoradiation для high-grade glioma; актуальная памятка фиксирует график контрольных снимков, не календарный край.",
+          "catalog_impact": "Существующий Zürich glioma, не Liverpool или CSU.",
+          "real_current_read_at": "2026-12-14T08:30:59.191773+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "italy-milan-veterinary-studies",
@@ -2592,7 +2955,8 @@
       "finding": "Прочитан документ Clinical Trials for Dogs & Cats with Cancer | PetCure Oncology (https://petcureoncology.com/clinical-trials/): 10 видимых строк, 64 сохранённых подписанных адресов. Именные разделы: Clinical Trials & Research / How PetCure Oncology Is Advancing Cancer Care For Pets.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 7 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://petcureoncology.com/clinical-trials/."
@@ -2603,7 +2967,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials for Dogs & Cats with Cancer | PetCure Oncology (https://petcureoncology.com/clinical-trials/): 10 видимых строк, 64 сохранённых подписанных адресов. Именные разделы: Clinical Trials & Research / How PetCure Oncology Is Advancing Cancer Care For Pets.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://petcureoncology.com/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-06.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-a-transport.json",
+          "finding": "PetCure показывает не полный доступный roster отдельных вмешательств; отдельно найдены именные страницы, pipeline не добавлен как клиника.",
+          "catalog_impact": "Сохранена неопределённость сети и классов доступа.",
+          "real_current_read_at": "2026-12-14T08:08:15.882527+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "australia-uq-vets-clinical-research-trials",
@@ -2705,7 +3079,8 @@
       "finding": "Прочитан документ Clinical Trials Index — BRIDGE ANIMAL REFERRAL CENTER (https://www.barcseattle.com/clinical-trials-index): 10 видимых строк, 13 сохранённых подписанных адресов. Именные разделы: Paclitaxel for Feline Tumors - CLOSED / Study for Canine Lymphoma - CLOSED / Randomized trial of Fecal Transplant with Palladia for multiple tumor types - Active Enrollment / Study for Canine Superficial Squamous Cell Carcinoma (SCC) - Active Enrollment.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Разобрать актуальный контекст именно страницы «Clinical Trials Index — BRIDGE ANIMAL REFERRAL CENTER» и её опубликованных материалов; пока текущий лечебный набор не подтверждён."
@@ -2716,7 +3091,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials Index — BRIDGE ANIMAL REFERRAL CENTER (https://www.barcseattle.com/clinical-trials-index): 10 видимых строк, 13 сохранённых подписанных адресов. Именные разделы: Paclitaxel for Feline Tumors - CLOSED / Study for Canine Lymphoma - CLOSED / Randomized trial of Fecal Transplant with Palladia for multiple tumor types - Active Enrollment / Study for Canine Superficial Squamous Cell Carcinoma (SCC) - Active Enrollment.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.barcseattle.com/clinical-trials-index",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "BARC подписывает Gold Nanoparticles Active Enrollment; подтверждён собственный характер объявления.",
+          "catalog_impact": "Не распространять на другие опухоли/площадки без именной карточки.",
+          "real_current_read_at": "2026-12-14T08:08:20.394058+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-canine-cancer-alliance-research",
@@ -2725,7 +3110,9 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json"
       ],
       "remaining_available_steps": [
         "Сверить 7 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.ccralliance.org/post/yale_cancer_vaccine_for_dogs."
@@ -2736,7 +3123,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Research | Canine Cancer Alliance (https://www.ccralliance.org/research-projects): 39 видимых строк, 31 сохранённых подписанных адресов. Именные разделы: EGFR/HER2 Canine Cancer Vaccine / CAR-T Therapy for Solid Tumors / IL-12 Cytokine To Fight Solid Tumors / Contact us: hello@caninecanceralliance.org.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.ccralliance.org/post/yale_cancer_vaccine_for_dogs",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/cca-current-and-older-programs-80-transport.json",
+          "finding": "Материал фонда о Yale EGFR/HER2 — информационная статья, не инструкция клинике о текущем наборе.",
+          "catalog_impact": "Сам по себе не изменяет статусы MedVet и VCCS.",
+          "real_current_read_at": "2026-12-14T08:33:38.007819+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-vrcco-clinical-trials",
@@ -2856,7 +3253,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-07.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 4 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.kamogawa-ac.jp."
@@ -2867,7 +3265,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ 腫瘍（ガン） - 京都市左京区の動物病院｜かもがわ動物医療センター｜腫瘍科・CT・年中無休 (https://www.kamogawa-ac.jp/category/%E7%97%85%E6%B0%97%E3%82%84%E4%BA%88%E9%98%B2/%E8%85%AB%E7%98%8D%EF%BC%88%E3%82%AC%E3%83%B3%EF%BC%89/): 116 видимых строк, 117 сохранённых подписанных адресов. Именные разделы: 腫瘍（ガン） / 腫瘍科専門外来新設しました！.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-02.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Клиническая страница Камогавы 30.09.2026 вместе с собственным письмом Yamaguchi подтверждает тот же трёхцентровый anti-PD‑1 canine oral melanoma.",
+          "catalog_impact": "Дата публикации не старт набора; фактический месяц запуска отдельно сохранён.",
+          "real_current_read_at": "2026-12-14T08:13:37.008186+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "japan-veterinary-cancer-society-clinical-trials",
@@ -3134,7 +3542,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Именная карточка сверена отдельно, остальные visible протоколы относятся к другим заболеваниям.",
@@ -3152,7 +3561,26 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.acibiosciences.com/open-studies",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Текущий ACI список указывает на отдельный закрытый oral melanoma. Его соседние программы не меняются по заголовку.",
+          "catalog_impact": "Сохранён разделённый набор программы.",
+          "real_current_read_at": "2026-12-14T08:10:00.235343+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.acibiosciences.com/oral-melanoma",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Собственный именной ACI лист говорит, что набор в эту canine oral melanoma когорту окончен.",
+          "catalog_impact": "Существующий архив ACI остаётся недоступным.",
+          "real_current_read_at": "2026-12-14T08:14:16.431859+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-cornell-cool-clinical-trials",
@@ -3296,7 +3724,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-08.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 2 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-linderung-von-osteoarthrosebedingten-schmerzen-durch-periphere-nervenbloecke/."
@@ -3307,7 +3736,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Forschung - Kleintierklinik - LMU München (https://www.vetmed.lmu.de/kleintierklinik/de/forschung/): 14 видимых строк, 40 сохранённых подписанных адресов.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-03.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "LMU изучает влияние уже назначенного Palladia на щитовидную железу.",
+          "catalog_impact": "Наблюдение/безопасность, не новое лечение рака.",
+          "real_current_read_at": "2026-12-14T08:14:35.221591+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "germany-dvg-veterinary-clinical-studies",
@@ -3472,7 +3911,8 @@
       "finding": "Vetigenics перечисляет VGS‑001 с двумя закрытыми центрами, VGS‑002 с двумя закрытыми центрами и CHECKMATE‑K9 без мест с пятью закрытыми площадками.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Полный видимый sponsor roster прочитан; три разные ветви не объединены.",
@@ -3499,7 +3939,17 @@
       "roster_evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vetigenics.com/technology-pipeline/pipeline-and-clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Спонсор отдельно перечисляет завершённые VGS‑001/VGS‑002 и полную когорту CHECKMATE.",
+          "catalog_impact": "Не открывать прошлые записи.",
+          "real_current_read_at": "2026-12-14T08:10:36.379311+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "sponsor-vmd-sciences-clinical-studies",
@@ -3508,7 +3958,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Полный официально опубликованный тип услуг/доступа отдельно от trial roster; не добавлять клиники по общей программе.",
@@ -3517,7 +3968,26 @@
       "protocols": [],
       "catalog_comparison": "Три нынешние страницы VMD говорят об инфраструктуре исследований и сопровождении импорта по решению ветеринара. Они не публикуют именной набор на противораковое лечение.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vmdsciences.com/trials",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "VMD сообщает об услугах проведения исследований, без опубликованной лечебной клиентской группы под текущим адресом.",
+          "catalog_impact": "Сервис-сигнал: не публиковать исследование.",
+          "real_current_read_at": "2026-12-14T08:10:37.984027+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.vmdsciences.com/managed-access",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Общая VMD схема managed access, без именного онкологического протокола и площадки.",
+          "catalog_impact": "Не отдельное исследование.",
+          "real_current_read_at": "2026-12-14T08:15:16.823078+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "sweden-slu-oxc101-canine-oncology",
@@ -3564,7 +4034,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 1 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study."
@@ -3575,7 +4046,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Animal Clinical Studies (https://www.midwestern.edu/research/CRS/clinical-studies-animals): 33 видимых строк, 81 сохранённых подписанных адресов. Именные разделы: Clinical Studies for Animals / Veterinary Clinic Trials / Completed Veterinary Clinical Studies / Clinical Research Services.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной Midwestern лист клинической химиотерапии собак; условия и ограничения должны относиться к местной когорте, а не другой группе.",
+          "catalog_impact": "Существующая запись; график визитов не календарный срок.",
+          "real_current_read_at": "2026-12-14T08:15:25.614677+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "spain-auna-oncology-clinical-studies",
@@ -3601,7 +4082,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Разобрать актуальный контекст именно страницы «Hospital Clínico Veterinario» и её опубликованных материалов; пока текущий лечебный набор не подтверждён."
@@ -3612,7 +4094,35 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Hospital Clínico Veterinario (https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-mamario): 8 видимых строк, 58 сохранённых подписанных адресов. Именные разделы: Ensayo clínico en perras con cáncer mamario.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-mamario",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Именная маммарная когорта UCM имеет свой академический лист; архивный видимый заголовок не подтверждает сегодня текущий набор.",
+          "catalog_impact": "Не объединять с воспалительной когортой или заголовками VOC.",
+          "real_current_read_at": "2026-12-14T08:10:46.568940+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-inflamatorio-de-mama",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Отдельная UCM воспалительная маммарная когорта; дата объявления и идентичность с VOC Palladia не подтверждены одновременно.",
+          "catalog_impact": "Сохранён обособленный scope, не публиковать дубликат.",
+          "real_current_read_at": "2026-12-14T08:15:29.245504+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.ucm.es/hcv/noticias/inmunoterapia-para-tratar-el-cancer-de-mama-en-perras-y-gatas",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "UCM новость по маммарной терапии разных видов; текущая public верификация точной отдельно принимающей группы не получена.",
+          "catalog_impact": "Не переносить в собачье или кошачье matching.",
+          "real_current_read_at": "2026-12-14T08:15:29.338683+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "japan-yamaguchi-mizuno-clinical-trials",
@@ -3621,7 +4131,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-04.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Разобрать актуальный контекст именно страницы «臨床試験案内 | 山口大学共同獣医学部臨床病理学分野» и её опубликованных материалов; пока текущий лечебный набор не подтверждён."
@@ -3632,7 +4143,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ 臨床試験案内 | 山口大学共同獣医学部臨床病理学分野 (https://mizutakuvet.com/service-2-3/): 16 видимых строк, 37 сохранённых подписанных адресов. Именные разделы: 現在、当研究室が実施中の犬のがんに対する臨床試験・治験 / 3. 様々な犬のがんに対する腫瘍溶解性ウイルス療法（終了）.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://mizutakuvet.com/service-2-3/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Японский лабораторный список отделяет текущий canine anti-CD20, отдельную PD‑1 линию и завершённый протокол; текущая онкологическая группа не суммируется автоматически.",
+          "catalog_impact": "Уточнено существующее Yamaguchi назначение.",
+          "real_current_read_at": "2026-12-14T08:10:49.980888+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "japan-tokyo-maeda-clinical-research",
@@ -3757,7 +4278,8 @@
       "finding": "Прочитан документ Clinical Trials » Consulting & Compassionate Care for Pets with Cancer (https://vetcancerconcierge.com/clinical-trials/): 77 видимых строк, 27 сохранённых подписанных адресов. Именные разделы: EGFR/HER2 Vaccine Study / EGFR/HER2 Vaccine Clinical Trial – Intake & Communication Policy / Option 1: VCCS Oncology Consultation / Option 2: Enrollment Through an Existing Oncologist.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 1 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://vetcancerconcierge.com/clinical-trials/."
@@ -3768,7 +4290,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Trials » Consulting & Compassionate Care for Pets with Cancer (https://vetcancerconcierge.com/clinical-trials/): 77 видимых строк, 27 сохранённых подписанных адресов. Именные разделы: EGFR/HER2 Vaccine Study / EGFR/HER2 Vaccine Clinical Trial – Intake & Communication Policy / Option 1: VCCS Oncology Consultation / Option 2: Enrollment Through an Existing Oncologist.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vetcancerconcierge.com/clinical-trials/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-09.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/research-screens-21-transport.json",
+          "finding": "VCCS EGFR/HER2: вакцины предоставляются, дополнительные визиты и процедуры оплачиваются согласно собственному листу.",
+          "catalog_impact": "Не переносить паузу Chicago из MedVet на VCCS.",
+          "real_current_read_at": "2026-12-14T08:10:59.792880+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "tw-protectvac-pt001-recruitment",
@@ -3814,7 +4346,8 @@
       "finding": "Именной CASE Boulder собачий B-cell BI705564 ACTIVE совпадает с Missouri программой. Из самого CASE листа не следует набор всех центров.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Единственный именной протокол этого источника; клиническая карточка и доступ учреждения сопоставлены.",
@@ -3831,7 +4364,17 @@
       "roster_evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Точная CASE карточка BI705564 и отдельное Missouri сравнение: условия и расходы проверяются по своим местам.",
+          "catalog_impact": "Существующий мультицентр; без автоматического добавления новой площадки.",
+          "real_current_read_at": "2026-12-14T08:11:19.104644+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "at-vetmeduni-feline-lymphoma-study",
@@ -3941,7 +4484,8 @@
       "finding": "На точной VSEC странице отдельные неонкологические пробиотики и ХБП отделены от одной именованной собачьей UCC лучевой и иммунотерапевтической ветви. Вид, клиника и критерии сверены, публичной стоимости нет.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Полный текущий видимый клинический список VSEC; одна допустимая онкологическая когорта.",
@@ -3958,7 +4502,17 @@
       "roster_evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://vsec.jp/hospital/clinical-research/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "VSEC показывает именную онкологическую ветвь среди иных проектов: оценка только сегодняшних видимых частей.",
+          "catalog_impact": "Точная школьная запись уже в каталоге; не объявлять все проекты treatment.",
+          "real_current_read_at": "2026-12-14T08:11:31.290173+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "spain-instituto-voc-clinical-trials",
@@ -4046,7 +4600,8 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/named-network-and-discovery-01.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-02.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-02.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Exact source release and CRO successor route read; FDA supports historic regulatory state. No published current named intake or location.",
@@ -4055,7 +4610,26 @@
       "protocols": [],
       "catalog_comparison": "Именная новость MT3 датирована 22.11.2023. Указанный собственный путь ACI MT003 сейчас отдаёт только JPEG. FDA фиксирует прекращение специального статуса 05.09.2025 по запросу спонсора; это не прямая дата окончания набора. Текущий именной набор/центры США не подтверждены; в каталог не добавляли.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.mt3.co.jp/en/news",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "MT3 список ведёт к явно датированной 22.11.2023 US кампании; независимый FDA listing говорит о прекращении designation в 2025.",
+          "catalog_impact": "Нет подтверждённого активного американского набора.",
+          "real_current_read_at": "2026-12-14T08:11:39.284873+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.mt3.co.jp/en/notice-of-clinical-trial-for-canine-intranasal-adenocarcinoma-in-the-united-states-for-fda-submission/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/sponsors-and-flyers-51-transport.json",
+          "finding": "Точная историческая новость MT003 указывает на CRO; нынешний редирект отдаёт изображение, текущих критериев/центров не даёт.",
+          "catalog_impact": "Результат остаётся блокирован по отсутствию публикации, без новой карточки.",
+          "real_current_read_at": "2026-12-14T09:10:30.021869+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-first-coast-clinical-studies",
@@ -4064,7 +4638,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Разобрать актуальный контекст именно страницы «Clinical Studies | First Coast Veterinary Specialists & Emergency (FCVS)» и её опубликованных материалов; пока текущий лечебный набор не подтверждён."
@@ -4075,7 +4650,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Clinical Studies | First Coast Veterinary Specialists & Emergency (FCVS) (https://www.fcvets.com/clinical-studies): 1 видимых строк, 34 сохранённых подписанных адресов. Именные разделы: Clinical Studies / Open Clinical Studies for Pets / Study of Local Administration of Hemostatic Gel in Canine Epistaxis (SOLACE) / Closed Clinical Studies for Pets.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.fcvets.com/clinical-studies",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/calendar-first-transport.json",
+          "finding": "First Coast отдельно размещает ePUSH; доступность в этой клинике не подтверждает остальные площадки из реестра.",
+          "catalog_impact": "Локальный календарь сохранён для этой площадки отдельно.",
+          "real_current_read_at": "2026-12-14T08:11:40.635263+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-case-ethos-epush-clinical-study",
@@ -4083,7 +4668,8 @@
       "finding": "Прочитан документ Ethos Precision Medicine Umbrella Study for Hemangiosarcoma (ePUSH) | Colorado Animal Specialty & Emergency (CASE) (https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH): 1 видимых строк, 38 сохранённых подписанных адресов. Именные разделы: Clinical Studies / Ethos Precision Medicine Umbrella Study for Hemangiosarcoma (ePUSH) / SUMMARY OF STUDY:.",
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Разобрать актуальный контекст именно страницы «Ethos Precision Medicine Umbrella Study for Hemangiosarcoma (ePUSH) | Colorado Animal Specialty & Emergency (CASE)» и её опубликованных материалов; пока текущий лечебный набор не подтверждён."
@@ -4094,7 +4680,17 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Ethos Precision Medicine Umbrella Study for Hemangiosarcoma (ePUSH) | Colorado Animal Specialty & Emergency (CASE) (https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH): 1 видимых строк, 38 сохранённых подписанных адресов. Именные разделы: Clinical Studies / Ethos Precision Medicine Umbrella Study for Hemangiosarcoma (ePUSH) / SUMMARY OF STUDY:.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-10.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/calendar-first-transport.json",
+          "finding": "Именная CASE страница ePUSH отделена от MIMIC и других этосовских проектов.",
+          "catalog_impact": "Локальный ранее сохранённый календарь подтверждён, не общий.",
+          "real_current_read_at": "2026-12-14T08:11:40.969799+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "korea-vetclinicals-study-recruitment",
@@ -4179,7 +4775,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-05.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Индекс и оба адреса единственного онкологического протокола прочитаны; различены стандартная терапия в справке и то, что предоставляется исследованием.",
@@ -4191,7 +4788,17 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json"
       ],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-exact-01.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/named-low-link-transport.json",
+          "finding": "Именной Liège протокол описывает визуализацию/забор образцов при UCC без заявленного противоопухолевого лечения.",
+          "catalog_impact": "Существующая диагностическая запись не включена.",
+          "real_current_read_at": "2026-12-14T08:49:31.748693+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "australia-selvax-veterinary-clinical-development",
@@ -4200,7 +4807,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Действующие официальные страницы sponsor сверены как pipeline; прежние результаты животных не выданы за действующий набор пациентов.",
@@ -4209,7 +4817,26 @@
       "protocols": [],
       "catalog_comparison": "Две собственные страницы называют Heeler Phase 1/2 как запланированное на Q4 2026. Календарь планов не подтверждает запуск, учреждение/центр идентификации и цена не опубликованы.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://selvaximmun.com/about-selvax/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/sponsors-and-flyers-51-transport.json",
+          "finding": "Собственная Selvax страница разработки и опубликованных ранних выходов не подтверждает приём в ветеринарную фазу Heeler.",
+          "catalog_impact": "Нет активной новой карточки.",
+          "real_current_read_at": "2026-12-14T08:11:54.552521+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://selvaximmun.com/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Плановая квартальная цель Phase 1/2 на Selvax не даёт дату старта или местный screening.",
+          "catalog_impact": "Не назначать текущий набор.",
+          "real_current_read_at": "2026-12-14T08:17:19.046299+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "australia-qbiotics-veterinary-development",
@@ -4218,7 +4845,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-triage-current.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [
         "Сверить 25 выделенных по названиям разрешённых ссылок этого источника с точными протоколами. Первый: https://www.qbiotics.com/announcement/qbiotics-reports-78-overall-response-rate-in-injected-tumours-treated-with-tigilanol-tiglate-in-a-phase-ii-head-and-neck-cancer-clinical-trial."
@@ -4229,7 +4857,26 @@
       "protocols": [],
       "catalog_comparison": "Прочитан документ Business Update - QBiotics (https://qbiotics.com/announcement/business-update): 76 видимых строк, 27 сохранённых подписанных адресов. Именные разделы: ONCOLOGY PROGRAMME: UPDATE ON CLINICAL DEVELOPMENT AND COMMERCIALISATION STRATEGY / VETERINARY ONCOLOGY: STELFONTA® / EBC-1013 FOR WOUND HEALING: OUR SECOND CLINICAL PROGRAMME.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://qbiotics.com/announcement/business-update",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Корпоративное QBiotics обновление: не клиническая карточка, регуляторный или деловой статус продукта не говорит о новом наборе.",
+          "catalog_impact": "Разработка, без изменения мест или статуса.",
+          "real_current_read_at": "2026-12-14T08:11:51.515800+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.qbiotics.com/investors/announcements",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Индекс объявлений QBiotics не идентифицирует именной набор.",
+          "catalog_impact": "Не новый клинический протокол.",
+          "real_current_read_at": "2026-12-14T08:17:16.304534+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "sponsor-vetarys-oncology-pipeline",
@@ -4238,7 +4885,8 @@
       "evidence_refs": [
         "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-06.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/changed-document-semantic-decisions-01.json"
       ],
       "remaining_available_steps": [],
       "completion_basis": "Три опубликованные официальные страницы и именные онкологические ветви сверены отдельно.",
@@ -4247,7 +4895,35 @@
       "protocols": [],
       "catalog_comparison": "Разобраны VTX‑301/302, отдельный VTX‑304 и октябрьское партнёрство Vetarys. Публикации о разработке и ранних данных не дают именованного набора собак/кошек.",
       "roster_evidence_refs": [],
-      "change_reviews": []
+      "change_reviews": [
+        {
+          "document": "https://www.vetarys.com/pipeline/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-11.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json",
+          "finding": "Пайплайн Vetarys VTX‑301/302 не публикует клинику, принимающую пациента.",
+          "catalog_impact": "Отдельный наблюдаемый сигнал без новой карточки.",
+          "real_current_read_at": "2026-12-14T08:11:50.614149+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.vetarys.com/cancer/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Именной продуктовый scope VTX‑301/302, нет публичного календарного открытия или окон мест.",
+          "catalog_impact": "Не добавлять как доступный trial.",
+          "real_current_read_at": "2026-12-14T08:17:14.776149+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        },
+        {
+          "document": "https://www.vetarys.com/news/antigenesis-biologics-partnership/",
+          "current_evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/fallbacks-06.json",
+          "previous_evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/fallbacks-transport.json",
+          "finding": "Vetarys партнёрство в новости — намерение разработки, не объявление о наборе.",
+          "catalog_impact": "Нет изменения клинической availability.",
+          "real_current_read_at": "2026-12-14T08:17:27.948703+00:00",
+          "basis": "changed exact response bytes plus current named scope; effects not inferred from digest"
+        }
+      ]
     },
     {
       "source_id": "usa-umn-modiano-lab-clinical-roster",
