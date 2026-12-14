@@ -22586,6 +22586,113 @@
           ]
         }
       ]
+    },
+    {
+      "trial_id": "purdue-melanoma-gene-electrotransfer-2026",
+      "source_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
+      "reviewed_at": "2026-12-14T08:44:00.716562+00:00",
+      "criteria": "Dogs aged ≥1 year and strictly >8 kg, confirmed oral or cutaneous melanoma at least 2 cm, anesthesia candidate, no spread to other organs, no autoimmune history or recent specified anticancer treatment. Regional node assessment is part of staging; precise washout periods not posted.",
+      "cases": [
+        {
+          "name": "primary oral melanoma, known age and weight above boundary",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 22.046226218
+          },
+          "expected": "review"
+        },
+        {
+          "name": "cutaneous melanoma is also in the official protocol",
+          "patient": {
+            "cancer": "Melanoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "age_known": true,
+            "age": 5,
+            "weight_known": true,
+            "weight_lb": 22.046226218
+          },
+          "expected": "review"
+        },
+        {
+          "name": "exact 8 kg is excluded, not rounded to the published pounds display",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "weight_known": true,
+            "weight_lb": 17.6369809744
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "younger than 1 year is excluded",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 0.9
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "uncertain melanoma does not meet the published confirmation criterion",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "cats excluded",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "oral squamous cell carcinoma is a different diagnosis",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "unknown weight and lesion size require prescreening",
+          "patient": {
+            "cancer": "Oral melanoma"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "weight strictly above 8 kg",
+            "minimum tumor size (cm): 2",
+            "confirmation"
+          ]
+        },
+        {
+          "name": "metastasis answer alone cannot establish organ distinction",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "cancer spread beyond nearby lymph nodes"
+          ]
+        }
+      ],
+      "selection_sha256": "b2288ba9475cf1b7af3136a5128c2effe0d30947ad8184ebaae1fdfc29f93c15",
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261214T030209-0500-a184f411",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
+      ]
     }
   ]
 }

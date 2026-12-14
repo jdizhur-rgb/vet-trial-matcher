@@ -1523,20 +1523,21 @@
     },
     {
       "source_id": "usa-purdue-wcorc-clinical-trials",
-      "reviewed_at": "2026-12-14T08:14:31.359545+00:00",
-      "finding": "Маршрут https://www.vet.purdue.edu/wcorc/clinical-trials не запрашивался по точному ограничению из research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "reviewed_at": "2026-12-14T08:44:00.825231+00:00",
+      "finding": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json"
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
       ],
       "remaining_available_steps": [
-        "Прочитать записанные разрешённые альтернативы: https://vet.purdue.edu/ctr/clinical-research/veterinary-clinical-trials.php, https://vet.purdue.edu/ctr/clinical-research/canine.php, https://vet.purdue.edu/ctr/clinical-research/feline.php"
+        "Сверить другие разрешённые именные Purdue протоколы и официальные запасные индексы; master под точным запретом."
       ],
       "completion_basis": null,
-      "current_official_content": false,
+      "current_official_content": true,
       "roster_complete": false,
       "protocols": [],
-      "catalog_comparison": "Маршрут https://www.vet.purdue.edu/wcorc/clinical-trials не запрашивался по точному ограничению из research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json; остальные допустимые адреса учреждения не приравниваются к нему.",
+      "catalog_comparison": "Исследование меланомы с локальным GET: именной лист от 11 декабря подтверждает набор, критерии, West Lafayette и оплату. Закрытый точный master не запрашивался; этого листа недостаточно для подтверждения всего roster.",
       "roster_evidence_refs": [],
       "change_reviews": []
     },
@@ -9141,15 +9142,19 @@
     },
     {
       "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "По выдаче есть конкретный сигнал об исследовании; сверить текущий набор животных, точную когорту и запись каталога. Текущий заголовок: Canine Melanoma Clinical Trial | Purdue Veterinary Medicine.",
+      "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
+      "disposition": "ADDED",
+      "reason": "Именной Purdue протокол с явным набором и обновлением 11.12.2026. Отдельная клиника, точные показания и интервенция; исходный день набора не установлен.",
+      "canonical_ids": [
+        "purdue-melanoma-gene-electrotransfer-2026"
+      ],
+      "identity_comparison": "purdue-aks619d-solid-tumors: Different study intervention (PD-L1-directed immunotherapy), broader solid tumor cohorts.; purdue-hfire-liver-cancer: Distinct hepatic cancer cohort, ablation followed by resection.; usa-vos-vct25005915-pd1-get: Different organization, metastatic eligibility and combined anti-PD-1 regimen.; uf-oral-melanoma-vaccine-pd1: Different hospital and combined vaccine/anti-PD-1 therapy.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/purdue-melanoma-primary-decision.json",
+        "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
       ],
-      "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
-      "unperformed_steps": [
-        "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php: По выдаче есть конкретный сигнал об исследовании; сверить текущий набор животных, точную когорту и запись каталога."
-      ]
+      "unperformed_steps": []
     },
     {
       "url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
@@ -10471,5 +10476,8 @@
     "reason": null,
     "detail": null,
     "evidence_refs": []
-  }
+  },
+  "added_catalog_ids": [
+    "purdue-melanoma-gene-electrotransfer-2026"
+  ]
 }
