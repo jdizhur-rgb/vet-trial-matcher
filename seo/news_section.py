@@ -87,11 +87,12 @@ def add_to_sitemap(root: Path, urls: tuple[str, ...]) -> None:
     sitemap.write_text(text, encoding="utf-8")
 
 
-def write_article(root: Path, slug: str, title: str, description: str, body: str, source_name: str, published: str = "September 17, 2026", published_iso: str = "2026-09-17", social_image: str | None = None, social_image_size: tuple[int, int] = (1200, 630), trial_news: bool = True) -> None:
+def write_article(root: Path, slug: str, title: str, description: str, body: str, source_name: str, published: str = "September 17, 2026", published_iso: str = "2026-09-17", social_image: str | None = None, social_image_size: tuple[int, int] = (1200, 630), trial_news: bool = True, disclosure: str | None = None) -> None:
     url = f"{NEWS_URL}{slug}/"
     article_dir = root / "news" / slug
     article_dir.mkdir(parents=True, exist_ok=True)
-    disclosure = "Prepared with AI assistance and reviewed by Yuliia Dizhur." + (" Trial eligibility and enrollment decisions are made by the study team." if trial_news else "")
+    if disclosure is None:
+        disclosure = "Prepared with AI assistance and reviewed by Yuliia Dizhur." + (" Trial eligibility and enrollment decisions are made by the study team." if trial_news else "")
     status_line = f"<p><strong>Recruitment status checked:</strong> {published}</p>" if trial_news else ""
     byline = f'''<div class="article-byline"><p><strong>Published:</strong> {published}</p>{status_line}<p><strong>Source:</strong> {source_name}.</p><p><strong>Editorial disclosure:</strong> {disclosure}</p></div>'''
     page = g.page(f"{title} | Vet Cancer Care Finder", description, f'<article class="article-page news-article">{body}{byline}</article>', url)
@@ -121,6 +122,37 @@ def generate_news_section(root: Path) -> None:
         shutil.copy2(source_assets / name, built_assets / name)
     december_cards = []
     december_urls = []
+    slug = "cancv-dog-cancer-vaccine-australia"
+    title = "Australia’s CANCV can use archived tumor tissue to make a personalized vaccine for dogs"
+    description = "The pathology lab may still have a usable sample after surgery. What do we know about CANCV and the risk of recurrence?"
+    cover_name = f"{slug}.jpg"
+    shutil.copy2(source_assets / cover_name, built_assets / cover_name)
+    image_url = f"{SITE}/assets/social/{cover_name}"
+    body = f'''<p class="eyebrow">Cancer immunotherapy · Australia</p>
+<h1>{title}</h1>
+<figure style="margin:18px 0 24px"><img src="{image_url}" alt="A dog beside a veterinary exam table as a clinician holds a paraffin tissue block" width="1200" height="800" style="display:block;width:100%;height:auto;border-radius:12px"><figcaption>AI-generated illustration.</figcaption></figure>
+<p>By the time an owner hears about a vaccine made from their dog’s own tumor, the surgery may be weeks or months behind them. If the vaccine requires fresh tissue and none was set aside, that can be the end of the conversation.</p>
+<p>What caught my attention about the Canine Autologous Nanoparticle Cancer Vaccine (CANCV), developed by Dr. Chris Weir’s Dog Oncology Group in Australia, was the little block of wax the pathology lab may still have on file. The lab embeds tissue in paraffin so it can cut thin sections to examine under a microscope. According to the group, the tumor tissue left in that block can sometimes be used to make the vaccine.</p>
+<p>The group also accepts fresh, frozen and formalin-fixed tissue. It reports that a typical eight-dose course requires about 0.2 grams of tumor tissue. The lab extracts proteins from the tumor and combines tumor antigens with calcium-based nanoparticles and substances that stimulate the immune system. The aim is to help the dog’s immune system recognize cancer cells that carry those antigens.</p>
+<h2>What would count as evidence that it works?</h2>
+<p>Suppose a dog has surgery, receives chemotherapy and starts a vaccine. Six months later, the scans are clear. As an owner, that is exactly the news I want. I would still have no idea whether my dog’s scans would have been just as clear without the vaccine.</p>
+<p>For a dog with no detectable disease after surgery, I would want to know how long comparable dogs with the same diagnosis, stage and surgical margins stayed free of recurrence with and without CANCV. I would also want to know how often the tumor grew back at the surgical site and how often it spread elsewhere. A study in dogs with visible metastases could answer a different question by measuring whether those lesions shrank and how long the response lasted.</p>
+<p>In 2018, Weir and colleagues reported no serious reactions in 27 dogs with 11 types of cancer who received more than 150 injections in total. The study focused on safety. In his 2024 account of the vaccine’s development, Weir identifies that formulation as the first version, CACV-1. The later CANCV-4 formulation uses a different delivery system. The 2018 study cannot tell us how much, if at all, CANCV-4 reduces the risk of recurrence.</p>
+<p>Dog Oncology Group reports encouraging outcomes for several cancers. As of December 15, 2026, I could not find a published controlled study showing that CANCV-4 prolongs survival in dogs with histiocytic sarcoma. The group’s observations in other types of sarcoma cannot answer that question.</p>
+<h2>If your dog has already had surgery</h2>
+<p>Before asking for a block to be released, ask your oncologist what evidence there is for your dog’s particular cancer and whether the original sample still makes sense if the disease has changed since surgery. The pathologist can check how much tumor is left and whether enough would remain for a second opinion or additional testing.</p>
+<p>Dog Oncology Group works through veterinarians in Australia. If you live elsewhere, have your veterinarian confirm that the group can accept the sample and return the vaccine to your country, how long that would take and what the full course would cost before sending any tissue.</p>
+<p>Read more about <a href="/articles/cancer-vaccines/">cancer vaccines for dogs</a> and <a href="/articles/surgical-margins-after-tumor-removal/">surgical margins after tumor removal</a>.</p>'''
+    sources = ('<a href="https://dogoncologygroup.com.au/">Dog Oncology Group</a>, '
+               '<a href="https://cve.edu.au/Common/Uploaded%20files/CT/Canine%20Cancer%20Vaccine%20CnT%206027%20June%202024.pdf">Weir’s 2024 report on CANCV-4 (PDF)</a> and '
+               '<a href="https://pubmed.ncbi.nlm.nih.gov/30322015/">the 2018 safety study</a>')
+    write_article(root, slug, title, description, body, sources, "December 15, 2026", "2026-12-15",
+                  image_url, (1200, 800), trial_news=False, disclosure="Prepared with AI assistance.")
+    december_urls.append(f"{NEWS_URL}{slug}/")
+    december_cards.append(
+        f'<a class="directory-card" href="{NEWS_URL}{slug}/"><strong>{g.esc(title)}</strong>'
+        f'<span>December 15, 2026. {g.esc(description)}</span></a>'
+    )
     for slug, title, description, source, cover_alt, body in DECEMBER_CANINE_NEWS:
         cover_name = f"{slug}.jpg"
         shutil.copy2(source_assets / cover_name, built_assets / cover_name)
