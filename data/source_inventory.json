@@ -1488,10 +1488,10 @@
         "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php"
       ],
       "last_checked": "2026-12-15",
-      "last_checked_at": "2026-12-15T03:15:11.982929-05:00",
+      "last_checked_at": "2026-12-15T03:23:32.971725-05:00",
       "last_result": "partial",
-      "last_http_status": null,
-      "content_fingerprint": null,
+      "last_http_status": 200,
+      "content_fingerprint": "sha256:14b562788b9ecb465197cf81a9d57d7f38960bc6b71ebd4e8ca4880e62536509",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
@@ -1509,6 +1509,58 @@
           "capture_name": "usa-purdue-wcorc-clinical-trials-4-0.json",
           "extraction_sha256": null,
           "redirect_target": null
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:20:19.125454+00:00",
+          "completed_at": "2026-12-15T08:20:24.592797+00:00",
+          "http_status": 200,
+          "sha256": "6c1176263c46b68372a1eac8431e3309c8ce57773933d124b0e2a1f9fb256c4f",
+          "barrier": null,
+          "bytes": 63474,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:22:14.436989+00:00",
+          "completed_at": "2026-12-15T08:22:18.251224+00:00",
+          "http_status": 200,
+          "sha256": "415d4a083035370c653bdeaf0377ac14e0a549661305a6cbaafd354de1047557",
+          "barrier": null,
+          "bytes": 55549,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-b-cell-lymphoma.php",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:30.565422+00:00",
+          "completed_at": "2026-12-15T08:23:32.971725+00:00",
+          "http_status": 200,
+          "sha256": "3148913f0c8b285717b3874438d5daa3664af3c3260a8d563fe2e70b16436b55",
+          "barrier": null,
+          "bytes": 55593,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:20:15.668380+00:00",
+          "completed_at": "2026-12-15T08:20:19.023095+00:00",
+          "http_status": 200,
+          "sha256": "4e18240b9c737729027d6765f7ef3bbee815f562a21625eee8550292e5e4cc38",
+          "barrier": null,
+          "bytes": 55076,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
         }
       ],
       "last_route_used": null,
@@ -1517,10 +1569,16 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Purdue Werling Comparative Oncology Research Center: 4 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=4. Current excerpt: Current Oncology Clinical Trials | Purdue Veterinary Medicine Skip to main content College of Veterinary Medicine Leave Your Print Donate Today! Main Menu PVM Homepage Apply Doctor of Veterinary Medicine (DVM) Veterinary 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": [],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "fingerprint_routes": [
+        "https://vet.purdue.edu/wcorc/clinical-trials/canine-b-cell-lymphoma.php",
+        "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php",
+        "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+        "https://vet.purdue.edu/wcorc/clinical-trials/emerging-immunotherapy-study.php"
+      ],
+      "last_run_source_finding": "Четыре разрешённых именных Purdue документа: локальная OSA amputation-only пауза, две активные funded imaging ветви, закрытый CHOP escalation, активная исследовательская M029 и текущая gene-transfer melanoma. Сохранённые held master, bladder и ablation не повторялись; не подменены другими документами.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "data/source_access_restrictions.json"
       ],
       "last_check_time_basis": "exact_actual_attempt"
     },
@@ -2264,45 +2322,97 @@
         }
       ],
       "recheck_after": "2026-10-21",
-      "last_checked": "2026-12-14",
-      "last_checked_at": "2026-12-14T11:47:07.930962+00:00",
+      "last_checked": "2026-12-15",
+      "last_checked_at": "2026-12-15T03:23:16.195166-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:c30e385056d3245e8a1e5a912d079cae5bac0bcc13423e2ea9e85144ac3b7e22",
-      "fingerprint_method": "Digest of current returned route body hashes; not proof of whole-roster equality or clinical sufficiency.",
+      "content_fingerprint": "sha256:fe5d18694b610d6fa57cc2349ac0c241a72dfb72ebecc57d97520ffdcb14f18d",
+      "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
-          "url": "https://www.ethosvet.com/clinical-study/feline-cardiomyopathy-and-congestive-heart-failure-care-study/",
+          "url": "https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/",
           "method": "http",
-          "attempted_at": "2026-12-14T11:47:04.429998+00:00",
-          "completed_at": "2026-12-14T11:47:07.930962+00:00",
+          "attempted_at": "2026-12-15T08:23:03.706174+00:00",
+          "completed_at": "2026-12-15T08:23:07.475904+00:00",
           "http_status": 200,
-          "sha256": "44d760820dc9cd0afaef705696a19e71c296700ca0d2c5ccdd3720544b5295d2",
+          "sha256": "9c7fc68d117fc2274d08a5267f002828d4f704b1b75966b66d266367e93a9230",
           "barrier": null,
+          "bytes": 46175,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
-          "capture_id": "44d760820dc9cd0afaef",
-          "bytes": 47281,
-          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:03.693290+00:00",
+          "completed_at": "2026-12-15T08:23:07.264278+00:00",
+          "http_status": 200,
+          "sha256": "731cc7392dc7b217d741389f86b42b178856cc325fb4fce14eb0cafae8ee5ffd",
+          "barrier": null,
+          "bytes": 45944,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:08.712154+00:00",
+          "completed_at": "2026-12-15T08:23:12.734981+00:00",
+          "http_status": 200,
+          "sha256": "a913a1207bee38f6107d394ab728c27fee20978ddf8b14fa1100d779fa5f6c87",
+          "barrier": null,
+          "bytes": 47689,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:08.712040+00:00",
+          "completed_at": "2026-12-15T08:23:12.780115+00:00",
+          "http_status": 200,
+          "sha256": "5037f3280172426c7b611d54b7144236069db767f0dde197e6a93f317e446fe8",
+          "barrier": null,
+          "bytes": 47093,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://www.ethosvet.com/clinical-study/fine-needle-aspirate-sample-study-wave-2/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:13.116759+00:00",
+          "completed_at": "2026-12-15T08:23:16.195166+00:00",
+          "http_status": 200,
+          "sha256": "92935b9590932c963baef71fd9203b540679aae35f41311eb659c4fbd6cedd2c",
+          "barrier": null,
+          "bytes": 46943,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
         }
       ],
-      "last_route_used": "https://www.ethosvet.com/clinical-study/feline-cardiomyopathy-and-congestive-heart-failure-care-study/",
+      "last_route_used": null,
       "notes": "Ethos Veterinary Health Clinical Studies: reviewed 3 configured current routes; readable=0, exact restrictions preserved=3. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
+      "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
       "content_sufficient": false,
-      "processing_complete": true,
+      "processing_complete": false,
       "fingerprint_routes": [
-        "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
-        "https://www.fcvets.com/clinical-studies",
-        "https://www.ethosvet.com/wp-content/uploads/ePUSH-Hemangiosarcoma_5.21.pdf"
+        "https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/",
+        "https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/",
+        "https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/",
+        "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+        "https://www.ethosvet.com/clinical-study/fine-needle-aspirate-sample-study-wave-2/"
       ],
-      "last_run_source_finding": "Маршрут https://www.ethosvet.com/clinical-studies/ не запрашивался по точному ограничению из сохранённый реестр точных ограничений; остальные допустимые адреса учреждения не приравниваются к нему. Recovery: выполнен точный поиск по официальному домену для usa-ethos-clinical-studies; найдено 2 адресов, пригодных прямых ответов 1. Нового полного текущего реестра или протокольного документа, закрывающего оставшийся вопрос, не опубликовано.",
+      "last_run_source_finding": "Пять разрешённых именных EthosVet протоколов разобраны отдельно; корневой маршрут и сохранённые альтернативы в hold. Не присвоен полный охват сети.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-search-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-route-preflight-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
-      ]
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "data/source_access_restrictions.json"
+      ],
+      "last_check_time_basis": "exact_actual_attempt"
     },
     {
       "id": "usa-ethos-discovery-studies",
@@ -2317,77 +2427,80 @@
         "https://www.ethosdiscovery.org/scientific-programs/page/3/"
       ],
       "recheck_after": "2026-10-21",
-      "last_checked": "2026-12-14",
-      "last_checked_at": "2026-12-14T11:47:11.604636+00:00",
+      "last_checked": "2026-12-15",
+      "last_checked_at": "2026-12-15T04:22:47.461466-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:43d10101f7a7946f46084a7350f3b44c94cc4e4b88d97742f38b890c200ec6b0",
-      "fingerprint_method": "Digest of current returned route body hashes; not proof of whole-roster equality or clinical sufficiency.",
+      "content_fingerprint": "sha256:c1ac6d7b602e6705af0bf66f8a972f55a98a27f73e2d6c95cdb2e0d764213cbf",
+      "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
-          "url": "https://www.ethosdiscovery.org/scientific-collaboration/",
-          "method": "http",
-          "attempted_at": "2026-12-14T11:47:04.565336+00:00",
-          "completed_at": "2026-12-14T11:47:11.604636+00:00",
-          "http_status": 200,
-          "sha256": "324039666e65f6c86d158755a0529ffd69c5b1b0e6955ee1296592f4d8d21488",
-          "barrier": null,
-          "error": null,
-          "capture_id": "324039666e65f6c86d15",
-          "bytes": 59758,
-          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
+          "url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs/",
+          "method": "web_open",
+          "attempted_at": "2026-12-15T09:22:47.461466+00:00",
+          "completed_at": "2026-12-15T09:22:47.461466+00:00",
+          "sha256": "46d14592d13490df4b7b9ab50bb4ff3a865940e2356125ebae770e1dc9d29362",
+          "web_result": "usable_primary_content",
+          "http_status": null,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "time_basis": "Exact fetch clock unavailable from Web tool. Timestamp is recorded observation, actual open between 09:18:24 and 09:20:45 UTC."
         },
         {
-          "url": "https://www.ethosdiscovery.org/",
-          "method": "http",
-          "attempted_at": "2026-12-14T11:44:22.585848+00:00",
-          "completed_at": "2026-12-14T11:44:26.215846+00:00",
-          "http_status": 200,
-          "sha256": "c942a09cf3e385ced61410b0d0a4f127d3ab7790083b270fc9caf2a0d39253b8",
-          "barrier": null,
-          "error": null,
-          "capture_id": "c942a09cf3e385ced614",
-          "bytes": 63948,
-          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
+          "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
+          "method": "web_open",
+          "attempted_at": "2026-12-15T09:22:47.461466+00:00",
+          "completed_at": "2026-12-15T09:22:47.461466+00:00",
+          "sha256": "de5a043bbddcd3961b9629d6a8a0cadb8f0eb3e84f859afe286ead73ed571b97",
+          "web_result": "usable_primary_content",
+          "http_status": null,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "time_basis": "Exact fetch clock unavailable from Web tool. Timestamp is recorded observation, actual open between 09:18:24 and 09:20:45 UTC."
         },
         {
-          "url": "https://www.ethosdiscovery.org/study-guides/",
+          "url": "https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/",
           "method": "http",
-          "attempted_at": "2026-12-14T11:44:22.796123+00:00",
-          "completed_at": "2026-12-14T11:44:26.138469+00:00",
+          "attempted_at": "2026-12-15T08:23:03.689446+00:00",
+          "completed_at": "2026-12-15T08:23:07.397445+00:00",
           "http_status": 200,
-          "sha256": "306b697f2836de860c33daf260590a09f72b96784fa811aa7e1f3e322c83c224",
+          "sha256": "7efc7cd818e60d5db4766bdc3e3a987f6be5b366770ccffa1401c38cf09a594b",
           "barrier": null,
+          "bytes": 77953,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
-          "capture_id": "306b697f2836de860c33",
-          "bytes": 53346,
-          "evidence_file": "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
+          "content_type": "text/html; charset=UTF-8"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/rapamycin-for-the-treatment-of-cancer-in-dogs/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:23:03.687794+00:00",
+          "completed_at": "2026-12-15T08:23:08.659612+00:00",
+          "http_status": 200,
+          "sha256": "267c3759849a71e2d181bfeac266a2b9520938b7fa651dc03334ced1954a5aaa",
+          "barrier": null,
+          "bytes": 77810,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
         }
       ],
-      "last_route_used": "https://www.ethosdiscovery.org/scientific-collaboration/",
+      "last_route_used": null,
       "notes": "Ethos Discovery Clinical Studies: reviewed 4 configured current routes; readable=0, exact restrictions preserved=4. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "daily-20261214T030209-0500-a184f411",
+      "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
       "content_sufficient": false,
-      "processing_complete": true,
+      "processing_complete": false,
       "fingerprint_routes": [
-        "https://www.ethosdiscovery.org/study-guides/",
-        "https://www.ethosdiscovery.org/scientific-programs/hemangiosarcoma-program/",
+        "https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/",
         "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
-        "https://www.fcvets.com/clinical-studies",
-        "https://www.coloradoanimalspecialty.com/clinical-studies/ePUSH",
-        "https://www.metropolitanvet.com/current-clinical-trials"
+        "https://www.ethosdiscovery.org/clinical-study/rapamycin-for-the-treatment-of-cancer-in-dogs/",
+        "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs/"
       ],
-      "last_run_source_finding": "Общие страницы Ethos Discovery остались под точными ограничениями. Отдельная разрешённая программа HSA и именная AVMA/сайт CASE, VSH и First Coast подтверждают разные протоколы, а не полный реестр Ethos. HSA ePUSH учтён; календарь остаётся на уровне верифицированных площадок. Recovery: выполнен точный поиск по официальному домену для usa-ethos-discovery-studies; найдено 4 адресов, пригодных прямых ответов 3. Нового полного текущего реестра или протокольного документа, закрывающего оставшийся вопрос, не опубликовано.",
+      "last_run_source_finding": "Открытые DEL-HSA и рапамицин проверены. Именные официальные SOLID и MIMIC получены также текущим Web open, сверены с точными AVMA и отдельным сайтом Metropolitan. Индекс с exact hold не подменялся.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/source-semantic-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/masters-04.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/named-network-and-discovery-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/focused-02.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/deadline-current-evidence-03.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-search-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-route-preflight-01.json",
-        "research/audit-runs/daily-20261214T030209-0500-a184f411/attempt-2a787aba83a04bcc9a925dc04d78e215/recovery-source-validated-retrieval-01.json"
-      ]
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/avma-exact-active-extra.json",
+        "data/source_access_restrictions.json"
+      ],
+      "last_check_time_basis": "exact_actual_attempt"
     },
     {
       "id": "usa-medvet-clinical-studies",
@@ -2397,10 +2510,10 @@
       "master_url": "https://www.medvet.com/clinical-studies/",
       "required_cadence": "daily",
       "last_checked": "2026-12-15",
-      "last_checked_at": "2026-12-15T03:10:59.561844-05:00",
-      "last_result": "partial",
-      "last_http_status": null,
-      "content_fingerprint": null,
+      "last_checked_at": "2026-12-15T03:21:21.394850-05:00",
+      "last_result": "reachable",
+      "last_http_status": 200,
+      "content_fingerprint": "sha256:883bebd7627eaf831d80facfbf7968e0cc3cd96f08401e41309201022fb35c2f",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
@@ -2418,20 +2531,35 @@
           "capture_name": "usa-medvet-clinical-studies-0-0.json",
           "extraction_sha256": null,
           "redirect_target": null
+        },
+        {
+          "url": "https://www.medvet.com/clinical-studies/",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:21:17.332693+00:00",
+          "completed_at": "2026-12-15T08:21:21.394850+00:00",
+          "http_status": 200,
+          "sha256": "e40a5c6f470b995fa0031e28922bf5c2f206bfa3a2e33a5730fa5aeb025bb944",
+          "barrier": null,
+          "bytes": 209578,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=UTF-8"
         }
       ],
-      "last_route_used": null,
+      "last_route_used": "official_master",
       "notes": "MedVet Clinical Studies Center: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 1 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: MedVet Clinical Studies Center: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Studies at MedVet | Emergency & Specialty Pet Care For Pet Parents For Veterinarians Work at MedVet Emergency Care Find Care Specialties Resources About Find a Hospital Specialties Vet Resources About Training P 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": [],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
-      "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+      "fingerprint_routes": [
+        "https://www.medvet.com/clinical-studies/"
       ],
-      "last_sufficient_audit_at": "2026-12-13T03:51:14.302149-05:00",
+      "last_run_source_finding": "Текущий раздел MedVet делит клинические и завершённые исследования. Единственный именованный активный лечебный онкологический проект — EGFR/HER2. Salt Lake City — приём, Cincinnati/Cleveland только established, Pittsburgh местные Pennsylvania, Chicago pause. Указаны три диагноза и параллельное стандартное лечение; стоимость введения/анализов и визитов не включена.",
+      "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json"
+      ],
+      "last_sufficient_audit_at": "2026-12-15T03:21:21.394850-05:00",
       "last_check_time_basis": "exact_actual_attempt"
     },
     {
@@ -3865,7 +3993,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-15",
       "last_checked_at": "2026-12-15T03:10:35.715028-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:6af210bc9b4697de9f513aa5e8b3a6f7d1771025acef39d77b7cda3528e9f6fb",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
@@ -3879,7 +4007,7 @@
           "sha256": "b56aa977c89056c0a13381d5ee95e2f682707ee320e1109707094842ee6ae8f5",
           "barrier": null,
           "bytes": 106939,
-          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json",
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
           "content_type": "text/html;charset=utf-8",
           "capture_name": "usa-barc-clinical-trials-0-0.json",
@@ -3890,17 +4018,17 @@
       "last_route_used": "https://www.barcseattle.com/clinical-trials-index",
       "notes": "Current BARC direct index has nine labeled headings: gold nanoparticle therapy and experimental local nonmetastatic SCC active; EGFR/HER2 existing cohort active at Edmonds; randomized fecal transplant capsules as supportive addition to Palladia already chosen, no treatment assignment difference; gold treatment owner cost unstated; four separate Closed labels (EGFR+gilvetmab HSA, canine and feline paclitaxel, and lymphoma immunotherapy); TLR789 still Coming soon and no post-September opening or species evidence. Funding and duplicate details preserved individually.",
       "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Bridge Animal Referral Center clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials Index — BRIDGE ANIMAL REFERRAL CENTER Our Practice Services For New Patients For Veterinarians Contact FAQ's Back ALL Services Oncology Surgery Clinical Trials Our Practice Services ALL Services Oncology  3 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.barcseattle.com/clinical-trials-index"
       ],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "last_run_source_finding": "Прямой BARC индекс, девять позиций разобраны. Palladia/FMT сравнивает переносимость уже выбранного Palladia; оплату основного препарата клиника отдельно не обещает. Не приписывать FMT противоопухолевый эффект или финансовые обещания из соседних разделов.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json"
       ],
-      "last_sufficient_audit_at": "2026-12-13T04:54:01.341604-05:00",
+      "last_sufficient_audit_at": "2026-12-15T03:10:35.715028-05:00",
       "last_check_time_basis": "exact_actual_attempt"
     },
     {
@@ -6480,10 +6608,10 @@
         "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R"
       ],
       "last_checked": "2026-12-15",
-      "last_checked_at": "2026-12-15T03:14:57.385283-05:00",
+      "last_checked_at": "2026-12-15T04:19:13.623664-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:21786e92c1bbd781bca11f5bbc0ce305f78df3dac1edea603556a8f057c81846",
+      "content_fingerprint": "sha256:de7aecf1f5f8d1f217f49b18b01dd7eb8f460cbb39c1c766c03f99980ac00362",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
@@ -6533,6 +6661,30 @@
           "capture_name": "usa-mars-veterinary-health-clinical-trials-0-0.json",
           "extraction_sha256": null,
           "redirect_target": null
+        },
+        {
+          "url": "https://vcahospitals.com/vca-pet-cancer-alliance/clinical-studies-and-specialty-medicine",
+          "method": "http",
+          "attempted_at": "2026-12-15T08:57:32.359098+00:00",
+          "completed_at": "2026-12-15T08:57:37.978261+00:00",
+          "http_status": 200,
+          "sha256": "453098249229a6cb9b0ef563b1d996b24a020df8903c4043906cdf56505066c2",
+          "barrier": null,
+          "bytes": 109634,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "error": null,
+          "content_type": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+          "http_status": 200,
+          "attempted_at": "2026-12-15T09:19:07.654221+00:00",
+          "completed_at": "2026-12-15T09:19:13.623664+00:00",
+          "sha256": "d8f32dff867a1bcb42cac2db6ea5d71a3612cecc166a451ddb0ea99b028733bc",
+          "barrier": null,
+          "error": null,
+          "method": "http",
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json"
         }
       ],
       "last_route_used": "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R",
@@ -6542,11 +6694,14 @@
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Mars Veterinary Health Clinical Trials Gallery: 4 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: BluePearl Science Clinical Studies - BluePearl Pet Hospital Skip to the content Join the BluePearl Family! We're hiring. Find a Hospital Search the site Search Search the site Search Resources for Pet Owners Why BluePear 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
-        "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R"
+        "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R",
+        "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+        "https://vcahospitals.com/vca-pet-cancer-alliance/clinical-studies-and-specialty-medicine"
       ],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "last_run_source_finding": "Точная официальная карточка 140763, CT-0033 / VCSC-2026-A007 активна, включение доступно, лечение и пять введений доксорубицина покрыты. VCA Cancer Alliance FAQ не публикует имён протоколов. Публичный Mars gallery shell не открыл полный список; видимая карточка не подтверждает *новые* площадки.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/mars-hifu-exact-10.json"
       ],
       "last_sufficient_audit_at": "2026-12-12T03:34:24.460549-05:00",
       "last_check_time_basis": "exact_actual_attempt"
@@ -7258,10 +7413,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-15",
-      "last_checked_at": "2026-12-15T03:10:59.561554-05:00",
+      "last_checked_at": "2026-12-15T04:22:47.461466-05:00",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": null,
+      "content_fingerprint": "sha256:1be4c05fc2e5ddee21afd26bb1ececb7e08b0655852255c89c87ab7d4bf848f1",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
@@ -7279,6 +7434,17 @@
           "capture_name": "usa-metropolitan-vet-current-trials-0-0.json",
           "extraction_sha256": null,
           "redirect_target": null
+        },
+        {
+          "url": "https://www.metropolitanvet.com/current-clinical-trials",
+          "method": "web_open",
+          "attempted_at": "2026-12-15T09:22:47.461466+00:00",
+          "completed_at": "2026-12-15T09:22:47.461466+00:00",
+          "sha256": "bd7f76c4a890af33732410dddbbaef2827c3d6dee3312eaa5f429ce57f39b92a",
+          "web_result": "usable_primary_content",
+          "http_status": null,
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+          "time_basis": "Exact fetch clock unavailable from Web tool. Timestamp is recorded observation, actual open between 09:18:24 and 09:20:45 UTC."
         }
       ],
       "last_route_used": null,
@@ -7287,10 +7453,13 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Metropolitan Veterinary Hospital current clinical trials: 2 current route decisions; HTTP statuses [200]; exact restrictions respected=1; readable official bodies=1. Current excerpt: Current Clinical Trials | Metropolitan Veterinary Hospital Skip to Primary Content Find a Location Emergency Emergency Internships Externships Residency Careers About About Us Affiliated Partners News & Blog Academy Metr 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": [],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "fingerprint_routes": [
+        "https://www.metropolitanvet.com/current-clinical-trials"
+      ],
+      "last_run_source_finding": "Открытый индекс: feline Volition (кровяная диагностика), IDEXX (образцы), PUSH Akron (до $1,000 первый этап операции; второй оплачивается при подходящих критериях), EPIC акрон (образцы кожи). Два раздела SOLID/SOLID Relapse одинаково описывают только рецидив после CHOP и перечисляют Akron/Cleveland, отдельное подтверждение приёма ранее нелеченных не следует.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/avma-exact-active-extra.json"
       ],
       "last_sufficient_audit_at": "2026-12-13T04:24:23.870701-05:00",
       "last_check_time_basis": "exact_actual_attempt"
@@ -7519,7 +7688,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-15",
       "last_checked_at": "2026-12-15T03:11:03.698359-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:83018130d82eb9f40cbdfe193f02a2d9038479a355c014a3355b0ca3e23e3b29",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
@@ -7533,7 +7702,7 @@
           "sha256": "4bbdd9cd63204094054d862534c7a5c7188f2dee7a7b611fbfca7525c55c5b6f",
           "barrier": null,
           "bytes": 300393,
-          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json",
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
           "content_type": "text/html",
           "capture_name": "usa-red-bank-veterinary-hospital-clinical-studies-0-0.json",
@@ -7544,17 +7713,17 @@
       "last_route_used": "https://www.redbankvet.com/clinical-studies",
       "notes": "Current Red Bank Tinton Falls clinical-study list reviewed; four separate cardiology trials, feline first CHF, pulmonic stenosis, patent ductus arteriosus and canine mitral condition. No in-scope oncologic clinical allocation on exact roster.",
       "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Red Bank Veterinary Hospital Tinton Falls — Clinical Studies: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Studies at Red Bank Veterinary Hospital - Tinton Falls | Red Bank Veterinary Hospital - Tinton Falls Skip to Primary Content Order Food & Medicine Referral Portal Referral Portal Map 100 Schulz Drive, Red Bank,  0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.redbankvet.com/clinical-studies"
       ],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "last_run_source_finding": "Именная Red Bank clinical studies страница содержит четыре кардиологических исследования и не содержит именного лечебного онкологического протокола. Списки услуг/другие клиники сети не переносились.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json"
       ],
-      "last_sufficient_audit_at": "2026-12-13T04:36:16.425697-05:00",
+      "last_sufficient_audit_at": "2026-12-15T03:11:03.698359-05:00",
       "last_check_time_basis": "exact_actual_attempt"
     },
     {
@@ -10320,7 +10489,7 @@
       "source_role": "Official individual recruiting clinical protocol; added after actual complete primary review, not a care directory.",
       "last_checked": "2026-12-15",
       "last_checked_at": "2026-12-15T03:11:43.150724-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:1093112165ca23628ba98c4c9240c3b396c6dcc396b8179acafb69e469b44e26",
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
@@ -10334,7 +10503,7 @@
           "sha256": "6f9a29e0665658d84e630608221656cae5e23289c5dff7a3a197a6d3c3524a97",
           "barrier": null,
           "bytes": 1257875,
-          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json",
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
           "content_type": "text/html",
           "capture_name": "usa-case-bi705564-clinical-study-0-0.json",
@@ -10345,17 +10514,17 @@
       "last_route_used": "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial",
       "notes": "CASE Boulder local active BI705564 clinical protocol with age above 1 year, weight 10 to 50kg, at least two enlarged eligible nodes and untreated lymphoma. Current office covers screening and study after selection. Same multicenter drug and treatment-naive aim as Missouri, local requirements stay site-specific.",
       "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Colorado Animal Specialty & Emergency — BI705564 clinical study: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Exploratory Field Trial to Investigate Efficacy and Safety of BI 705564 in Dogs with B-cell Lymphoma | Colorado Animal Specialty & Emergency (CASE) Skip to Primary Content Book Request a Specialty Appointment Map 2972 Ir 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.coloradoanimalspecialty.com/clinical-studies/exploratory-field-trial"
       ],
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "last_run_source_finding": "Именная CASE Boulder страница, 2972 Iris Ave. Подтверждает B-cell II–IV, >1 года, 10–50 кг, два узла >2 см, ограничения предыдущего лечения, местную полную оплату скрининга и исследования. В заголовке и основном тексте BI 705564, одиночная опечатка 705565 в описании дозирования не создаёт новую программу.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json"
       ],
-      "last_sufficient_audit_at": "2026-12-13T03:51:14.302149-05:00",
+      "last_sufficient_audit_at": "2026-12-15T03:11:43.150724-05:00",
       "last_check_time_basis": "exact_actual_attempt"
     },
     {
@@ -11604,7 +11773,7 @@
       "notes": "First Coast exact clinic page has two contradictory sections: both K9-ACV and Ethos PUSH cards say Open but are nested in the Closed Clinical Studies accordion (verified DOM parent). K9-ACV Stage IIB post-amputation trial matches VCT25005864, current exact AVMA Completed, so do not restore. ePUSH VCT21005266 confirms overall program recruiting but cannot prove this Florida site. The SOLACE study is epistaxis supportive care, FICUSS cystitis closed, and IDEXX/Ethos sample study no treatment allocation.",
       "required_cadence": "daily",
       "last_checked": "2026-12-15",
-      "last_result": "partial",
+      "last_result": "reachable",
       "content_fingerprint": "sha256:b3270b5516d3fc363606ffc120758d75d59479b411560b1c7923896134d30f89",
       "fallback_urls": [
         "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery"
@@ -11643,7 +11812,7 @@
           "sha256": "4a969cf24f82d073b86eeabe504f594d06cfc0846834abe0adab9585cd417bf0",
           "barrier": null,
           "bytes": 277258,
-          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json",
+          "evidence_file": "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
           "error": null,
           "content_type": "text/html",
           "capture_name": "usa-first-coast-clinical-studies-0-0.json",
@@ -11651,14 +11820,15 @@
           "redirect_target": null
         }
       ],
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
-      "last_run_source_finding": "Есть текущая транспортная квитанция; индивидуальная клиническая сверка ещё не выполнена.",
+      "last_run_source_finding": "Текущий индекс First Coast сверил все пять позиций. Местная надпись K9-ACV Open расходится с актуальной точной записью AVMA и подтверждением координирующего спонсора. Сайт не подтверждает новый STS протокол во Флориде.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261215T030541-0500-f73211d9/source-transport-04.json"
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/protocol-source-evidence-10.json",
+        "research/audit-runs/daily-20261215T030541-0500-f73211d9/avma-exact-active-extra.json"
       ],
-      "last_sufficient_audit_at": "2026-12-13T03:51:14.302149-05:00",
+      "last_sufficient_audit_at": "2026-12-15T03:14:47.852969-05:00",
       "last_check_time_basis": "exact_actual_attempt"
     },
     {
@@ -12614,5 +12784,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261215T030541-0500-f73211d9",
-  "last_audit_at": "2026-12-15T04:13:08.209195-05:00"
+  "last_audit_at": "2026-12-15T04:23:12.911938-05:00"
 }
