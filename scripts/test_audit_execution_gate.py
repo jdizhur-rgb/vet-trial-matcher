@@ -247,6 +247,101 @@ class ExecutionTests(unittest.TestCase):
         self.review["issue_updates"] = [issue]
         return issue
 
+    def setup_triage(self):
+        item = self.issue("OWNER_DECISION")
+        self.baseline["issue_triage"] = {
+            "version": 1, "rules": {"prior_decision": "keep scoped decision"},
+            "gap_types": ["funding"], "decisions": {item["issue_id"]: {"topic": "prior_decision"}}}
+        item.update(gap_type="funding", topic="prior_decision", remaining_available_steps=[])
+        return item
+
+    def test_policy_routes_missing_fact_without_closing_or_mutating_receipt(self):
+        item = self.setup_triage()
+        item.update(restriction_or_unpublished_evidence_refs=["evidence.json"],
+                    deep_review_refs=["evidence.json"])
+        errors, summary, queue = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["blocked_by_gap"], {"funding": 1})
+        self.assertEqual(summary["owner_questions"], [])
+        self.assertEqual(summary["clinical_reconciliation"], "INCOMPLETE")
+        self.assertEqual(queue[0]["state"], "BLOCKED")
+        self.assertEqual(queue[0]["reviewed_at"], item["reviewed_at"])
+        self.assertEqual(item["state"], "OWNER_DECISION")
+        self.assertEqual(queue[0]["recheck_after"], (self.end + timedelta(days=7)).isoformat())
+
+    def test_preview_counts_pending_questions_and_distinct_trials(self):
+        item = self.setup_triage()
+        item.update(restriction_or_unpublished_evidence_refs=["evidence.json"],
+                    deep_review_refs=["evidence.json"])
+        self.baseline["issues"].append({"issue_id": "independent_selection:trial",
+                                        "trial_id": "trial", "kind": "independent_selection"})
+        errors, summary, queue = validate(self.baseline, self.review, self.receipt,
+                                          self.root, checkpoint_at=self.end)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["issues_remaining"], 2)
+        self.assertEqual(summary["trials_with_open_issues"], 1)
+        self.assertEqual(summary["blocked_by_gap"], {"funding": 1})
+        self.assertEqual(queue, [])
+
+    def test_scoped_hold_and_suspension_check_real_catalog(self):
+        item = self.setup_triage()
+        item.update(state="BLOCKED", topic="access_conflict",
+                    restriction_or_unpublished_evidence_refs=["evidence.json"],
+                    deep_review_refs=["evidence.json"])
+        directory = self.root / "data"
+        directory.mkdir()
+        trial = {"id": "trial", "available_for_matching": True, "species": ["Dog", "Cat"]}
+        self.baseline["issue_triage"]["decisions"][item["issue_id"]]["hold"] = {"species": "Cat"}
+        write(directory / "trials_base.json", [trial])
+        self.assertTrue(any("disputed access" in e for e in self.check()[0]))
+        trial["species"] = ["Dog"]
+        write(directory / "trials_base.json", [trial])
+        self.assertEqual(self.check()[0], [])
+        item["topic"] = "suspension"
+        self.assertTrue(any("suspended" in e for e in self.check()[0]))
+        trial["available_for_matching"] = False
+        write(directory / "trials_base.json", [trial])
+        self.assertEqual(self.check()[0], [])
+
+    def test_no_evidence_or_unfinished_work_cannot_be_routed_away(self):
+        item = self.setup_triage()
+        self.assertTrue(self.check()[0])
+        item.update(restriction_or_unpublished_evidence_refs=["evidence.json"],
+                    remaining_available_steps=["read permitted protocol"])
+        self.assertTrue(self.check()[0])
+        item.update(state="BLOCKED", remaining_available_steps=[])
+        self.assertTrue(self.check()[0])
+        earlier = (self.end + timedelta(days=1)).isoformat()
+        self.baseline["issues"][0]["recheck_after"] = earlier
+        item["recheck_after"] = (self.end + timedelta(days=7)).isoformat()
+        errors, _, queue = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(queue[0]["recheck_after"], earlier)
+        item["new_primary_signal"] = True
+        self.assertTrue(self.check()[0])
+
+    def test_prior_decision_needs_material_change_or_distinct_scope(self):
+        item = self.setup_triage()
+        item["owner_choice"] = {"kind": "editorial", "options": ["Show both prices", "Show coverage only"],
+                                "impact": "fee wording", "why_policy_insufficient": "new conflicting terms"}
+        self.assertTrue(self.check()[0])
+        item["topic"] = "other"
+        self.assertTrue(self.check()[0])
+        item["owner_choice"]["distinct_scope"] = "Fees for a separate site"
+        self.assertEqual(self.check()[0], [])
+        item["topic"] = "prior_decision"
+        self.baseline["issues"][0]["evidence_refs"] = ["evidence.json"]
+        item["owner_choice"].update(material_change="new consent", new_evidence_refs=["evidence.json"])
+        self.assertTrue(self.check()[0])
+        (self.root / "amendment.json").write_text('{"consent": "new"}')
+        item["evidence_refs"].append("amendment.json")
+        item["owner_choice"]["new_evidence_refs"] = ["amendment.json"]
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(len(summary["owner_questions"]), 1)
+        item["owner_choice"]["options"] = ["A", " a "]
+        self.assertTrue(self.check()[0])
+
     def test_real_blocker_can_finish_available_work_without_clinical_complete(self):
         self.issue("BLOCKED")["restriction_or_unpublished_evidence_refs"] = ["evidence.json"]
         errors, summary, _ = self.check()

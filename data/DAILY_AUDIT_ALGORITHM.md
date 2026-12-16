@@ -1,5 +1,17 @@
 # Daily Veterinary Oncology Trial Audit Algorithm
 
+## Standing decisions — 2026-12-16
+
+Use the dated triage section of data/audit_owner_policy.json before asking for an owner decision. These routing rules supersede older automatic escalation of every ambiguity. Keep each open fact, exact cohort, evidence, dates and recheck. They never authorize POLICY_RESOLVED, full verification, a new clinical date or a skipped daily visit.
+
+1. Funding. Publish only explicit coverage and owner costs. Missing prices stay unknown. Conflicting published estimates may still present an editorial choice.
+2. Eligibility. Only unambiguous criteria drive a hard filter. Preserve the last supported scope and require screening for unknowns. Never guess a threshold or extend a criterion across cohorts. Check exact named medications separately.
+3. Conflicting enrollment. Temporarily remove only affected access from matching and preserve history, independently supported sites and species. A missing roster entry or an unconfirmed slot alone does not contradict enrollment. Never infer study closure.
+4. Suspension. Keep the exact cohort out until primary evidence verifies reopening. Do not convert a pause into completion or apply it to another cohort.
+5. Reuse named decisions only for their documented scope. Reconsider when material evidence changes. Keep factual questions in the evidence queue. Prior decisions do not grant permission for new public copy or UI edits.
+
+Review the actual catalog impact, apply verified changes, run matcher and publication checks. The gate validates structured decisions. Clinical interpretation and comparison of the sources remain part of every audit.
+
 ## Recoverable checkpoints and finishing reserve — 2026-12-05
 
 - Preserve the actual 180-minute / 06:00 boundary, current-evidence and independent clinical gates, daily deadline and exact access rules. A first checkpoint is due immediately after initialization; save another at every completed phase and at least every 15 minutes. Verify the first published checkpoint before relying on an extended review.

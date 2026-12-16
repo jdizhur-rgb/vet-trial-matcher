@@ -1079,3 +1079,12 @@ decisions, matched the recorded SHA-256 prefix, and was restored by
 were preserved. The publication contract now requires a per-file local
 and remote blob-ID match before a connector branch update, followed by
 remote readback.
+
+## Daily trial decisions — 2026-12-16
+
+New daily runs freeze the triage rules in data/audit_owner_policy.json.
+Use the Decision routing section in data/AUDIT_EXECUTION_CONTRACT.md.
+Preview and final validation distinguish open questions, affected trials,
+external evidence gaps and actual owner choices. An old checkpoint retains
+its original rules. Preserve current checks, existing evidence and the
+separate full-review cycle. See the [queue migration and targeted review](research/audit-runs/owner-decisions-20261216/report.md).

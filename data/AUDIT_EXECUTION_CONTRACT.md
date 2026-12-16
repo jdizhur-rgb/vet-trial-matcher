@@ -146,6 +146,16 @@ runs. This does not make prior decisions evidence for a later run.
 
 Apply `data/audit_owner_policy.json` and the November3 algorithm section. `POLICY_RESOLVED` is a separate terminal state for the owner-approved exact AVMA closure or study-end date interpretation. It does not assert a full protocol/independent-case review. Save `resolved_scope`, `policy_resolution` with rule, primary evidence references and exact identity comparison, `previous_verified`, and `full_protocol_review_complete=false`. AVMA closure requires the same persisted VCT/status and a nonmatchable canonical record; date interpretation requires the persisted primary-derived `recruitment_end` and source basis. Keep original clinical/evidence dates. Unrelated funding/eligibility/site questions remain pending. The gate reports policy resolutions separately and still seeds a new full review when the unchanged clinical date reaches28days. Ordinary `RESOLVED` retains every existing five-fact/case requirement.
 
+## Decision routing — 2026-12-16
+
+New runs freeze data/audit_owner_policy.json triage in issue_triage. Older snapshots retain their original contract. This section takes precedence over blanket escalation. All durable issue requirements below still apply.
+
+For BLOCKED and OWNER_DECISION include gap_type (funding, eligibility, sites, recruitment, identity, source_access, contacts, editorial), remaining_available_steps=[] after actual follow-up, and the applicable topic from the frozen rules. A scoped conflict on a still-public record needs hold.species or hold.site identifying the excluded species or named site. Keep other verified access. Record genuinely unfinished permitted work as OPEN_AVAILABLE.
+
+For BLOCKED include restriction_or_unpublished_evidence_refs. When first blocked, due, or triggered by new_primary_signal or deadline_crossed include deep_review_refs pointing to fresh evidence within evidence_refs. Use a new saved decision that explains any continuing exact prohibition without repeating a prohibited request. Daily review alone cannot move the seven-day recheck forward. Preserve prior dates, all mandatory visits and the independent 28-day cycle.
+
+For OWNER_DECISION supply owner_choice with kind (medical, editorial, status or duplicate), two distinct options, impact and why_policy_insufficient. A settled question also needs material_change and new_evidence_refs within evidence_refs. A different question for the same record needs a distinct topic and distinct_scope. Reusing a factual rule with no choice routes the question to BLOCKED only with proof, otherwise validation fails. Use the validated issue_states, owner_questions and blocked_by_gap for reporting. Raw historical decisions are retained. A routing change never closes a protocol.
+
 ## Durable trial issues
 
 Each baseline issue needs one `issue_updates` row, preserving `issue_id`,

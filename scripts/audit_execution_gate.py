@@ -216,6 +216,115 @@ def seed_queue(root, catalog, public, now):
             "resolved_history": [x for x in previous.values() if x.get("state") in RESOLVED_STATES]}
 
 
+def issue_policy(root):
+    path = root / "data/audit_owner_policy.json"
+    return read(path).get("triage", {}) if path.is_file() else {}
+
+
+def triage_issues(baseline, rows, root):
+    """Route explicit evidence gaps without inferring consent or clinical resolution."""
+    policy = baseline.get("issue_triage")
+    if policy is None:  # A pre-policy checkpoint retains its original validation contract.
+        return rows, []
+    errors, result = [], []
+    if (not isinstance(policy, dict) or policy.get("version") != 1 or not policy.get("gap_types")
+            or not policy.get("rules") or not isinstance(policy.get("decisions"), dict)):
+        return rows, ["invalid frozen issue triage policy"]
+    previous = {r["issue_id"]: r for r in baseline["issues"]}
+    catalog = root / "data/trials_base.json"
+    trials = {t["id"]: t for t in read(catalog)} if catalog.is_file() else {}
+    for source in rows:
+        item = dict(source)
+        result.append(item)
+        state = item.get("state")
+        if state not in {"OWNER_DECISION", "BLOCKED"}:
+            continue
+        iid = item.get("issue_id")
+        gap = item.get("gap_type")
+        decision = policy["decisions"].get(iid, {})
+        if decision:
+            item.setdefault("topic", decision["topic"])
+        trial = trials.get(item.get("trial_id"), {})
+        if trial.get("available_for_matching") is True:
+            if item.get("topic") == "suspension" or trial.get("registry_status") == "Suspended":
+                errors.append(f"{iid}: suspended cohort still matchable")
+            if item.get("topic") == "access_conflict":
+                hold = item.get("hold", decision.get("hold", {}))
+                species = trial.get("species", [])
+                species = species if isinstance(species, list) else str(species).split("/")
+                sites = {s.get("name") for s in trial.get("sites", [])}
+                if not (isinstance(hold, dict) and (
+                        (hold.get("species") in ("Dog", "Cat") and hold["species"] not in species)
+                        or (hold.get("site") and sites and hold["site"] not in sites))):
+                    errors.append(f"{iid}: disputed access still matchable or missing scoped hold")
+        if gap not in policy["gap_types"]:
+            errors.append(f"{iid}: missing or unknown gap_type")
+        if state == "BLOCKED":
+            continue  # validate() still checks evidence, question and next action.
+        topic = item.get("topic")
+        choice = item.get("owner_choice")
+        saved = decision
+        if not choice:
+            # A factual question can never be counted as a human decision.
+            # Fail on incomplete inputs rather than synthesizing an external blocker.
+            if (isinstance(topic, str) and topic in policy["rules"]
+                    and topic != "fee_display" and gap != "editorial"
+                    and item.get("remaining_available_steps") == []
+                    and exists_refs(item.get("restriction_or_unpublished_evidence_refs"), root)):
+                item["state"] = "BLOCKED"
+                item["routed_by"] = topic
+            else:
+                errors.append(f"{iid}: evidence gap needs proof or OPEN_AVAILABLE, owner choice missing")
+            continue
+        if not isinstance(choice, dict) or not isinstance(topic, str) or not topic.strip():
+            errors.append(f"{iid}: invalid owner choice or topic")
+            continue
+        alternatives = choice.get("options")
+        if (choice.get("kind") not in ("medical", "editorial", "status", "duplicate")
+                or not isinstance(alternatives, list)
+                or len({x.strip().casefold() for x in alternatives if isinstance(x, str) and x.strip()}) < 2
+                or not all(isinstance(choice.get(k), str) and choice[k].strip()
+                           for k in ("impact", "why_policy_insufficient"))):
+            errors.append(f"{iid}: exact alternatives, impact and policy exception required")
+        if saved or (topic in policy["rules"] and topic != "fee_display"):
+            # Distinct questions about the same trial must state their independent scope.
+            separate = choice.get("distinct_scope")
+            if (saved and topic != saved["topic"] and topic not in policy["rules"]
+                    and isinstance(separate, str) and separate.strip()):
+                continue
+            refs = choice.get("new_evidence_refs")
+            change = choice.get("material_change")
+            prior_refs = previous.get(iid, {}).get("evidence_refs", [])
+            if (not isinstance(change, str) or not change.strip() or not exists_refs(refs, root)
+                    or not set(refs) <= set(item.get("evidence_refs") or [])
+                    or not set(refs).difference(prior_refs)):
+                errors.append(f"{iid}: settled question requires a material change and new evidence")
+    for item in result:
+        if item.get("state") != "BLOCKED":
+            continue
+        iid = item.get("issue_id")
+        if item.get("remaining_available_steps") != []:
+            errors.append(f"{iid}: confirm no remaining permitted steps before BLOCKED")
+        prior = previous.get(iid, {})
+        after = timestamp(prior.get("recheck_after"))
+        at = timestamp(item.get("reviewed_at"))
+        # Routine daily checks must not slide the deeper review window forward.
+        if at:
+            due = after is None or after <= at or item.get("deadline_crossed") or item.get("new_primary_signal")
+            if item.get("deep_review_refs"):
+                refs = item["deep_review_refs"]
+                if (not exists_refs(refs, root) or not set(refs) <= set(item.get("evidence_refs") or [])
+                        or not set(refs).difference(prior.get("evidence_refs", []))):
+                    errors.append(f"{iid}: deep recheck needs new saved evidence")
+                after = at + timedelta(days=7)
+            elif due:
+                errors.append(f"{iid}: due recheck needs deep_review_refs or OPEN_AVAILABLE")
+            proposed = timestamp(item.get("recheck_after"))
+            if after:
+                item["recheck_after"] = min(after, proposed if proposed and proposed > at else after).isoformat()
+    return result, errors
+
+
 def initialize(directory, root, now, scheduled=False):
     baseline_path = directory / "execution-baseline.json"
     if baseline_path.exists() or (directory / "execution-review.json").exists():
@@ -240,6 +349,9 @@ def initialize(directory, root, now, scheduled=False):
         "input_hashes": {name: hashlib.sha256((root / "data" / name).read_bytes()).hexdigest()
                          for name in ["trials_base.json", "source_inventory.json", "audit_state.json",
                                       "protocol_selection_cases.json"]}}
+    policy = issue_policy(root)
+    if policy:
+        baseline["issue_triage"] = policy
     write(baseline_path, baseline)
     write(directory / "execution-review.json", {"schema_version": 1, "run_id": directory.name,
         "ended_at": None, "source_reviews": [], "issue_updates": [],
@@ -324,7 +436,9 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         errors.append("source sufficient total must be derived from current decisions")
 
     old = keyed(baseline.get("issues", []), "issue_id", "baseline issues")
-    updates = keyed(review.get("issue_updates", []), "issue_id", "issue updates")
+    rows, triage_errors = triage_issues(baseline, review.get("issue_updates", []), root)
+    errors.extend(triage_errors)
+    updates = keyed(rows, "issue_id", "issue updates")
     known_catalog_ids = set(baseline["catalog_ids"]) | set(review.get("added_catalog_ids", []))
     if review.get("added_catalog_ids"):
         current_ids = {x["id"] for x in read(root / "data/trials_base.json")}
@@ -371,6 +485,8 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                 errors.append(f"{iid}: concrete remaining question/action required")
             if state == "BLOCKED" and not exists_refs(item.get("restriction_or_unpublished_evidence_refs"), root):
                 errors.append(f"{iid}: blocker must reference exact restriction or published evidence gap")
+            if baseline.get("issue_triage") and state == "OWNER_DECISION" and item.get("remaining_available_steps") != []:
+                errors.append(f"{iid}: permitted work must remain OPEN_AVAILABLE")
             if state == "DEFERRED":
                 after = timestamp(item.get("recheck_after"))
                 if not after or after <= end or not item.get("deferral_basis"):
@@ -434,8 +550,20 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
             ]
             deadline_remaining.append({"record_id": row.get("record_id"), "next_steps": steps})
 
+    outstanding_ids = {x.get("trial_id") for x in next_queue}
+    outstanding_ids.update(old[iid].get("trial_id") for iid in missing_issues)
+    routing = {
+        "issues_remaining": len(next_queue) + len(missing_issues),
+        "trials_with_open_issues": len(outstanding_ids - {None}),
+        "issue_states": dict(Counter(x.get("state") for x in updates.values())),
+        "blocked_by_gap": dict(Counter(x.get("gap_type", "unclassified") for x in updates.values()
+                                       if x.get("state") == "BLOCKED")),
+        "owner_questions": [{"issue_id": x["issue_id"], "question": x.get("question"),
+                             "choice": x.get("owner_choice")} for x in updates.values()
+                            if x.get("state") == "OWNER_DECISION"],
+    }
     if interim:
-        return errors, {"status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
+        return errors, {**routing, "status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
                         "finalized": False, "queue_updated": False, "checked_at": end.isoformat(),
                         "source_sufficient": sufficient, "source_total": len(sources),
                         "issues_before": len(old), "current_issue_decisions": len(updates),
@@ -463,9 +591,8 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "sources_added": len(added_sources), "issues_before": len(old),
         "issues_resolved": sum(x.get("state") in RESOLVED_STATES for x in updates.values()),
         "policy_questions_resolved": sum(x.get("state") == "POLICY_RESOLVED" for x in updates.values()),
-        "issues_remaining": len(next_queue), "available_remaining": available,
+        **routing, "available_remaining": available,
         "deadline_available_remaining": deadline_remaining,
-        "issue_states": dict(Counter(x.get("state") for x in updates.values())),
         "stop_reason": reason,
         "unfinished_sources": unfinished_sources,
         "execution": ("PASS" if reason == "completed_available_work" and not errors

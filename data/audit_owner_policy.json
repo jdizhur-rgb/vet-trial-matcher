@@ -19,5 +19,201 @@
       "unrelated_grant_ethics_training_and_followup_only_dates_excluded": true
     }
   },
-  "clinical_dates": "Policy application is not a new full clinical review or funding verification. Preserve all original evidence dates."
+  "clinical_dates": "Policy application is not a new full clinical review or funding verification. Preserve all original evidence dates.",
+  "triage": {
+    "version": 1,
+    "adopted": "2026-12-16",
+    "gap_types": [
+      "funding",
+      "eligibility",
+      "identity",
+      "sites",
+      "recruitment",
+      "source_access",
+      "contacts",
+      "editorial"
+    ],
+    "rules": {
+      "unpublished_cost": "Use only explicit coverage. Preserve unknown charges. Do not infer free care or remove access solely for unpublished cost.",
+      "unpublished_criteria": "Keep unknown details unknown. Do not expand diagnoses or infer drugs.",
+      "unclear_threshold": "Do not invent or reverse an ambiguous threshold. Require team screening and preserve supported constraints.",
+      "prescreen_only": "Do not convert an inquiry or suspected diagnosis into eligibility.",
+      "named_drugs": "Apply exact named exclusions only to that protocol. Missing answers require screening.",
+      "limited_enrollment": "Limited enrollment is not a guaranteed place.",
+      "inquiry_only": "Separate inquiry from confirmed intake. Preserve only authorized inquiry routes.",
+      "access_conflict": "Hold only the disputed cohort, species or site, retain history and unrelated verified access. Do not call it closed.",
+      "suspension": "Keep suspended cohorts out of matching pending explicit current reopening with exact identity. Do not mark completed.",
+      "prior_decision": "Retain the scoped decision until a material documented change. Never promote it to clinical verification.",
+      "different_cohort": "No status transfer across protocol identities or arms.",
+      "missing_site": "Never infer a treatment site from a region.",
+      "deadline_passed": "Keep the current exclusion pending a verified extension for that exact cohort.",
+      "fee_display": "Conflicting published estimates may require an editorial choice. Never choose the real price by assumption."
+    },
+    "decisions": {
+      "full_protocol:uf-feline-oscc": {
+        "topic": "limited_enrollment",
+        "gap_type": "recruitment",
+        "watch": "UF сохраняет ограниченный набор. Появилось ли датированное сообщение о доступных местах?"
+      },
+      "full_protocol:jp-vsec-ucc-mogamulizumab-radiation": {
+        "topic": "unpublished_cost",
+        "gap_type": "funding",
+        "watch": "Опубликован ли в VSEC перечень оплачиваемых обследований и лечения для этой группы?"
+      },
+      "full_protocol:midwestern-glendale-canine-cancer-chemotherapy": {
+        "topic": "unpublished_criteria",
+        "gap_type": "eligibility",
+        "watch": "Назвала ли Midwestern препарат или дополнительные ограничения именно этой группы?"
+      },
+      "full_protocol:csu-osa-3d-limb-spare": {
+        "topic": "named_drugs",
+        "gap_type": "eligibility",
+        "watch": "При изменениях VCT26005937 сверить точный перечень исключённых препаратов и не переносить ограничения на другие протоколы.",
+        "reference": "research/audit-runs/owner-decisions-20261216/csu-558225.json"
+      },
+      "full_protocol:tufts-cotc034-osa-funded-amputation-2026": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Подтверждает ли Tufts включение ровно 25 кг и изменился ли местный набор COTC034?"
+      },
+      "full_protocol:illinois-fam010-splenic-hemangiosarcoma": {
+        "topic": "inquiry_only",
+        "gap_type": "recruitment",
+        "watch": "Подтвердил ли организатор дату старта следующей группы в пределах 21 дня после операции?",
+        "reference": "research/audit-runs/owner-decisions-20261216/evidence.json"
+      },
+      "full_protocol:au-gamgee-personalized-mrna-vaccine": {
+        "topic": "prescreen_only",
+        "gap_type": "eligibility",
+        "watch": "Подтверждён ли приём собак с остеосаркомой в австралийскую группу помимо регистрации интереса?"
+      },
+      "full_protocol:nz-kvs-kv9-solid-tumor-pilot": {
+        "topic": "access_conflict",
+        "hold": {"species": "Cat"},
+        "gap_type": "recruitment",
+        "watch": "Есть ли однозначное разрешение и действующий приём кошек в Kv9?",
+        "reference": "research/audit-runs/owner-decisions-20261216/evidence.json"
+      },
+      "full_protocol:vt-thyroid-histotripsy": {
+        "topic": "prior_decision",
+        "gap_type": "funding",
+        "watch": "Уточнил ли Virginia Tech отношение сноски о $2,000 к кредиту $3,000 на операцию?",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "decision": "Keep the documented $3,000 resection credit. Do not add the $2,000 footnote or reinterpret it as an amendment."
+      },
+      "full_protocol:cornell-oscc-trametinib": {
+        "topic": "prescreen_only",
+        "gap_type": "eligibility",
+        "watch": "Допустимо ли зачисление без подтверждения диагноза в Cornell после предварительной консультации?"
+      },
+      "full_protocol:tufts-z007-broad-solid-2026": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Уточнил ли Tufts, как измерять мишень 2–7 см для повторной биопсии при нескольких очагах?",
+        "reference": "research/audit-runs/owner-decisions-20261216/evidence.json"
+      },
+      "protocol_identity:vt-osa-histotripsy-control": {
+        "topic": "different_cohort",
+        "gap_type": "identity",
+        "watch": "Есть ли точная действующая запись о прежней контрольной группе VT отдельно от нового протокола anti-PD1?"
+      },
+      "full_protocol:auburn-palbociclib-solid-cancers": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Для гистиоцитарной саркомы в Auburn подтверждены ли конкретные пороги размера и возраста?"
+      },
+      "full_protocol:uf-appendicular-osa-cementoplasty-after-sbrt": {
+        "topic": "access_conflict",
+        "gap_type": "recruitment",
+        "watch": "Появилось ли у UF датированное уточнение набора на цементопластику после SBRT?"
+      },
+      "full_protocol:eu-pt-chemodectoma-microwave": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Опубликован ли однозначный диапазон размеров опухоли для протокола в Mafra?"
+      },
+      "full_protocol:usa-vos-vct25005915-pd1-get": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Есть ли уточнение знака порога выживаемости и участвующих клиник для VCT25005915?"
+      },
+      "full_protocol:penn-osa-carinkt": {
+        "topic": "suspension",
+        "gap_type": "recruitment",
+        "watch": "Возобновлена ли группа Penn с метастазами VCT24005853?"
+      },
+      "full_protocol:penn-osa-car-inkt-newly-diagnosed": {
+        "topic": "suspension",
+        "gap_type": "recruitment",
+        "watch": "Возобновлена ли отдельная группа Penn с новым диагнозом VCT26005954?"
+      },
+      "full_protocol:china-petcura-personalized-mrna-iit-2026": {
+        "topic": "missing_site",
+        "gap_type": "sites",
+        "watch": "Какая конкретная клиника PetCura подтверждает набор и критерии диагноза?"
+      },
+      "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026": {
+        "topic": "different_cohort",
+        "gap_type": "identity",
+        "watch": "Есть ли подтверждение набора именно в Phase IB mammary в Hopkins, отдельно от липом?"
+      },
+      "full_protocol:usa-vos-vct24005857-nasal-ect": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Есть ли исправление критерия выживаемости и подтверждение площадок для VCT24005857?"
+      },
+      "full_protocol:usa-vos-vct24005858-bone-ect": {
+        "topic": "unclear_threshold",
+        "gap_type": "eligibility",
+        "watch": "Есть ли точная шкала качества жизни и название принимающей клиники для VCT24005858?"
+      },
+      "full_protocol:ncsu-canine-ucc-il12": {
+        "topic": "deadline_passed",
+        "gap_type": "recruitment",
+        "watch": "Есть ли подтверждённое продление для исходной когорты NCSU после 30 сентября 2026 года?"
+      },
+      "full_protocol:wisc-osa-flash-radiotherapy": {
+        "topic": "prior_decision",
+        "decision": "Keep the consent-required planned-amputation rule. Do not present the summary listing as a separate no-amputation study option.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Does a new signed consent or amendment establish a no-amputation cohort?"
+      },
+      "full_protocol:ucd-liver-tae-tace": {
+        "topic": "prior_decision",
+        "decision": "Keep one UC Davis VCCT-22-005 card with the two institution-listed arms. Do not apply AVMA 28103/VCT26005956 closure to either arm until it is mapped to that exact arm/cohort. Keep TACE diagnostic coverage separate from unconfirmed TAE diagnostic coverage.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Which exact arm and IACUC does completed AVMA 28103 cover, and does it include IACUC 24645?"
+      },
+      "full_protocol:ethos-epush-hsa": {
+        "topic": "prior_decision",
+        "decision": "Keep the 12 sponsor-listed sites and Akron, which has its own named local study listing. Do not add First Coast: its Open label conflicts with its placement under closed studies and the coordinating list does not name it.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Is First Coast actively recruiting for the same ePUSH phases, and what is the current sponsor coordinator roster?"
+      },
+      "protocol_identity:jhu-cigat-osa-cryo-immunotherapy-2026": {
+        "topic": "prior_decision",
+        "decision": "Keep a single Johns Hopkins opportunity and show intratumoral immunotherapy for limb osteosarcoma. Do not advertise cryotherapy as open, assert its closure, or publish a duplicate VCT card. Preserve the previous institution URL and wording as history.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Is AVMA VCT26005952 formally part of the earlier institutional protocol, and does any cryotherapy arm still enroll?"
+      },
+      "protocol_identity:utsw-hsa-temozolomide-propranolol": {
+        "topic": "prior_decision",
+        "decision": "Keep Dallas VCT25005913. Do not merge Fort Worth VCT26005971 into Dallas or publish Fort Worth as a new card. Its different site/contact and comparator establish that the Dallas details do not apply; the Fort Worth arm and prior-carboplatin terms remain unclear.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Which Fort Worth arms are enrolling, and is prior carboplatin a separate qualifying arm?"
+      },
+      "full_protocol:tufts-sts-fap-car-t": {
+        "topic": "prior_decision",
+        "decision": "Keep Tufts/UC Davis FAP CAR-T and CSU IACUC 5269 engineered T cells with oral immunotherapy separate. UC Davis May 31, 2027 cutoff remains UC Davis only.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": "Does a later signed protocol establish a shared cohort identity across CSU and Tufts/UC Davis?"
+      },
+      "access_classification:ucd-osa-palliative-amputation": {
+        "topic": "prior_decision",
+        "decision": "Keep observational and nonmatchable, including exclusion from other_treatment_access. Document the conditional coverage in the retained record: owner elects standard amputation alone, coverage depends on staying through week 15, and early elective chemotherapy ends participation and leaves the surgery cost with the owner.",
+        "reference": "research/audit-runs/owner-decisions-20261112/decisions.json",
+        "watch": null
+      }
+    }
+  }
 }
