@@ -6999,13 +6999,53 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "UC Davis registry identity: compatible external STS, adult 15 kg, confirm other criteria",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "species": "Dog",
+            "weight_lb": 33.0693,
+            "weight_known": true,
+            "age": 3,
+            "age_known": true
+          },
+          "expected": "review"
+        },
+        {
+          "name": "UC Davis registry confirms 11 kg minimum; 10 kg cannot qualify",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "species": "Dog",
+            "weight_lb": 22.0462,
+            "weight_known": true
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "UC Davis registry identity does not establish eligibility when diagnosis and weight are unknown",
+          "patient": {
+            "cancer": "Soft tissue sarcoma",
+            "species": "Dog",
+            "diagnosis_status": "I don't know",
+            "weight_known": false
+          },
+          "expected": "screen"
         }
       ],
-      "selection_sha256": "cc412ed265dde2a77343c0386dab13e9b552ddfeb2dc0fc5abb605d59a2a2d22",
+      "selection_sha256": "36157547ed8d4a4bf9cfdfad51bb5228bd2a8450556be3179cef0720ace45ee6",
       "primary_evidence_review_run": "daily-20261115T030028-0500",
       "primary_evidence_source_run": "continue-20261109T075757-0500",
       "source_visit_refreshed_this_run": true,
-      "full_protocol_reverified": true
+      "full_protocol_reverified": true,
+      "case_update": {
+        "scope": "Site registry identity only; no changed matching eligibility, deadline or site roster.",
+        "recorded_at": "2026-12-16T08:15:23.450043+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/treatment-of-canine-sarcoma-with-fap-car-t-cells-fap-car-t-study-526334/",
+        "evidence_ref": "research/audit-runs/daily-20261216T030226-0500-670a3f22/evidence/VCT26005984-extraction.json",
+        "exact_identity": "VCT26005984 is UC Davis IACUC 24677 / VCCT-26-017. Do not apply this code to other sites.",
+        "full_protocol_reverified": false
+      }
     },
     {
       "trial_id": "utsw-vroc-melanoma-carboplatin-hifu",
