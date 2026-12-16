@@ -40,6 +40,7 @@ from hs_owner_page import apply_canine_hs_guide
 from help_center import generate_help_center
 from about_page import generate_about_page
 from site_shell import apply_site_shell, wrap_html
+from oncept_article import generate_oncept_article
 from vaccine_article import generate_cancer_vaccine_article
 from surgical_margins_article import generate_surgical_margins_article
 from cancer_dx_article import generate_cancer_dx_article
@@ -215,6 +216,7 @@ def main():
     generate_lomustine_monitoring_article(out)
     generate_informed_consent_article(out)
     generate_cancer_screening_review_article(out)
+    generate_oncept_article(out)
     generate_news_section(out)
     vaccine_page = out / "articles" / "cancer-vaccines" / "index.html"
     if vaccine_page.exists():

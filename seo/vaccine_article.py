@@ -46,6 +46,7 @@ def generate_cancer_vaccine_article(root: Path) -> None:
 <p>The vaccine teaches the dog's immune system to recognize tyrosinase, a protein found in melanoma cells. It uses the human version of the protein because it is different enough to attract the immune system, but similar enough for the response to recognize canine melanoma cells too.</p>
 <p>The initial course is four doses given two weeks apart, followed by boosters every six months.</p>
 <p>The study used for licensing suggested longer survival than a historical control group, but it was not a randomized trial with a concurrent control arm. Later studies have produced mixed results, and a review of the published evidence concluded that a survival benefit remains uncertain. The published numbers should not be read as a promise of a specific survival gain for an individual dog.</p>
+<p><a href="https://vettrialfinder.com/articles/oncept-oral-melanoma/">Does ONCEPT help dogs with oral melanoma live longer?</a></p>
 <p class="vaccine-status"><strong>Status:</strong> licensed veterinary cancer vaccine. It complements local treatment rather than replacing it.</p>
 <p><a href="https://animalhealth.boehringer-ingelheim.com/pets/canine/products/therapeutics/oncept" rel="noopener">Official ONCEPT information</a></p>'''
         ),

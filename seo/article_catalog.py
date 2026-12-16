@@ -47,6 +47,7 @@ ARTICLE_CATEGORIES = {
     "cancer-dx-screening-older-dogs": "diagnosis",
     "electrochemotherapy": "treatment",
     "cancer-vaccines": "treatment",
+    "oncept-oral-melanoma": "treatment",
     "laverdia-canine-lymphoma": "treatment",
     "lomustine-ccnu-cbc-monitoring": "treatment",
     "clinical-trials-for-pets-with-cancer": "trials",
