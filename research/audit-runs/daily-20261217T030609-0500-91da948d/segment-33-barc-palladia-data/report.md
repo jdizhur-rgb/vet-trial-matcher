@@ -1,0 +1,52 @@
+# Ежедневный аудит trial-каталога — восстановление
+
+Статус: **выполняется**.
+
+- Логический запуск: `daily-20261217T030609-0500-91da948d`.
+- Восстановление принято из подтверждённого checkpoint `segment-27-verified-recovery-plan`.
+- Новый attempt workspace создан из зафиксированного snapshot; даты уже выполненных шагов сохранены.
+- Preview после восстановления: `PASS` как checkpoint, итоговый статус `CHECKPOINT_INCOMPLETE`.
+- Каталог на snapshot: 346 записей, 169 доступны для matcher.
+- Остаток на момент восстановления: 50 доступных issue-действий, 144 source records с разрешёнными действиями и 47 deadline-проверок. Эти множества частично пересекаются и не суммируются.
+- Внешние ограничения и недоступные маршруты остаются видимыми; запрещённые маршруты не запрашиваются.
+
+Завершённый recovery-блок:
+
+- повторно проверены 46 незаконченных календарных записей: прямые маршруты открывались только после preflight;
+- 30 записей получили подтверждение текущей страницы без опубликованной даты закрытия набора;
+- 16 записей зафиксированы как внешне заблокированные или недоступные исполнителю, без ложного утверждения о текущем статусе;
+- из календарного блока осталась одна составная проверка `ethos-epush-hsa` по независимым площадкам; дату Waukesha на другие площадки не переносили;
+- preview после блока: ошибок учёта нет, `deadline_available_remaining = 1`.
+
+Публикация изменений публичного каталога в этом блоке не требовалась.
+
+Следующий законченный блок:
+
+- полностью обработаны восемь текущих source rosters: NC State oncology, CASE BI705564, EVVIVAX, CimCure, Vivesto, Canine Cancer Alliance, BVSC Foundation и ANZCVS Oncology;
+- семь найденных treatment identities сопоставлены с существующими карточками, неонкологические/тканевые/лошадиные позиции оставлены вне treatment matcher;
+- source sufficiency вырос с 44 до 52, preview остаётся без ошибок учёта;
+- составная проверка ePUSH завершена отдельным локальным поиском: новых site-specific дат для оставшихся площадок не найдено, поэтому дата 31 декабря не перенесена с четырёх подтверждённых площадок на остальные;
+- календарный остаток теперь нулевой; внешние пробелы участия отдельных ePUSH площадок сохранены.
+
+Следующий законченный блок:
+
+- полностью обработаны ещё четыре текущих официальных источника: Texas A&M Regina Hayburn StudyPages, PETcura mRNA IIT, Cornell COOL и ValiRx Animal Health;
+- три текущих recruiting protocol identity сопоставлены с существующими карточками (`tamu-feline-small-cell-gi-lymphoma-wart`, `china-petcura-personalized-mrna-iit-2026`, `cornell-oscc-trametinib`);
+- ValiRx прямо подтверждает отсутствие текущего набора; четыре направления pipeline сохранены как development areas, а не превращены в доступные trials;
+- source sufficiency вырос с 52 до 56 из 188; preview остаётся без ошибок учёта, календарный остаток — ноль;
+- в клинической очереди остаются 50 доступных issue-действий, 54 внешне заблокированных, 1 отложенное и 2 медицинских/редакционных вопроса владельцу.
+
+Следующий законченный блок:
+
+- полностью обработаны ещё семь официальных source rosters: ReachGlio/Puchol, Kamogawa, LEAH Labs, MediPaws, Familiar Therapeutics, Anivive и The Cancer Vet;
+- пять текущих recruiting identities сопоставлены с существующими карточками, включая site-specific LEAH CAR-T; две non-oncology группы и generic page без именных протоколов не превращены в trial records;
+- stale label Anivive `Recruiting` не использован для повторного открытия SINE/Laverdia osteosarcoma: exact AVMA VCT24005828 подтверждает завершение;
+- source sufficiency вырос с 56 до 63 из 188; preview остаётся без ошибок учёта, доступный source-остаток уменьшился до 281 действий.
+
+Проверенное data-изменение:
+
+- в текущем BARC roster обнаружен новый активный randomized trial: все участники получают Palladia, а fecal-transplant capsules сравниваются с placebo;
+- добавлена canonical record `barc-palladia-fecal-transplant-2026`; она намеренно non-matchable, потому что официальный протокол не публикует tumor-specific список и broad `Cancer — any type` дал бы ложные совпадения;
+- весь BARC roster из девяти oncology identities сопоставлен: четыре current/coming-soon уже существовали, четыре закрытых программы оставлены historical/non-matchable, новая Palladia/FMT программа добавлена;
+- source sufficiency вырос до 64 из 188;
+- `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 347, public matcher 169, selection/parity/static build/production-sync regressions прошли; новая non-matchable запись не изменила 169 публичных matcher opportunities.
