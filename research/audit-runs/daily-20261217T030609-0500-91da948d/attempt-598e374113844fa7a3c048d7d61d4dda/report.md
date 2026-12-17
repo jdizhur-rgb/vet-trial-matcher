@@ -282,3 +282,15 @@ UKRI/Antigenesis development-project блок:
 - текущий строгий receipt остаётся `INCOMPLETE`: 27 из 188 обязательных источников не имеют достаточного текущего roster evidence;
 - отдельный gap-review покрывает все 27 недостаточных источников и проходит свой валидатор; все 27 сохранены как конкретная незавершённая работа, а не замаскированы под внешние блокеры;
 - клиническая очередь остаётся 106 unresolved issues по 102 trials: 103 `BLOCKED`, 1 `DEFERRED`, 2 `OWNER_DECISION`; календарный deadline-остаток — ноль.
+
+## Итог recovery attempt
+
+Статус: **INCOMPLETE / EXHAUSTED по recovery deadline**.
+
+- Recovery deadline `2026-12-17T14:35:52.869963Z` фактически достигнут; финальный gate выполнен в `2026-12-17T14:36:01.654917Z`.
+- Accounting gate: `PASS`, ошибок учёта нет; execution, clinical reconciliation и discovery честно остаются `INCOMPLETE`.
+- Достаточное текущее evidence получено для 161 из 188 источников; осталось 27 конкретных source rosters. Их точные идентификаторы и следующие разрешённые шаги сохранены в `gap-review.json`.
+- Осталось 106 нерешённых клинических вопросов по 102 trials: 103 `BLOCKED`, 1 `DEFERRED`, 2 `OWNER_DECISION`. Два owner-вопроса — расходящиеся цены VCCS и точное равенство 20 кг в CSU CAR-T.
+- Durable queue обновлена валидированным финальным gate; ни один внешний пробел не скрыт и ни одна недоказанная карточка не объявлена доступной.
+- Проверенные data-изменения опубликованы в `main`; итоговые проверки: canonical 352, public matcher 171, selection 171/171, 1816 source-derived cases, `DAILY_MATCHER_CHECKS_PASS`, production sync PASS.
+- Аудит не помечен завершённым. Следующий recovery не должен продолжать этот exhausted run: журнал закрыт как `STOPPED`, а точный остаток сохранён здесь.
