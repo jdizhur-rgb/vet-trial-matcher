@@ -1,0 +1,416 @@
+{
+  "checked_at": "2026-12-17T08:58:32.691Z",
+  "status": "PASS",
+  "failures": 0,
+  "results": [
+    {
+      "id": "vt-brain-verteporfin-pdt",
+      "source": "VT brain verteporfin/PDT named primary: resectable new tumor, stable surgical candidate, no prior brain tumor treatment.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "New or confirmed brain tumor and considers surgery/PDT",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "cancer": "Brain tumor / glioma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required newly diagnosed brain tumor",
+              "exclusion: prior brain tumor therapy",
+              "exclusion: anesthesia contraindicated",
+              "exclusion: severe systemic disease",
+              "required study surgery/amputation has not yet been confirmed"
+            ]
+          }
+        },
+        {
+          "kind": "negative",
+          "description": "Prior radiotherapy excludes the clinical group",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "radiation": "Previously received"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "negative",
+          "description": "Will not consider essential surgical resection",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Experimental drug"
+            ]
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "unknown",
+          "description": "Unknown prior treatment remains a screening need",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required newly diagnosed brain tumor",
+              "exclusion: prior brain tumor therapy",
+              "exclusion: anesthesia contraindicated",
+              "exclusion: severe systemic disease",
+              "whether an active treatment target is present",
+              "whether prior local radiation is excluded",
+              "whether prior chemotherapy is excluded",
+              "required study surgery/amputation has not yet been confirmed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vt-canine-glioma-ced",
+      "source": "VT named CED primary: 3–45 kg range; current MRI and no prior radiotherapy. Tests below avoid ambiguous endpoint wording.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "10 kg probable glioma, no radiation history",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "weight_known": true,
+            "weight_lb": 22,
+            "tumor_status": "Tumor still present / measurable",
+            "radiation": "Never"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required study chemotherapy",
+              "required minimum tumor size (cm): 1",
+              "required a single glioma outside ventricles and brainstem",
+              "required chemo washout days: 42",
+              "required surgery washout (days): 42",
+              "required immunotherapy washout (months): 6",
+              "exclusion: significant systemic disease",
+              "More than 3 kg and less than 45 kg. MRI review and neurologic prescreening are required; single glioma-like mass ≥1 cm, no previous radiation, six-week chemotherapy/surgery interval and six-month immunotherapy interval."
+            ]
+          }
+        },
+        {
+          "kind": "negative",
+          "description": "2 kg is below the supported range",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 4.4
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "negative",
+          "description": "Prior radiotherapy disqualifies",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "radiation": "Previously received"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "unknown",
+          "description": "No weight or prior treatment answers requires referral review",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "weight strictly above 3 kg",
+              "weight strictly below 45 kg",
+              "required suspected or confirmed glioma",
+              "required study chemotherapy",
+              "required minimum tumor size (cm): 1",
+              "required a single glioma outside ventricles and brainstem",
+              "required chemo washout days: 42",
+              "required surgery washout (days): 42",
+              "required immunotherapy washout (months): 6",
+              "exclusion: significant systemic disease",
+              "whether an active treatment target is present",
+              "whether prior local radiation is excluded",
+              "More than 3 kg and less than 45 kg. MRI review and neurologic prescreening are required; single glioma-like mass ≥1 cm, no previous radiation, six-week chemotherapy/surgery interval and six-month immunotherapy interval."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "source": "Midwestern named current primary: proven eligible cancer, at least 12 months, no earlier chemotherapy or steroids.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Adult dog with measured soft-tissue sarcoma and no previous therapies",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "cancer": "Soft tissue sarcoma",
+            "age_known": true,
+            "age": 2
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+            ]
+          }
+        },
+        {
+          "kind": "negative",
+          "description": "Dog below 12 months",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "cancer": "Soft tissue sarcoma",
+            "age_known": true,
+            "age": 0.8
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "negative",
+          "description": "Previous systemic steroids exclude",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Previously took",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "unknown",
+          "description": "No histology or medication history supports screening only",
+          "patient": {
+            "cancer": "Soft tissue sarcoma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "exclusion: prior radiation",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether prior chemotherapy is excluded",
+              "whether prior immunotherapy is excluded",
+              "whether previous systemic steroid treatment is excluded (topical-only use needs study-team review)",
+              "minimum age of 1 years",
+              "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "auburn-palbociclib-solid-cancers",
+      "source": "Auburn oncology flyer: five diagnoses, documented measurable disease; prior therapy requires progression at enrollment.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Measurable histiocytic sarcoma is one of the named tumors",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "whether disease is progressive"
+            ]
+          }
+        },
+        {
+          "kind": "negative",
+          "description": "Completely removed with clean margins lacks measurable lesion",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Completely removed — clean margins",
+            "cancer": "Histiocytic sarcoma"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "negative",
+          "description": "Osteosarcoma is not one of the five diagnoses",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "unknown",
+          "description": "No measured lesion or diagnosis confirmation requires screening",
+          "patient": {
+            "cancer": "Histiocytic sarcoma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present",
+              "whether measurable disease is present",
+              "whether disease is progressive"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ethos-solid-first-line-chop-access",
+      "source": "Ethos sponsor exact first-line SOLID: new untreated multicentric nodal lymphoma, prior steroids excluded, standard CHOP.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Confirmed untreated B-cell lymphoma and considers CHOP",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "cancer": "B-cell lymphoma",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required study chemotherapy",
+              "required multicentric lymphoma diagnosed from a peripheral lymph node",
+              "exclusion: indolent lymphoma",
+              "Newly diagnosed, untreated multicentric nodal lymphoma with an enlarged node suitable for biopsy. Previous chemotherapy or corticosteroids disqualify under the primary eligibility wording; confirm subtype and any medication history with the study team."
+            ]
+          }
+        },
+        {
+          "kind": "negative",
+          "description": "Previously used steroids",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Previously took",
+            "cancer": "B-cell lymphoma",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "negative",
+          "description": "Relapse after earlier chemotherapy belongs to separate cohort",
+          "patient": {
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Previously received",
+            "lymphoma_response": "First relapse after remission"
+          },
+          "pass": true,
+          "actual": null
+        },
+        {
+          "kind": "unknown",
+          "description": "Unknown treatment history needs prescreen",
+          "patient": {
+            "cancer": "B-cell lymphoma"
+          },
+          "pass": true,
+          "actual": {
+            "confidence": "Other treatment-access opportunity",
+            "unknown": [
+              "required study chemotherapy",
+              "required multicentric lymphoma diagnosed from a peripheral lymph node",
+              "exclusion: indolent lymphoma",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present",
+              "whether prior chemotherapy is excluded",
+              "whether previous systemic steroid treatment is excluded (topical-only use needs study-team review)",
+              "required lymphoma response to treatment",
+              "Newly diagnosed, untreated multicentric nodal lymphoma with an enlarged node suitable for biopsy. Previous chemotherapy or corticosteroids disqualify under the primary eligibility wording; confirm subtype and any medication history with the study team."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "closed_or_suspended_stays_hidden": [
+    {
+      "id": "ethos-osa-vaccine",
+      "pass": true
+    },
+    {
+      "id": "uf-appendicular-osa-cementoplasty-after-sbrt",
+      "pass": true
+    },
+    {
+      "id": "purdue-dlbcl-bdi",
+      "pass": true
+    },
+    {
+      "id": "umn-coed-osa-part1",
+      "pass": true
+    },
+    {
+      "id": "umn-coed-osa-part2",
+      "pass": true
+    },
+    {
+      "id": "ca-ovc-canine-oral-porphysome-pdt",
+      "pass": true
+    },
+    {
+      "id": "penn-osa-car-inkt-newly-diagnosed",
+      "pass": true
+    }
+  ]
+}
