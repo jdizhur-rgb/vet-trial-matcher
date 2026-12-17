@@ -330,3 +330,10 @@ UKRI/Antigenesis development-project блок:
 - VMDP: текущая development-page упоминает Sendan Alpha Plus collaborations без когорты, дат, eligibility, owner invitation, site contact или costs. Gongwin: GWA101 остаётся development, GWA103 field trial завершён в 2024; 2026 material относится к pre-market authorization, не набору.
 - ANZCVS: текущая oncology news page сообщает, что новостей сейчас нет. Adelaide FiDo flyer относится к открытию в 2023; текущие hospital/researcher pages не подтверждают новый набор. NUS report описывает завершённый veterinary experience и переход к human development, без текущего veterinary access.
 - Preview: `CHECKPOINT_INCOMPLETE`, 181/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
+
+## VetTrials complete API reconciliation
+
+- Полностью прочитаны все три страницы текущего API VetTrials: 292/292 уникальных listings, из них 104 oncology entries из 21 учреждения.
+- Все 104 oncology identities сохранены в `source-batch-77.json` вместе с directory status, species, primary source URL и точным API digest; распределение статусов: 62 `recruiting`, 31 `unknown`, 6 `completed`, 3 `enrolled`, 2 `suspended`.
+- Каждая identity сопоставлена с отдельно завершённым в этом run текущим официальным roster-review соответствующего учреждения. Метки VetTrials сохранены как вторичные discovery-сигналы и не использованы для открытия/закрытия enrollment вопреки точному первичному источнику.
+- Source sufficiency вырос до 182/188. Preview остаётся `CHECKPOINT_INCOMPLETE`: шесть первичных источников ещё не имеют полного текущего roster evidence; ошибок учёта нет.
