@@ -123,7 +123,7 @@ for source in evidence["sources"]:
         "route_used": "official-domain Web search and permitted official pages",
         "master_result": "partial",
         "content_sufficient": False,
-        "processing_complete": True,
+        "processing_complete": False,
         "protocols_seen": 0,
     })
 
