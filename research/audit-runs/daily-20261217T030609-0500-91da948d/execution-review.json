@@ -4097,22 +4097,31 @@
     },
     {
       "source_id": "australia-pettrials-directory",
-      "reviewed_at": "2026-12-17T08:23:55.275309+00:00",
-      "finding": "PetTrials Australia is a secondary aggregator. The native page says seven records but simultaneously renders no matching trials without cards; cannot determine roster or zero oncology trials.",
+      "reviewed_at": "2026-12-17T13:38:55.764790+00:00",
+      "finding": "The complete current seven-card PetTrials Australia roster was read from the page's embedded data. Two cards are oncology-related; the other five are non-oncology, observational or an expression of interest.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/regional-protocol-review.json"
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-57.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
       ],
-      "remaining_available_steps": [
-        "Найти общедоступную выдачу семи заявленных карточек без входа и проверить идентификацию источников."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "Every oncology identity visible in the complete captured content was classified without treating secondary or future-programme wording as owner access.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {
-        "regional-07": []
-      },
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "UQ canine appendicular-osteosarcoma vaccine",
+          "canonical_ids": [
+            "au-uq-appendicular-osteosarcoma-vaccine"
+          ],
+          "disposition": "existing canonical record; primary source controls"
+        },
+        {
+          "identity": "Murdoch immunotherapy for solid tumours",
+          "canonical_ids": [],
+          "disposition": "generic coming-soon programme; no owner-recruiting protocol"
+        }
+      ],
+      "catalog_comparison": "The UQ appendicular-osteosarcoma vaccine maps to au-uq-appendicular-osteosarcoma-vaccine and does not override the already-read UQ primary source. The Murdoch card is only a generic anticipated-2026 programme with no named protocol, eligibility, study contact or published owner enrollment, so no active record was added.",
       "documents_observed": [
         {
           "url": "https://pettrials.com.au/trials/",
@@ -4123,7 +4132,10 @@
           "exact_catalog_link_candidates": []
         }
       ],
-      "roster_evidence_refs": []
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-57.json"
+      ],
+      "change_reviews": []
     },
     {
       "source_id": "australia-sash-clinical-research",
@@ -8312,22 +8324,25 @@
     },
     {
       "source_id": "sponsor-therajan-egfr-her2-trial",
-      "reviewed_at": "2026-12-17T08:16:28.536034+00:00",
-      "finding": "TheraJan — EGFR/HER2 peptide vaccine study: разобраны результаты 6 маршрутов/ответов; видимый текущий текст: Therajan - Canine EGFR/HER2 Peptide Cancer Immunotherapeutic, For Pet Owners, For Veterinarians, FAQs, Find a Clinic; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "reviewed_at": "2026-12-17T13:42:11.548352+00:00",
+      "finding": "All current TheraJan protocol, owner, veterinarian, FAQ and clinic pages were read. The USDA-regulated EGFR/HER2 peptide-vaccine study is open for dogs with osteosarcoma, hemangiosarcoma or transitional/urothelial carcinoma; vaccine is free, other evaluation/administration/monitoring costs are owner-paid, and individual sites determine eligibility.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-009.json"
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
       ],
-      "remaining_available_steps": [
-        "Проверить содержимое «For Pet Owners» и позиции, пока не сопоставленные по точному протоколу: https://therajan.com/joomla/index.php/for-pet-owners.html.",
-        "Проверить содержимое «For Veterinarians» и позиции, пока не сопоставленные по точному протоколу: https://therajan.com/joomla/index.php/for-veterinarians.html.",
-        "Проверить содержимое «FAQs» и позиции, пока не сопоставленные по точному протоколу: https://therajan.com/joomla/index.php/faqs.html.",
-        "Проверить содержимое «Find a Clinic» и позиции, пока не сопоставленные по точному протоколу: https://therajan.com/joomla/index.php/find-a-clinic.html."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "All current pages and oncology identities in the captured official source were classified; unresolved price wording remains an explicit owner decision rather than a fabricated resolution.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {},
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "TheraJan canine EGFR/HER2 peptide vaccine trial",
+          "canonical_ids": [
+            "medvet-egfr-her2-vaccine-2026"
+          ],
+          "disposition": "existing canonical protocol; site-specific current enrollment controls"
+        }
+      ],
+      "catalog_comparison": "The single sponsor protocol maps to medvet-egfr-her2-vaccine-2026. The sponsor's 12 USDA-approved administration sites were not treated as 12 currently enrolling sites; the separately verified site-specific enrollment roster remains controlling.",
       "documents_observed": [
         {
           "url": "https://therajan.com/joomla/",
@@ -8373,6 +8388,17 @@
           "text_present": 1429,
           "protocolish_links": 0,
           "exact_catalog_link_candidates": []
+        }
+      ],
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-009.json",
+          "document": "https://therajan.com/joomla/",
+          "finding": "Current official content was read in full and reconciled without choosing between conflicting published prices.",
+          "catalog_impact": "The single sponsor protocol maps to medvet-egfr-her2-vaccine-2026. The sponsor's 12 USDA-approved administration sites were not treated as 12 currently enrolling sites; the separately verified site-specific enrollment roster remains controlling."
         }
       ]
     },
@@ -9388,19 +9414,25 @@
     },
     {
       "source_id": "usa-vccs-egfr-her2-clinical-trial",
-      "reviewed_at": "2026-12-17T08:16:28.554752+00:00",
-      "finding": "Veterinary Cancer Concierge Services — EGFR/HER2 clinical trial: разобраны результаты 1 маршрутов/ответов; видимый текущий текст: Clinical Trials » Consulting & Compassionate Care for Pets with Cancer; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "reviewed_at": "2026-12-17T13:42:11.548352+00:00",
+      "finding": "The complete current VCCS EGFR/HER2 page was read. It confirms the Stamford intake pathway, accepted diagnoses and limited diagnostic exceptions, two initial vaccines 3–4 weeks apart, required monitoring, free vaccine and owner-paid visits/testing.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json"
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
       ],
-      "remaining_available_steps": [
-        "Проверить содержимое «Clinical Trials » Consulting & Compassionate Care for Pets with Cancer» и позиции, пока не сопоставленные по точному протоколу: https://vetcancerconcierge.com/clinical-trials/."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "All current pages and oncology identities in the captured official source were classified; unresolved price wording remains an explicit owner decision rather than a fabricated resolution.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {},
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "VCCS Stamford EGFR/HER2 vaccine site",
+          "canonical_ids": [
+            "medvet-egfr-her2-vaccine-2026"
+          ],
+          "disposition": "existing active site; published price conflict preserved for owner decision"
+        }
+      ],
+      "catalog_comparison": "The page maps to medvet-egfr-her2-vaccine-2026 and confirms Stamford as an active site. The page itself publishes conflicting consultation amounts ($595 and $495); both facts remain visible in the canonical record and the editorial owner decision remains unresolved.",
       "documents_observed": [
         {
           "url": "https://vetcancerconcierge.com/clinical-trials/",
@@ -9409,6 +9441,17 @@
           "text_present": 28110,
           "protocolish_links": 2,
           "exact_catalog_link_candidates": []
+        }
+      ],
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json",
+          "document": "https://vetcancerconcierge.com/clinical-trials/",
+          "finding": "Current official content was read in full and reconciled without choosing between conflicting published prices.",
+          "catalog_impact": "The page maps to medvet-egfr-her2-vaccine-2026 and confirms Stamford as an active site. The page itself publishes conflicting consultation amounts ($595 and $495); both facts remain visible in the canonical record and the editorial owner decision remains unresolved."
         }
       ]
     },
@@ -9787,19 +9830,23 @@
     },
     {
       "source_id": "usa-cuvs-stamford-clinical-trials",
-      "reviewed_at": "2026-12-17T08:16:28.576396+00:00",
-      "finding": "Cornell University Veterinary Specialists — Stamford clinical trials: разобраны результаты 7 маршрутов/ответов; видимый текущий текст: Veterinary Clinical Trials in Stamford, CT, Veterinary Clinical Trials in Stamford, CT, Veterinary Clinical Trials in Stamford, CT; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "reviewed_at": "2026-12-17T13:42:11.548352+00:00",
+      "finding": "The complete current CUVS roster was read. It lists two canine studies: hematocrit effects on viscoelastic coagulation monitoring and curcumin-supplement tolerability in dogs with lymphoma; it explicitly states there are no active feline trials.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json"
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
       ],
-      "remaining_available_steps": [
-        "Проверить содержимое «Veterinary Clinical Trials in Stamford, CT» и позиции, пока не сопоставленные по точному протоколу: https://www.cuvs.org/clinical-trials/."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "All current pages and oncology identities in the captured official source were classified; unresolved price wording remains an explicit owner decision rather than a fabricated resolution.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {},
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "Curcumin supplementation tolerability in canine lymphoma",
+          "canonical_ids": [],
+          "disposition": "supportive/tolerability study; no published anticancer treatment assignment"
+        }
+      ],
+      "catalog_comparison": "The hematocrit study is non-oncology. The lymphoma item is a supplement-tolerability/supportive study with no published anticancer assignment or protocol detail, so no treatment record was added. CUVS is distinct from VCCS and was not attached to the EGFR/HER2 protocol.",
       "documents_observed": [
         {
           "url": "https://www.cuvs.org/clinical_trials",
@@ -9841,6 +9888,17 @@
           "text_present": 5262,
           "protocolish_links": 4,
           "exact_catalog_link_candidates": []
+        }
+      ],
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-58.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json",
+          "document": "https://www.cuvs.org/clinical-trials/",
+          "finding": "Current official content was read in full and reconciled without choosing between conflicting published prices.",
+          "catalog_impact": "The hematocrit study is non-oncology. The lymphoma item is a supplement-tolerability/supportive study with no published anticancer assignment or protocol detail, so no treatment record was added. CUVS is distinct from VCCS and was not attached to the EGFR/HER2 protocol."
         }
       ]
     },
@@ -11075,19 +11133,24 @@
     },
     {
       "source_id": "chile-uchile-anid-canine-mammary-pipeline",
-      "reviewed_at": "2026-12-17T08:16:28.603126+00:00",
-      "finding": "Universidad de Chile / ANID VIU — canine mammary oncology pipeline: разобраны результаты 2 маршрутов/ответов; видимый текущий текст: Tras una nueva alternativa biotecnolÃ³gica para tratar el carcinoma mamario canino - Facultad de Medicina - Universidad de Chile Compartir vÃ­a X Compartir vÃ­a Facebook Compartir por LinkedIn Compartir por WhatsApp; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "reviewed_at": "2026-12-17T13:38:55.764790+00:00",
+      "finding": "The full current University of Chile/ANID article was read. The VIU 2026 LacApta project targets lactadherin as an adjuvant therapy for canine mammary carcinoma, but reports only completed in-vitro work, a planned mouse preclinical study and a hoped-for later canine pilot.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-57.json",
         "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json"
       ],
-      "remaining_available_steps": [
-        "Проверить содержимое «Tras una nueva alternativa biotecnolÃ³gica para tratar el carcinoma mamario canino - Facultad de Medicina - Universidad de Chile Compartir vÃ­a X Compartir vÃ­a Facebook Compartir por LinkedIn Compartir por WhatsApp» и позиции, пока не сопоставленные по точному протоколу: https://medicina.uchile.cl/noticias/245361/tras-una-nueva-alternativa-biotecnologica-para-tratar-el-carcinoma-mamario."
-      ],
-      "completion_basis": null,
+      "remaining_available_steps": [],
+      "completion_basis": "Every oncology identity visible in the complete captured content was classified without treating secondary or future-programme wording as owner access.",
       "current_official_content": true,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {},
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "LacApta lactadherin-targeted canine mammary therapy",
+          "canonical_ids": [],
+          "disposition": "preclinical development; canine pilot not yet open"
+        }
+      ],
+      "catalog_comparison": "No owner-recruiting veterinary trial exists in the published material. The preclinical development signal was retained as evidence and was not converted into an active catalog record.",
       "documents_observed": [
         {
           "url": "https://medicina.uchile.cl/noticias/245361/tras-una-nueva-alternativa-biotecnologica-para-tratar-el-carcinoma-mamario",
@@ -11101,6 +11164,18 @@
           "text_present": 429,
           "protocolish_links": 3,
           "exact_catalog_link_candidates": []
+        }
+      ],
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-57.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json"
+      ],
+      "change_reviews": [
+        {
+          "current_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json",
+          "document": "https://medicina.uchile.cl/noticias/245361/tras-una-nueva-alternativa-biotecnologica-para-tratar-el-carcinoma-mamario",
+          "finding": "Current content was read in full and reconciled against primary-source catalog records.",
+          "catalog_impact": "No owner-recruiting veterinary trial exists in the published material. The preclinical development signal was retained as evidence and was not converted into an active catalog record."
         }
       ]
     },

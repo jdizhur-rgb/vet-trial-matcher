@@ -183,3 +183,13 @@
 - у Utrecht прочитаны все dog/cat oncology detail pages: brain holmium, PEG-L-asparaginase lymphoma, general OSA и feline oral-SCC имеют явные dated closures; OSA virus enrollment complete уже корректно отражён консервативной non-matchable карточкой;
 - Utrecht pheochromocytoma и Flatcoated Retriever HS страницы классифицированы как treatment-associated tissue/characterization и biospecimen/genetics research, а не новые treatment assignments;
 - preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта; 48 из 188 источников ещё не имеют достаточного текущего содержимого, календарный остаток по deadline — ноль.
+
+Следующий законченный source-блок:
+
+- полностью обработаны PetTrials Australia и University of Chile/ANID mammary pipeline;
+- все семь встроенных карточек PetTrials классифицированы: UQ osteosarcoma vaccine сопоставлена с существующей `au-uq-appendicular-osteosarcoma-vaccine`, Murdoch остаётся неподтверждённой coming-soon программой без именного owner protocol, остальные пять не являются oncology-treatment trials;
+- текущая Chile LacApta/lactadherin статья описывает только завершённую in-vitro работу, планируемую mouse preclinical фазу и будущую надежду на canine pilot; активная карточка не создана;
+- полностью обработаны TheraJan, VCCS Stamford и CUVS Stamford;
+- TheraJan и VCCS точно сопоставлены с `medvet-egfr-her2-vaccine-2026`; sponsor-approved sites не выданы автоматически за currently enrolling sites, а опубликованный VCCS конфликт $595/$495 оставлен owner-вопросом без редакционного выбора;
+- CUVS — отдельная клиника: текущий roster содержит hematocrit monitoring и curcumin tolerability при lymphoma, но не EGFR/HER2; supportive/tolerability wording не превращён в anticancer treatment assignment;
+- source sufficiency вырос со 140 до 145 из 188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта и deadline-действий нет.
