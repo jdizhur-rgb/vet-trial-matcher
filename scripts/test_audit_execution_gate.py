@@ -269,6 +269,29 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(item["state"], "OWNER_DECISION")
         self.assertEqual(queue[0]["recheck_after"], (self.end + timedelta(days=7)).isoformat())
 
+    def test_standing_conflict_scope_and_frozen_fee_exception(self):
+        item = self.setup_triage()
+        policy = self.baseline["issue_triage"]
+        policy["decisions"] = {}
+        policy["rules"].update(fee_display="fees", weight_boundary_conflict="equality")
+        policy["gap_types"].append("eligibility")
+        item.update(topic="fee_display", restriction_or_unpublished_evidence_refs=["evidence.json"],
+                    deep_review_refs=["evidence.json"])
+        self.assertTrue(self.check()[0])  # old snapshot
+        policy["standing_conflicts"] = {"fee_display": "funding", "weight_boundary_conflict": "eligibility"}
+        for topic, gap in policy["standing_conflicts"].items():
+            item.update(topic=topic, gap_type=gap)
+            errors, summary, queue = self.check()
+            self.assertEqual(errors, [])
+            self.assertEqual(summary["owner_questions"], [])
+            self.assertEqual(queue[0]["state"], "BLOCKED")
+            item["owner_choice"] = {"kind": "editorial", "options": ["A", "B"],
+                                    "impact": "display", "why_policy_insufficient": "repeat"}
+            self.assertTrue(self.check()[0])
+            del item["owner_choice"]
+        item["gap_type"] = "funding"
+        self.assertTrue(self.check()[0])
+
     def test_preview_counts_pending_questions_and_distinct_trials(self):
         item = self.setup_triage()
         item.update(restriction_or_unpublished_evidence_refs=["evidence.json"],

@@ -4626,27 +4626,26 @@
       "issue_id": "full_protocol:medvet-egfr-her2-vaccine-2026",
       "kind": "full_protocol",
       "trial_id": "medvet-egfr-her2-vaccine-2026",
-      "state": "OWNER_DECISION",
+      "state": "BLOCKED",
       "topic": "fee_display",
       "gap_type": "funding",
-      "owner_choice": {
-        "kind": "editorial",
-        "options": [
-          "Сохранить обе опубликованные суммы для каждой услуги с указанием источников",
-          "Оставить состав расходов и направить за актуальной суммой в VCCS"
-        ],
-        "impact": "Видимость двух расходящихся тарифов за визит и консультацию в Стэмфорде.",
-        "why_policy_insufficient": "Оба источника публикуют цены. Выбор способа их отображения меняет видимый текст."
-      },
-      "question": "Как показывать расходящиеся суммы VCCS за визит и консультацию в Стэмфорде?",
+      "question": "Какие тарифы VCCS сейчас применяет к визиту для вакцинации и к консультации в Стэмфорде?",
       "reviewed_at": "2026-12-17T08:34:11.192237+00:00",
-      "finding": "Сегодняшняя именная страница Stamford всё ещё показывает $995 за прививочный визит и $495/$595 за консультацию. Прочитанное сегодня публичное согласие показывает $695 за такой визит, отдельно от дополнительных обследований. Ничего не подписано. Источники расходятся по отображаемым услугам; договорённой сметы нет.",
-      "next_action": "Оставить текущее описание и выбрать, показывать ли обе суммы с источниками или направлять за актуальным расчётом. Не менять цены других площадок.",
+      "finding": "Страница VCCS указывает $995 за визит и $595 либо $495 за отдельную консультацию. В форме согласия указан визит за $695. Решение от 17 декабря сохраняет все суммы с источниками до уточнения.",
+      "next_action": "Сверить страницу и форму VCCS при изменении или очередной проверке. До согласования сохранить обе версии сумм для каждой услуги.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/near-allowed-web-evidence.json",
+        "research/audit-runs/owner-decisions-20261217/report.md"
+      ],
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
         "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-010.json",
         "research/audit-runs/daily-20261217T030609-0500-91da948d/near-allowed-web-evidence.json"
       ],
-      "remaining_available_steps": []
+      "owner_decision_ref": "research/audit-runs/owner-decisions-20261217/report.md",
+      "full_protocol_review_complete": false,
+      "recheck_after": "2026-12-24T08:34:11.192Z"
     },
     {
       "issue_id": "full_protocol:msu-hs-quasiorganelle",
@@ -4891,27 +4890,27 @@
       "trial_id": "csu-osa-car-t-met",
       "kind": "full_protocol",
       "reviewed_at": "2026-12-17T04:53:29.037011-05:00",
-      "state": "OWNER_DECISION",
-      "finding": "Exact VCT23005734 and CSU IACUC 3398 both Fort Collins; Steve Dow and published direct programme email. Weight conflict at exactly 20 kg is clinically material and unresolved. Current stricter matching stays until Yulia confirms intended handling or receives a corrected protocol.",
-      "question": "Как трактовать ровно 20 кг в VCT23005734 / IACUC 3398 при официальном конфликте формулировок?",
-      "next_action": "Сохранить строгий порог до клинического решения или публикации единого условия; не обещать допуск.",
+      "state": "BLOCKED",
+      "finding": "Для CSU IACUC 3398 опубликовано от 20 кг, для AVMA VCT23005734 строго больше 20 кг. По решению от 17 декабря ровно 20 кг показывается только для уточнения у CSU. Допуск не подтверждён.",
+      "question": "Допускает ли VCT23005734 собаку весом ровно 20 кг?",
+      "next_action": "Сверить условия CSU и AVMA при изменении или очередной проверке. Сохранить предупреждение на границе до однозначного уточнения.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/csu-current-protocol-delta-18.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/official-gallery-protocols-14.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/current-avma-clinical-matrix.json",
+        "research/audit-runs/owner-decisions-20261217/report.md"
+      ],
+      "topic": "weight_boundary_conflict",
+      "gap_type": "eligibility",
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
         "research/audit-runs/daily-20261217T030609-0500-91da948d/csu-current-protocol-delta-18.json",
         "research/audit-runs/daily-20261217T030609-0500-91da948d/official-gallery-protocols-14.json",
         "research/audit-runs/daily-20261217T030609-0500-91da948d/current-avma-clinical-matrix.json"
       ],
-      "topic": "weight_boundary_conflict",
-      "gap_type": "eligibility",
-      "owner_choice": {
-        "kind": "medical",
-        "options": [
-          "Оставить строго больше 20 кг до исправления источника",
-          "Показывать ровно 20 кг только как вопрос для индивидуального скрининга CSU"
-        ],
-        "impact": "Только одна пограничная группа собак ровно 20 кг, не расширять доступ на другие массы, диагнозы или места.",
-        "why_policy_insufficient": "Точное организаторское приглашение и регистр одного протокола по-разному задают равенство; выбор меняет ограничение подбора."
-      },
-      "remaining_available_steps": []
+      "owner_decision_ref": "research/audit-runs/owner-decisions-20261217/report.md",
+      "full_protocol_review_complete": false,
+      "recheck_after": "2026-12-24T09:53:29.037Z"
     },
     {
       "issue_id": "full_protocol:jhu-cigat-osa-cryo-immunotherapy-2026",

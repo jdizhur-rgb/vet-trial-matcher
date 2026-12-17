@@ -264,11 +264,15 @@ def triage_issues(baseline, rows, root):
         topic = item.get("topic")
         choice = item.get("owner_choice")
         saved = decision
+        # Old snapshots keep their original fee-display exception.
+        standing = (isinstance(topic, str) and gap in policy["gap_types"]
+                    and policy.get("standing_conflicts", {}).get(topic) == gap)
+        covered = (isinstance(topic, str) and topic in policy["rules"]
+                   and (standing or topic not in {"fee_display", "weight_boundary_conflict"}))
         if not choice:
             # A factual question can never be counted as a human decision.
             # Fail on incomplete inputs rather than synthesizing an external blocker.
-            if (isinstance(topic, str) and topic in policy["rules"]
-                    and topic != "fee_display" and gap != "editorial"
+            if (covered and gap != "editorial"
                     and item.get("remaining_available_steps") == []
                     and exists_refs(item.get("restriction_or_unpublished_evidence_refs"), root)):
                 item["state"] = "BLOCKED"
@@ -286,7 +290,7 @@ def triage_issues(baseline, rows, root):
                 or not all(isinstance(choice.get(k), str) and choice[k].strip()
                            for k in ("impact", "why_policy_insufficient"))):
             errors.append(f"{iid}: exact alternatives, impact and policy exception required")
-        if saved or (topic in policy["rules"] and topic != "fee_display"):
+        if saved or covered:
             # Distinct questions about the same trial must state their independent scope.
             separate = choice.get("distinct_scope")
             if (saved and topic != saved["topic"] and topic not in policy["rules"]

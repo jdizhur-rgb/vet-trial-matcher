@@ -158,6 +158,14 @@ For OWNER_DECISION supply owner_choice with kind (medical, editorial, status or 
 
 ## Durable trial issues
 
+For snapshots with `standing_conflicts` (2026-12-17), use `fee_display` for
+same-service fee conflicts and `weight_boundary_conflict` for equality alone
+at the same weight threshold. Apply the scope in the frozen rules. Keep the
+underlying fact OPEN_AVAILABLE while a permitted step remains, then BLOCKED
+with proof and the normal recheck. Repeating a settled choice requires
+material new evidence. Other conflicts remain separate. Historical snapshots
+retain their own routing.
+
 Each baseline issue needs one `issue_updates` row, preserving `issue_id`,
 `trial_id`, `kind`. Newly found issues must also be added. Kinds are
 `full_protocol`, `independent_selection` and `protocol_identity`; source questions and dates retain

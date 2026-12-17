@@ -1088,3 +1088,11 @@ Preview and final validation distinguish open questions, affected trials,
 external evidence gaps and actual owner choices. An old checkpoint retains
 its original rules. Preserve current checks, existing evidence and the
 separate full-review cycle. See the [queue migration and targeted review](research/audit-runs/owner-decisions-20261216/report.md).
+
+## Owner decisions on conflicting prices and weight limits — 2026-12-17
+
+Preserve both published estimates with sources for the same fee at the same site.
+When the only disagreement between primary sources is inclusion of an identical
+weight boundary for the same cohort, show equality for individual screening with
+a warning, including browse results. Preserve other exclusions. Keep factual
+conflicts in the evidence queue. See [decision and scope](research/audit-runs/owner-decisions-20261217/report.md).

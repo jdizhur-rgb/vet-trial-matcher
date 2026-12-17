@@ -23,6 +23,10 @@
   "triage": {
     "version": 1,
     "adopted": "2026-12-16",
+    "standing_conflicts": {
+      "fee_display": "funding",
+      "weight_boundary_conflict": "eligibility"
+    },
     "gap_types": [
       "funding",
       "eligibility",
@@ -47,9 +51,24 @@
       "different_cohort": "No status transfer across protocol identities or arms.",
       "missing_site": "Never infer a treatment site from a region.",
       "deadline_passed": "Keep the current exclusion pending a verified extension for that exact cohort.",
-      "fee_display": "Conflicting published estimates may require an editorial choice. Never choose the real price by assumption."
+      "fee_display": "For conflicting current official prices for the same site, service and cohort, retain each amount with its source and ask owners to confirm current charges. Never average them or imply either is binding.",
+      "weight_boundary_conflict": "When current primary sources for the same cohort and site disagree only on whether the identical weight limit includes equality, show equality for individual screening with a visible warning. Exclude weights outside both limits. Keep unknowns for screening and preserve all unrelated criteria. Different limits, units without exact equivalence, and other medical conflicts require separate review."
     },
     "decisions": {
+      "full_protocol:medvet-egfr-her2-vaccine-2026": {
+        "topic": "fee_display",
+        "gap_type": "funding",
+        "decision": "Keep both VCCS Stamford amounts for each service with attribution and a request to confirm current charges.",
+        "watch": "Согласованы ли тарифы VCCS в Стэмфорде за визит для вакцинации и отдельную консультацию?",
+        "reference": "research/audit-runs/owner-decisions-20261217/report.md"
+      },
+      "full_protocol:csu-osa-car-t-met": {
+        "topic": "weight_boundary_conflict",
+        "gap_type": "eligibility",
+        "decision": "CSU IACUC 3398 and AVMA VCT23005734 disagree at exactly 20 kg. At equality show only for individual screening by CSU.",
+        "watch": "Уточнили ли CSU и AVMA допустимость веса ровно 20 кг для этой группы?",
+        "reference": "research/audit-runs/owner-decisions-20261217/report.md"
+      },
       "full_protocol:uf-feline-oscc": {
         "topic": "limited_enrollment",
         "gap_type": "recruitment",

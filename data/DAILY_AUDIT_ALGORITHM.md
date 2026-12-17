@@ -4,8 +4,8 @@
 
 Use the dated triage section of data/audit_owner_policy.json before asking for an owner decision. These routing rules supersede older automatic escalation of every ambiguity. Keep each open fact, exact cohort, evidence, dates and recheck. They never authorize POLICY_RESOLVED, full verification, a new clinical date or a skipped daily visit.
 
-1. Funding. Publish only explicit coverage and owner costs. Missing prices stay unknown. Conflicting published estimates may still present an editorial choice.
-2. Eligibility. Only unambiguous criteria drive a hard filter. Preserve the last supported scope and require screening for unknowns. Never guess a threshold or extend a criterion across cohorts. Check exact named medications separately.
+1. Funding. Publish only explicit coverage and owner costs. Missing prices stay unknown. Since 2026-12-17, keep conflicting current official prices for the same service, site and cohort with each source identified. Ask owners to confirm charges. Apply the fee_display rule.
+2. Eligibility. Only unambiguous criteria drive a hard filter. Preserve the last supported scope and require screening for unknowns. Never guess a threshold or extend a criterion across cohorts. Check exact named medications separately. Since 2026-12-17, apply weight_boundary_conflict when primary sources for the same site and cohort disagree only on inclusion of the identical weight boundary. Show equality for individual screening with the conflict visible. Preserve every other exclusion.
 3. Conflicting enrollment. Temporarily remove only affected access from matching and preserve history, independently supported sites and species. A missing roster entry or an unconfirmed slot alone does not contradict enrollment. Never infer study closure.
 4. Suspension. Keep the exact cohort out until primary evidence verifies reopening. Do not convert a pause into completion or apply it to another cohort.
 5. Reuse named decisions only for their documented scope. Reconsider when material evidence changes. Keep factual questions in the evidence queue. Prior decisions do not grant permission for new public copy or UI edits.

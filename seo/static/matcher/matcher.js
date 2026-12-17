@@ -135,23 +135,26 @@
     if (prefs.size && mods.size && ![...mods].some(x => prefs.has(x))) return null;
     if (p.approach && !researchApproaches(trial).has(p.approach)) return null;
     const unlisted = p.cancer === "My cancer type isn't listed";
+    const weightNote = trial.min_weight_screening_note &&
+      (!p.weight_known || p.weight_lb === limits(trial.requires || {}).minLb)
+      ? [trial.min_weight_screening_note] : [];
     let broad = false;
     if (unlisted) {
       if (!(trial.broad_disease_families || []).includes('all_tumors') && ((trial.broad_disease_families || []).length || !(trial.cancers_by_species ? trial.cancers_by_species[p.species] || [] : trial.cancers || []).includes('Cancer — any type'))) return null;
       if (!universalLimitPass(trial.requires || {}, p)) return null;
       const shown = String(p.unlisted_diagnosis || '').trim() || 'unlisted diagnosis';
-      return {confidence:'Trial to review — diagnosis requires prescreening', trial, reasons:[`${shown} has not been mapped to a trial disease category`], unknown:['investigator must confirm diagnosis-specific eligibility']};
+      return {confidence:'Trial to review — diagnosis requires prescreening', trial, reasons:[`${shown} has not been mapped to a trial disease category`], unknown:[...weightNote, 'investigator must confirm diagnosis-specific eligibility']};
     }
     if (p.cancer === 'Cancer — any type') {
       if (!universalLimitPass(trial.requires || {}, p)) return null;
       const reasons = ['cancer type not specified — study shown for diagnosis review'];
       if (p.age_known) reasons.push('age is within any published study limit');
-      if (p.weight_known) reasons.push('weight is within any published study limit');
-      return {confidence:'Trial to review — cancer type not specified', trial, reasons, unknown:['disease-specific and protocol-specific eligibility requires prescreening']};
+      if (p.weight_known && !weightNote.length) reasons.push('weight is within any published study limit');
+      return {confidence:'Trial to review — cancer type not specified', trial, reasons, unknown:[...weightNote, 'disease-specific and protocol-specific eligibility requires prescreening']};
     }
     [broad] = [false]; const dm = diagnosisMatch(trial, p.cancer, p.species); if (!dm[0]) return null; broad = dm[1];
 
-    const req = trial.requires || {}, exc = trial.excludes || {}, reasons = [], unknown = [];
+    const req = trial.requires || {}, exc = trial.excludes || {}, reasons = [], unknown = [...weightNote];
     if (!universalLimitPass(req, p)) return null;
     let excluded = false;
     const addUnknown = text => unknown.push(text);
@@ -207,7 +210,7 @@
     const lim = limits(req);
     if (lim.minAge != null) { if (p.age_known && p.age < lim.minAge) excluded = true; else if (!p.age_known) addUnknown(`minimum age of ${lim.minAge} years`); }
     if (lim.maxAge != null) { if (p.age_known && p.age > lim.maxAge) excluded = true; else if (!p.age_known) addUnknown(`maximum age of ${lim.maxAge} years`); }
-    if (lim.minLb != null) { if (p.weight_known && p.weight_lb < lim.minLb) excluded = true; else if (!p.weight_known) addUnknown(`minimum weight of ${lim.minLb.toFixed(1)} lb`); }
+    if (lim.minLb != null) { if (p.weight_known && p.weight_lb < lim.minLb) excluded = true; else if (!p.weight_known && !weightNote.length) addUnknown(`minimum weight of ${lim.minLb.toFixed(1)} lb`); }
     if (lim.maxLb != null) { if (p.weight_known && p.weight_lb > lim.maxLb) excluded = true; else if (!p.weight_known) addUnknown(`maximum weight of ${lim.maxLb.toFixed(1)} lb`); }
     if (req.prior_chemo === false) { if (['Previously received','Currently receiving'].includes(p.chemo)) excluded = true; else if (p.chemo === UNKNOWN) addUnknown('whether prior chemotherapy is excluded'); }
     if (req.prior_chemo === true) { if (p.chemo === 'Never') excluded = true; else if (p.chemo === UNKNOWN) addUnknown('whether prior chemotherapy is required'); }

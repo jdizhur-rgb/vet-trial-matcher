@@ -85,6 +85,14 @@ def owner_cohort_possible(cohorts, patient):
     return False
 
 
+def minimum_weight_note(trial, weight_lb):
+    """Surface a disputed inclusive lower bound only at equality or unknown weight."""
+    minimum = trial.get('requires', {}).get('min_weight_kg')
+    if minimum is not None and (weight_lb is None or weight_lb == minimum * 2.2046226218):
+        return trial.get('min_weight_screening_note')
+    return None
+
+
 def protocol_screening(trial, patient):
     """Evaluate additional stored constraints or leave a visible screening item."""
     unknown = []

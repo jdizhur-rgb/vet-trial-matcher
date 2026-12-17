@@ -1,7 +1,7 @@
 # EU cancer-by-cancer gap audit completed 2026-09-04: all UI cancer categories rechecked; no unverified lead promoted to matching.
 import streamlit as st
 
-from matcher_taxonomy import ALIASES as CANCER_ALIASES, FAMILIES as DIAGNOSIS_FAMILIES, diagnosis_match, protocol_screening, universal_limits_pass
+from matcher_taxonomy import ALIASES as CANCER_ALIASES, FAMILIES as DIAGNOSIS_FAMILIES, diagnosis_match, protocol_screening, universal_limits_pass, minimum_weight_note
 
 LYMPHOMA_CANCERS = {'B-cell lymphoma', 'T-cell lymphoma', 'Lymphoma — other'}
 
@@ -430,6 +430,7 @@ if search_clicked:
                 'age_known': age_known, 'age': age,
                 'weight_known': weight_known, 'weight_lb': weight_lb}):
             continue
+        weight_note = minimum_weight_note(tr, weight_lb)
         if unlisted_mode:
             if 'all_tumors' not in tr.get('broad_disease_families', []) and (tr.get('broad_disease_families') or 'Cancer — any type' not in tr.get('cancers', [])):
                 continue
@@ -470,7 +471,10 @@ if search_clicked:
             if max_lb is None and req.get('max_weight_kg') is not None: max_lb=req['max_weight_kg']*2.2046226218
             if max_lb is not None and weight_known and weight_lb > max_lb: continue
             shown = unlisted_diagnosis.strip() or 'unlisted diagnosis'
-            matches.append(('Trial to review — diagnosis requires prescreening', tr, [f'{shown} has not been mapped to a trial disease category'], ['investigator must confirm diagnosis-specific eligibility']))
+            unknown = ['investigator must confirm diagnosis-specific eligibility']
+            if weight_note:
+                unknown.insert(0, weight_note)
+            matches.append(('Trial to review — diagnosis requires prescreening', tr, [f'{shown} has not been mapped to a trial disease category'], unknown))
             continue
 
         if cancer == 'Cancer — any type':
@@ -494,9 +498,11 @@ if search_clicked:
             reasons = ['cancer type not specified — study shown for diagnosis review']
             if age_known:
                 reasons.append('age is within any published study limit')
-            if weight_known:
+            if weight_known and not weight_note:
                 reasons.append('weight is within any published study limit')
             unknown = ['disease-specific and protocol-specific eligibility requires prescreening']
+            if weight_note:
+                unknown.insert(0, weight_note)
             matches.append(('Trial to review — cancer type not specified', tr, reasons, unknown))
             continue
 
@@ -689,6 +695,7 @@ if search_clicked:
             max_lb=req['max_weight_kg']*2.2046226218
         if min_lb is not None:
             if weight_known and weight_lb < min_lb: excluded=True
+            elif weight_note: unknown.insert(0, weight_note)
             elif not weight_known: unknown.append(f'minimum weight of {min_lb:.1f} lb')
         if max_lb is not None:
             if weight_known and weight_lb > max_lb: excluded=True

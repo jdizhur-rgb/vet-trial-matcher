@@ -1908,8 +1908,8 @@
     {
       "trial_id": "csu-osa-car-t-met",
       "source_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
-      "reviewed_at": "2026-12-14T09:27:30.322906+00:00",
-      "criteria": "Current exact VCT23005734 / 450020: canine surgically removed appendicular osteosarcoma with lung-only, measurable metastases and weight strictly above 20 kg. The local IACUC3398 general page does not publish a competing numeric weight condition; it confirms the local site and funding. Exact lung lesion measurement interpretation and full clinical agreement still require confirmation.",
+      "reviewed_at": "2026-12-17T21:55:12Z",
+      "criteria": "CSU IACUC 3398 includes 20 kg and AVMA VCT23005734 requires more than 20 kg. Below 20 kg exclude. At equality show only for CSU screening with the discrepancy visible. Preserve removal of the appendicular primary, measurable lung-only metastasis and drug exclusions.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -2025,7 +2025,7 @@
           "expected": "exclude"
         },
         {
-          "name": "2026-12-14 primary AVMA exactly 20 kg",
+          "name": "CSU / AVMA screening exactly 20 kg",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2036,7 +2036,11 @@
             "weight_known": true,
             "weight_lb": 44.092452436
           },
-          "expected": "exclude"
+          "expected": "screen",
+          "unknown_contains": [
+            "exactly 20 kg",
+            "ask CSU"
+          ]
         },
         {
           "name": "2026-12-14 primary AVMA just above 20 kg",
@@ -2053,7 +2057,7 @@
           "expected": "review"
         },
         {
-          "name": "2026-12-14 primary AVMA weight unknown",
+          "name": "CSU / AVMA screening weight unknown",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2065,23 +2069,29 @@
           },
           "expected": "screen",
           "unknown_contains": [
-            "weight strictly above 20 kg"
+            "exactly 20 kg",
+            "ask CSU"
           ]
         }
       ],
-      "selection_sha256": "fe9f4db743819ff6e4107cf57fe84f23a8e1e97155c6c84fbb65f1b652f69e88",
+      "selection_sha256": "3f82858dc808ac1ab4fcf70fad73e780767d5b7f74922c54669a2d13ff589577",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261214T030209-0500-a184f411",
-      "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "continue-20261109T075757-0500",
-      "previous_reviewed_at": "2026-11-09T09:30:48.406240-05:00",
+      "primary_evidence_review_run": "daily-20261217T030609-0500-91da948d",
+      "source_visit_refreshed_this_run": false,
+      "primary_evidence_source_run": "daily-20261217T030609-0500-91da948d",
+      "previous_reviewed_at": "2026-12-14T09:27:30.322906+00:00",
       "evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/csu-current-protocol-delta-18.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/official-gallery-protocols-14.json",
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/current-avma-clinical-matrix.json",
+        "research/audit-runs/owner-decisions-20261217/report.md",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/csu-osa-weight-primary-decision.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-02.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named-capsules.json"
       ],
-      "review_limitation": "Updated only the documented AVMA weight threshold. Did not infer a clinical rule for evaluating borderline nodule diameter or refresh prior canonical evidence for other fields."
+      "review_limitation": "Owner-authorized weight boundary only. Same-day captured protocol evidence. No new full clinical verification.",
+      "institution_url": "https://clinicaltrials.csuveterinaryhealth.org/s/car-t-cell-immunotherapy-for-metastatic-osteosarcoma-in-dogs-888207/"
     },
     {
       "trial_id": "csu-brain-cart-verdinexor",
