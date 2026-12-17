@@ -211,3 +211,11 @@
 - ANZCVS fallback вернул пустую member-only библиотеку, поэтому этот источник оставлен недостаточным и внешний пробел видим;
 - полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 352, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий;
 - source sufficiency вырос со 147 до 150 из 188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет, календарный deadline-остаток — ноль.
+
+Следующий законченный current-roster блок:
+
+- через разрешённый search/open transport полностью прочитаны текущие официальные roster Johns Hopkins CIGAT, Michigan State Oncology и University of Minnesota CIC; ранее сохранённые запрещённые direct routes не открывались;
+- у Johns Hopkins классифицированы три recruiting treatment cohort, закрытый HSA protocol и завершённый lumps-and-bumps study; все активные identities уже есть в canonical catalog, а отдельная 225Ac registry-карточка не переоткрыта без текущего master-list подтверждения;
+- все пять текущих MSU oncology protocols точно сопоставлены с существующими карточками; archival STING duplicate оставлен superseded и non-matchable;
+- Minnesota подтверждает текущие CAR-T, ORBIT, oral-melanoma AAV vaccine, feline olaparib/meloxicam и brain-tumor program; COED/Lyra оставлены detection/sample studies, Shine On — completed;
+- новых data/UI изменений этот блок не потребовал; source sufficiency вырос со 150 до 153 из 188, preview снова `CHECKPOINT_INCOMPLETE` без ошибок учёта.
