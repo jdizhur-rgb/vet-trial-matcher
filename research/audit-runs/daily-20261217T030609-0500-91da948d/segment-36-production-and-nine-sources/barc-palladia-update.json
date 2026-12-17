@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261217T030609-0500-91da948d",
+  "trial_id": "barc-palladia-fecal-transplant-2026",
+  "source": "https://www.barcseattle.com/clinical-trials-index",
+  "source_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-003.json",
+  "decision": "add_conservative_non_matchable_record",
+  "reason": "The official current roster confirms active enrollment but publishes no tumor-specific list beyond disease appropriate for Palladia; broad all-cancer matching would be unsafe.",
+  "validation": {
+    "json_and_diff_check": "PASS",
+    "matcher_build_selection_and_parity": "PASS; canonical 347, public 169",
+    "production_sync": "PASS; total 169 treatment 162 access 7",
+    "full_static_build": "PASS after materializing the immutable historical regression inputs required by the sparse recovery checkout",
+    "audit_matcher_checks": "DAILY_MATCHER_CHECKS_PASS",
+    "live_production_readback": "PASS; deploy workflow 50049731911 succeeded; live matcher/trials.json returned HTTP 200, 169 rows and SHA-256 71b14dc3ef420fc9b8329574afc0277ed8882037ddf711c5aee54a02a5dfaac9, identical to the locally validated build; the conservative non-matchable record is correctly absent from public matcher output"
+  }
+}
