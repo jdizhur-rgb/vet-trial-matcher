@@ -240,3 +240,16 @@ VRCCO current/past-roster блок:
 - единственный текущий oncology trial — intratumoral T-cell engagers перед операцией при canine cutaneous STS — точно сопоставлен с `wsu-sts-local-immunotherapy`; локальная `castr-vrcco-sts-tcell-engager` сохранена скрытым дублем;
 - feline Paccal Vet и canine HSA Paccal Vet явно закрыты и не переоткрыты; CIE и retrospective/technical studies исключены из oncology-treatment intake;
 - source sufficiency вырос со 155 до 156 из 188; preview без ошибок учёта.
+
+Veterinary Cancer Care current/past-roster блок:
+
+- официальный Santa Fe roster прямо сообщает, что сейчас ни один trial не набирает;
+- Immunocidin malignancy/chemotherapy studies и Canalevia перечислены только как past trials; обычное назначение Canalevia в клинике не выдано за исследование;
+- новые active records не созданы; source sufficiency вырос со 156 до 157 из 188, preview без ошибок учёта.
+
+BluePearl Science current-roster блок:
+
+- полный current roster содержит единственную oncology-treatment identity — Kirkland/Tacoma canine splenic-HSA chemotherapy study;
+- она точно сопоставлена с `bluepearl-hsa-paccal`, но stale BluePearl current-list label не переоткрыл завершённую когорту: более поздний exact sponsor final-results release от 15 декабря подтверждает completion;
+- GI, orthopaedic, dermatology, biobank и feline-HCM studies исключены из oncology treatment scope;
+- source sufficiency вырос со 157 до 158 из 188; preview без ошибок учёта.
