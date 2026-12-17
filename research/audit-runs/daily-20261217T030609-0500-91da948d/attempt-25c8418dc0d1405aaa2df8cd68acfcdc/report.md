@@ -360,3 +360,11 @@ UKRI/Antigenesis development-project блок:
 - Два cancer-screening/biopsy проекта являются диагностическими, а Visbiome versus metronidazole — supportive-care study во время стандартного CHOP; экспериментальное противоопухолевое лечение они не назначают, поэтому matcher-карточки не создавались.
 - Заново скачаны пять exact flyer/consent документов; их SHA-256 совпали с проверкой 14 декабря. Отдельный MCT flyer от 30 октября 2026 года подтверждает пять визитов, один цикл chemotherapy и последующую операцию.
 - Source sufficiency вырос до 186/188; остаются RVC и Oklahoma State. Preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
+
+## RVC / Oklahoma State: повторная проверка доступных маршрутов
+
+- Для RVC повторно выполнен текущий поиск только по официальному домену без открытия двух сохранённо запрещённых CIC-маршрутов. Найдены исторический flyer 2014 года о metronomic therapy, observational insulinoma quality-of-life survey `URN SR2023-0035` и текущие общие страницы oncology/CIC; ни один из этих документов не является полным датированным current owner roster.
+- Исторический RVC protocol не переоткрыт как набор, а insulinoma survey не выдан за назначение экспериментального лечения. Текущий roster RVC остаётся внешним пробелом.
+- Для Oklahoma State текущая официальная выдача подтверждает, что hospital всё ещё ведёт к `Browse Clinical Trials`, а nanomedicine/INTERACT сообщают о нескольких испытаниях. Одновременно текущие hospital service pages говорят, что chemotherapy/radiation сейчас не предлагаются и отдельной oncology service в списке нет.
+- Эти факты не доказывают ни полный нулевой oncology roster, ни конкретный owner-enrolling protocol: разрешённого полного списка, eligibility, дат, контакта и cohort-level enrollment не найдено. Ограниченные master/fallback/root routes напрямую не открывались.
+- Оба источника обработаны до предела разрешённых текущих данных, но не объявлены достаточными. Source sufficiency остаётся 186/188; точный остаток — разрешённый current roster или exact dated protocol для RVC и Oklahoma State.
