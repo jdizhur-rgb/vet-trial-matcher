@@ -201,3 +201,13 @@
 - официальный профиль University of Liverpool прямо называет DOG-FIGhT текущим canine glioma trial; ferumoxytol + biopsy + postoperative radiotherapy точно сопоставлены с `uk-liverpool-dogfight-glioma-ferumoxytol-rt`, прежние chlorambucil/M032 studies не переоткрыты;
 - Dongjun вернул 403, Paccal Vet и iCAT/cure-cancer — 503, ANZCVS — 500; эти внешние пробелы сохранены, аудит не выдан за выполненный;
 - source sufficiency вырос со 145 до 147 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+Следующий законченный source/data-блок:
+
+- официальный текущий roster Japan Small Animal Cancer Center прочитан полностью: feline anti-PD-1 сопоставлен с существующей карточкой, broad canine anti-PD-1 не расширен за пределы точной зарегистрированной когорты, а JSAMC-site для anti-CD20 не добавлен без общего protocol ID;
+- добавлена консервативная canonical запись `jp-jsamc-hifu-malignant-tumors` для текущего исследования Suizenji-Vet ultrasound-guided HIFU у собак и кошек со злокачественными опухолями;
+- HIFU запись намеренно non-matchable: публичный roster не сообщает опухолевые типы, стадии, prior-treatment rules, график, анестезию, capacity и cutoff; PetVoice monitoring исключён как supportive;
+- текущие страницы Vivesto и более поздние точные результаты подтверждают, что canine Paccal Vet HSA pilot завершён (26 собак), а все 21 кошка в feline cohort закончили лечение; старое application wording не использовано для ложного переоткрытия наборов, будущие программы пока только planned;
+- ANZCVS fallback вернул пустую member-only библиотеку, поэтому этот источник оставлен недостаточным и внешний пробел видим;
+- полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 352, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий;
+- source sufficiency вырос со 147 до 150 из 188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет, календарный deadline-остаток — ноль.
