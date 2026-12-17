@@ -304,3 +304,10 @@ UKRI/Antigenesis development-project блок:
 - восстановление выполнено из удалённо подтверждённого `segment-55-prefinal-validation` в новый attempt workspace;
 - повторный preview: `CHECKPOINT_INCOMPLETE`, 161/188 достаточных источников, 106 нерешённых issues, ошибок учёта и календарного остатка нет;
 - статус снова **INCOMPLETE, работа продолжается**; финальная recovery deadline — `2026-12-17T17:37:52.322753Z`.
+
+## Tufts / Georgia / Ethos Discovery
+
+- Полный текущий roster Tufts прочитан и заново сопоставлен: девять oncology-treatment identities уже представлены в canonical catalog; межцентровый ORBIT точно сопоставлен с `umn-orbit-lymphoma`. Три неонкологических исследования исключены.
+- Текущий архив University of Georgia содержит две oncology-treatment identities: oral IVP для untreated large B-cell lymphoma и sorafenib с radiation при pituitary macroadenoma. Обе уже представлены в canonical catalog.
+- Текущий индекс Ethos Discovery и программа HSA сверены: CosMyc-01, SOLID, SOLID-Relapse, MIMIC, ePUSH, rapamycin и sorafenib уже представлены; BONES/CHAMP и liquid-biopsy work не являются назначением экспериментального лечения.
+- Preview после исправления полного change-review для изменившегося Tufts roster: `CHECKPOINT_INCOMPLETE`, 164/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
