@@ -260,3 +260,11 @@ UC Davis Toedebusch Lab current-roster блок:
 - experimental CARE autophagy-inhibitor + radiation точно сопоставлен с `ucd-care-canine-glioma`, longitudinal characterization/owner-selected standard-care pathway — с `ucd-prism-canine-glioma`;
 - PRISM не выдан за назначение экспериментальной терапии, дубль не создан;
 - source sufficiency вырос со 158 до 159 из 188; preview без ошибок учёта.
+
+Morris/Penn bladder-project блок:
+
+- прочитаны точная текущая карточка Morris Animal Foundation и полный текущий owner-facing roster Penn Vet без повторного открытия запрещённого прямого маршрута;
+- проект `27CAANFA-2554` действительно имеет статус `Active`, старт 1 декабря 2026 года и изучает гипофракционную лучевую терапию с gilvetmab при уротелиальной карциноме собак;
+- это пока карточка финансируемого исследовательского проекта, а не подтверждённое приглашение владельцев: нет eligibility, capacity, визитов, стоимости, контакта или формулировки набора, а точный протокол отсутствует в текущем Penn roster;
+- отдельная доступная для владельцев карточка не создана; проект не смешан с уже существующим Penn gilvetmab/epacadostat trial;
+- source sufficiency вырос со 159 до 160 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
