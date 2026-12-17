@@ -24410,6 +24410,81 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/global-search-021.json"
       ]
+    },
+    {
+      "trial_id": "china-zhejiang-vjt301-oral-melanoma-2026",
+      "source_url": "https://weibo.com/2/detail/5331820859100696",
+      "reviewed_at": "2026-12-17T12:38:00+00:00",
+      "criteria": "The official Zhejiang University Teaching Animal Hospital announcement recruits dogs with oral melanoma for VJT301 anti-PD-1 monotherapy. It does not publish stage, measurable-disease, previous-treatment, organ-function or washout criteria, so all criteria beyond species, cancer identity and diagnostic confirmation remain for hospital prescreening.",
+      "selection_sha256": "f6a526efdc427d20878c3d78ea6bf38a6cd94d053b6491fb9262168b79dba8c4",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-17T12:36:00+00:00",
+      "primary_evidence_review_run": "daily-20261217T030609-0500-91da948d",
+      "primary_evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json",
+      "cases": [
+        {
+          "name": "Confirmed canine oral melanoma with immunotherapy preference",
+          "patient": {
+            "species": "Dog",
+            "country": "China",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Immunotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong species",
+          "patient": {
+            "species": "Cat",
+            "country": "China",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Different cancer diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "China",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Suspected but unconfirmed oral melanoma",
+          "patient": {
+            "species": "Dog",
+            "country": "China",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnostic confirmation requires prescreening",
+          "patient": {
+            "species": "Dog",
+            "country": "China",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "I don't know",
+            "prefs": [
+              "Immunotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        }
+      ]
     }
   ]
 }
