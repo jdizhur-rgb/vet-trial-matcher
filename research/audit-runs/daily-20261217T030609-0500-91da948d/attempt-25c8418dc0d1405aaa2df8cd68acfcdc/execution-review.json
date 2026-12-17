@@ -2760,25 +2760,71 @@
     },
     {
       "source_id": "usa-wisconsin-oncology-studies",
-      "reviewed_at": "2026-12-17T08:16:28.413099+00:00",
-      "finding": "University of Wisconsin Veterinary Care Oncology: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "reviewed_at": "2026-12-17T15:25:21.763387+00:00",
+      "finding": "The official December 2026 UW Veterinary Care patient-needed roster contains seven oncology entries. Four treatment identities map exactly to existing canonical records (MCT preoperative chemotherapy, half-body RT plus CHOP, PTCL 90Y-NM600, and osteosarcoma FLASH). Two entries are diagnostic cancer-screening/biopsy studies and one is supportive-care diarrhea management during standard CHOP; those three do not assign experimental anticancer treatment and are not matcher cards.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-25c8418dc0d1405aaa2df8cd68acfcdc/source-batch-81.json"
       ],
-      "remaining_available_steps": [
-        "Искать независимо разрешённый официальный протокол для University of Wisconsin Veterinary Care Oncology; запрещённые маршруты не открывать."
+      "remaining_available_steps": [],
+      "completion_basis": "The dated official December 2026 patient-needed roster is a complete current UW Veterinary Care list, and every oncology line was classified against the canonical catalog and exact named documents.",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        {
+          "identity": "Preoperative chemotherapy before MCT removal",
+          "canonical_ids": [
+            "wisc-mct-preoperative-vinblastine-2026"
+          ],
+          "disposition": "current recruiting treatment protocol"
+        },
+        {
+          "identity": "Half-body radiotherapy added to CHOP for multicentric lymphoma",
+          "canonical_ids": [
+            "wisc-lymphoma-half-body-rt-chop"
+          ],
+          "disposition": "current recruiting treatment protocol"
+        },
+        {
+          "identity": "Cancer-screening blood test for dogs over 10 kg",
+          "canonical_ids": [],
+          "disposition": "diagnostic marker-validation study; no experimental treatment assignment"
+        },
+        {
+          "identity": "90Y-NM600 targeted radiopharmaceutical therapy for peripheral T-cell lymphoma",
+          "canonical_ids": [
+            "wisc-ptcl-90y-nm600-rpt"
+          ],
+          "disposition": "current recruiting treatment protocol"
+        },
+        {
+          "identity": "Cancer-screening blood test and nasal biopsies for nasal tumors",
+          "canonical_ids": [],
+          "disposition": "diagnostic study; no experimental treatment assignment"
+        },
+        {
+          "identity": "FLASH versus conventional radiotherapy for osteosarcoma",
+          "canonical_ids": [
+            "wisc-osa-flash-radiotherapy"
+          ],
+          "disposition": "current recruiting treatment protocol"
+        },
+        {
+          "identity": "Visbiome versus metronidazole for diarrhea during lymphoma CHOP",
+          "canonical_ids": [],
+          "disposition": "supportive-care study; no anticancer treatment assignment"
+        }
       ],
-      "completion_basis": null,
-      "current_official_content": false,
-      "roster_complete": false,
-      "protocols": [],
-      "catalog_comparison": {},
+      "catalog_comparison": "All four current treatment protocols are already represented by exact Wisconsin canonical records. The diagnostic blood/nasal studies and supportive-care diarrhea study remain excluded from treatment matching.",
       "documents_observed": [
         {
           "url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
           "finding": "Сохранён точный запрет обращения (2026-12-13T08:02:05.162459+00:00, research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json); нового HTTP-запроса на этом маршруте нет."
         }
-      ]
+      ],
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-25c8418dc0d1405aaa2df8cd68acfcdc/source-batch-81.json"
+      ],
+      "access_note": "The saved exact restriction on the oncology master page was preserved. The permitted current December 2026 roster PDF and five independently named protocol documents were fetched directly. The sitemap confirms the master page was modified 2026-12-09, but the restricted master itself was not opened."
     },
     {
       "source_id": "usa-utsw-vroc-clinical-trials",

@@ -352,3 +352,11 @@ UKRI/Antigenesis development-project блок:
 - Поиск `고형암` возвращает ровно одно совпадение: объявление NAMC / VetSpert / Seoul National University о восьминедельном исследовании злокачественных солидных опухолей у собак и кошек с покрытием лечения, кроме первичного визита.
 - Это старое объявление `wr_id=23` при текущих номерах доски выше 500; live index показывает только `07-14` и не публикует текущий год, окно набора, eligibility или признак открытого enrollment. Оно сохранено как исторический сигнал и не превращено в активную карточку.
 - Source sufficiency вырос до 185/188; остаются Wisconsin, RVC и Oklahoma State. Preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
+
+## Wisconsin December 2026 roster
+
+- Получен полный официальный список UW Veterinary Care `December 2026` от 1 декабря 2026 года; restricted oncology master не открывался.
+- Все семь oncology lines классифицированы. Четыре лечебных протокола уже представлены точными canonical records: preoperative MCT chemotherapy, half-body RT + CHOP, PTCL `90Y-NM600` и OSA FLASH.
+- Два cancer-screening/biopsy проекта являются диагностическими, а Visbiome versus metronidazole — supportive-care study во время стандартного CHOP; экспериментальное противоопухолевое лечение они не назначают, поэтому matcher-карточки не создавались.
+- Заново скачаны пять exact flyer/consent документов; их SHA-256 совпали с проверкой 14 декабря. Отдельный MCT flyer от 30 октября 2026 года подтверждает пять визитов, один цикл chemotherapy и последующую операцию.
+- Source sufficiency вырос до 186/188; остаются RVC и Oklahoma State. Preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
