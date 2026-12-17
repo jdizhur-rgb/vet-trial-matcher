@@ -275,3 +275,10 @@ UKRI/Antigenesis development-project блок:
 - проект активен с апреля 2026 по январь 2027 года, но его заявленный результат — preclinically validated biologic, готовый лишь к будущим pilot studies у собак;
 - это текущая разработка препарата, а не clinical trial с назначением лечения владельческим собакам; trial-карточка не создана;
 - source sufficiency вырос со 160 до 161 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+Предфинальная валидация:
+
+- повторный полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 352, public matcher 171, selection 171/171, 1816 cases, static build, parity и production-sync без регрессий;
+- текущий строгий receipt остаётся `INCOMPLETE`: 27 из 188 обязательных источников не имеют достаточного текущего roster evidence;
+- отдельный gap-review покрывает все 27 недостаточных источников и проходит свой валидатор; все 27 сохранены как конкретная незавершённая работа, а не замаскированы под внешние блокеры;
+- клиническая очередь остаётся 106 unresolved issues по 102 trials: 103 `BLOCKED`, 1 `DEFERRED`, 2 `OWNER_DECISION`; календарный deadline-остаток — ноль.

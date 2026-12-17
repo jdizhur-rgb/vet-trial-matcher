@@ -1,0 +1,1178 @@
+{
+  "original_run_id": "daily-20261217T030609-0500-91da948d",
+  "assessment_at": "2026-12-17T14:18:58.305302+00:00",
+  "rows": [
+    {
+      "source_id": "usa-tufts-clinical-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-tufts-clinical-trials?",
+      "reason": "Текущий Tufts список содержит девять онкологических строк. Пять точных новых чтений сопоставлены, BG34 сохранён Suspended, Actionable Targets проверен раньше в этом запуске. Для ORBIT указано независимое локальное расхождение; exact SBRT первичного лёгкого ограничен.",
+      "next_action": "Найти независимый допустимый протокол первичной опухоли лёгкого, не используя сохранённый запрещённый Tufts SBRT URL; для ORBIT требуется общий точный идентификатор.",
+      "evidence": {
+        "source_id": "usa-tufts-clinical-trials",
+        "attempted_urls": [
+          "https://vet.tufts.edu/clinical-trials",
+          "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json",
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/priority-current-pages.json",
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/exact-regional-and-protocol-decisions-22.json",
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/regional-query-provenance-22.json"
+        ],
+        "configured_master_url": null,
+        "observed_master_details": [],
+        "current_transport_facts": [
+          {
+            "url": "https://vet.tufts.edu/clinical-trials",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:08:27.221341+00:00",
+            "http_status": 200,
+            "sha256": "ea613dade0cb00ea34af3023f5e88929110a06d5f8fe71a61a291382b116d5a4",
+            "bytes": 163754,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "text/html; charset=UTF-8",
+            "title": "Clinical Trials | Cummings School of Veterinary Medicine twitter facebook instagram youtube linkedin",
+            "text_sha256": "f68e380b6931bead099b15558cbe14461d449aa95088ca3f953def4c13d84fd0",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+          },
+          {
+            "url": "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:10:21.964120+00:00",
+            "http_status": 200,
+            "sha256": "dcf1ef485fd09fdc3ed17522ebd95b66c5941f2a477c0a079098d4d5928e8cdc",
+            "bytes": 139849,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "text/html; charset=UTF-8",
+            "title": "BG34-200 plus immunotherapy for canine malignant melanoma | Cummings School of Veterinary Medicine twitter facebook instagram youtube linkedin",
+            "text_sha256": "ed2600c1cdf8b7c6e7a3d99dcbb9b7af61612c12cd5b20f785943aab81e677e5",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/priority-current-pages.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/priority-current-pages.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Найти независимый допустимый протокол первичной опухоли лёгкого, не используя сохранённый запрещённый Tufts SBRT URL; для ORBIT требуется общий точный идентификатор."
+      ]
+    },
+    {
+      "source_id": "usa-georgia-clinical-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-georgia-clinical-trials?",
+      "reason": "University of Georgia College of Veterinary Medicine: разобраны результаты 2 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для University of Georgia College of Veterinary Medicine; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-georgia-clinical-trials",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-003.json"
+        ],
+        "configured_master_url": "https://vet.uga.edu/research/clinical-trials/",
+        "observed_master_details": [
+          {
+            "url": "https://vet.uga.edu/research/clinical-trials/",
+            "finding": "Сохранён точный запрет обращения (2026-10-27T04:52:21-04:00, research/audit-runs/daily-20261027T030001-0400/webremaining9.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://vet.uga.edu/clinical-trial/",
+            "finding": "Сохранён точный запрет обращения (2026-10-19T03:27:25-04:00, research/audit-runs/daily-20261019T032107-0400/web-04-independent-fallbacks.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для University of Georgia College of Veterinary Medicine; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-wisconsin-oncology-studies",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-wisconsin-oncology-studies?",
+      "reason": "University of Wisconsin Veterinary Care Oncology: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для University of Wisconsin Veterinary Care Oncology; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-wisconsin-oncology-studies",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
+        "observed_master_details": [
+          {
+            "url": "https://www.vetmed.wisc.edu/uwvc/client-resources/voluntary-clinical-studies/vcs-oncology",
+            "finding": "Сохранён точный запрет обращения (2026-12-13T08:02:05.162459+00:00, research/audit-runs/daily-20261213T030009-0500-2fdabe80/masters-transport.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для University of Wisconsin Veterinary Care Oncology; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-ethos-clinical-studies",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-ethos-clinical-studies?",
+      "reason": "Точный master запрещён. Разрешённый Canine Oncology Sample Study оказался диагностическим; B-cell по точному URL удержан. Не расширяем ограничение на другие протоколы.",
+      "next_action": "Сверить отдельно допустимые первичные SOLID и другие терапевтические карточки; не открывать сохранённые запрещённые URL.",
+      "evidence": {
+        "source_id": "usa-ethos-clinical-studies",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-003.json",
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/regional-protocol-review.json"
+        ],
+        "configured_master_url": "https://www.ethosvet.com/clinical-studies/",
+        "observed_master_details": [
+          {
+            "url": "https://www.ethosvet.com/clinical-studies/",
+            "finding": "Сохранён точный запрет обращения (None, daily-20261017/inherited-gates.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.ethosvet.com/medical-professionals/",
+            "finding": "Сохранён точный запрет обращения (2026-10-19T03:31:58-04:00, research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.ethosvet.com/faqs-clinical-studies-at-ethos/",
+            "finding": "Сохранён точный запрет обращения (2026-10-19T03:31:58-04:00, research/audit-runs/daily-20261019T032107-0400/web-06-independent-routes.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Сверить отдельно допустимые первичные SOLID и другие терапевтические карточки; не открывать сохранённые запрещённые URL."
+      ]
+    },
+    {
+      "source_id": "usa-ethos-discovery-studies",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-ethos-discovery-studies?",
+      "reason": "Ethos Discovery Clinical Studies: разобраны результаты 4 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Ethos Discovery Clinical Studies; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-ethos-discovery-studies",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-003.json"
+        ],
+        "configured_master_url": "https://www.ethosdiscovery.org/clinical-studies/",
+        "observed_master_details": [
+          {
+            "url": "https://www.ethosdiscovery.org/clinical-studies/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:05:34.171248+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.ethosdiscovery.org/scientific-programs/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:05:34.796801+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.ethosdiscovery.org/scientific-programs/page/2/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:05:36.364282+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.ethosdiscovery.org/scientific-programs/page/3/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:05:36.381957+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Ethos Discovery Clinical Studies; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "netherlands-utrecht-interventional-oncology",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для netherlands-utrecht-interventional-oncology?",
+      "reason": "Utrecht University Veterinary Oncology Group: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Utrecht University Veterinary Oncology Group; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "netherlands-utrecht-interventional-oncology",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+        ],
+        "configured_master_url": "https://vetoncology.sites.uu.nl/research/interventional/",
+        "observed_master_details": [
+          {
+            "url": "https://vetoncology.sites.uu.nl/research/interventional/",
+            "finding": "Сохранён точный запрет обращения (None, explicit_prior_master_denial_narrative); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Utrecht University Veterinary Oncology Group; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "uk-rvc-clinical-investigation-centre",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для uk-rvc-clinical-investigation-centre?",
+      "reason": "Royal Veterinary College Clinical Investigation Centre: разобраны результаты 2 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Royal Veterinary College Clinical Investigation Centre; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "uk-rvc-clinical-investigation-centre",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-003.json"
+        ],
+        "configured_master_url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+        "observed_master_details": [
+          {
+            "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre",
+            "finding": "Сохранён точный запрет обращения (None, explicit_prior_master_denial_narrative); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects",
+            "finding": "Сохранён точный запрет обращения (None, daily-20261017/inherited-gates.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Royal Veterinary College Clinical Investigation Centre; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-penn-comparative-immunotherapy-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-penn-comparative-immunotherapy-trials?",
+      "reason": "Penn Vet Comparative Immunotherapy Program Clinical Trials: разобраны результаты 3 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Penn Vet Comparative Immunotherapy Program Clinical Trials; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-penn-comparative-immunotherapy-trials",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
+        "observed_master_details": [
+          {
+            "url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:00:38.046703+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:00:42.635965+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.vet.upenn.edu/clinical-trial/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:05:31.473231+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Penn Vet Comparative Immunotherapy Program Clinical Trials; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-penn-atherton-laboratory",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-penn-atherton-laboratory?",
+      "reason": "Penn Vet Atherton Laboratory clinical trials: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Penn Vet Atherton Laboratory clinical trials; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-penn-atherton-laboratory",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+        "observed_master_details": [
+          {
+            "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T19:00:42.635965+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Penn Vet Atherton Laboratory clinical trials; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-wsu-vth-clinical-studies",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-wsu-vth-clinical-studies?",
+      "reason": "Washington State University Veterinary Teaching Hospital clinical studies: разобраны результаты 2 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Washington State University Veterinary Teaching Hospital clinical studies; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-wsu-vth-clinical-studies",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://hospital.vetmed.wsu.edu/appointments/",
+        "observed_master_details": [
+          {
+            "url": "https://hospital.vetmed.wsu.edu/appointments/",
+            "finding": "Сохранён точный запрет обращения (None, explicit_prior_master_denial_narrative); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/",
+            "finding": "Сохранён точный запрет обращения (None, daily-20261017/inherited-gates.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Washington State University Veterinary Teaching Hospital clinical studies; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "china-dongjun-oncology-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для china-dongjun-oncology-trials?",
+      "reason": "Zhongnong Dongjun Laboratory oncology recruitment: разобраны результаты 2 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Zhongnong Dongjun Laboratory oncology recruitment; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "china-dongjun-oncology-trials",
+        "attempted_urls": [
+          "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "https://www.caudjlab.com/newdetail.aspx?id=73"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+        ],
+        "configured_master_url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+        "observed_master_details": [
+          {
+            "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+            "finding": "redirect, 166 байт; полноценный клинический текст не извлечён."
+          },
+          {
+            "url": "https://mp.weixin.qq.com/s/OyPK-n4iKrdQt29i_rix0A",
+            "finding": "Сохранён точный запрет обращения (2026-12-08T03:02:31.907187-05:00, research/audit-runs/daily-20261208T025940-0500-963fd5ca/transport.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": [
+          {
+            "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:08.989310+00:00",
+            "http_status": 302,
+            "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+            "bytes": 166,
+            "result": "redirect",
+            "curl_code": 0,
+            "content_type": "text/html; charset=utf-8",
+            "next_url": "https://mp.weixin.qq.com/s/OyPK-n4iKrdQt29i_rix0A",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+          },
+          {
+            "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T13:45:55.680367+00:00",
+            "http_status": 403,
+            "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+            "bytes": 195,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/html",
+            "title": "china-dongjun-oncology-trials",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-59.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-59.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Zhongnong Dongjun Laboratory oncology recruitment; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-nci-comparative-oncology-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-nci-comparative-oncology-trials?",
+      "reason": "NCI Comparative Oncology Program open trials: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для NCI Comparative Oncology Program open trials; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-nci-comparative-oncology-trials",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
+        "observed_master_details": [
+          {
+            "url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
+            "finding": "Сохранён точный запрет обращения (None, explicit_prior_master_denial_narrative); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для NCI Comparative Oncology Program open trials; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "global-vettrials-directory",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для global-vettrials-directory?",
+      "reason": "VetTrials global veterinary clinical-trial directory: разобраны результаты 4 маршрутов/ответов; видимый текущий текст: Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Проверить содержимое «Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials» и позиции, пока не сопоставленные по точному протоколу: https://vettrials.org/.",
+      "evidence": {
+        "source_id": "global-vettrials-directory",
+        "attempted_urls": [
+          "https://vettrials.org/",
+          "https://vettrials.org/api/trials?limit=100&page=2",
+          "https://vettrials.org/api/trials?limit=100&page=3",
+          "https://vettrials.org/api/trials?limit=1000"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+        ],
+        "configured_master_url": "https://vettrials.org/",
+        "observed_master_details": [
+          {
+            "url": "https://vettrials.org/",
+            "sha256": "0b4230ae933d27ece5c61679b276aada146ef7e8fa0ba4d5d566d46e16b754ab",
+            "title": "Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials",
+            "text_present": 1625,
+            "protocolish_links": 3,
+            "exact_catalog_link_candidates": []
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=100&page=2",
+            "finding": "http_ok, 170455 байт; полноценный клинический текст не извлечён."
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=100&page=3",
+            "finding": "http_ok, 146016 байт; полноценный клинический текст не извлечён."
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=1000",
+            "finding": "http_ok, 194360 байт; полноценный клинический текст не извлечён."
+          }
+        ],
+        "current_transport_facts": [
+          {
+            "url": "https://vettrials.org/",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:12.369148+00:00",
+            "http_status": 200,
+            "sha256": "0b4230ae933d27ece5c61679b276aada146ef7e8fa0ba4d5d566d46e16b754ab",
+            "bytes": 22110,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "text/html; charset=utf-8",
+            "title": "Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials",
+            "text_sha256": "1337b665d592764ad455ae2af8556be7561072d38bbf0d025d77e8640a15db1b",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=100&page=2",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:18.952030+00:00",
+            "http_status": 200,
+            "sha256": "309986b31fd62316ee606a79a3f2f1fba731e24143855c10da857c914a9fbeaf",
+            "bytes": 170455,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "application/json; charset=utf-8",
+            "json_keys": [
+              "data",
+              "error"
+            ],
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=100&page=3",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:22.811886+00:00",
+            "http_status": 200,
+            "sha256": "895d72f5e5fa20576ce8429d8592f3e9b1f17b6bf235e4aa331a8ccc177527da",
+            "bytes": 146016,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "application/json; charset=utf-8",
+            "json_keys": [
+              "data",
+              "error"
+            ],
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+          },
+          {
+            "url": "https://vettrials.org/api/trials?limit=1000",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:27.129812+00:00",
+            "http_status": 200,
+            "sha256": "1c73d4a37a9c7e37a10d147b85aefe0422d44e7859eaa0eb18fbd39ada5419f2",
+            "bytes": 194360,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "application/json; charset=utf-8",
+            "json_keys": [
+              "data",
+              "error"
+            ],
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Проверить содержимое «Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials» и позиции, пока не сопоставленные по точному протоколу: https://vettrials.org/."
+      ]
+    },
+    {
+      "source_id": "japan-jvcog-current-clinical-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для japan-jvcog-current-clinical-trials?",
+      "reason": "Japan Veterinary Co-operative Oncology Group current clinical trials: разобраны результаты 8 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Сверить разрешённый веб-результат или допустимый официальный именной источник: https://www.jvcog.jp/clinical/clinic-note.html.",
+      "evidence": {
+        "source_id": "japan-jvcog-current-clinical-trials",
+        "attempted_urls": [
+          "https://www.jvcog.jp/clinical/clinic-note.html",
+          "https://www.jvcog.jp/clinical/clinic-note.html",
+          "https://www.jvcog.jp/clinical/images/document.pdf",
+          "https://www.jvcog.jp/clinical/images/document.pdf",
+          "https://www.jvcog.jp/clinical/01rinsho.html",
+          "https://www.jvcog.jp/clinical/01rinsho.html"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+        ],
+        "configured_master_url": "https://www.jvcog.jp/clinical/index.html",
+        "observed_master_details": [
+          {
+            "url": "https://www.jvcog.jp/clinical/index.html",
+            "finding": "Сохранён точный запрет обращения (None, explicit_prior_master_denial_narrative); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/03rinsho.html",
+            "finding": "Сохранён точный запрет обращения (None, daily-20261017/inherited-gates.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+            "finding": "Маршрут не дал материала: HTTP 503.",
+            "http_status": 503
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+            "finding": "Маршрут не дал материала: HTTP 503.",
+            "http_status": 503
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/images/document.pdf",
+            "finding": "Маршрут не дал материала: curl 28.",
+            "http_status": null
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/images/document.pdf",
+            "finding": "Маршрут не дал материала: HTTP 503.",
+            "http_status": 503
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+            "finding": "Маршрут не дал материала: HTTP 503.",
+            "http_status": 503
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+            "finding": "Маршрут не дал материала: HTTP 503.",
+            "http_status": 503
+          }
+        ],
+        "current_transport_facts": [
+          {
+            "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:20.275143+00:00",
+            "http_status": 503,
+            "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+            "bytes": 98,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/plain",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/clinic-note.html",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:26.419689+00:00",
+            "http_status": 503,
+            "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+            "bytes": 98,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/plain",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/images/document.pdf",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:31.441102+00:00",
+            "http_status": null,
+            "sha256": null,
+            "bytes": 0,
+            "result": "transport_error",
+            "curl_code": 28,
+            "content_type": "",
+            "error": "curl: (28) Connection timed out after 5002 milliseconds",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/images/document.pdf",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:40.835746+00:00",
+            "http_status": 503,
+            "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+            "bytes": 91,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/plain",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:44.850353+00:00",
+            "http_status": 503,
+            "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+            "bytes": 98,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/plain",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          },
+          {
+            "url": "https://www.jvcog.jp/clinical/01rinsho.html",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:09:53.758309+00:00",
+            "http_status": 503,
+            "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+            "bytes": 91,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/plain",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-002.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Сверить разрешённый веб-результат или допустимый официальный именной источник: https://www.jvcog.jp/clinical/clinic-note.html."
+      ]
+    },
+    {
+      "source_id": "brazil-usp-loct-oncolytic-virus-program",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для brazil-usp-loct-oncolytic-virus-program?",
+      "reason": "University of São Paulo LOCT veterinary oncolytic-virus program: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для University of São Paulo LOCT veterinary oncolytic-virus program; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "brazil-usp-loct-oncolytic-virus-program",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-001.json"
+        ],
+        "configured_master_url": "https://loct.fzea.usp.br/?page_id=848",
+        "observed_master_details": [
+          {
+            "url": "https://loct.fzea.usp.br/?page_id=848",
+            "finding": "Сохранён точный запрет обращения (2026-10-31T03:32:49.666146-04:00, research/audit-runs/daily-20261031T032935-0400/automatic-review-rejection.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для University of São Paulo LOCT veterinary oncolytic-virus program; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "usa-oklahoma-state-clinical-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для usa-oklahoma-state-clinical-trials?",
+      "reason": "Oklahoma State University — Clinical Trials: разобраны результаты 5 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Oklahoma State University — Clinical Trials; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "usa-oklahoma-state-clinical-trials",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-004.json"
+        ],
+        "configured_master_url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
+        "observed_master_details": [
+          {
+            "url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials.html",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:04:34.185540-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://vethospital.okstate.edu/info-for-researchers/clinical-trials",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:06:24.667239-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://vetmed.okstate.edu/clinical-trials",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:05:46.664989-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://vethospital.okstate.edu/",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:07:07.516300-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://vethospital-cs.okstate.edu/info-for-researchers",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:05:53.701449-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0737/exact-new-restrictions.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Oklahoma State University — Clinical Trials; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "fr-armonia-current-clinical-studies",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для fr-armonia-current-clinical-studies?",
+      "reason": "CHV AniCura Armonia current clinical studies: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для CHV AniCura Armonia current clinical studies; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "fr-armonia-current-clinical-studies",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-007.json"
+        ],
+        "configured_master_url": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+        "observed_master_details": [
+          {
+            "url": "https://www.anicura.fr/cliniques/armonia/etudes-cliniques-en-cours-chv-anicura-armonia/",
+            "finding": "Сохранён точный запрет обращения (2026-10-16T18:59:47.653454+00:00, research/audit-runs/selection-restart-20261016/source-attempts.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для CHV AniCura Armonia current clinical studies; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "uk-cambridge-veterinary-clinical-trials",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для uk-cambridge-veterinary-clinical-trials?",
+      "reason": "Cambridge Department of Veterinary Medicine — clinical trials: разобраны результаты 2 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Cambridge Department of Veterinary Medicine — clinical trials; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "uk-cambridge-veterinary-clinical-trials",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-009.json"
+        ],
+        "configured_master_url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+        "observed_master_details": [
+          {
+            "url": "https://www.vet.cam.ac.uk/research/clinical-trials",
+            "finding": "Сохранён точный запрет обращения (2026-10-19T03:24:37-04:00, research/audit-runs/daily-20261019T032107-0400/web-02.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.vet.cam.ac.uk/node/2971",
+            "finding": "Сохранён точный запрет обращения (2026-10-30, research/audit-runs/daily-20261030T030022-0400/web-3.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Cambridge Department of Veterinary Medicine — clinical trials; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "australia-anzcvs-oncology-research-news",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для australia-anzcvs-oncology-research-news?",
+      "reason": "ANZCVS veterinary oncology — clinical trial research news: разобраны результаты 3 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Сверить разрешённый веб-результат или допустимый официальный именной источник: https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/.",
+      "evidence": {
+        "source_id": "australia-anzcvs-oncology-research-news",
+        "attempted_urls": [
+          "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+          "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+        ],
+        "configured_master_url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+        "observed_master_details": [
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+            "finding": "Маршрут не дал материала: HTTP 500.",
+            "http_status": 500
+          },
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+            "finding": "Маршрут не дал материала: curl 28.",
+            "http_status": null
+          },
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+            "finding": "Сохранён точный запрет обращения (2026-10-18T04:01:20-04:00, research/audit-runs/daily-20261018T030540-0400/discovery-primary-recovery-3.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": [
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:10:40.798219+00:00",
+            "http_status": 500,
+            "sha256": "fc462e48cb3921247a093d709c4f245d12b257aed5966d38b6d582c2baf19ecc",
+            "bytes": 9929,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/html; charset=utf-8",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+          },
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:10:46.816412+00:00",
+            "http_status": null,
+            "sha256": null,
+            "bytes": 0,
+            "result": "transport_error",
+            "curl_code": 28,
+            "content_type": "",
+            "error": "curl: (28) Connection timed out after 5003 milliseconds",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+          },
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T13:45:55.680367+00:00",
+            "http_status": 500,
+            "sha256": "fc462e48cb3921247a093d709c4f245d12b257aed5966d38b6d582c2baf19ecc",
+            "bytes": 9929,
+            "result": "http_error",
+            "curl_code": 0,
+            "content_type": "text/html",
+            "title": "australia-anzcvs-oncology-research-news",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-59.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-59.json"
+          },
+          {
+            "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T13:52:27.838036+00:00",
+            "http_status": 200,
+            "sha256": "9a609a03ef503843e74738f1e7ff8971f8149483f05ab7cf44492f2d3def58a4",
+            "bytes": 24655,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "text/html",
+            "title": "ANZCVS document library fallback",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-60.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/attempt-598e374113844fa7a3c048d7d61d4dda/source-batch-60.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Сверить разрешённый веб-результат или допустимый официальный именной источник: https://www.anzcvs.org.au/chapters/veterinary%2Boncology/news/oncology-clinical-trials/."
+      ]
+    },
+    {
+      "source_id": "brazil-usp-onvex-precision-oncology",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для brazil-usp-onvex-precision-oncology?",
+      "reason": "USP / FAPESP — ONVEX translational precision oncology: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для USP / FAPESP — ONVEX translational precision oncology; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "brazil-usp-onvex-precision-oncology",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json"
+        ],
+        "configured_master_url": "https://bv.fapesp.br/pt/auxilios/118356/onvex-oncologia-veterinaria-de-precisao-por-reposicionamento-translacional/",
+        "observed_master_details": [
+          {
+            "url": "https://bv.fapesp.br/pt/auxilios/118356/onvex-oncologia-veterinaria-de-precisao-por-reposicionamento-translacional/",
+            "finding": "Сохранён точный запрет обращения (None, research/audit-runs/daily-20261029T030505-0400/execution-deviations.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для USP / FAPESP — ONVEX translational precision oncology; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "japan-vmdp-clinical-development",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для japan-vmdp-clinical-development?",
+      "reason": "VMDP — public veterinary clinical-development programmes: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для VMDP — public veterinary clinical-development programmes; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "japan-vmdp-clinical-development",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-008.json"
+        ],
+        "configured_master_url": "https://www.vmdp.jp/development/",
+        "observed_master_details": [
+          {
+            "url": "https://www.vmdp.jp/development/",
+            "finding": "Сохранён точный запрет обращения (2026-11-18 09:15:55 UTC, research/audit-runs/daily-20261118T030402-0500/public-evidence.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для VMDP — public veterinary clinical-development programmes; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "australia-adelaide-fido-mammary-research",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для australia-adelaide-fido-mammary-research?",
+      "reason": "University of Adelaide — FiDo mammary-cancer research: разобраны результаты 2 маршрутов/ответов; видимый текущий текст: College of Health; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Проверить содержимое «College of Health» и позиции, пока не сопоставленные по точному протоколу: https://adelaide.edu.au/about/college/health/.",
+      "evidence": {
+        "source_id": "australia-adelaide-fido-mammary-research",
+        "attempted_urls": [
+          "https://health.adelaide.edu.au/dame-roma-mitchell-cancer-research-laboratories/ua/media/583/fido-flyer-for-pet-owners-v9-5-apr-2023.pdf",
+          "https://adelaide.edu.au/about/college/health/"
+        ],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+        ],
+        "configured_master_url": "https://health.adelaide.edu.au/dame-roma-mitchell-cancer-research-laboratories/ua/media/583/fido-flyer-for-pet-owners-v9-5-apr-2023.pdf",
+        "observed_master_details": [
+          {
+            "url": "https://health.adelaide.edu.au/dame-roma-mitchell-cancer-research-laboratories/ua/media/583/fido-flyer-for-pet-owners-v9-5-apr-2023.pdf",
+            "finding": "redirect, 0 байт; полноценный клинический текст не извлечён."
+          },
+          {
+            "url": "https://adelaide.edu.au/about/college/health/",
+            "sha256": "7ef9e4fd2636fa777b4c4e77b17c3e95532a90b3533d76721f855dd55fb13d85",
+            "title": "College of Health",
+            "text_present": 15340,
+            "protocolish_links": 0,
+            "exact_catalog_link_candidates": []
+          }
+        ],
+        "current_transport_facts": [
+          {
+            "url": "https://health.adelaide.edu.au/dame-roma-mitchell-cancer-research-laboratories/ua/media/583/fido-flyer-for-pet-owners-v9-5-apr-2023.pdf",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:11:09.876154+00:00",
+            "http_status": 302,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0,
+            "result": "redirect",
+            "curl_code": 0,
+            "content_type": "",
+            "next_url": "https://adelaide.edu.au/about/college/health/",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+          },
+          {
+            "url": "https://adelaide.edu.au/about/college/health/",
+            "method": "native_curl",
+            "completed_at": "2026-12-17T08:11:13.800729+00:00",
+            "http_status": 200,
+            "sha256": "7ef9e4fd2636fa777b4c4e77b17c3e95532a90b3533d76721f855dd55fb13d85",
+            "bytes": 275847,
+            "result": "http_ok",
+            "curl_code": 0,
+            "content_type": "text/html;charset=utf-8",
+            "title": "College of Health",
+            "text_sha256": "009785dfa77d1a5434c123b370e2eb71ebc39f9ef4d3be4d291de6e220fc66cb",
+            "evidence_file": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json",
+            "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-005.json"
+          }
+        ]
+      },
+      "unperformed_steps": [
+        "Проверить содержимое «College of Health» и позиции, пока не сопоставленные по точному протоколу: https://adelaide.edu.au/about/college/health/."
+      ]
+    },
+    {
+      "source_id": "tw-gongwin-animal-oncology",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для tw-gongwin-animal-oncology?",
+      "reason": "Gongwin veterinary oncology pipeline: разобраны результаты 4 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Gongwin veterinary oncology pipeline; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "tw-gongwin-animal-oncology",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-009.json"
+        ],
+        "configured_master_url": "https://www.gongwinbiopharm.com/pipeline",
+        "observed_master_details": [
+          {
+            "url": "https://www.gongwinbiopharm.com/pipeline",
+            "finding": "Сохранён точный запрет обращения (2026-11-02T09:12:31.637182+01:00, research/audit-runs/daily-20261102T030506-0500/evidence/29ab7dcb371b5c5c79.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.gongwinbiopharm.com/data-432714",
+            "finding": "Сохранён точный запрет обращения (2026-11-02T09:12:31.496250+01:00, research/audit-runs/daily-20261102T030506-0500/evidence/a5ae2d8fd0c510390d.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.gongwinbiopharm.com/data-188976",
+            "finding": "Сохранён точный запрет обращения (2026-11-02T09:12:34.670609+01:00, research/audit-runs/daily-20261102T030506-0500/evidence/56e5424b9a284a0cc2.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://www.gongwinbiopharm.com/all-investors",
+            "finding": "Сохранён точный запрет обращения (2026-11-02T09:12:34.681318+01:00, research/audit-runs/daily-20261102T030506-0500/evidence/20ebe9fbcf3283e25d.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Gongwin veterinary oncology pipeline; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "kr-namc-solid-tumor-study",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для kr-namc-solid-tumor-study?",
+      "reason": "Nowon Animal Medical Center solid-tumour invitation: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для Nowon Animal Medical Center solid-tumour invitation; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "kr-namc-solid-tumor-study",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-008.json"
+        ],
+        "configured_master_url": "https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23",
+        "observed_master_details": [
+          {
+            "url": "https://www.namc.co.kr/bbs/board.php?bo_table=tl_notice&page=14&wr_id=23",
+            "finding": "Сохранён точный запрет обращения (2026-10-22T03:43:08-04:00, research/audit-runs/daily-20261022T030531-0400/web-13.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для Nowon Animal Medical Center solid-tumour invitation; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "br-usp-fmvz-clinical-recruitment-news",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для br-usp-fmvz-clinical-recruitment-news?",
+      "reason": "USP FMVZ clinical research recruitment news: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для USP FMVZ clinical research recruitment news; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "br-usp-fmvz-clinical-recruitment-news",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json"
+        ],
+        "configured_master_url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/",
+        "observed_master_details": [
+          {
+            "url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/",
+            "finding": "Сохранён точный запрет обращения (2026-10-31T03:32:49.666146-04:00, research/audit-runs/daily-20261031T032935-0400/automatic-review-rejection.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для USP FMVZ clinical research recruitment news; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "brazil-ufpel-electroporation-oncology-project",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для brazil-ufpel-electroporation-oncology-project?",
+      "reason": "UFPel veterinary oncology treatment projects — electroporation and eyelid surgery: разобраны результаты 3 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для UFPel veterinary oncology treatment projects — electroporation and eyelid surgery; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "brazil-ufpel-electroporation-oncology-project",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-006.json"
+        ],
+        "configured_master_url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
+        "observed_master_details": [
+          {
+            "url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
+            "finding": "Сохранён точный запрет обращения (2026-11-18 09:16:53 UTC, research/audit-runs/daily-20261118T030402-0500/public-evidence.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://institucional.ufpel.edu.br/servidores/id/21596",
+            "finding": "Сохранён точный запрет обращения (2026-11-18T09:39:28+00:00, research/audit-runs/daily-20261118T030402-0500/public-evidence.json); нового HTTP-запроса на этом маршруте нет."
+          },
+          {
+            "url": "https://institucional.ufpel.edu.br/projetos/id/u7937",
+            "finding": "Сохранён точный запрет обращения (2026-11-18T09:39:28+00:00, research/audit-runs/daily-20261118T030402-0500/public-evidence.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для UFPel veterinary oncology treatment projects — electroporation and eyelid surgery; запрещённые маршруты не открывать."
+      ]
+    },
+    {
+      "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
+      "category": "roster_unestablished",
+      "processing_assessment": "executor_unfinished",
+      "question": "Установлен ли достаточный текущий официальный oncology-treatment roster для singapore-nus-msc-5fc-chemoimmunotherapy?",
+      "reason": "NUS engineered MSC/5-flucytosine canine cancer study report: разобраны результаты 1 маршрутов/ответов; прочитанного клинического текста пока нет; точных совпадений URL с каталогом 0. Это кандидаты идентичности, не подтверждённый roster.",
+      "next_action": "Искать независимо разрешённый официальный протокол для NUS engineered MSC/5-flucytosine canine cancer study report; запрещённые маршруты не открывать.",
+      "evidence": {
+        "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
+        "attempted_urls": [],
+        "refs": [
+          "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-008.json"
+        ],
+        "configured_master_url": "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/",
+        "observed_master_details": [
+          {
+            "url": "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/",
+            "finding": "Сохранён точный запрет обращения (2026-12-05T07:05:32.926734-05:00, research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json); нового HTTP-запроса на этом маршруте нет."
+          }
+        ],
+        "current_transport_facts": []
+      },
+      "unperformed_steps": [
+        "Искать независимо разрешённый официальный протокол для NUS engineered MSC/5-flucytosine canine cancer study report; запрещённые маршруты не открывать."
+      ]
+    }
+  ]
+}
