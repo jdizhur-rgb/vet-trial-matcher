@@ -268,3 +268,10 @@ Morris/Penn bladder-project блок:
 - это пока карточка финансируемого исследовательского проекта, а не подтверждённое приглашение владельцев: нет eligibility, capacity, визитов, стоимости, контакта или формулировки набора, а точный протокол отсутствует в текущем Penn roster;
 - отдельная доступная для владельцев карточка не создана; проект не смешан с уже существующим Penn gilvetmab/epacadostat trial;
 - source sufficiency вырос со 159 до 160 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+UKRI/Antigenesis development-project блок:
+
+- прочитана полная официальная карточка UKRI Gateway to Research для проекта Innovate UK `10182556`;
+- проект активен с апреля 2026 по январь 2027 года, но его заявленный результат — preclinically validated biologic, готовый лишь к будущим pilot studies у собак;
+- это текущая разработка препарата, а не clinical trial с назначением лечения владельческим собакам; trial-карточка не создана;
+- source sufficiency вырос со 160 до 161 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
