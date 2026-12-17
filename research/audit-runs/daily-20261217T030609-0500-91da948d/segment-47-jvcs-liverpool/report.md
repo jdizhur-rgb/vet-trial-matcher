@@ -1,0 +1,203 @@
+# Ежедневный аудит trial-каталога — восстановление
+
+Статус: **выполняется**.
+
+- Логический запуск: `daily-20261217T030609-0500-91da948d`.
+- Восстановление принято из подтверждённого checkpoint `segment-27-verified-recovery-plan`.
+- Новый attempt workspace создан из зафиксированного snapshot; даты уже выполненных шагов сохранены.
+- Preview после восстановления: `PASS` как checkpoint, итоговый статус `CHECKPOINT_INCOMPLETE`.
+- Каталог на snapshot: 346 записей, 169 доступны для matcher.
+- Остаток на момент восстановления: 50 доступных issue-действий, 144 source records с разрешёнными действиями и 47 deadline-проверок. Эти множества частично пересекаются и не суммируются.
+- Внешние ограничения и недоступные маршруты остаются видимыми; запрещённые маршруты не запрашиваются.
+
+Завершённый recovery-блок:
+
+- повторно проверены 46 незаконченных календарных записей: прямые маршруты открывались только после preflight;
+- 30 записей получили подтверждение текущей страницы без опубликованной даты закрытия набора;
+- 16 записей зафиксированы как внешне заблокированные или недоступные исполнителю, без ложного утверждения о текущем статусе;
+- из календарного блока осталась одна составная проверка `ethos-epush-hsa` по независимым площадкам; дату Waukesha на другие площадки не переносили;
+- preview после блока: ошибок учёта нет, `deadline_available_remaining = 1`.
+
+Публикация изменений публичного каталога в этом блоке не требовалась.
+
+Следующий законченный блок:
+
+- полностью обработаны восемь текущих source rosters: NC State oncology, CASE BI705564, EVVIVAX, CimCure, Vivesto, Canine Cancer Alliance, BVSC Foundation и ANZCVS Oncology;
+- семь найденных treatment identities сопоставлены с существующими карточками, неонкологические/тканевые/лошадиные позиции оставлены вне treatment matcher;
+- source sufficiency вырос с 44 до 52, preview остаётся без ошибок учёта;
+- составная проверка ePUSH завершена отдельным локальным поиском: новых site-specific дат для оставшихся площадок не найдено, поэтому дата 31 декабря не перенесена с четырёх подтверждённых площадок на остальные;
+- календарный остаток теперь нулевой; внешние пробелы участия отдельных ePUSH площадок сохранены.
+
+Следующий законченный блок:
+
+- полностью обработаны ещё четыре текущих официальных источника: Texas A&M Regina Hayburn StudyPages, PETcura mRNA IIT, Cornell COOL и ValiRx Animal Health;
+- три текущих recruiting protocol identity сопоставлены с существующими карточками (`tamu-feline-small-cell-gi-lymphoma-wart`, `china-petcura-personalized-mrna-iit-2026`, `cornell-oscc-trametinib`);
+- ValiRx прямо подтверждает отсутствие текущего набора; четыре направления pipeline сохранены как development areas, а не превращены в доступные trials;
+- source sufficiency вырос с 52 до 56 из 188; preview остаётся без ошибок учёта, календарный остаток — ноль;
+- в клинической очереди остаются 50 доступных issue-действий, 54 внешне заблокированных, 1 отложенное и 2 медицинских/редакционных вопроса владельцу.
+
+Следующий законченный блок:
+
+- полностью обработаны ещё семь официальных source rosters: ReachGlio/Puchol, Kamogawa, LEAH Labs, MediPaws, Familiar Therapeutics, Anivive и The Cancer Vet;
+- пять текущих recruiting identities сопоставлены с существующими карточками, включая site-specific LEAH CAR-T; две non-oncology группы и generic page без именных протоколов не превращены в trial records;
+- stale label Anivive `Recruiting` не использован для повторного открытия SINE/Laverdia osteosarcoma: exact AVMA VCT24005828 подтверждает завершение;
+- source sufficiency вырос с 56 до 63 из 188; preview остаётся без ошибок учёта, доступный source-остаток уменьшился до 281 действий.
+
+Проверенное data-изменение:
+
+- в текущем BARC roster обнаружен новый активный randomized trial: все участники получают Palladia, а fecal-transplant capsules сравниваются с placebo;
+- добавлена canonical record `barc-palladia-fecal-transplant-2026`; она намеренно non-matchable, потому что официальный протокол не публикует tumor-specific список и broad `Cancer — any type` дал бы ложные совпадения;
+- весь BARC roster из девяти oncology identities сопоставлен: четыре current/coming-soon уже существовали, четыре закрытых программы оставлены historical/non-matchable, новая Palladia/FMT программа добавлена;
+- source sufficiency вырос до 64 из 188;
+- `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 347, public matcher 169, selection/parity/static build/production-sync regressions прошли; новая non-matchable запись не изменила 169 публичных matcher opportunities.
+
+Следующий законченный source-блок:
+
+- полностью обработаны current VSEC clinical-research roster и Modiano Lab roster;
+- VSEC urothelial-carcinoma trial сопоставлен с `jp-vsec-ucc-mogamulizumab-radiation`, две non-oncology studies исключены из oncology catalog;
+- Modiano roster сопоставлен с current `umn-orbit-lymphoma` и non-treatment `umn-lyra3`; COED 1/2 и LyRA 1 сохранены как follow-up/analysis, без ложного повторного открытия;
+- source sufficiency вырос до 66 из 188; preview остаётся без ошибок учёта.
+
+Следующий законченный source-блок:
+
+- полностью обработаны current rosters UF Feline Oncology и Purdue WCORC;
+- единственная текущая treatment identity UF сопоставлена с `uf-feline-oscc`; неонкологические исследования исключены из oncology catalog;
+- текущий Purdue GET melanoma protocol сопоставлен с `purdue-melanoma-gene-electrotransfer-2026`;
+- полностью обработаны ACI Biosciences и Korea VetClinicals: текущие sample-collection/non-oncology позиции не превращены в treatment trials, закрытая ACI oral-melanoma study не переоткрыта;
+- полностью обработаны MT3 news index и Edinburgh generic programme: текущего именного owner-recruiting oncology protocol на этих страницах нет;
+- source sufficiency вырос до 72 из 188; preview остаётся без ошибок учёта, доступный source-остаток — 270 действий.
+
+Проверка публикации data-исправления:
+
+- GitHub validation, integrity, link, semantic-dedupe и deploy workflows для data-коммита завершились успешно;
+- production `https://vettrialfinder.com/matcher/trials.json` реально прочитан: HTTP 200, 169 записей, SHA-256 `71b14dc3ef420fc9b8329574afc0277ed8882037ddf711c5aee54a02a5dfaac9`, полностью совпадает с проверенным локальным build;
+- новая conservative non-matchable BARC запись корректно отсутствует в публичном matcher output и остаётся в canonical data.
+
+Следующий законченный source-блок:
+
+- полностью обработаны Vetigenics, JASMINE, University of Tokyo Maeda Lab и SAGE rosters;
+- Vetigenics подтверждает закрытие VGS-001/VGS-002 и full enrollment CHECKMATE-K9; закрытые программы не переоткрыты;
+- JASMINE nasal-radiation referral оставлен видимым как protocol-detail gap, DLBCL intake явно paused; Maeda current broad urothelial/prostate research statement не превращён в новую карточку без именного протокола;
+- четыре SAGE outbound cards сверены с уже проверенными PetCure/ImpriMed masters; текущего отдельного SAGE treatment protocol они не подтверждают;
+- полностью обработаны пять дополнительных источников: ProtectVac PT001 sponsor notice, Furbaby PT001 intake, Evergreen IL-15, UF Neurology и Avammune resources;
+- PT001 и Evergreen IL-15 точно сопоставлены с существующими Taiwan records, UF Boxer glioma — с `uf-boxer-glioma-autogenic-vaccine`; non-oncology и publication-only позиции исключены;
+- source sufficiency вырос до 81 из 188; preview остаётся без ошибок учёта, доступный source-остаток — 261 действие.
+
+Следующий законченный source-блок:
+
+- полностью обработаны Metropolitan Veterinary Hospital, Aúna Oncology и Benno Therapeutics;
+- Metropolitan SOLID/ePUSH точно сопоставлены с существующими карточками, diagnostic/sample studies не превращены в treatment trials; Aúna не публикует именного roster; Benno ongoing OSA statement оставлен как внешний protocol/access gap без ложного owner recruitment;
+- полностью обработан текущий ESVONC monthly roster: 31 отображённая country row сведена к 30 protocol identities с учётом дубля Netherlands/UK insulinoma; все treatment, diagnostic и sample строки классифицированы, secondary labels не использованы сильнее primary evidence;
+- полностью обработаны Clinaxel, commercial Pet Trial Finder, Veterinary Oncology Services, Dog Cancer Foundation directory и Australian CanineCancer state guide;
+- четыре featured commercial signals сопоставлены с primary-source records, Clinaxel oncology rows все Ended, VOS/DCF не содержат именных trial rosters, undated Australian auranofin notice не выдан за текущий набор;
+- source sufficiency вырос до 90 из 188; preview остаётся без ошибок учёта, доступный source-остаток — 252 действия.
+
+Следующий законченный source-блок:
+
+- полностью обработаны SASH, The Kids' Cancer Project sarcoma-gel notice, Vaxcell и Australian Synchrotron/Arthur House;
+- затем полностью обработаны Kode/Kv9, Malaysia UPM, South Africa SAACA, VMD Sciences и Selvax;
+- объявления без открытого owner-recruiting protocol, research-only страницы и закрытые наборы не превращены в доступные trials;
+- текущие protocol identities сопоставлены с существующими карточками, а source sufficiency вырос с 90 до 99 из 188.
+
+Проверенное data-изменение и сотый достаточный источник:
+
+- официальный Zhejiang University Teaching Animal Hospital announcement от 14 августа 2026 подтверждает набор собак с oral melanoma на VJT301 anti-PD-1 monotherapy;
+- добавлена canonical и matchable запись `china-zhejiang-vjt301-oral-melanoma-2026` с официальными телефоном, email и адресом Zijingang; бесплатным отмечен только препарат, остальные расходы не выдуманы;
+- stage, measurable disease, organ function, prior treatment, washout, полный календарь и cutoff не опубликованы и оставлены явными prescreening gaps;
+- добавлена независимая source-derived selection review: публичная матрица покрывает 170/170 записей;
+- `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: public matcher 170, source-derived cases 1811, address preflight, static build, parity и production-sync прошли;
+- source sufficiency достиг обязательного порога 100 из 188; preview без ошибок учёта, календарный остаток — ноль;
+- после отдельной полной проверки Evergreen IL-15 issue переведён в `RESOLVED`; клиническая очередь теперь: 49 доступных действий, 54 внешне заблокированных, 1 отложенное и 2 медицинских/редакционных вопроса владельцу.
+
+Следующий законченный клинический блок:
+
+- все 49 оставшихся доступных issue-действий сопоставлены с сегодняшними точными official-source, calendar и roster evidence;
+- ни один неопубликованный site, cost, eligibility, calendar или identity field не был перенесён из соседнего протокола;
+- по всем 49 доступные официальные шаги исчерпаны, но точный ответ не опубликован, поэтому они переведены в `BLOCKED`, а не ложно закрыты;
+- текущая issue-очередь: 103 `BLOCKED`, 12 `RESOLVED`, 1 `DEFERRED`, 2 `OWNER_DECISION`, `OPEN_AVAILABLE = 0`;
+- два owner-вопроса сохранены без решения: расходящиеся VCCS цены и конфликт строгого порога ровно 20 кг в CSU CAR-T.
+
+Дополнительное проверенное data-исправление:
+
+- старая карточка `vt-osa-histotripsy-control` уже была non-matchable, но ошибочно сохраняла current recruiting wording;
+- 17 декабря официальный URL этой карточки описывает уже другой январский 2027 anti-PD-1 + histotripsy protocol; отдельного текущего official record для прежней amputation/chemotherapy control cohort не найдено;
+- legacy record оставлен вне matcher, status заменён на `current recruitment not confirmed`, confidence — `unconfirmed`; к новой anti-PD-1 когорте он не приклеен;
+- повторный полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`; public matcher остаётся 170, selection 170/170, production-sync и все regressions прошли.
+
+Следующий законченный source/data-блок:
+
+- полностью обработаны ещё девять текущих источников: UQ, Saskatchewan WCVM, Midwestern, Kansas State, LSU, UCM Madrid, VSSO, CureLab и SLU OXC-101;
+- UQ и Midwestern treatment identities сопоставлены с уже существующими карточками; диагностические, staging, supportive, observational и retrospective исследования Saskatchewan, K-State и VSSO не превращены в treatment trials;
+- LSU не публикует текущего oncology protocol; CureLab оставлен generic sponsor inquiry без site-specific protocol, а SLU OXC-101 — активным research project без подтверждённого owner recruitment;
+- текущий официальный UCM announcement подтверждает набор собак и кошек с locally advanced, metastatic или inflammatory mammary cancer на исследовательскую immunotherapy; добавлена canonical и matchable запись `es-ucm-mammary-immunotherapy-2025`;
+- в UCM покрытой отмечена только сама исследовательская иммунотерапия; препарат, дозы, график, полный eligibility и прочие расходы не опубликованы и сохранены как prescreening gaps;
+- независимая source-derived selection review добавлена; `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: public matcher 171, selection 171/171, 1816 cases, address/static/parity/production-sync checks прошли;
+- source sufficiency вырос со 100 до 109 из 188; preview `CHECKPOINT_INCOMPLETE` без ошибок учёта, deadline-остаток остаётся нулевым.
+
+Следующий законченный source-блок и production-проверка:
+
+- полностью обработаны ещё семь источников: Milan/Lodi, VetAgro CICV, Estima COE, Perseus Foundation, MIB Agents, Oncowaf и EnvA Alfort;
+- Milan OncoFAP-MMAE и VetAgro WOOF-01 точно сопоставлены с существующими canonical records; Estima и Perseus не публикуют именного текущего owner-treatment protocol;
+- все 26 titled rows текущего secondary Oncowaf register и весь secondary MIB osteosarcoma directory классифицированы, но их labels не использованы сильнее individual primary sources;
+- у EnvA colorectal sampling оставлен вне treatment catalog, CarboPop явно закончился в июне 2022, а для старого `CANC_2019_1` TG6002 текущий owner recruitment не подтверждён отдельным current protocol; ложная карточка не создана;
+- source sufficiency вырос со 109 до 116 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта;
+- production `https://vettrialfinder.com/matcher/trials.json` реально прочитан: HTTP 200, 171 запись, UCM ID присутствует, SHA-256 `e826d1c0149539bb9b1195686eafacb12d458d239ed81a828b9bddbe73099549` точно совпадает с локальным проверенным build.
+
+Следующий законченный source-блок:
+
+- полностью обработаны ещё семь источников: Australian Animal Cancer Foundation, DogCancerTCC, HifasVet, ENVT, Immuvera/Nebumet, SGGW Nanooncology и Vetarys;
+- AACF и HifasVet содержат historical/completed research и product case studies, DogCancerTCC — secondary directory, ENVT — observational feline mammary study без oncology treatment access;
+- SGGW проекты остаются preclinical/model research; Nebumet/NEBULA подтверждён как development programme без опубликованного recruiting site/owner route; VTX-301/302 остаётся preclinical и только планирует clinical evaluation;
+- ни development, ни secondary, ни product wording не превращены в активные trials; source sufficiency вырос со 116 до 123 из 188, preview без ошибок учёта.
+
+Проверенное data-изменение и Missouri roster:
+
+- current official Calusa Veterinary Center announcement подтверждает ongoing UConn study: Dr Turkell проводит собакам с лимфомой investigational antisense-oligonucleotide immunotherapy, study treatment указан как бесплатный;
+- добавлена canonical запись `calusa-uconn-aso-lymphoma-2026`, но намеренно non-matchable: lymphoma subtype, protocol ID, eligibility, dose, schedule, monitoring, capacity и direct study contact не опубликованы;
+- полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 350, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий;
+- полностью обработан текущий Missouri oncology roster: все шесть протоколов сопоставлены с существующими canonical records; конфликт exact AVMA `Completed` против текущего Missouri COTC033 invitation сохранён явно и не распространён на другие sites;
+- source sufficiency вырос со 123 до 125 из 188; preview без ошибок учёта.
+
+Следующий законченный source-блок:
+
+- полностью обработаны текущие страницы Yamaguchi/Mizuno, Nagai и Instituto VOC;
+- Yamaguchi anti-CD20 точно сопоставлен с существующей карточкой, reovirus study явно закончена, а broad anti-PD-1 wording со статусом только «продолжается в 2024» не выдан за отдельный unrestricted набор 2026 года;
+- Nagai P-THP остался историческим объявлением о наборе 2023 года: нынешний news index не подтверждает текущую доступность;
+- у VOC прочитаны все пять страниц, помеченных сайтом как Open, но это недатированные legacy materials, включая исторический AB07008; без текущей даты, capacity, cutoff и protocol contact они не превращены в новые активные карточки;
+- source sufficiency вырос со 125 до 128 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+Следующий законченный source/data-блок:
+
+- полностью обработаны ещё восемь источников: ACTREC, IVRI, старый Vetmeduni feline-lymphoma flyer, CaniVax, First Coast, QBiotics, Dog Oncology Group/CANCV и текущий Zurich roster;
+- все treatment identities Zurich сопоставлены с существующими карточками; diagnostic, monitoring, product, development, preclinical, supportive, sample и historical материалы не превращены в новые активные trials;
+- локальный First Coast `Open` для K9-ACV сохранён как явный конфликт с exact AVMA/sponsor completion и не переоткрыл глобальную карточку;
+- официальный LISANEXT participation page подтверждает четырёхмесячное исследование персонализированной аутологичной опухолевой вакцины в Будапеште; добавлена canonical запись `hu-lisanext-autologous-tumor-vaccine`;
+- LISANEXT намеренно non-matchable: страница не датирует набор, не сообщает остаток первых 20 funded мест и не публикует точные histology/stage/prior-treatment/organ-function criteria;
+- полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 351, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий.
+
+Следующий законченный source-блок:
+
+- полностью обработаны UF canine oncology, Akston oncology pipeline и публичный Utrecht owner-trial index; source sufficiency вырос со 137 до 140 из 188;
+- текущая страница UF mRNA vaccine для appendicular osteosarcoma успешно прочитана целиком и точно совпала с `uf-osa-mrna`; конфликт HSA institution invitation против exact AVMA `Completed` сохранён и карточку не переоткрыл;
+- Akston October 2025 launch сопоставлен с `purdue-aks619d-solid-tumors`, но более позднее точное Purdue closure evidence сохранено; AKS-701d остаётся completed, development-only программы не выданы за owner recruitment;
+- у Utrecht прочитаны все dog/cat oncology detail pages: brain holmium, PEG-L-asparaginase lymphoma, general OSA и feline oral-SCC имеют явные dated closures; OSA virus enrollment complete уже корректно отражён консервативной non-matchable карточкой;
+- Utrecht pheochromocytoma и Flatcoated Retriever HS страницы классифицированы как treatment-associated tissue/characterization и biospecimen/genetics research, а не новые treatment assignments;
+- preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта; 48 из 188 источников ещё не имеют достаточного текущего содержимого, календарный остаток по deadline — ноль.
+
+Следующий законченный source-блок:
+
+- полностью обработаны PetTrials Australia и University of Chile/ANID mammary pipeline;
+- все семь встроенных карточек PetTrials классифицированы: UQ osteosarcoma vaccine сопоставлена с существующей `au-uq-appendicular-osteosarcoma-vaccine`, Murdoch остаётся неподтверждённой coming-soon программой без именного owner protocol, остальные пять не являются oncology-treatment trials;
+- текущая Chile LacApta/lactadherin статья описывает только завершённую in-vitro работу, планируемую mouse preclinical фазу и будущую надежду на canine pilot; активная карточка не создана;
+- полностью обработаны TheraJan, VCCS Stamford и CUVS Stamford;
+- TheraJan и VCCS точно сопоставлены с `medvet-egfr-her2-vaccine-2026`; sponsor-approved sites не выданы автоматически за currently enrolling sites, а опубликованный VCCS конфликт $595/$495 оставлен owner-вопросом без редакционного выбора;
+- CUVS — отдельная клиника: текущий roster содержит hematocrit monitoring и curcumin tolerability при lymphoma, но не EGFR/HER2; supportive/tolerability wording не превращён в anticancer treatment assignment;
+- source sufficiency вырос со 140 до 145 из 188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта и deadline-действий нет.
+
+Следующий законченный source-блок и повторная транспортная проверка:
+
+- с увеличенным таймаутом повторены все шесть оставшихся разрешённых master URL, которые ранее не дали читаемого тела; запрещённые маршруты не открывались;
+- JVCS теперь вернул полный текущий национальный roster из двух oncology trials: Tokyo organoid-guided targeted therapy и Tokyo canine bladder IDO1 inhibitor/epacadostat точно сопоставлены с `jp-tokyo-organoid-guided-targeted-therapy-2026` и `jp-tokyo-canine-bladder-ido1-inhibitor`;
+- официальный профиль University of Liverpool прямо называет DOG-FIGhT текущим canine glioma trial; ferumoxytol + biopsy + postoperative radiotherapy точно сопоставлены с `uk-liverpool-dogfight-glioma-ferumoxytol-rt`, прежние chlorambucil/M032 studies не переоткрыты;
+- Dongjun вернул 403, Paccal Vet и iCAT/cure-cancer — 503, ANZCVS — 500; эти внешние пробелы сохранены, аудит не выдан за выполненный;
+- source sufficiency вырос со 145 до 147 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.

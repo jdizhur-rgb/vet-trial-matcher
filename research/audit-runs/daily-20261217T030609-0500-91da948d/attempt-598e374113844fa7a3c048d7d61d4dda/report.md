@@ -193,3 +193,11 @@
 - TheraJan и VCCS точно сопоставлены с `medvet-egfr-her2-vaccine-2026`; sponsor-approved sites не выданы автоматически за currently enrolling sites, а опубликованный VCCS конфликт $595/$495 оставлен owner-вопросом без редакционного выбора;
 - CUVS — отдельная клиника: текущий roster содержит hematocrit monitoring и curcumin tolerability при lymphoma, но не EGFR/HER2; supportive/tolerability wording не превращён в anticancer treatment assignment;
 - source sufficiency вырос со 140 до 145 из 188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта и deadline-действий нет.
+
+Следующий законченный source-блок и повторная транспортная проверка:
+
+- с увеличенным таймаутом повторены все шесть оставшихся разрешённых master URL, которые ранее не дали читаемого тела; запрещённые маршруты не открывались;
+- JVCS теперь вернул полный текущий национальный roster из двух oncology trials: Tokyo organoid-guided targeted therapy и Tokyo canine bladder IDO1 inhibitor/epacadostat точно сопоставлены с `jp-tokyo-organoid-guided-targeted-therapy-2026` и `jp-tokyo-canine-bladder-ido1-inhibitor`;
+- официальный профиль University of Liverpool прямо называет DOG-FIGhT текущим canine glioma trial; ferumoxytol + biopsy + postoperative radiotherapy точно сопоставлены с `uk-liverpool-dogfight-glioma-ferumoxytol-rt`, прежние chlorambucil/M032 studies не переоткрыты;
+- Dongjun вернул 403, Paccal Vet и iCAT/cure-cancer — 503, ANZCVS — 500; эти внешние пробелы сохранены, аудит не выдан за выполненный;
+- source sufficiency вырос со 145 до 147 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
