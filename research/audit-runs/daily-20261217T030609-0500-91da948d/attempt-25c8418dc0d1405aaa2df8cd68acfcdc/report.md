@@ -311,3 +311,13 @@ UKRI/Antigenesis development-project блок:
 - Текущий архив University of Georgia содержит две oncology-treatment identities: oral IVP для untreated large B-cell lymphoma и sorafenib с radiation при pituitary macroadenoma. Обе уже представлены в canonical catalog.
 - Текущий индекс Ethos Discovery и программа HSA сверены: CosMyc-01, SOLID, SOLID-Relapse, MIMIC, ePUSH, rapamycin и sorafenib уже представлены; BONES/CHAMP и liquid-biopsy work не являются назначением экспериментального лечения.
 - Preview после исправления полного change-review для изменившегося Tufts roster: `CHECKPOINT_INCOMPLETE`, 164/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
+
+## Penn / WSU / NCI / JVCOG / Armonia / Cambridge
+
+- Penn Comparative Immunotherapy Program: три текущих CAR-cell protocol identity точно сопоставлены с существующими карточками newly diagnosed OSA, metastatic OSA и B-cell lymphoma/leukemia. Atherton Lab отдельно подтверждает текущие HS CAR-T и first-in-dog bendamustine lymphoma protocols; оба уже учтены.
+- WSU: полный текущий hospital roster содержит один oncology-treatment protocol — local T-cell-engager immunotherapy перед удалением canine STS; он уже представлен `wsu-sts-local-immunotherapy`.
+- NCI COP: текущий open roster содержит COTC029, COTC033 и COTC034; все три уже представлены. Конфликт NCI `Open` с более поздним exact AVMA `Completed` для COTC033 сохранён видимым и не использован для повторного открытия matching.
+- JVCOG: текущий master содержит feline mammary organoid chemosensitivity project без назначения экспериментального лечения. Старые standalone anticancer-drug и lymphoma-vaccine pages не переоткрыты: официальная history-page называет их завершёнными, новые trials — подготавливаемыми.
+- AniCura Armonia: HIFU при canine urothelial carcinoma точно сопоставлен с `eu-fr-hifu-urothelial`; DLBCL ctDNA monitoring на фоне стандартного CHOP не выдан за экспериментальное лечение.
+- Cambridge: текущий oncology item только собирает tissue/blood во время уже рекомендованной ампутации и не добавляет лечение, процедуру или визит; treatment card не создавалась.
+- Preview: `CHECKPOINT_INCOMPLETE`, 171/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
