@@ -219,3 +219,24 @@
 - все пять текущих MSU oncology protocols точно сопоставлены с существующими карточками; archival STING duplicate оставлен superseded и non-matchable;
 - Minnesota подтверждает текущие CAR-T, ORBIT, oral-melanoma AAV vaccine, feline olaparib/meloxicam и brain-tumor program; COED/Lyra оставлены detection/sample studies, Shine On — completed;
 - новых data/UI изменений этот блок не потребовал; source sufficiency вырос со 150 до 153 из 188, preview снова `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+Penn Vet current-roster блок:
+
+- полный видимый текущий VCIC roster прочитан через разрешённый search/open transport; запрещённый direct route не переоткрывался;
+- семь oncology treatment/treatment-associated identities сопоставлены с существующими canonical records: metastatic OSA FLASH, oral-SCC NIR margins, glioma FLASH/gilvetmab, extremity-sarcoma FLASH, metastatic-OSA CAR-iNKT, prostate PSMA theranostic и feline OSCC palliative RT/frunevetmab;
+- generic presence CAR-iNKT в master list не использовано сильнее exact AVMA hold evidence; suspended cohort не переоткрыт;
+- MUO, equine OA и NSAID-toxicity entries исключены из oncology treatment scope; source sufficiency вырос со 153 до 154 из 188, preview без ошибок учёта.
+
+Schwarzman AMC current-roster блок:
+
+- полный текущий master roster прочитан через разрешённый search/open transport; единственная oncology-treatment identity — artificial neobladder placement при resectable canine lower urinary tract tumors;
+- она уже представлена карточкой `amc-neobladder-lower-urinary-tract-tumors` и оставлена non-matchable из-за многолетнего недатированного listing и отсутствия прямого подтверждения свободного слота;
+- старый HSA standalone protocol, отсутствующий в current master roster, не переоткрыт; arthritis, assistive-cart survey и feline CKD diet исключены из oncology treatment scope;
+- source sufficiency вырос со 154 до 155 из 188; preview без ошибок учёта.
+
+VRCCO current/past-roster блок:
+
+- полный официальный roster прочитан через разрешённый search/open transport;
+- единственный текущий oncology trial — intratumoral T-cell engagers перед операцией при canine cutaneous STS — точно сопоставлен с `wsu-sts-local-immunotherapy`; локальная `castr-vrcco-sts-tcell-engager` сохранена скрытым дублем;
+- feline Paccal Vet и canine HSA Paccal Vet явно закрыты и не переоткрыты; CIE и retrospective/technical studies исключены из oncology-treatment intake;
+- source sufficiency вырос со 155 до 156 из 188; preview без ошибок учёта.
