@@ -157,3 +157,11 @@
 - полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 350, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий;
 - полностью обработан текущий Missouri oncology roster: все шесть протоколов сопоставлены с существующими canonical records; конфликт exact AVMA `Completed` против текущего Missouri COTC033 invitation сохранён явно и не распространён на другие sites;
 - source sufficiency вырос со 123 до 125 из 188; preview без ошибок учёта.
+
+Следующий законченный source-блок:
+
+- полностью обработаны текущие страницы Yamaguchi/Mizuno, Nagai и Instituto VOC;
+- Yamaguchi anti-CD20 точно сопоставлен с существующей карточкой, reovirus study явно закончена, а broad anti-PD-1 wording со статусом только «продолжается в 2024» не выдан за отдельный unrestricted набор 2026 года;
+- Nagai P-THP остался историческим объявлением о наборе 2023 года: нынешний news index не подтверждает текущую доступность;
+- у VOC прочитаны все пять страниц, помеченных сайтом как Open, но это недатированные legacy materials, включая исторический AB07008; без текущей даты, capacity, cutoff и protocol contact они не превращены в новые активные карточки;
+- source sufficiency вырос со 125 до 128 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
