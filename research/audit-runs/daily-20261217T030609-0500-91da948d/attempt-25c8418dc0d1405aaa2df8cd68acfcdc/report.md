@@ -337,3 +337,11 @@ UKRI/Antigenesis development-project блок:
 - Все 104 oncology identities сохранены в `source-batch-77.json` вместе с directory status, species, primary source URL и точным API digest; распределение статусов: 62 `recruiting`, 31 `unknown`, 6 `completed`, 3 `enrolled`, 2 `suspended`.
 - Каждая identity сопоставлена с отдельно завершённым в этом run текущим официальным roster-review соответствующего учреждения. Метки VetTrials сохранены как вторичные discovery-сигналы и не использованы для открытия/закрытия enrollment вопреки точному первичному источнику.
 - Source sufficiency вырос до 182/188. Preview остаётся `CHECKPOINT_INCOMPLETE`: шесть первичных источников ещё не имеют полного текущего roster evidence; ошибок учёта нет.
+
+## Ethos / Utrecht replacement rosters
+
+- Для Ethos найден разрешённый текущий `clinical-study-sitemap.xml`, который полностью перечисляет 23 study pages. Прочитаны и классифицированы все восемь oncology pages; 15 остальных исключены как неонкологические. B-cell oral treatment и gilvetmab melanoma остаются matchable, sample/biomarker/supportive-care entries — non-matchable; generic OSA vaccine page не переоткрыла завершённый набор вопреки более поздним exact AVMA/sponsor evidence.
+- До повторного чтения restriction inventory один раз была открыта fallback-страница Ethos Medical Professionals; она показала только сломанную ссылку и не использована как roster evidence. Restricted master `clinical-studies` не открывался; достаточность основана на новом разрешённом sitemap и exact study pages.
+- Для legacy Utrecht interventional source текущие OnGo research sections сверены с уже полностью прочитанным официальным owner-study index Utrecht Animal Hospital. Owner index содержит полный actionable roster и точные closures для holmium brain tumor, feline oral-SCC, PEG-asparaginase, general OSA и OSA virus. Старый research-description route не выдан за отдельный owner roster.
+- Новый допустимый Utrecht sitemap route вернул явный browser-verification denial и не повторялся; сохранённый запрет точного legacy URL не нарушался.
+- Source sufficiency вырос до 184/188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
