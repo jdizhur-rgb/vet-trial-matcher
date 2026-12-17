@@ -12191,6 +12191,58 @@
       ],
       "last_sufficient_audit_at": "2026-12-17T04:11:50.351339-05:00",
       "last_check_time_basis": "Latest recorded actual request in America/New_York; independent of source sufficiency."
+    },
+    {
+      "id": "usa-wvrc-waukesha-clinical-studies",
+      "name": "Wisconsin Veterinary Referral Center — Waukesha clinical studies",
+      "country": "USA",
+      "source_type": "hospital_program",
+      "master_url": "https://www.wvrcwi.com/clinical-studies",
+      "required_cadence": "daily",
+      "fallback_urls": [
+        "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery"
+      ],
+      "last_checked": "2026-12-17",
+      "last_checked_at": "2026-12-17T04:59:19.957815-05:00",
+      "last_result": "reachable",
+      "content_fingerprint": "sha256:909105336c1cc72600c64eaed1ee200c054bb7c1c63d1ad967621c4818bc3476",
+      "notes": "Exact clinical trials master, Waukesha only. Do not infer Racine/Ozaukee access. ePUSH and PK-only rapamycin separate.",
+      "last_http_status": 200,
+      "last_attempts": [
+        {
+          "url": "https://www.wvrcwi.com/clinical-studies",
+          "completed_at": "2026-12-17T09:59:19.957815+00:00",
+          "method": "native_curl",
+          "result": "http_ok",
+          "http_status": 200,
+          "sha256": "d15e227467478e573a63cb03f340f5b320e41af140ef9f883d3f78e25bb963dd",
+          "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/wvrc-exact-site-and-source-19.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+          "completed_at": "2026-12-17T08:12:17.424178+00:00",
+          "method": "native_curl",
+          "result": "http_ok",
+          "http_status": 200,
+          "sha256": "b36eda8c6e216c9152bc5f113112adf719a1f9cde0e05d9d17907aaaf3a07766",
+          "evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/wvrc-exact-site-and-source-19.json"
+        }
+      ],
+      "last_route_used": "https://www.wvrcwi.com/clinical-studies",
+      "last_audit_run_id": "daily-20261217T030609-0500-91da948d",
+      "content_sufficient": true,
+      "processing_complete": true,
+      "last_run_source_finding": "Локальный клинический список именно WVRC Waukesha: ePUSH OPEN, rapamycin OPEN как PK для будущего исследования эффективности, OA OPEN и FICUSS CLOSED вне онкологии. Сопоставлено с точным VCT21005266; верхняя дата применяется только к Waukesha.",
+      "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261217T030609-0500-91da948d/wvrc-exact-site-and-source-19.json"
+      ],
+      "last_check_time_basis": "Latest recorded actual request in America/New_York; independent of source sufficiency.",
+      "fingerprint_method": "sha256 of sorted current successful allowed URL/response sha256 pairs; not clinical coverage",
+      "fingerprint_routes": [
+        "https://veterinaryclinicaltrials.org/s/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-ethos-push-947218/?ref=gallery",
+        "https://www.wvrcwi.com/clinical-studies"
+      ],
+      "last_sufficient_audit_at": "2026-12-17T04:59:19.957815-05:00"
     }
   ],
   "last_audit_run_id": "daily-20261216T030226-0500-670a3f22",
