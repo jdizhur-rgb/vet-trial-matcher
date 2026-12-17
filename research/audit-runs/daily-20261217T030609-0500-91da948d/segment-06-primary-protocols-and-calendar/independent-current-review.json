@@ -1,0 +1,299 @@
+{
+  "checked_at": "2026-12-17T08:40:58.564Z",
+  "status": "PASS",
+  "failures": 0,
+  "reviewed_protocols": 5,
+  "results": [
+    {
+      "id": "ca-ovc-oral-melanoma-palladia",
+      "source": "OVC named primary: biopsy-confirmed measurable oral melanoma, no earlier chemotherapy; prior melanoma vaccine allowed.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Current Canadian dog with oral melanoma and no previous chemo",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": []
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "Previous chemotherapy violates explicit OVC condition",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Oral melanoma",
+            "chemo": "Previously received"
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "description": "The screening state must remain tentative if measurability is unknown",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Oral melanoma"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present",
+              "whether prior chemotherapy is excluded",
+              "whether measurable disease is present"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ca-ovc-osa-hifu",
+      "source": "OVC named primary: distal-radius canine OSA without metastatic spread or prior OSA surgery/radiation.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Appendicular OSA without known metastasis and no prior tumor surgery",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "surgery": "No"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required osteosarcoma of the distal radius",
+              "exclusion: previous surgery for this osteosarcoma",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present",
+              "whether prior local radiation is excluded",
+              "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "Axial OSA does not fit distal radius",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "Documented metastasis prevents this OVC HIFU cohort",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "description": "Unknown limb site remains a screening issue",
+          "patient": {
+            "country": "Canada",
+            "cancer": "Osteosarcoma"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required appendicular location",
+              "required osteosarcoma of the distal radius",
+              "exclusion: previous surgery for this osteosarcoma",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present",
+              "whether prior local radiation is excluded",
+              "whether staging confirms no metastasis",
+              "The osteosarcoma must be in the distal radius (lower forelimb); an appendicular/limb answer alone does not establish this location. The study team must confirm exact anatomy and any prior chemotherapy/bisphosphonate use."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ethos-epush-hsa",
+      "source": "Current CASE protocol: ruptured splenic mass, before splenectomy, >5 kg and <45 kg, no metastatic spread.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Suspected splenic HSA before surgery with no known metastatic spread",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "surgery": "No",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 20
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "whether an active treatment target is present",
+              "required study surgery/amputation has not yet been confirmed",
+              "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "Already post-splenectomy misses phase one",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "hsa_site": "Spleen",
+            "surgery": "Yes",
+            "prior_procedure": "Splenectomy"
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "description": "Unconfirmed pathology/weight needs local screening",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "surgery": "No"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "weight strictly above 5 kg",
+              "weight strictly below 45 kg",
+              "required primary splenic hemangiosarcoma",
+              "whether an active treatment target is present",
+              "required study surgery/amputation has not yet been confirmed",
+              "whether staging confirms no metastasis",
+              "Entry before splenectomy for a ruptured splenic tumor; only qualifying nonmetastatic HSA proceeds to funded treatment. Hospital must confirm its current participation and phase-specific eligibility."
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ucd-care-canine-glioma",
+      "source": "CARE 353022: canine glioma may be suspected at referral; treatment includes standard radiation, not optional for this protocol.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Suspected canine glioma remains a possible candidate",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required radiation therapy",
+              "required brain tumor biopsy",
+              "whether an active treatment target is present",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "Owner considering only experimental drug declines essential RT",
+          "patient": {
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Experimental drug"
+            ]
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "description": "Unknown diagnosis certainty should surface for prescreen",
+          "patient": {
+            "cancer": "Brain tumor / glioma"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required suspected or confirmed glioma",
+              "required radiation therapy",
+              "required brain tumor biopsy",
+              "whether an active treatment target is present",
+              "required study radiation has not yet been confirmed"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ucd-oral-margin",
+      "source": "VCCT-26-008 canine confirmed oral SCC/melanoma, eligible for anesthesia and older than one year.",
+      "cases": [
+        {
+          "kind": "positive",
+          "description": "Confirmed oral SCC, adult dog",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "age_known": true,
+            "age": 2
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "required anesthesia eligible",
+              "whether an active treatment target is present"
+            ]
+          },
+          "pass": true
+        },
+        {
+          "kind": "negative",
+          "description": "One year exactly does not meet older-than-one wording",
+          "patient": {
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 1
+          },
+          "actual": null,
+          "pass": true
+        },
+        {
+          "kind": "unknown",
+          "description": "Unknown age with canine oral melanoma stays in review",
+          "patient": {
+            "cancer": "Oral melanoma"
+          },
+          "actual": {
+            "confidence": "Possible match",
+            "unknown": [
+              "age strictly above 1 years",
+              "required anesthesia eligible",
+              "pathology/cytology confirmation of the diagnosis",
+              "whether an active treatment target is present"
+            ]
+          },
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
