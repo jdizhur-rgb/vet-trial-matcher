@@ -165,3 +165,12 @@
 - Nagai P-THP остался историческим объявлением о наборе 2023 года: нынешний news index не подтверждает текущую доступность;
 - у VOC прочитаны все пять страниц, помеченных сайтом как Open, но это недатированные legacy materials, включая исторический AB07008; без текущей даты, capacity, cutoff и protocol contact они не превращены в новые активные карточки;
 - source sufficiency вырос со 125 до 128 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта.
+
+Следующий законченный source/data-блок:
+
+- полностью обработаны ещё восемь источников: ACTREC, IVRI, старый Vetmeduni feline-lymphoma flyer, CaniVax, First Coast, QBiotics, Dog Oncology Group/CANCV и текущий Zurich roster;
+- все treatment identities Zurich сопоставлены с существующими карточками; diagnostic, monitoring, product, development, preclinical, supportive, sample и historical материалы не превращены в новые активные trials;
+- локальный First Coast `Open` для K9-ACV сохранён как явный конфликт с exact AVMA/sponsor completion и не переоткрыл глобальную карточку;
+- официальный LISANEXT participation page подтверждает четырёхмесячное исследование персонализированной аутологичной опухолевой вакцины в Будапеште; добавлена canonical запись `hu-lisanext-autologous-tumor-vaccine`;
+- LISANEXT намеренно non-matchable: страница не датирует набор, не сообщает остаток первых 20 funded мест и не публикует точные histology/stage/prior-treatment/organ-function criteria;
+- полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 351, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий.
