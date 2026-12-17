@@ -24412,6 +24412,83 @@
       ]
     },
     {
+      "trial_id": "es-ucm-mammary-immunotherapy-2025",
+      "source_url": "https://www.ucm.es/hcv/noticias/inmunoterapia-para-tratar-el-cancer-de-mama-en-perras-y-gatas",
+      "reviewed_at": "2026-12-17T12:58:00+00:00",
+      "criteria": "The current official UCM announcement recruits dogs and cats with confirmed poor-prognosis mammary cancer that is locally advanced, metastatic, or inflammatory. It excludes severe concurrent disease, but does not publish the investigational agent, schedule, organ-function thresholds, previous-treatment rules or other complete eligibility, so the Mammary Oncology Unit must prescreen every candidate.",
+      "selection_sha256": "1f8c991114e1b17a62bab8a048fa814eaa7d7585fe1fdc4b7473b5a983a892ca",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-17T12:55:00+00:00",
+      "primary_evidence_review_run": "daily-20261217T030609-0500-91da948d",
+      "primary_evidence_ref": "research/audit-runs/daily-20261217T030609-0500-91da948d/source-capture-009.json",
+      "cases": [
+        {
+          "name": "Confirmed canine mammary carcinoma in Spain",
+          "patient": {
+            "species": "Dog",
+            "country": "Spain",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Immunotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Confirmed feline mammary carcinoma in Spain",
+          "patient": {
+            "species": "Cat",
+            "country": "Spain",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Different cancer diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "Spain",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Suspected mammary cancer is not sufficient",
+          "patient": {
+            "species": "Dog",
+            "country": "Spain",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown diagnostic confirmation requires prescreening",
+          "patient": {
+            "species": "Cat",
+            "country": "Spain",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "I don't know",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "confirmation of the diagnosis"
+          ]
+        }
+      ]
+    },
+    {
       "trial_id": "china-zhejiang-vjt301-oral-melanoma-2026",
       "source_url": "https://weibo.com/2/detail/5331820859100696",
       "reviewed_at": "2026-12-17T12:38:00+00:00",
