@@ -133,3 +133,19 @@
 - в UCM покрытой отмечена только сама исследовательская иммунотерапия; препарат, дозы, график, полный eligibility и прочие расходы не опубликованы и сохранены как prescreening gaps;
 - независимая source-derived selection review добавлена; `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: public matcher 171, selection 171/171, 1816 cases, address/static/parity/production-sync checks прошли;
 - source sufficiency вырос со 100 до 109 из 188; preview `CHECKPOINT_INCOMPLETE` без ошибок учёта, deadline-остаток остаётся нулевым.
+
+Следующий законченный source-блок и production-проверка:
+
+- полностью обработаны ещё семь источников: Milan/Lodi, VetAgro CICV, Estima COE, Perseus Foundation, MIB Agents, Oncowaf и EnvA Alfort;
+- Milan OncoFAP-MMAE и VetAgro WOOF-01 точно сопоставлены с существующими canonical records; Estima и Perseus не публикуют именного текущего owner-treatment protocol;
+- все 26 titled rows текущего secondary Oncowaf register и весь secondary MIB osteosarcoma directory классифицированы, но их labels не использованы сильнее individual primary sources;
+- у EnvA colorectal sampling оставлен вне treatment catalog, CarboPop явно закончился в июне 2022, а для старого `CANC_2019_1` TG6002 текущий owner recruitment не подтверждён отдельным current protocol; ложная карточка не создана;
+- source sufficiency вырос со 109 до 116 из 188; preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта;
+- production `https://vettrialfinder.com/matcher/trials.json` реально прочитан: HTTP 200, 171 запись, UCM ID присутствует, SHA-256 `e826d1c0149539bb9b1195686eafacb12d458d239ed81a828b9bddbe73099549` точно совпадает с локальным проверенным build.
+
+Следующий законченный source-блок:
+
+- полностью обработаны ещё семь источников: Australian Animal Cancer Foundation, DogCancerTCC, HifasVet, ENVT, Immuvera/Nebumet, SGGW Nanooncology и Vetarys;
+- AACF и HifasVet содержат historical/completed research и product case studies, DogCancerTCC — secondary directory, ENVT — observational feline mammary study без oncology treatment access;
+- SGGW проекты остаются preclinical/model research; Nebumet/NEBULA подтверждён как development programme без опубликованного recruiting site/owner route; VTX-301/302 остаётся preclinical и только планирует clinical evaluation;
+- ни development, ни secondary, ни product wording не превращены в активные trials; source sufficiency вырос со 116 до 123 из 188, preview без ошибок учёта.
