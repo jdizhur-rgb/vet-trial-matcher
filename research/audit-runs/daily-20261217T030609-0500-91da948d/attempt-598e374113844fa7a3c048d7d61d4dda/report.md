@@ -149,3 +149,11 @@
 - AACF и HifasVet содержат historical/completed research и product case studies, DogCancerTCC — secondary directory, ENVT — observational feline mammary study без oncology treatment access;
 - SGGW проекты остаются preclinical/model research; Nebumet/NEBULA подтверждён как development programme без опубликованного recruiting site/owner route; VTX-301/302 остаётся preclinical и только планирует clinical evaluation;
 - ни development, ни secondary, ни product wording не превращены в активные trials; source sufficiency вырос со 116 до 123 из 188, preview без ошибок учёта.
+
+Проверенное data-изменение и Missouri roster:
+
+- current official Calusa Veterinary Center announcement подтверждает ongoing UConn study: Dr Turkell проводит собакам с лимфомой investigational antisense-oligonucleotide immunotherapy, study treatment указан как бесплатный;
+- добавлена canonical запись `calusa-uconn-aso-lymphoma-2026`, но намеренно non-matchable: lymphoma subtype, protocol ID, eligibility, dose, schedule, monitoring, capacity и direct study contact не опубликованы;
+- полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 350, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий;
+- полностью обработан текущий Missouri oncology roster: все шесть протоколов сопоставлены с существующими canonical records; конфликт exact AVMA `Completed` против текущего Missouri COTC033 invitation сохранён явно и не распространён на другие sites;
+- source sufficiency вырос со 123 до 125 из 188; preview без ошибок учёта.
