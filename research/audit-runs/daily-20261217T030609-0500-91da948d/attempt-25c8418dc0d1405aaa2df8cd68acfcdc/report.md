@@ -345,3 +345,10 @@ UKRI/Antigenesis development-project блок:
 - Для legacy Utrecht interventional source текущие OnGo research sections сверены с уже полностью прочитанным официальным owner-study index Utrecht Animal Hospital. Owner index содержит полный actionable roster и точные closures для holmium brain tumor, feline oral-SCC, PEG-asparaginase, general OSA и OSA virus. Старый research-description route не выдан за отдельный owner roster.
 - Новый допустимый Utrecht sitemap route вернул явный browser-verification denial и не повторялся; сохранённый запрет точного legacy URL не нарушался.
 - Source sufficiency вырос до 184/188; preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
+
+## NAMC historical solid-tumour invitation
+
+- Запрещённый точный detail URL `page=14&wr_id=23` не открывался. Вместо него использован разрешённый текущий поиск по официальной доске NAMC.
+- Поиск `고형암` возвращает ровно одно совпадение: объявление NAMC / VetSpert / Seoul National University о восьминедельном исследовании злокачественных солидных опухолей у собак и кошек с покрытием лечения, кроме первичного визита.
+- Это старое объявление `wr_id=23` при текущих номерах доски выше 500; live index показывает только `07-14` и не публикует текущий год, окно набора, eligibility или признак открытого enrollment. Оно сохранено как исторический сигнал и не превращено в активную карточку.
+- Source sufficiency вырос до 185/188; остаются Wisconsin, RVC и Oklahoma State. Preview `CHECKPOINT_INCOMPLETE`, ошибок учёта нет.
