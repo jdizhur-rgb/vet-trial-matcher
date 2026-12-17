@@ -321,3 +321,12 @@ UKRI/Antigenesis development-project блок:
 - AniCura Armonia: HIFU при canine urothelial carcinoma точно сопоставлен с `eu-fr-hifu-urothelial`; DLBCL ctDNA monitoring на фоне стандартного CHOP не выдан за экспериментальное лечение.
 - Cambridge: текущий oncology item только собирает tissue/blood во время уже рекомендованной ампутации и не добавляет лечение, процедуру или визит; treatment card не создавалась.
 - Preview: `CHECKPOINT_INCOMPLETE`, 171/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
+
+## Brazil / China / Japan / Taiwan / Australia / Singapore
+
+- USP LOCT: текущая программа описывает canine phase-I NDV и связанные canine/feline development projects, но не публикует owner invitation, полный eligibility roster, площадку, costs или access pathway; существующий unresolved candidate оставлен blocked. ONVEX — активный development grant с будущей phase-I целью, а не текущий именной набор.
+- UFPel: точный проект 2025–2027 действительно описывает рандомизированное сравнение bleomycin ECT и calcium electroporation у 40 собак; отдельный eyelid surgery/cryo project также классифицирован. Публичной датированной owner invitation/contact на этих страницах нет, matchable card не создана. Старое FMVZ perianal news приглашало лишь до 15 мая и не подтверждает декабрьский набор.
+- Dongjun: официальный набор от 18 августа 2026 года содержит три когорты, которые точно сопоставлены с уже существующими MCT, OSA и oral-SCC карточками; новые дубли не созданы.
+- VMDP: текущая development-page упоминает Sendan Alpha Plus collaborations без когорты, дат, eligibility, owner invitation, site contact или costs. Gongwin: GWA101 остаётся development, GWA103 field trial завершён в 2024; 2026 material относится к pre-market authorization, не набору.
+- ANZCVS: текущая oncology news page сообщает, что новостей сейчас нет. Adelaide FiDo flyer относится к открытию в 2023; текущие hospital/researcher pages не подтверждают новый набор. NUS report описывает завершённый veterinary experience и переход к human development, без текущего veterinary access.
+- Preview: `CHECKPOINT_INCOMPLETE`, 181/188 достаточных источников, 106 нерешённых issues, ошибок учёта нет.
