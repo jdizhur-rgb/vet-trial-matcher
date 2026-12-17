@@ -253,3 +253,10 @@ BluePearl Science current-roster блок:
 - она точно сопоставлена с `bluepearl-hsa-paccal`, но stale BluePearl current-list label не переоткрыл завершённую когорту: более поздний exact sponsor final-results release от 15 декабря подтверждает completion;
 - GI, orthopaedic, dermatology, biobank и feline-HCM studies исключены из oncology treatment scope;
 - source sufficiency вырос со 157 до 158 из 188; preview без ошибок учёта.
+
+UC Davis Toedebusch Lab current-roster блок:
+
+- полный текущий roster содержит два canine-glioma pathway;
+- experimental CARE autophagy-inhibitor + radiation точно сопоставлен с `ucd-care-canine-glioma`, longitudinal characterization/owner-selected standard-care pathway — с `ucd-prism-canine-glioma`;
+- PRISM не выдан за назначение экспериментальной терапии, дубль не создан;
+- source sufficiency вырос со 158 до 159 из 188; preview без ошибок учёта.
