@@ -174,3 +174,12 @@
 - официальный LISANEXT participation page подтверждает четырёхмесячное исследование персонализированной аутологичной опухолевой вакцины в Будапеште; добавлена canonical запись `hu-lisanext-autologous-tumor-vaccine`;
 - LISANEXT намеренно non-matchable: страница не датирует набор, не сообщает остаток первых 20 funded мест и не публикует точные histology/stage/prior-treatment/organ-function criteria;
 - полный `python scripts/audit_matcher_checks.py` завершился `DAILY_MATCHER_CHECKS_PASS`: canonical 351, public matcher остаётся 171, selection 171/171, 1816 cases, build/parity/production-sync без регрессий.
+
+Следующий законченный source-блок:
+
+- полностью обработаны UF canine oncology, Akston oncology pipeline и публичный Utrecht owner-trial index; source sufficiency вырос со 137 до 140 из 188;
+- текущая страница UF mRNA vaccine для appendicular osteosarcoma успешно прочитана целиком и точно совпала с `uf-osa-mrna`; конфликт HSA institution invitation против exact AVMA `Completed` сохранён и карточку не переоткрыл;
+- Akston October 2025 launch сопоставлен с `purdue-aks619d-solid-tumors`, но более позднее точное Purdue closure evidence сохранено; AKS-701d остаётся completed, development-only программы не выданы за owner recruitment;
+- у Utrecht прочитаны все dog/cat oncology detail pages: brain holmium, PEG-L-asparaginase lymphoma, general OSA и feline oral-SCC имеют явные dated closures; OSA virus enrollment complete уже корректно отражён консервативной non-matchable карточкой;
+- Utrecht pheochromocytoma и Flatcoated Retriever HS страницы классифицированы как treatment-associated tissue/characterization и biospecimen/genetics research, а не новые treatment assignments;
+- preview остаётся `CHECKPOINT_INCOMPLETE` без ошибок учёта; 48 из 188 источников ещё не имеют достаточного текущего содержимого, календарный остаток по deadline — ноль.
