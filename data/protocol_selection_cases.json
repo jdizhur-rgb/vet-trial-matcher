@@ -25046,6 +25046,59 @@
           "expected": "exclude"
         }
       ]
+    },
+    {
+      "trial_id": "fr-fregis-hepatic-dissectron-surgery-2026",
+      "source_url": "https://www.fregis.com/services/oncologie/",
+      "reviewed_at": "2026-12-18T08:25:00-05:00",
+      "criteria": "The current CHV Frégis oncology page describes an unfunded clinical study using an ultrasonic Dissectron/CUSA surgical device for canine liver tumors, including multiple cancerous nodules and tumors involving major abdominal vessels, and invites candidate referrals. Current imaging, resectability and fitness for major liver surgery and anesthesia require Frégis prescreening. This protocol is distinct from the center's thermoablation and hepatic embolization studies.",
+      "selection_sha256": "7c2f5022bfcf12091270fa61f7d52d50d755dce4ec8032cbc15a4a563ec0877b",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-18T08:22:00-05:00",
+      "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+      "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/attempt-e68067539d70447691df8c449eafcf26/source-followup-27.json",
+      "cases": [
+        {
+          "name": "Canine hepatocellular carcinoma candidate for surgical screening",
+          "patient": {
+            "species": "Dog",
+            "country": "France",
+            "cancer": "Hepatocellular carcinoma",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": ["Surgery"]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Other canine liver tumor remains a prescreening candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "France",
+            "cancer": "Other liver tumor",
+            "prefs": ["Surgery"]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Different cancer is outside the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "France",
+            "cancer": "B-cell lymphoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat is outside the canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "France",
+            "cancer": "Hepatocellular carcinoma"
+          },
+          "expected": "exclude"
+        }
+      ]
     }
   ]
 }
