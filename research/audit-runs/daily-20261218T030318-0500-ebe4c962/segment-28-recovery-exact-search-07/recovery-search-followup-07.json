@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T07:11:00-05:00",
+  "method": "exact institutional search, route preflight, permitted official reads, catalog correction and matcher validation",
+  "queries": [
+    "site:lsu.edu veterinary intratumoral chemotherapy squamous cell carcinoma dogs clinical trial LSU",
+    "site:ufl.edu veterinary osteosarcoma cementoplasty SBRT dog clinical trial",
+    "site:wsu.edu veterinary soft tissue sarcoma local immunotherapy clinical trial Bend",
+    "site:umn.edu veterinary ORBIT lymphoma trial dogs eligibility"
+  ],
+  "result_refs": [
+    "turn347554324search0",
+    "turn347554324search1",
+    "turn347554324search2",
+    "turn347554324search3",
+    "turn347554324search4",
+    "turn347554324search5",
+    "turn347554324search6",
+    "turn347554324search7",
+    "turn347554324search8",
+    "turn925651507view0",
+    "turn925651507view1",
+    "turn925651507view2",
+    "turn925651507view3",
+    "turn925651507view4"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://afrotc.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://lsu.edu/vetmed/blog/2026/cancer_research.php",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://hospital.vetmed.wsu.edu/2025/11/03/feasibility-and-dose-escalation-clinical-trial-of-local-immunotherapy-for-solid-and-brain-tumors-in-canine-cancer-patient/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261027T030001-0400/evidence/61e6e78553d018442e.json"
+    },
+    {
+      "url": "https://vrcvet.com/clinical-trials/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://vetmed.umn.edu/modiano-lab/canine-cancer-clinical-trials",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    }
+  ],
+  "decisions": [
+    {
+      "issue_id": "full_protocol:lsu-scc-intratumoral-chemo",
+      "state": "RESOLVED",
+      "reason": "A permitted exact LSU owner page provides the full protocol and a dated LSU article confirms the study as ongoing in May 2026."
+    },
+    {
+      "issue_id": "protocol_identity:lsu-scc-intratumoral-chemo",
+      "state": "BLOCKED",
+      "reason": "No protocol number or sponsor cross-reference proves that LSU and BARC are the same cohort."
+    },
+    {
+      "issue_id": "full_protocol:uf-appendicular-osa-cementoplasty-after-sbrt",
+      "state": "RESOLVED",
+      "reason": "The current UF oncology roster explicitly closes the exact cohort; canonical data was corrected and validated despite stale open text on the individual page."
+    },
+    {
+      "issue_id": "full_protocol:wsu-sts-local-immunotherapy",
+      "state": "BLOCKED",
+      "reason": "Exact WSU and VRCCO routes remain held; no separate current WSU intake or expanded histology/site notice was found."
+    },
+    {
+      "issue_id": "full_protocol:umn-orbit-lymphoma",
+      "state": "BLOCKED",
+      "reason": "The permitted current lab roster confirms active ORBIT but does not publish full current Phase 2 criteria, procedures and funding."
+    },
+    {
+      "issue_id": "protocol_identity:umn-orbit-lymphoma",
+      "state": "BLOCKED",
+      "reason": "Current B-cell-only lab wording conflicts with broader B/T wording on the held owner page; subtype interpretation requires editorial/medical review."
+    }
+  ],
+  "catalog_change": {
+    "trial_id": "uf-appendicular-osa-cementoplasty-after-sbrt",
+    "change": "status set to enrollment closed / confirmed_closed, verified 2026-12-18, stale exact-page conflict documented",
+    "remote_commit": "2dda0d795c755769c076717b9396e2277c4616d7",
+    "tests": [
+      "python -m json.tool data/trials_base.json",
+      "python scripts/build_matcher_data.py",
+      "node scripts/test_matcher_selection.js",
+      "python scripts/test_matcher_selection.py"
+    ],
+    "tests_passed": true
+  },
+  "outreach": false
+}
