@@ -1,53 +1,25 @@
 {
   "run_id": "daily-20261218T030318-0500-ebe4c962",
-  "captured_at": "2026-12-18T03:16:44.501563-05:00",
+  "captured_at": "2026-12-18T03:23:32.987404-05:00",
   "avma_views": {
-    "oncology": {
-      "url": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1",
-      "started_at": "2026-12-18T08:14:04.763630+00:00",
-      "completed_at": "2026-12-18T08:14:09.773800+00:00",
-      "http_status": null,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sha256_matches": null,
-      "barrier": null,
-      "error": "curl: (28) Connection timed out after 5002 milliseconds",
-      "bytes": 0
+    "all": {
+      "full": true,
+      "unique": 450,
+      "reported_totals": [
+        450
+      ],
+      "pages": 23
     },
     "recruiting": {
-      "url": "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
-      "started_at": "2026-12-18T08:14:04.760870+00:00",
-      "completed_at": "2026-12-18T08:14:09.773310+00:00",
-      "http_status": null,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sha256_matches": null,
-      "barrier": null,
-      "error": "curl: (28) Connection timed out after 5002 milliseconds",
-      "bytes": 0
-    },
-    "feed-0": {
-      "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500",
-      "started_at": "2026-12-18T08:14:09.846097+00:00",
-      "completed_at": "2026-12-18T08:14:10.416898+00:00",
-      "http_status": 400,
-      "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
-      "sha256_matches": null,
-      "barrier": null,
-      "error": null,
-      "bytes": 35
-    },
-    "feed-500": {
-      "url": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
-      "started_at": "2026-12-18T08:14:09.846533+00:00",
-      "completed_at": "2026-12-18T08:14:10.461327+00:00",
-      "http_status": 400,
-      "sha256": "23c58f7429a789ea3cdb3b3c46e3a0c4eb0e0a0b29c4529000f15b1b7f7fc55f",
-      "sha256_matches": null,
-      "barrier": null,
-      "error": null,
-      "bytes": 35
+      "full": true,
+      "unique": 57,
+      "reported_totals": [
+        57
+      ],
+      "pages": 3
     }
   },
-  "comparison": "NOT_VERIFIED: neither complete view read",
+  "comparison": "450/450 all; 57/57 Recruiting. VCT26006001 and VCT26005953 only in all Recruiting status; exact card captures verified.",
   "leads": [
     {
       "url": "https://www.gamgee.io/trial/",
@@ -103,14 +75,18 @@
     },
     {
       "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria/",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Болонья: опубликован список онкологических испытаний, возможны несколько когорт.",
+      "disposition": "SOURCE_INDEX_REVIEWED",
+      "reason": "Все три именных протокола и их CONCLUSO сверены.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/regional-15.json"
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/italy-bologna-oncology-clinical-trials-master.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn491307460view0.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn491307460view1.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn133274148view0.txt"
       ],
-      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria/",
-      "unperformed_steps": [
-        "Перечислить именные активные позиции и проверить их ссылки."
+      "protocol_links_examined": [
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+        "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane"
       ]
     },
     {
@@ -139,14 +115,16 @@
     },
     {
       "url": "https://vmth.snu.ac.kr/clinical/recruitment.do",
-      "disposition": "PENDING_EVIDENCE",
-      "reason": "Seoul National: доступен заголовок приёма в клинические исследования, состав набора ещё не разобран.",
-      "evidence_refs": [
-        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/regional-18.json"
-      ],
       "primary_url": "https://vmth.snu.ac.kr/clinical/recruitment.do",
+      "disposition": "PENDING_EVIDENCE",
+      "reason": "У клинического протокола ELEKTA/MONACO точный прошедший локальный период 2023–2024, на официальной странице нет продления и нет новой когорты.",
+      "missing_primary_reason": "Точный актуальный документ о продлении не опубликован.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/korea-seoul-vmth-clinical-recruitment-master.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn491307460view3.txt"
+      ],
       "unperformed_steps": [
-        "Прочитать список на корейском и именные клинические ссылки."
+        "Проверить местный научный поиск по точной связке ELEKTA/MONACO и клинике Seoul для новой когорты."
       ]
     },
     {
@@ -202,6 +180,70 @@
         "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/regional-5.json"
       ],
       "primary_url": "https://comunica.fmvz.usp.br/recrutamento-de-caes-para-pesquisa-de-cancer-na-area-retal/"
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/focused-ultrasound-based-sonodynamic-therapy-sdt-for-canines-with-mast-cell-tumors-mct-498401/?ref=gallery",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/focused-ultrasound-based-sonodynamic-therapy-sdt-for-canines-with-mast-cell-tumors-mct-498401/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Dallas VROC, кожные мастоцитомы резектабельные у собак, sonodynamic focused ultrasound. Общее AVMA Recruiting; исчезновение из фильтра не является подтверждённой остановкой. 01.09.2027 на именной странице; не переносить на другие протоколы.",
+      "canonical_ids": [
+        "utsw-vroc-vct26006001-mct-sonodynamic"
+      ],
+      "identity_comparison": "VCT26006001: Dallas VROC, кожные мастоцитомы резектабельные у собак, sonodynamic focused ultrasound. Общее AVMA Recruiting; исчезновение из фильтра не является подтверждённой остановкой. 01.09.2027 на именной странице; не переносить на другие протоколы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/avma-pagination-current.json",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/registry-avma-veterinary-clinical-trials-VCT26006001-study.json"
+      ],
+      "unperformed_steps": [
+        "Проверить независимое текущее объявление медицинского центра о приёме именно VCT26006001."
+      ]
+    },
+    {
+      "url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+      "primary_url": "https://veterinaryclinicaltrials.org/s/targeted-radiopharmaceutical-therapy-rpt-in-companion-dogs-with-peripheral-t-cell-lymphoma-ptcl-451614/?ref=gallery",
+      "disposition": "VERIFIED_EXISTING",
+      "reason": "Madison, подтверждённая периферическая T-клеточная лимфома собак с доступной для биопсии опухолью, 90Y-NM600. Общее AVMA Recruiting; специализированный фильтр её не возвращает. Точный study end 24.04.2028. Статус локального приёма проверяется отдельно.",
+      "canonical_ids": [
+        "wisc-ptcl-90y-nm600-rpt"
+      ],
+      "identity_comparison": "VCT26005953: Madison, подтверждённая периферическая T-клеточная лимфома собак с доступной для биопсии опухолью, 90Y-NM600. Общее AVMA Recruiting; специализированный фильтр её не возвращает. Точный study end 24.04.2028. Статус локального приёма проверяется отдельно.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/avma-pagination-current.json",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/registry-avma-veterinary-clinical-trials-VCT26005953-study.json"
+      ],
+      "unperformed_steps": [
+        "Проверить независимое текущее объявление медицинского центра о приёме именно VCT26005953."
+      ]
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/pa-oncologia-tc-osteosarcoma-appendicolare-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Именное испытание Bologna однозначно идентифицировано по отдельному протоколу и помечено CONCLUSO в текущем официальном списке.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn491307460view0.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/italy-bologna-oncology-clinical-trials-master.txt"
+      ]
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/melanoma-maligno-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Именное испытание Bologna однозначно идентифицировано по отдельному протоколу и помечено CONCLUSO в текущем официальном списке.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn491307460view1.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/italy-bologna-oncology-clinical-trials-master.txt"
+      ]
+    },
+    {
+      "url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+      "primary_url": "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/emangiosarcoma-viscerale-e-cardiaco-del-cane",
+      "disposition": "CLOSED_CONFIRMED",
+      "reason": "Именное испытание Bologna однозначно идентифицировано по отдельному протоколу и помечено CONCLUSO в текущем официальном списке.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/turn133274148view0.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/italy-bologna-oncology-clinical-trials-master.txt"
+      ]
     }
   ],
   "country_language_queries": [
@@ -626,5 +668,6 @@
       "pass": "recent_seven_days"
     }
   ],
-  "verified_awaiting_publication": []
+  "verified_awaiting_publication": [],
+  "avma_evidence": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/avma-pagination-current.json"
 }
