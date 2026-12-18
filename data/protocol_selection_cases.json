@@ -24890,6 +24890,158 @@
       "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
       "full_protocol_reverified": true,
       "selection_sha256": "30c479a73ae1f4e3e32c8480ad9e6f603ca4bba03ac815b1bb1e934cf9b90ab0"
+    },
+    {
+      "trial_id": "lsu-scc-intratumoral-chemo",
+      "source_url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+      "reviewed_at": "2026-12-18T07:52:00-05:00",
+      "criteria": "LSU's current hospital clinical-trials page lists intratumoral chemotherapy for dogs with confirmed non-metastatic squamous cell carcinoma. The published criteria require a lesion greater than 1 cm, body weight of at least 5 kg, and no prior radiation, immunotherapy, or chemotherapy for cancer. The exact intratumoral agent and a recruitment cutoff are not published, so the LSU Center for Clinical Innovation must prescreen candidates.",
+      "selection_sha256": "0c1b3e4d98e01bc00b3cbc845c630abc38a2c785d956e1262e67d5b8e124b128",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-18T07:47:00-05:00",
+      "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+      "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/attempt-e68067539d70447691df8c449eafcf26/deadline-search-followup-16.json",
+      "cases": [
+        {
+          "name": "Confirmed non-metastatic canine SCC with untreated measurable tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": ["Chemotherapy", "Experimental drug"]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Metastatic SCC is outside the protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Previous chemotherapy is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 30,
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat is outside the canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Squamous cell carcinoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "umn-trike-sarcoma-2026",
+      "source_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/trike-new",
+      "reviewed_at": "2026-12-18T07:52:00-05:00",
+      "criteria": "The current University of Minnesota protocol page states Open and enrolling for TriKE immunotherapy with hypofractionated radiation in dogs with cytologically or histopathologically confirmed sarcoma measuring at least 2 cm. Dogs must weigh at least 7 kg, have no distant metastasis, and cannot be receiving chemotherapy or radiation; prior treatment may be allowed after washout, while prior immunotherapy is excluded except Cytopoint.",
+      "selection_sha256": "6b4d300f7929b40e5d76f7e56a43ba62e9cef7db6e2d8aae29ecb742e1bd5bc5",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-18T07:49:00-05:00",
+      "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+      "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/attempt-e68067539d70447691df8c449eafcf26/deadline-search-followup-16.json",
+      "cases": [
+        {
+          "name": "Confirmed localized canine sarcoma above weight threshold",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 25,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": ["Radiation", "Immunotherapy"]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Confirmed distant metastasis is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 25,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Known weight below 7 kg is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 12,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat is outside the canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        }
+      ]
     }
   ]
 }

@@ -263,8 +263,27 @@ for (const overrides of [
 if (!matches(patient({species:'Dog',country:'USA',cancer:'Cancer — any type'})).some(row => row.trial.id === barcSccId)) {
   throw new Error('BARC SCC missing from USA/Dog/Any cancer browse');
 }
-if (scc.some(row => row.trial.id === 'lsu-scc-intratumoral-chemo')) {
-  throw new Error('Unresolved LSU intratumoral SCC protocol remained in USA/Dog/SCC matching');
+const lsuSccId = 'lsu-scc-intratumoral-chemo';
+const lsuScc = rows.filter(row => row.id === lsuSccId);
+if (lsuScc.length !== 1 || lsuScc[0].sites?.[0]?.city !== 'Baton Rouge' || lsuScc[0].sites?.[0]?.state !== 'LA') {
+  throw new Error('LSU SCC must be one current Baton Rouge, Louisiana opportunity');
+}
+for (const cancer of ['Squamous cell carcinoma', 'Squamous cell carcinoma — other']) {
+  if (!matches(patient({species:'Dog',country:'USA',cancer})).some(row => row.trial.id === lsuSccId)) {
+    throw new Error(`LSU SCC did not match USA/Dog/${cancer}`);
+  }
+}
+for (const overrides of [
+  {species:'Cat',cancer:'Squamous cell carcinoma — other'},
+  {country:'Switzerland',cancer:'Squamous cell carcinoma — other'},
+  {cancer:'Squamous cell carcinoma — other',metastasis:'Confirmed metastases'},
+  {cancer:'Squamous cell carcinoma — other',chemo:'Previously received'},
+  {cancer:'Squamous cell carcinoma — other',immunotherapy_history:'Previously received'},
+  {cancer:'Squamous cell carcinoma — other',radiation:'Previously received'},
+]) {
+  if (matches(patient(overrides)).some(row => row.trial.id === lsuSccId)) {
+    throw new Error(`LSU SCC falsely matched ${JSON.stringify(overrides)}`);
+  }
 }
 if (scc.some(row => row.trial.id === goldId)) {
   throw new Error('BARC gold trial matched canine SCC, a feline-only cohort');
