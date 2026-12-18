@@ -1,0 +1,270 @@
+{
+  "trial_id": "penn-ucc-radiation-gilvetmab-2026",
+  "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+  "reviewed_at": "2026-12-18T03:39:03.652221-05:00",
+  "criteria": "Penn protocol lines 322–346: measurable ultrasound UCC of bladder or urethra, dogs strictly >10 kg and suitable for cystoscopy; treatment-naive except NSAIDs; planned radiation across both arms. No steroids in previous three weeks, immune disease, significant kidney or anesthesia contraindications; track unknowns without inferring eligibility.",
+  "cases": [
+    {
+      "name": "untreated dog with measurable UCC and weight above threshold",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "review"
+    },
+    {
+      "name": "weight and measurable status not confirmed",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "prefs": [
+          "Radiation"
+        ]
+      },
+      "expected": "review",
+      "unknown_contains": [
+        "weight strictly above",
+        "measurable"
+      ]
+    },
+    {
+      "name": "exact 10 kg boundary",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 22.046226218,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "less than 10 kg",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 18,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "previous chemotherapy",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Previously received",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "previous bladder radiation",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Previously received",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "previous bladder surgery",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "Yes",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "previous immunotherapy",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Previously received",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "no remaining tumor",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "No evidence of disease (NED)",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "radiation declined",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "cat not eligible",
+      "patient": {
+        "species": "Cat",
+        "country": "USA",
+        "cancer": "Urothelial carcinoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "different diagnosis",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Oral melanoma",
+        "diagnosis_status": "Confirmed by pathology/cytology",
+        "tumor_status": "Tumor still present / measurable",
+        "weight_known": true,
+        "weight_lb": 32,
+        "surgery": "No",
+        "chemo": "Never",
+        "radiation": "Never",
+        "immunotherapy_history": "Never",
+        "steroids": "Never",
+        "prefs": [
+          "Radiation",
+          "Immunotherapy"
+        ]
+      },
+      "expected": "exclude"
+    }
+  ],
+  "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/penn-urothelial-hs-current.txt",
+  "source_read_at": "2026-12-18T03:39:03.652221-05:00",
+  "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+  "full_protocol_reverified": true,
+  "selection_sha256": "30c479a73ae1f4e3e32c8480ad9e6f603ca4bba03ac815b1bb1e934cf9b90ab0"
+}
