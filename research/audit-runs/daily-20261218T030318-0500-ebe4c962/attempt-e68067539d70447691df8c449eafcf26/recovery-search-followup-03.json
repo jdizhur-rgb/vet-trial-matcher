@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T06:54:00-05:00",
+  "method": "exact-name Purdue primary-source search, saved-route preflight, and permitted consent-PDF read",
+  "queries": [
+    "site:vet.purdue.edu canine lymphoma HIFU clinical trial",
+    "site:vet.purdue.edu canine osteosarcoma HIFU clinical trial",
+    "site:vet.purdue.edu canine liver cancer H-FIRE clinical trial",
+    "site:vet.purdue.edu canine bladder PD-L1 vinblastine deracoxib clinical trial",
+    "site:vet.purdue.edu/wcorc/documents HIFU osteosarcoma informed consent Purdue PDF",
+    "site:vet.purdue.edu/wcorc/documents H-FIRE liver cancer informed consent Purdue PDF",
+    "site:vet.purdue.edu/wcorc/documents PD-L1 vinblastine deracoxib bladder informed consent Purdue PDF"
+  ],
+  "result_refs": [
+    "turn823149348search0",
+    "turn823149348search1",
+    "turn823149348search2",
+    "turn823149348search6",
+    "turn769894721view0",
+    "turn556269541search0",
+    "turn556269541search1",
+    "turn556269541search2"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/clinical-trials/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
+    },
+    {
+      "url": "https://vet.purdue.edu/wcorc/documents/Informed-Consent-HIFU.pdf",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    }
+  ],
+  "lymphoma_consent_findings": {
+    "identity": "Ablation-Induced Immune Remodeling in Canine Lymphoma; Purdue IACUC/VCSC IPROTO202500000150",
+    "eligibility": "Newly diagnosed intermediate- or large-cell lymphoma, below stage V, adequate organ function; no chemotherapy within three weeks or corticosteroids within two weeks.",
+    "procedures": "HIFU under sedation, paired biopsies and blood sampling, then Purdue UW-25 CHOP and six months of follow-up.",
+    "funding": "All HIFU-related visit costs and related-side-effect management; up to $4,000 toward CHOP; first six monthly rechecks covered; chemotherapy complications excluded.",
+    "contact": "Nick Dervisis, ndervisi@purdue.edu, 765-494-1107",
+    "enrollment_language": "The consent text explicitly discusses qualifying and enrolling dogs."
+  },
+  "decisions": [
+    {
+      "issue_id": "full_protocol:purdue-hifu-lymphoma",
+      "state": "RESOLVED",
+      "reason": "A permitted exact Purdue consent provides identity, eligibility, procedures, funding and contact."
+    },
+    {
+      "issue_id": "full_protocol:purdue-hifu-osteosarcoma",
+      "state": "BLOCKED",
+      "reason": "Search found the held exact Purdue route but no separate protocol/consent document; it was not opened."
+    },
+    {
+      "issue_id": "full_protocol:purdue-hfire-liver-cancer",
+      "state": "BLOCKED",
+      "reason": "Search found the held exact Purdue route but no separate protocol/consent document; it was not opened."
+    },
+    {
+      "issue_id": "full_protocol:purdue-bladder-pdl1-vinblastine-deracoxib",
+      "state": "BLOCKED",
+      "reason": "Search found the held exact Purdue bladder route but no separate protocol/consent document; it was not opened."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}

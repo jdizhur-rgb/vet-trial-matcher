@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "searched_at": "2026-12-18T06:40:38-05:00",
+  "purpose": "Recovery follow-up for exact named primary alternatives without requesting held routes.",
+  "queries": [
+    {
+      "query": "site:vet.tufts.edu canine primary pulmonary carcinoma SBRT clinical trial",
+      "result_ref": "turn417309048search0",
+      "finding": "Search returned the exact Tufts SBRT for Canine Lung Tumor Study page and the general Tufts trial index, but no separate referral flyer or alternative named official route."
+    },
+    {
+      "query": "site:vet.tufts.edu filetype:pdf primary pulmonary carcinoma SBRT dog trial Tufts",
+      "result_ref": "turn890130746search0",
+      "finding": "No separate PDF surfaced; the only substantive result was the same exact held Tufts protocol URL."
+    },
+    {
+      "query": "site:cvm.ncsu.edu canine soft tissue sarcoma XCSgel clinical trial",
+      "result_ref": "turn417309048search2",
+      "finding": "Search returned the exact NC State XCSgel page and current oncology roster, but no separately named protocol or flyer URL."
+    },
+    {
+      "query": "site:cvm.ncsu.edu filetype:pdf XCSgel soft tissue sarcoma dogs",
+      "result_ref": "turn890130746search2",
+      "finding": "No independent PDF URL surfaced; the same exact held NC State page was returned."
+    }
+  ],
+  "route_preflight": [
+    {
+      "url": "https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study",
+      "decision": "do_not_request",
+      "observed_at": "2026-11-18T08:32:35.467984+00:00",
+      "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json"
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/now-recruiting-dogs-with-soft-tissue-sarcoma/",
+      "decision": "do_not_request",
+      "observed_at": "2026-10-16T19:00:13.886211+00:00",
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    }
+  ],
+  "decision": "No held URL was opened. The permitted exact-name search was exhausted for these two alternatives. The current search signal is retained as discovery evidence only and does not refresh recruitment, protocol, funding, contact, or verification dates."
+}

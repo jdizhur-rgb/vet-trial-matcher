@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T06:56:00-05:00",
+  "method": "exact-name primary-source search, saved-route preflight, and permitted independent flyer read",
+  "queries": [
+    "site:hopkinsmedicine.org CIGAT canine mammary Kubanda cryotherapy clinical trial Phase IB",
+    "site:hopkinsmedicine.org CIGAT canine brain tumor radiation temozolomide clinical trial",
+    "site:cvm.ncsu.edu canine mammary INSPIRE clinical trial dogs",
+    "site:cvm.ncsu.edu feline oral PIVOT-C clinical trial",
+    "Kubanda canine mammary trial Phase IB",
+    "Radiation Therapy Combined with Chemotherapy in Dogs with Brain Tumors PDF",
+    "PIVOT-C feline oral tumors flyer PDF",
+    "INSPIRE canine mammary carcinoma clinical trial flyer NC State"
+  ],
+  "result_refs": [
+    "turn183508632search0",
+    "turn183508632search1",
+    "turn183508632search2",
+    "turn183508632search6",
+    "turn183508632search7",
+    "turn408911231search0",
+    "turn408911231search1",
+    "turn408911231search3",
+    "turn408911231search56",
+    "turn579765842view0"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/inspire-therapy-for-canine-mammary-carcinoma/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://cvm.ncsu.edu/clinical-trial/pivot-c-pilot-intratumoral-vaccine-therapy-for-oral-tumors-in-cats/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://cvm.ncsu.edu/wp-content/uploads/sites/444/2022/08/Mammary-flyer-phase-two-1.pdf",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://7157e75ac0509b6a8f5c-5b19c577d01b9ccfe75d2f9e4b17ab55.ssl.cf1.rackcdn.com/SGJIGXTC-PDF-3-549907-4502755392.pdf",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    }
+  ],
+  "brain_rt_tmz_flyer": {
+    "identity": "Radiation Therapy Combined with Chemotherapy in Dogs with Brain Tumors",
+    "site": "Johns Hopkins CIGAT, Baltimore",
+    "eligibility": "Suspected intra-axial glioma over 1 cm, unilateral on MRI, age at least one year; excludes under-one-month life expectancy, prior/current oncologic treatment, another study, or incompatible systemic disease.",
+    "procedures": "CT planning under general anesthesia, RT on five consecutive days with concurrent TMZ, follow-up MRI through one year.",
+    "funding": "RT, TMZ and study follow-up MRI are fully funded; symptom medications, neurological testing and progression care are owner-paid.",
+    "contact": "Dara Kraitchman / CIGAT, cigat@jhmi.edu, 410-502-7325"
+  },
+  "decisions": [
+    {
+      "issue_id": "full_protocol:jhu-cigat-brain-rt-tmz-2026",
+      "state": "RESOLVED",
+      "reason": "A permitted independent exact flyer supplies the missing identity, eligibility, procedures, funding and contact; the current official indexed roster identifies the cohort as open/enrolling."
+    },
+    {
+      "issue_id": "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+      "state": "BLOCKED",
+      "reason": "The held CIGAT master is the only current Phase IB mammary claim found; Kubanda's permitted current page recruits lipoma rather than mammary patients and no separate Phase IB registration was found."
+    },
+    {
+      "issue_id": "full_protocol:ncsu-mammary-inspire",
+      "state": "BLOCKED",
+      "reason": "The exact page and flyer are both held; no independently permitted current protocol or 2027 capacity notice was found."
+    },
+    {
+      "issue_id": "full_protocol:ncsu-feline-oral-pivot-c",
+      "state": "BLOCKED",
+      "reason": "The exact page is held; no independently permitted current flyer or 2027 capacity notice was found."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T06:47:41-05:00",
+  "method": "exact-name primary-source search followed by saved-route preflight and permitted open",
+  "queries": [
+    {
+      "query": "site:vetmed.wisc.edu VCT26005953 canine peripheral T-cell lymphoma 90Y-NM600",
+      "result": "No named UW protocol page or brochure was returned; only the already-published Vet Trial Finder rendering appeared in the broader follow-up."
+    },
+    {
+      "query": "site:vetmedbiosci.colostate.edu IACUC 5269 canine osteosarcoma engineered T cells sarcoma clinical trial",
+      "result_refs": ["turn990045041search0", "turn697403560search0", "turn152048913view0"],
+      "result": "The permitted current Flint roster says its listed studies are currently enrolling. It lists the FAP-engineered T-cell plus oral immunotherapy study as canine soft-tissue sarcoma and separately lists a metastatic osteosarcoma CAR-T study."
+    },
+    {
+      "query": "site:liverpool.ac.uk dog FIGhT canine glioma ferumoxytol radiotherapy trial recruitment",
+      "result_refs": ["turn990045041search1", "turn697403560search1"],
+      "result": "Only the investigator profile was found. It calls DOG-FIGhT current and describes the first arm, but no separate dated intake notice, full protocol, or funding schedule was found."
+    },
+    {
+      "query": "site:ed.ac.uk Royal Dick canine oral melanoma tigilanol tiglate trial recruitment",
+      "result_refs": ["turn990045041search2", "turn451769348view2", "turn697403560search22", "turn697403560search24"],
+      "result": "The independent owner/referring-vet notices found are still the October/Winter 2024 launch materials for an eight-dog pilot. No dated 2026 expansion, open-slot notice, or detailed cost coverage was found."
+    }
+  ],
+  "route_preflight": [
+    {
+      "url": "https://www.csuanimalcancercenter.org/current-clinical-trials/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://www.liverpool.ac.uk/people/tim-bentley",
+      "decision": "no_saved_exact_restriction",
+      "opened": true,
+      "transport_result": "search index content available; direct open returned an internal access error"
+    },
+    {
+      "url": "https://vet.ed.ac.uk/news/latest-news/2024/drug-trial-studies-plant-based-oral-cancer-therapy-dogs",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://vet.ed.ac.uk/sites/default/files/2024-11/Issue%2018%20%E2%80%93%20Winter%202024%20Referring%20Vet%20Newsletter_1.pdf",
+      "decision": "no_saved_exact_restriction",
+      "opened": false,
+      "reason": "The indexed primary PDF extract was sufficient to establish that it repeated the 2024 launch rather than a current expansion."
+    }
+  ],
+  "decisions": [
+    {
+      "issue_id": "full_protocol:tufts-sts-fap-car-t",
+      "state": "RESOLVED",
+      "reason": "The current Flint enrolling roster independently confirms a Colorado treatment site for the exact FAP T-cell plus oral immunotherapy study."
+    },
+    {
+      "issue_id": "full_protocol:csu-sarcoma-engineered-tcells",
+      "state": "RESOLVED",
+      "reason": "The current local roster independently distinguishes the STS FAP study from a separate metastatic OSA CAR-T study, supporting the existing STS-only scope rather than broadening it."
+    },
+    {
+      "issue_id": "full_protocol:wisc-ptcl-90y-nm600-rpt",
+      "state": "BLOCKED",
+      "reason": "No independent named UW publication was found, so the registry is_active conflict, local capacity and added costs remain externally unresolved."
+    },
+    {
+      "issue_id": "full_protocol:uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+      "state": "BLOCKED",
+      "reason": "No separate dated intake/protocol/funding notice was found beyond the already-known investigator profile."
+    },
+    {
+      "issue_id": "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+      "state": "BLOCKED",
+      "reason": "The independent notice is a 2024 launch repeat, not evidence of a 2026 expansion or open slots."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}
