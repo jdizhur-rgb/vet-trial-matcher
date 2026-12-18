@@ -29,7 +29,7 @@ EXPECTED = {
 }
 
 RESTORED = {
-    "schwarzman-animal-medical-center": 0,
+    "schwarzman-animal-medical-center": 2,
     "medvet-clinical-studies-center": 1,
     "anivive-lifesciences-multicenter": 0,
     "european-multicenter-study-floryne-buishand": 0,
