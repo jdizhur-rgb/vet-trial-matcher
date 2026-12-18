@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T07:05:00-05:00",
+  "method": "exact-name institutional search, saved-route preflight, and permitted official source reads",
+  "queries": [
+    "site:vet.osu.edu LEAH B-cell CAR-T canine lymphoma clinical trial Ohio State",
+    "site:missouri.edu veterinary osteosarcoma carboplatin timing clinical trial dogs amputation",
+    "site:unimelb.edu.au canine hemangiosarcoma autologous vaccine clinical trial multicenter",
+    "site:vetmed.wisc.edu canine osteosarcoma FLASH radiotherapy clinical trial",
+    "\"autologous vaccine\" canine hemangiosarcoma Melbourne trial",
+    "\"FLASH\" canine osteosarcoma Wisconsin trial"
+  ],
+  "result_refs": [
+    "turn251900320search3",
+    "turn251900320search6",
+    "turn379599160search0",
+    "turn379599160search3",
+    "turn379599160search4",
+    "turn379599160search5",
+    "turn379599160search9",
+    "turn800708964view0",
+    "turn800708964view1",
+    "turn800708964view2",
+    "turn800708964view3",
+    "turn501761598view0"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://medipaws.com.au/clinical-research/dogs-with-splenic-haemangiosarcoma",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://medphysics.wisc.edu/news/first-of-its-kind-flash-radiation-therapy-trial-begins-at-uw-madison/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://www.akcchf.org/grant-directory/03400-a/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2025/07/July-2025-Patients-Needed-for-Clinical-Studies.pdf",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://cvm.missouri.edu/veterinary-medicine-and-surgery/vms-graduate-program/vms-graduate-students/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    }
+  ],
+  "verified_facts": {
+    "wisconsin_flash": {
+      "status": "UW official article says dogs are recruited; UW patients-needed PDF lists the FLASH osteosarcoma study among recruiting studies; AKC CHF grant is active through 2027-01-31.",
+      "site": "University of Wisconsin-Madison, Wisconsin referral network",
+      "eligibility_summary": "Dogs presenting with limb osteosarcoma; the official article describes medium-to-large dogs and a referral intake.",
+      "intervention": "Randomized conventional versus FLASH radiotherapy.",
+      "funding": "All study treatments are free to owners; supporting AKC CHF grant 03400-A is active."
+    },
+    "missouri_carboplatin": {
+      "status": "The current graduate roster lists Allison Barbour and the exact project, started Fall 2023, but publishes no patient recruitment protocol."
+    },
+    "ohio_leah": {
+      "status": "The current OSU enrolling cancer roster contains no named LEAH/B-cell CAR-T cohort."
+    },
+    "melbourne_hsa": {
+      "status": "Search reconfirms only the already-known MediPaws Sydney site; the exact route remains held and no additional named partner-site notice was found."
+    }
+  },
+  "decisions": [
+    {
+      "issue_id": "full_protocol:wisc-osa-flash-radiotherapy",
+      "state": "BLOCKED",
+      "reason": "Permitted official sources establish recruitment, site, intervention and funding, but do not publish full screening criteria needed to close a full-protocol gap."
+    },
+    {
+      "issue_id": "full_protocol:leah-bcell-cart-2026",
+      "state": "BLOCKED",
+      "reason": "The current OSU roster does not publish the cohort and no named OSU intake/coverage source was found."
+    },
+    {
+      "issue_id": "full_protocol:mizzou-osa-carboplatin-timing",
+      "state": "BLOCKED",
+      "reason": "The project is current academically, but no patient recruitment protocol, criteria or coverage notice is published."
+    },
+    {
+      "issue_id": "full_protocol:au-melbourne-hsa-autologous-vaccine-multicenter",
+      "state": "BLOCKED",
+      "reason": "No additional named multicentre site or permitted University of Melbourne protocol was found beyond the already-published Sydney site."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}
