@@ -24925,7 +24925,10 @@
             "chemo": "Never",
             "radiation": "Never",
             "immunotherapy_history": "Never",
-            "prefs": ["Chemotherapy", "Experimental drug"]
+            "prefs": [
+              "Chemotherapy",
+              "Experimental drug"
+            ]
           },
           "expected": "review"
         },
@@ -25001,7 +25004,10 @@
             "chemo": "Never",
             "radiation": "Never",
             "immunotherapy_history": "Never",
-            "prefs": ["Radiation", "Immunotherapy"]
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
           },
           "expected": "review"
         },
@@ -25070,7 +25076,9 @@
             "country": "France",
             "cancer": "Hepatocellular carcinoma",
             "tumor_status": "Tumor still present / measurable",
-            "prefs": ["Surgery"]
+            "prefs": [
+              "Surgery"
+            ]
           },
           "expected": "review"
         },
@@ -25080,7 +25088,9 @@
             "species": "Dog",
             "country": "France",
             "cancer": "Other liver tumor",
-            "prefs": ["Surgery"]
+            "prefs": [
+              "Surgery"
+            ]
           },
           "expected": "screen"
         },
@@ -25126,7 +25136,10 @@
             "surgery": "Yes",
             "prior_procedure": "Splenectomy",
             "chemo": "Never",
-            "prefs": ["Chemotherapy", "Immunotherapy"]
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
           },
           "expected": "review"
         },
@@ -25183,7 +25196,9 @@
             "country": "USA",
             "cancer": "Urothelial / transitional cell carcinoma",
             "tumor_status": "Tumor still present / measurable",
-            "prefs": ["Experimental drug"]
+            "prefs": [
+              "Experimental drug"
+            ]
           },
           "expected": "review"
         },
@@ -25202,6 +25217,53 @@
             "species": "Cat",
             "country": "USA",
             "cancer": "Urothelial / transitional cell carcinoma"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "br-ufpel-cutaneous-tumor-ect-vs-calcium-electroporation",
+      "source_url": "https://institucional.ufpel.edu.br/projetos/id/u10335",
+      "reviewed_at": "2026-12-18T10:11:30-05:00",
+      "criteria": "The current official UFPel project record defines a prospective randomized 40-dog study of histopathologically confirmed spontaneous cutaneous solid tumors up to 3 cm, comparing bleomycin electrochemotherapy with calcium electroporation under general anesthesia and follow-up through day 60. Remaining capacity, prior-treatment rules, laboratory thresholds and owner costs are not published and require HCV-UFPel prescreening.",
+      "selection_sha256": "690626f5152fb7be90b0a655fda21db42aa450289d4d60286c270bef10350f34",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-18T10:11:30-05:00",
+      "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+      "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/attempt-b47c928b08f747cabbed332846ff2d06/source-followup-42.json",
+      "cases": [
+        {
+          "name": "Dog with a current cutaneous solid tumor needs UFPel size anesthesia and capacity screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Brazil",
+            "cancer": "Other solid tumor",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+            "Chemotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Removed tumor is outside the active local-treatment protocol",
+          "patient": {
+            "species": "Dog",
+            "country": "Brazil",
+            "cancer": "Other solid tumor",
+            "tumor_status": "Tumor already removed"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat is outside the canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "Brazil",
+            "cancer": "Other solid tumor"
           },
           "expected": "exclude"
         }
