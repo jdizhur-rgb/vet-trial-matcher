@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261218T030318-0500-ebe4c962",
-  "catalog_sha256": "d7764fed1239cbf9c8ec99be962d5a720d3148eda06dd90aa7c2559d9e96b87b",
-  "evaluated_at": "2026-12-18T03:07:32.826338-05:00",
+  "catalog_sha256": "2db0caa4f9b255642a6391d4398c58d8c3a613a53ab7fc1fbe4b567991f1ec24",
+  "evaluated_at": "2026-12-18T04:29:29.671437-05:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -127,19 +127,21 @@
     {
       "record_id": "eu-ch-large-tumor-lattice-sbrt",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Lattice/SBRT: участие обозначено, видовые критерии прямо только собаки в тексте при общем заголовке dogs/cats. Не добавляем кошек, дата конца не указана.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/switzerland-zurich-clinical-studies-wave31-36.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -427,7 +429,7 @@
     {
       "record_id": "uf-hsa-vaccine",
       "study": {
-        "evidence_status": "stored_cutoff_compared_current_primary_not_checked",
+        "evidence_status": "current_conflicting_primary_sources",
         "recruitment_end": "2027-05-31",
         "original_basis": {
           "rule": "study_end_as_recruitment_end",
@@ -444,16 +446,20 @@
             "research/audit-runs/daily-20261117T030023-0500/deadline-adoptions.json"
           ]
         },
-        "primary_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-splenic-hemangiosarcoma-633216/?ref=gallery",
+        "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/vaccine-study-for-dogs-with-hemangiosarcoma/",
         "timezone": "America/New_York",
         "local_date": "2026-12-18",
-        "comparison": "inclusive_cutoff_not_passed"
+        "comparison": "inclusive_cutoff_not_passed",
+        "current_basis": "Точный VCT24005800 Completed; в актуальном оглавлении и именной карточке UF старое Recruiting без датированного возобновления. Архивный конец не новый набор.",
+        "current_comparison": "current_conflicting_primary_sources"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-florida-oncology-trials-wave31-master.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/uf-hsa-vaccine-cal31.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/uf-hsa-vaccine-VCT24005800-study.json"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false,
       "latest_route_observation": {
@@ -778,21 +784,25 @@
     {
       "record_id": "tufts-hsa-liquid",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "current_suspended",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://vet.tufts.edu/clinical-trials/optimizing-integration-veterinary-clinical-research-findings-human-health-systems-improve-strategies-early-detection-and",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точная карточка дважды показала Suspended без даты возобновления. Порядок визитов исторического протокола не дата набора.",
+        "current_comparison": "current_suspended"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-tufts-clinical-trials-wave31-118.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-tufts-clinical-trials-hsa-fresh-check2.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/tufts-hsa-status-20261218.json"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": true,
-      "matching_after": true,
+      "matching_after": false,
       "latest_route_observation": {
         "url": "https://vet.tufts.edu/clinical-trials/optimizing-integration-veterinary-clinical-research-findings-human-health-systems-improve-strategies-early-detection-and",
         "final_url": "https://vet.tufts.edu/clinical-trials/optimizing-integration-veterinary-clinical-research-findings-human-health-systems-improve-strategies-early-detection-and",
@@ -2322,19 +2332,22 @@
     {
       "record_id": "vt-osa-histotripsy-control",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "historical_not_current",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Прежний URL переписан на иной январский протокол, свежего приёма исторической группы и даты не публикует; существующее исключение сохранено.",
+        "current_comparison": "historical_not_current"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-wave31-55.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-master.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
@@ -2417,19 +2430,22 @@
     {
       "record_id": "ill-osa-il12-rt-current",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
+        "timezone": "America/Chicago",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точный Illinois документ и канонический ID совпали, cutoff не опубликован. Архивный superseded alias не считается вторым набором.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-illinois-clinical-trials-priority28-121.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-illinois-clinical-trials-master.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -2454,19 +2470,22 @@
     {
       "record_id": "ill-osa-z007-current",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/Canine-Osteosarcoma-pulmonary-metastases.pdf",
+        "timezone": "America/Chicago",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точный Illinois документ и канонический ID совпали, cutoff не опубликован. Архивный superseded alias не считается вторым набором.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-illinois-clinical-trials-priority28-123.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-illinois-clinical-trials-master.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -3588,19 +3607,21 @@
     {
       "record_id": "tufts-bg34-melanoma",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "current_suspended",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точная BG34-200 карточка помечена Suspended, нет даты возобновления.",
+        "current_comparison": "current_suspended"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-tufts-clinical-trials-priority28-107.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
@@ -4722,19 +4743,22 @@
     {
       "record_id": "eu-ch-pnst-plexus-fluorescence-surgery",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точная PNST plexus запись Zürich и именная памятка без опубликованного cutoff; число случаев не наличие свободного места.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/eu-ch-pnst-plexus-fluorescence-surgery-cal33.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/germany-dvg-veterinary-clinical-studies-wave31-26.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -6044,19 +6068,22 @@
     {
       "record_id": "vt-osa-histotripsy",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "historical_not_current",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Прежний URL переписан на иной январский протокол, свежего приёма исторической группы и даты не публикует; существующее исключение сохранено.",
+        "current_comparison": "historical_not_current"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-wave31-55.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-master.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
@@ -6293,19 +6320,21 @@
     {
       "record_id": "ch-zurich-canine-meningioma-genomic-rt",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Meningioma: актуальная карточка участия, бесплатная биопсия и MRI, период контроля не deadline.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/switzerland-zurich-clinical-studies-wave31-35.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -6330,19 +6359,22 @@
     {
       "record_id": "ch-zurich-sts-fluorescence-guided-surgery",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Точные совместимые документы fluorescence-guided STS, без опубликованного cutoff. PDF только для собак отдельно деталирует covered costs.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/ch-zurich-sts-fluorescence-guided-surgery-cal.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/germany-dvg-veterinary-clinical-studies-wave31-27.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -6483,19 +6515,22 @@
     {
       "record_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Canine high-grade glioma chemoradiation, отдельно от менингиомы; бесплатны биопсия, химиотерапия и анализы, лучевая со скидкой. На точной текущей странице даты конца нет.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/switzerland-zurich-clinical-studies-wave31-38.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/germany-dvg-veterinary-clinical-studies-wave31-24.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -6519,19 +6554,22 @@
     {
       "record_id": "ch-zurich-feline-oscc-flash-proton-rt",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Кошачий оральный SCC FLASH против обычной протонной RT; DVG копия официальной памятки подтверждает половину расходов первичного обследования, затем покрытие индексированной помощи. Нет календаря набора.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/switzerland-zurich-clinical-studies-wave31-37.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/germany-dvg-veterinary-clinical-studies-wave31-25.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -7567,19 +7605,22 @@
     {
       "record_id": "umn-orbit-lymphoma",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
+        "timezone": "America/Chicago",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Именная открытая Tufts ветвь плюс активное упоминание Modiano Lab; даты конца общего ORBIT набора не публикуются. Удержанный CIC маршрут Minnesota не вычитывался.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-tufts-clinical-trials-priority28-109.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-umn-modiano-lab-clinical-roster-master.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -7697,7 +7738,7 @@
     {
       "record_id": "vt-canine-glioma-ced",
       "study": {
-        "evidence_status": "stored_cutoff_compared_current_primary_not_checked",
+        "evidence_status": "current_exact_registry_date_compared",
         "recruitment_end": "2027-06-05",
         "original_basis": {
           "rule": "study_end_as_recruitment_end",
@@ -7713,16 +7754,21 @@
             "research/audit-runs/resume-20261117T073957-0500/vt-glioma-outcome-and-cutoff.json"
           ]
         },
-        "primary_url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-a-targeted-chemotherapy-drug-delivered-by-a-catheter-to-treat-dogs-with-glioma-brain-tumors-763280/?ref=gallery",
+        "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/molecular-combinatorial-therapy.html",
         "timezone": "America/New_York",
         "local_date": "2026-12-18",
-        "comparison": "inclusive_cutoff_not_passed"
+        "comparison": "inclusive_cutoff_not_passed",
+        "current_basis": "Точная AVMA VCT16000005 дата June 5, 2027 относится к известной Virginia Tech CED; в нынешнем именном локальном протоколе отдельной даты не указано.",
+        "current_comparison": "inclusive_cutoff_not_passed",
+        "current_published_date": "2027-06-05",
+        "published_wording": "June 5, 2027"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/vt-canine-glioma-ced-VCT16000005-study.json",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-priority28-58.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -8803,7 +8849,7 @@
     {
       "record_id": "jp-nvlu-survivin-peptide-vaccine-2026",
       "study": {
-        "evidence_status": "stored_cutoff_compared_current_primary_not_checked",
+        "evidence_status": "current_primary_date_compared",
         "recruitment_end": "2027-03-31",
         "original_basis": {
           "rule": "study_end_as_recruitment_end",
@@ -8818,16 +8864,21 @@
           ],
           "decision_recorded_at": "2026-11-03T07:09:21.138569-05:00"
         },
-        "primary_url": null,
+        "primary_url": "https://www.nvlu.ac.jp/amedical/clinical-research/05.html",
         "timezone": "Asia/Tokyo",
         "local_date": "2026-12-18",
-        "comparison": "inclusive_cutoff_not_passed"
+        "comparison": "inclusive_cutoff_not_passed",
+        "current_basis": "NVLU в текущем перечне публикует 研究期間 2021年9月1日〜2027年3月31日 для точной survivin когорты, отличной от BCNU. Дата рабочей зоны Japan Asia/Tokyo проверена.",
+        "current_comparison": "inclusive_cutoff_not_passed",
+        "current_published_date": "2027-03-31",
+        "published_wording": "研究期間 2021年9月1日 〜 2027年3月31日"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/japan-nvlu-vmc-clinical-research-master.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/japan-nvlu-vmc-clinical-research-wave31-99.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": true,
       "matching_after": true,
       "latest_route_observation": {
@@ -9293,7 +9344,9 @@
       "current_attempts": [
         "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/calendar-current-exact.json",
         "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/source-evidence-10.json",
-        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/illinois-fam010-splenic-hemangiosarcoma-VCT26005998-study.json"
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/illinois-fam010-splenic-hemangiosarcoma-VCT26005998-study.json",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-illinois-clinical-trials-hsa-flyer-exact.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-familiar-therapeutics-pipeline-fam010-exact.txt"
       ],
       "processing_assessment": "current_checked",
       "unperformed_steps": [],
@@ -9635,19 +9688,21 @@
     {
       "record_id": "ch-uzh-feline-sts-adam12-phase0-2026",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "no_date_in_current_exact_protocol",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+        "timezone": "Europe/Zurich",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Именной Zürich feline FISS phase 0; N=5 не наличие свободных мест и не конец набора. Дата не опубликована.",
+        "current_comparison": "no_date_in_current_exact_protocol"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/germany-dvg-veterinary-clinical-studies-wave31-28.txt"
       ],
+      "processing_assessment": "current_no_date",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
@@ -10113,38 +10168,43 @@
     {
       "record_id": "uf-appendicular-osa-cementoplasty-after-sbrt",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "current_conflicting_primary_sources",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Мастер UF: Closed Enrollment; точный именной текст: Currently Enrolling. Даты новой записи или прекращения не опубликованы. Консервативное исключение сохраняется.",
+        "current_comparison": "current_conflicting_primary_sources"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-florida-oncology-trials-wave31-master.txt",
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/uf-appendicular-osa-cementoplasty-after-sbrt-cal31.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
     {
       "record_id": "vt-osa-histotripsy-anti-pd1-2027",
       "study": {
-        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "evidence_status": "future_open_month_only",
         "recruitment_end": null,
         "original_basis": null,
-        "primary_url": null,
-        "timezone": null,
+        "primary_url": "https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html",
+        "timezone": "America/New_York",
         "local_date": null,
-        "comparison": "no_canonical_date"
+        "comparison": "no_canonical_date",
+        "current_basis": "Именная карточка Virginia Tech задаёт начало January 2027, без дня и без конца. Отдельно от предыдущей когорты и без текущего вступления 18 декабря.",
+        "current_comparison": "future_open_month_only"
       },
-      "current_attempts": [],
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Проверить текущий primary протокол и дату набора для точной когорты и площадки."
+      "current_attempts": [
+        "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/usa-virginia-tech-current-studies-wave31-55.txt"
       ],
+      "processing_assessment": "current_checked",
+      "unperformed_steps": [],
       "matching_before": false,
       "matching_after": false
     },
