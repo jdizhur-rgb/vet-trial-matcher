@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T06:59:25-05:00",
+  "method": "exact-name institutional search, saved-route preflight, and permitted distinct UMN recruitment article read",
+  "queries": [
+    "site:vetmed.tamu.edu canine mast cell tumor acid suppressant clinical trial",
+    "site:tamu.edu acid suppressants mast cell dogs trial",
+    "site:cvm.msu.edu canine mast cell tumor steroids clinical trial",
+    "site:vet.uga.edu canine B-cell lymphoma IVP clinical trial",
+    "site:umn.edu veterinary canine oral melanoma AAV vaccine clinical trial"
+  ],
+  "result_refs": [
+    "turn408427136search0",
+    "turn408427136search1",
+    "turn408427136search2",
+    "turn408427136search3",
+    "turn408427136search4",
+    "turn408427136search5",
+    "turn408427136search6",
+    "turn751907759view0",
+    "turn737280914search8",
+    "turn737280914search9"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2/tmrncdmct",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json"
+    },
+    {
+      "url": "https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/manual-20261205T070233-0500/segment-0900/access-challenge-http200.json"
+    },
+    {
+      "url": "https://vet.uga.edu/clinical-trial/dogs-diagnosed-with-b-cell-lymphoma/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://vet.uga.edu/clinical-trial/",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261019T032107-0400/web-04-independent-fallbacks.json"
+    },
+    {
+      "url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/new-vaccine",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json"
+    },
+    {
+      "url": "https://profiles-vetmed.umn.edu/article/gentle-giants-fight-tomorrow",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    }
+  ],
+  "umn_distinct_recruitment": {
+    "published": "2025-10-03",
+    "identity": "Phase II AAV vaccine for canine oral malignant melanoma",
+    "status": "Article explicitly says the trial is still recruiting and the next phase begins January 2026.",
+    "site": "University of Minnesota Veterinary Medical Center",
+    "eligibility_summary": "Oral malignant melanoma at least stage 1, at least one year old, with weight, liver-value and other health criteria.",
+    "funding": "$4,000 credit toward local surgery or radiation at UMN VMC",
+    "contact_route": "Kelly Reid / UMN CIC"
+  },
+  "decisions": [
+    {
+      "issue_id": "full_protocol:umn-canine-oral-melanoma-aav-vaccine",
+      "state": "RESOLVED",
+      "reason": "A permitted distinct dated UMN recruitment article independently confirms the phase, 2026 continuation, site, core eligibility, funding credit and contact route."
+    },
+    {
+      "issue_id": "full_protocol:tamu-mct-acid-suppressant",
+      "state": "BLOCKED",
+      "reason": "Search found only 2022/2023 GI Lab materials and the already-known 2025 external notice, not a current independent Texas A&M patient protocol or coverage update."
+    },
+    {
+      "issue_id": "full_protocol:msu-mct-steroids",
+      "state": "BLOCKED",
+      "reason": "The exact MSU study and master roster are held and no independent AVMA/protocol publication was found."
+    },
+    {
+      "issue_id": "full_protocol:uga-bcell-ivp",
+      "state": "BLOCKED",
+      "reason": "The exact UGA study and archive are held and no independent registry or protocol publication was found."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}
