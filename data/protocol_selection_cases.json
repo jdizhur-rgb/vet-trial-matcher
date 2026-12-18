@@ -5724,20 +5724,62 @@
     },
     {
       "trial_id": "penn-flash-rt-extremity-sts",
-      "source_url": "https://www.vet.upenn.edu/clinical-trial/evaluation-of-proton-flash-rt-in-naturally-occurring-canine-extremity-sarcoma/",
-      "reviewed_at": "2026-10-12T22:58:36.518292-04:00",
-      "criteria": "Dog; limbSTS anyhistologic subtype/grade; <10cm, surgeryunfeasible/declined, salvage-amputation accessible; no lung/regional nodemetastasis; FLASH3doses.",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "reviewed_at": "2026-12-18T09:08:41.744Z",
+      "criteria": "Current Penn Vet primary: canine soft tissue sarcoma on a limb, less than 10 cm in every dimension, any grade/subtype, prior surgery acceptable. No lung or lymph node metastasis. Owner pays initial screening; Penn Ryan covers trial treatment and monitoring. Lili Duda / vcic@vet.upenn.edu. The matcher has no tumor-size input; enforce the strict wording as a clinician-review prompt.",
       "cases": [
         {
-          "name": "source-supported candidate",
+          "name": "Limb soft-tissue sarcoma with no reported metastases",
           "patient": {
-            "cancer": "Fibrosarcoma"
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Fibrosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases",
+            "node_status": "Negative",
+            "prefs": [
+              "Radiation"
+            ]
           },
-          "expected": "review"
+          "expected": "review",
+          "unknown_contains": [
+            "tumor size strictly below (cm): 10"
+          ]
         },
         {
-          "name": "source hard contradiction",
+          "name": "Size and staging not answered; keep the strict cutoff as a screening item",
           "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Fibrosarcoma",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "tumor size strictly below (cm): 10"
+          ]
+        },
+        {
+          "name": "Confirmed nodal metastasis excludes limb FLASH cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Fibrosarcoma",
+            "metastasis": "Confirmed metastases",
+            "node_status": "Positive",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Confirmed disease but owner only wants immunotherapy",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
             "cancer": "Fibrosarcoma",
             "prefs": [
               "Immunotherapy"
@@ -5746,23 +5788,24 @@
           "expected": "exclude"
         },
         {
-          "name": "source hard contradiction",
+          "name": "A feline limb sarcoma does not qualify",
           "patient": {
+            "species": "Cat",
+            "country": "USA",
             "cancer": "Fibrosarcoma",
-            "metastasis": "Confirmed metastases"
-          },
-          "expected": "exclude"
-        },
-        {
-          "name": "source hard contradiction",
-          "patient": {
-            "cancer": "Fibrosarcoma",
-            "node_status": "Positive"
+            "prefs": [
+              "Radiation"
+            ]
           },
           "expected": "exclude"
         }
       ],
-      "selection_sha256": "f31fc262600db59711b398d0f101e5782422eeb4d1128122dc7ffe04605a47c2"
+      "selection_sha256": "e91e999283f671627f82d3e2397c17345bc5e717b66b7aa805c611a675452b46",
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261218T030318-0500-ebe4c962",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_ref": "research/audit-runs/daily-20261218T030318-0500-ebe4c962/evidence/penn-urothelial-hs-current.txt",
+      "previous_reviewed_at": "2026-10-12T22:58:36.518292-04:00"
     },
     {
       "trial_id": "msu-sting-cmp002-solid-tumors",
