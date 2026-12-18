@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261218T030318-0500-ebe4c962",
+  "attempt_owner": "e68067539d70447691df8c449eafcf26",
+  "captured_at": "2026-12-18T07:17:00-05:00",
+  "method": "exact protocol-ID and product-name search, route preflight, and permitted official source reads",
+  "queries": [
+    "VCT24005857 OR VCT24005858 OR VCT25005915 OR VCT18004609 OR VCT26005963 veterinary",
+    "OncoFAP MMAE canine clinical trial Lodi Philochem",
+    "OncoFAP glidotin canine trial Lodi",
+    "PT001 canine oral melanoma Taiwan clinical trial",
+    "COTC033 canine clinical trial vaccine immunity Missouri"
+  ],
+  "result_refs": [
+    "turn773691588search0",
+    "turn773691588search4",
+    "turn773691588search7",
+    "turn773691588search8",
+    "turn662938572search0",
+    "turn662938572search2",
+    "turn662938572search3",
+    "turn662938572search6",
+    "turn662938572search7",
+    "turn662938572search12",
+    "turn662938572search47",
+    "turn486261160view0",
+    "turn486261160view1",
+    "turn486261160view2",
+    "turn486261160view3"
+  ],
+  "route_preflight": [
+    {
+      "url": "https://www.ospedaleveterinario.unimi.it/collaborare-con-noi-studi-di-ricerca/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://lastatalenews.unimi.it/oncologia-veterinaria-nuova-molecola-sperimentata-cani-tumori-aggressivi",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://assets.ctfassets.net/f18j4npi43lu/5qE2eAtbFbyZKYWKJgPxXn/90f325d565134ced751567da21bfcad1/Terapia_a_base_di_piccole_molecole_organiche_aventi_come_target_la_Proteina_di_Attivazione_dei_Fibroblasti__PAF__per_il_trat.pdf",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+      "decision": "no_saved_exact_restriction",
+      "opened": true
+    },
+    {
+      "url": "https://ccr.cancer.gov/comparative-oncology-program/trials/cotc033",
+      "decision": "do_not_request",
+      "opened": false,
+      "origin": "research/audit-runs/daily-20261214T030209-0500-a184f411/discovery-primary-01.json"
+    }
+  ],
+  "decisions": [
+    {
+      "issue_ids": [
+        "full_protocol:usa-vos-vct24005857-nasal-ect",
+        "full_protocol:usa-vos-vct24005858-bone-ect",
+        "full_protocol:usa-vos-vct25005915-pd1-get",
+        "full_protocol:usa-vos-vct18004609-ect-il12",
+        "full_protocol:usa-vos-vct26005963-osa-ect-cementoplasty"
+      ],
+      "state": "BLOCKED",
+      "reason": "No new exact-ID VOS or hospital primary notice was found; ambiguous thresholds and unnamed sites remain uncorrected."
+    },
+    {
+      "issue_id": "full_protocol:eu-it-unimi-oncofap-mmae",
+      "state": "BLOCKED",
+      "reason": "Official sources prove OncoFAP glidotin is the same GlyPro-MMAE product, but the live owner protocol conflicts with a 2026 University article saying Phase I-II has finished."
+    },
+    {
+      "issue_id": "full_protocol:taiwan-protect-pt001-oral-melanoma",
+      "state": "BLOCKED",
+      "reason": "No separate current named-site primary notice or site-specific cost/open-slot evidence was found."
+    },
+    {
+      "issue_id": "full_protocol:csu-cotc033-vaccine-immunity",
+      "state": "BLOCKED",
+      "reason": "Missouri still says enrolling and supplies full local terms, but other official records say finished and no dated reopening notice resolves the conflict."
+    }
+  ],
+  "catalog_change": false,
+  "outreach": false
+}
