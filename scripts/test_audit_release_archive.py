@@ -26,9 +26,8 @@ class FakeReleases:
     def assets(self, release):
         return [a for a, _ in self.bodies.values() if a["release_id"] == release["id"]]
 
-    def upload(self, tag, path):
+    def upload(self, release, path):
         self.uploads += 1
-        release = self.find(tag)
         asset = {"id": self.uploads, "name": path.name, "size": path.stat().st_size,
                  "state": "uploaded", "release_id": release["id"]}
         self.bodies[asset["id"]] = (asset, path.read_bytes())
@@ -37,9 +36,10 @@ class FakeReleases:
         body = self.bodies[asset["id"]][1]
         path.write_bytes(body[:-1] if self.corrupt else body)
 
-    def publish(self, tag, notes):
+    def publish(self, release, notes):
         self.publishes += 1
-        self.releases[tag]["draft"] = False
+        release["draft"] = False
+        return release
 
 
 class ReleaseStorageTests(fixtures.ArchiveInventoryTests):
@@ -105,7 +105,7 @@ class ReleaseStorageTests(fixtures.ArchiveInventoryTests):
         wrong.write_bytes(PROBE)
         head = self.git("rev-parse", "HEAD").stdout.decode().strip()
         api.create(PROBE_TAG, head, True)
-        api.upload(PROBE_TAG, wrong)
+        api.upload(api.find(PROBE_TAG), wrong)
         with self.assertRaisesRegex(ValueError, "unexpected release assets"):
             backup(api, PROBE_TAG, p, head)
         self.assertEqual(api.uploads, 1)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+from urllib.parse import quote
 
 from audit_storage_report import ROOT, PREFIX, CONTROL, export_archive, inventory
 from check_evidence_keys import GOOGLE_API_KEY
@@ -73,26 +75,65 @@ class Releases:
         return subprocess.run(["gh", *args], check=True, stdout=output or subprocess.PIPE,
                               stderr=None).stdout
 
+    def get(self, release_id):
+        result = json.loads(self.gh("api", f"repos/{self.repo}/releases/{release_id}"))
+        return {k: result[k] for k in ("id", "tag_name", "draft", "html_url")}
+
     def find(self, tag):
         rows = self.gh("api", "--paginate", f"repos/{self.repo}/releases?per_page=100",
                        "--jq", ".[] | {id,tag_name,draft,html_url} | @json")
         found = [r for r in map(json.loads, rows.splitlines()) if r["tag_name"] == tag]
         if len(found) > 1:
             raise ValueError("ambiguous release identity")
-        return found[0] if found else None
+        if found:
+            return self.get(found[0]["id"])
+        # CLI lookup can resolve draft releases even when the REST list does not.
+        result = subprocess.run(["gh", "release", "view", tag, "--repo", self.repo,
+                                 "--json", "databaseId,tagName,isDraft,url"],
+                                capture_output=True, text=True)
+        if result.returncode:
+            error = result.stderr.strip().lower()
+            if "not found" in error or "http 404" in error:
+                return None
+            raise ValueError("release lookup failed, refusing to create duplicate")
+        return self.get(json.loads(result.stdout)["databaseId"])
 
     def create(self, tag, head, probe):
         title = "Audit archive storage probe (technical, not an audit)" if probe else tag
-        self.gh("release", "create", tag, "--repo", self.repo, "--target", head,
-                "--title", title, "--notes", "Verified archive storage; no original files removed.",
-                "--draft", "--prerelease", "--latest=false")
-        return self.find(tag)
+        created = json.loads(self.gh("api", "--method", "POST", f"repos/{self.repo}/releases",
+            "-f", "tag_name=" + tag, "-f", "target_commitish=" + head, "-f", "name=" + title,
+            "-f", "body=Verified archive storage; no original files removed.",
+            "-F", "draft=true", "-F", "prerelease=true", "-f", "make_latest=false"))
+        result = self.get(created["id"])
+        if result["tag_name"] != tag or not result["draft"]:
+            raise ValueError("created release identity or draft state mismatch")
+        return result
 
     def assets(self, release):
         return json.loads(self.gh("api", f"repos/{self.repo}/releases/{release['id']}/assets?per_page=100"))
 
-    def upload(self, tag, path):
-        self.gh("release", "upload", tag, str(path), "--repo", self.repo)
+    def upload(self, release, path):
+        # Upload directly by release ID rather than by draft tag lookup.
+        token = os.environ.get("GH_TOKEN")
+        if not token:
+            raise ValueError("missing Actions token")
+        conn = http.client.HTTPSConnection("uploads.github.com", timeout=600)
+        try:
+            url = f"/repos/{self.repo}/releases/{release['id']}/assets?name={quote(path.name, safe='')}"
+            with path.open("rb") as f:
+                conn.request("POST", url, body=f, headers={
+                    "Authorization": "Bearer " + token, "Content-Type": "application/octet-stream",
+                    "Content-Length": str(path.stat().st_size), "User-Agent": "vet-trial-audit-storage",
+                    "Accept": "application/vnd.github+json"})
+                response = conn.getresponse()
+                body = response.read()
+                if response.status != 201:
+                    raise ValueError(f"asset upload HTTP {response.status}; retain original")
+                asset = json.loads(body)
+                if asset["name"] != path.name or asset["state"] != "uploaded":
+                    raise ValueError("release upload response identity mismatch")
+        finally:
+            conn.close()
 
     def download(self, asset, path):
         # API asset ID, not arbitrary URL or name. Download actual bytes (including drafts).
@@ -100,9 +141,13 @@ class Releases:
             self.gh("api", f"repos/{self.repo}/releases/assets/{asset['id']}",
                     "-H", "Accept: application/octet-stream", output=f)
 
-    def publish(self, tag, notes):
-        self.gh("release", "edit", tag, "--repo", self.repo, "--draft=false",
-                "--latest=false", "--notes", notes)
+    def publish(self, release, notes):
+        result = json.loads(self.gh("api", "--method", "PATCH",
+            f"repos/{self.repo}/releases/{release['id']}", "-F", "draft=false",
+            "-f", "make_latest=false", "-f", "body=" + notes))
+        if result["id"] != release["id"] or result["draft"]:
+            raise ValueError("release publication response not confirmed")
+        return self.get(release["id"])
 
 
 def backup(api, tag, path, head, *, run=None):
@@ -144,7 +189,7 @@ def backup(api, tag, path, head, *, run=None):
     if not assets:
         if not release["draft"]:
             raise ValueError("published release missing expected asset")
-        api.upload(tag, path)
+        api.upload(release, path)
     verified = readback(release)
     if probe:
         if not release["draft"]:
@@ -154,8 +199,7 @@ def backup(api, tag, path, head, *, run=None):
                  + "Source commit: " + verified["source_head"] + "\n\n"
                  + "SHA-256: " + verified["archive_sha256"] + "\n\n"
                  + "Originals retained in main. Same-provider storage, not an independent backup.")
-        api.publish(tag, notes)
-        release = api.find(tag)
+        release = api.publish(release, notes)
         if not release or release["draft"]:
             raise ValueError("release publication not confirmed")
         if readback(release) != verified:
