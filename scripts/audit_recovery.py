@@ -109,7 +109,7 @@ def record_progress(root, record, owner, now, stage, checkpoint, reason, report)
         attempt = active_attempt(record, owner, now)
     if checkpoint:
         _, manifest = checked_checkpoint(root, record, checkpoint)
-        if manifest["phase"] != stage or not (
+        if (manifest["phase"] not in ({"validation", "publication"} if stage == "complete" else {stage})) or not (
                 timestamp(attempt["started_at"]) <= timestamp(manifest["captured_at"]) <= now):
             raise ValueError("checkpoint must match this attempt and stage")
         previous = record["checkpoint"]
@@ -119,16 +119,21 @@ def record_progress(root, record, owner, now, stage, checkpoint, reason, report)
                 raise ValueError("checkpoint would move the audit backwards")
         record["checkpoint"] = checkpoint
     if stage == "complete":
-        run_path = RUNS / record["run_id"]
-        work_path = run_path / f"attempt-{owner}"
-        if not (root / work_path).is_dir():
-            work_path = run_path
-        validation = load_json(read_input(root, str(work_path / "execution-validation.json")))
+        relative = record.get("checkpoint")
+        if not relative:
+            raise ValueError("completion requires a verified final checkpoint with execution gate and report")
+        segment, manifest = checked_checkpoint(root, record, relative)
+        if (manifest["phase"] not in {"validation", "publication"}
+                or "execution-validation.json" not in manifest["files"]):
+            raise ValueError("completion requires the final execution gate inside the verified checkpoint")
+        validation = load_json(read_input(segment, "execution-validation.json"))
         if (validation.get("run_id") != record["run_id"] or validation.get("status") != "PASS"
                 or validation.get("execution") != "PASS" or not validation.get("ended_at")
                 or not timestamp(attempt["started_at"]) <= timestamp(validation["ended_at"]) <= now):
             raise ValueError("completion requires the final execution gate to pass")
-        check_attempt_report(root, record, owner, report)
+        expected = str((segment / "report.md").relative_to(root))
+        if report != expected or record["run_id"] not in read_input(segment, "report.md").decode():
+            raise ValueError("terminal report must be the verified final checkpoint report")
         attempt.update(status="COMPLETE", report=report)
     elif stage == "stopped":
         if not reason or not reason.strip():

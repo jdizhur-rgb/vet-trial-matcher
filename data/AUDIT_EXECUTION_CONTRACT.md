@@ -127,6 +127,25 @@ digest (`--expected-sha256 HASH`); a mismatch only proves that the stored bytes
 cannot support that attempt. Preserve the transport receipt and leave its
 clinical evidence gap open rather than reusing a different response.
 
+New runs also freeze `source_routes_at_start` for the configured master and
+fallbacks; added/current routes are included too. For insufficient sources each
+configured URL must have a real current direct request with a saved response or
+error, or a separate `withheld_routes` entry with `url`, `restriction_url`,
+`origin`, and `observed_at` matching an evidenced exact saved prohibition.
+No clinical request is authorized by a missing route if a prohibition applies.
+Preserve search results as discovery evidence, never as HTTP status or attempts.
+Use explicit native request methods (e.g. shell_curl) or web_open for a direct
+Web open; usable Web content requires web_result=usable_primary_content.
+All actual attempts, including unsuccessful ones, must finish inside the
+logical execution interval. Update ended_at only after real work concludes.
+For a completed insufficient source link the individually validated gap review
+via `gap_review_ref`; its evidence must enumerate actual attempted URLs and
+withheld URLs, and its completion decision must justify available reconciliation.
+The gate exposes unaccounted routes in `missing_official_routes` and rejects
+a completed source with any unaccounted configured route. A restriction is
+neither a visit nor clinical sufficiency. Never use this accounting as a reason
+to reopen a prohibited route.
+
 Newly verified sources may be declared in `added_source_ids`. Each must exist in
 the actual current inventory and receive the same complete current decision and
 receipt accounting. Every frozen source remains mandatory; undeclared additions,
@@ -240,6 +259,38 @@ audits and the oncology care audit do not update this journal. The primary role
 uses the existing 06:00 deadline. A recovery attempt has 180 minutes from its
 actual start. At most three owned attempts are recorded for a day.
 
+### Disk-safe startup (before any clinical request)
+
+A full checkout of historical daily audit snapshots is not necessary and may
+exhaust the executor disk. Check the actual shell, Python, Git and free disk
+space. For a new checkout use a shallow, no-checkout clone, then:
+
+```sh
+git clone --depth=1 --no-checkout https://github.com/jdizhur-rgb/vet-trial-matcher.git repo
+cd repo
+git sparse-checkout set --cone scripts data docs seo pages .github .streamlit .devcontainer research/audit-control
+git checkout main
+```
+
+For an existing clean checkout, fetch fresh main and select the same sparse
+directories instead of creating another full clone. Never delete a different
+executor's workspace or rewrite Git history. Check remote HEAD and read the
+required project instructions. After an owned claim, add the exact logical
+run directory with `git sparse-checkout add research/audit-runs/<run_id>`.
+Historical committed files needed by checkpoint/queue/evidence validation can
+be read directly from their tracked HEAD blobs when excluded by sparse checkout;
+local missing or modified artifacts are not rescued. For manual review inspect
+the exact historical file with `git show HEAD:<path>`. For mandatory matcher
+build checks, include the historical nondaily/nonmanual regression fixtures:
+
+```sh
+git ls-tree -d --name-only HEAD:research/audit-runs | grep -vE '^(daily-|manual-)' | sed 's#^#research/audit-runs/#' | git sparse-checkout add --stdin
+python scripts/audit_matcher_checks.py
+```
+
+Do not omit any clinical or validation step due to sparse checkout. Do not
+remove old evidence files to save local disk.
+
 1. Run the shell preflight and read fresh `main`. Generate a unique attempt
    owner with `python -c 'from uuid import uuid4; print(uuid4().hex)'`. From that
    snapshot run `python scripts/audit_recovery.py claim scheduled OWNER` in the
@@ -293,9 +344,13 @@ actual start. At most three owned attempts are recorded for a day.
    records the predecessor as interrupted, with the last observed stage.
 5. Run final checks, strict receipt/gap validations, test and publish approved
    data changes and verify production as usual. Run the Python execution gate
-   against the attempt workspace when recovering. Publish the gate report and
-   Russian report, then run `record OWNER complete --report PATH` and publish
-   the journal. `COMPLETE` requires the execution gate's final execution
+   against the attempt workspace when recovering. Save the finalized gate report and Russian report in a verified
+   validation/publication segment with the final receipt, then run
+   `record OWNER complete --checkpoint SEGMENT/checkpoint.json --report SEGMENT/report.md`.
+   Publish the segment and terminal journal in the same non-force CAS commit;
+   verify the remote report path and hash. Never publish a finalized checkpoint
+   as the only resumable state before marking completion. Keep the prior
+   resumable checkpoint until the terminal commit is accepted. `COMPLETE` requires the execution gate's final execution
    PASS. Keep external gaps visible. For a real failure or exhausted time
    use `record OWNER stopped --reason "actual error or time limit"`, preserving
    the latest resumable pre-final checkpoint. If a final incomplete report is

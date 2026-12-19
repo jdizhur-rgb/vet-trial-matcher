@@ -76,8 +76,11 @@ def policy_resolution_valid(item, previous, root):
     return False
 
 
+from audit_workspace import artifact_bytes, artifact_exists
+from audit_source_routes import actual_request, configured_routes, route_coverage, attempt_errors
+
 def read(path):
-    return json.loads(path.read_text())
+    return json.loads(artifact_bytes(path))
 
 
 def write(path, value):
@@ -111,7 +114,7 @@ def exists_refs(refs, root):
         if not isinstance(ref, str):
             return False
         path = root / ref
-        if not path.is_file() or path.stat().st_size == 0:
+        if not artifact_exists(path):
             return False
     return True
 
@@ -144,11 +147,11 @@ def usable_roster_response(attempt):
     digest = attempt.get("sha256")
     if (attempt.get("error") or attempt.get("barrier")
             or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
-            or attempt.get("method") == "restriction_review_no_request"):
+            or not actual_request(attempt)):
         return False
     status = attempt.get("http_status", attempt.get("status"))
     successful = type(status) is int and 200 <= status < 300
-    if attempt.get("method") == "web_open":
+    if attempt.get("method") in {"web_open", "direct_public_web_open"}:
         return attempt.get("web_result") == "usable_primary_content" and (status is None or successful)
     return successful
 
@@ -161,7 +164,7 @@ def seed_queue(root, catalog, public, now):
     issues = {iid: item for iid, item in previous.items() if item.get("state") not in RESOLVED_STATES}
     state = read(root / "data/audit_state.json").get("protocol_selection_review", {})
     prior_path = root / state.get("progress_receipt", "__missing__")
-    if prior_path.is_file():
+    if artifact_exists(prior_path):
         prior_decisions = read(prior_path)
         if isinstance(prior_decisions, dict):
             prior_decisions = prior_decisions.get("rows", [])
@@ -186,7 +189,7 @@ def seed_queue(root, catalog, public, now):
         directory = root / "research/audit-runs" / previous_run
         for name in ("trial-review-queue.json", "inherited-trial-review-queue.json"):
             path = directory / name
-            if path.exists():
+            if artifact_exists(path):
                 pending.update(read(path).get("old_pending_remaining", []))
     for trial in public:
         tid = trial["id"]
@@ -345,7 +348,8 @@ def initialize(directory, root, now, scheduled=False):
         raise ValueError("scheduled initialization must precede the morning 06:00 boundary")
     baseline = {"schema_version": 1, "run_id": directory.name, "started_at": now.isoformat(),
         "execution_deadline": deadline.isoformat(), "scheduled": scheduled,
-        "source_ids": [s["id"] for s in inventory], "catalog_ids": [t["id"] for t in catalog],
+        "source_ids": [s["id"] for s in inventory],
+        "source_routes_at_start": {s["id"]: configured_routes(s) for s in inventory}, "catalog_ids": [t["id"] for t in catalog],
         "source_dates_at_start": {s["id"]: {key: s.get(key) for key in ("last_checked", "last_checked_at")}
                                   for s in inventory},
         "public_ids": [t["id"] for t in public], "issues": queue["issues"],
@@ -407,8 +411,31 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                                      or any(not isinstance(value, dict) for value in frozen_dates.values())):
         errors.append("start-of-run source date snapshot must cover exactly the frozen inventory")
         frozen_dates = None
+    frozen_routes = baseline.get("source_routes_at_start")
+    strict_routes = frozen_routes is not None
+    if strict_routes and (not isinstance(frozen_routes, dict)
+                          or set(frozen_routes) != set(baseline["source_ids"])
+                          or any(not isinstance(v, list) for v in frozen_routes.values())):
+        errors.append("invalid frozen source-route snapshot")
+        frozen_routes = {}
+    inventory_path = root / "data/source_inventory.json"
+    inventory = {s["id"]: s for s in read(inventory_path)["sources"]} if inventory_path.is_file() else {}
+    restrictions_path = root / "data/source_access_restrictions.json"
+    restrictions = read(restrictions_path).get("routes", []) if restrictions_path.is_file() else []
+    gap_rows = {}
+    gap_ref = review.get("gap_review_ref")
+    if gap_ref:
+        from validate_audit_gap_review import validate as validate_gap
+        if not exists_refs([gap_ref], root):
+            errors.append("missing linked source gap review")
+        else:
+            gap = read(root / gap_ref)
+            gap_errors, _ = validate_gap(gap, receipt)
+            errors.extend(gap_errors)
+            gap_rows = {r["source_id"]: r for r in gap["rows"]}
     sufficient = 0
     available = []
+    missing_routes = {}
     for sid, source in sources.items():
         decision = source_reviews.get(sid, {})
         if frozen_dates is not None:
@@ -419,6 +446,23 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                     errors.append(f"{sid}: {previous_key} differs from the frozen start-of-run value")
         derived = current_source_sufficient(source, decision, root, start, end)
         sufficient += derived
+        errors.extend(f"{sid}: {e}" for e in attempt_errors(
+            source, start, end, root, strict=strict_routes))
+        routes = list(dict.fromkeys([*(frozen_routes or {}).get(sid, []),
+                                    *configured_routes(inventory.get(sid, {}))]))
+        if not derived and routes:
+            missing = route_coverage(routes, source, restrictions, root, start, end)
+            if missing:
+                missing_routes[sid] = missing
+                available.extend(f"{sid}: unaccounted official route {url}" for url in missing)
+                if source.get("processing_complete"):
+                    errors.append(f"{sid}: processing complete with unaccounted official routes")
+        if strict_routes and not derived and source.get("processing_complete"):
+            gap_row = gap_rows.get(sid, {})
+            if (gap_row.get("processing_assessment") != "external_blocker"
+                    or set(gap_row.get("evidence", {}).get("attempted_urls", [])) !=
+                    {a.get("url") for a in source.get("attempted_urls", []) if actual_request(a)}):
+                errors.append(f"{sid}: completed insufficient source requires linked, individually validated external gap")
         if source.get("content_sufficient") is not derived:
             errors.append(f"{sid}: content_sufficient differs from current evidence")
         if interim and sid in missing_source_reviews:
@@ -572,6 +616,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                         "source_sufficient": sufficient, "source_total": len(sources),
                         "issues_before": len(old), "current_issue_decisions": len(updates),
                         "pending": pending, "available_remaining": available,
+                        "missing_official_routes": missing_routes,
                         "deadline_available_remaining": deadline_remaining}, []
 
     stop = review.get("stop", {})
@@ -596,6 +641,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "issues_resolved": sum(x.get("state") in RESOLVED_STATES for x in updates.values()),
         "policy_questions_resolved": sum(x.get("state") == "POLICY_RESOLVED" for x in updates.values()),
         **routing, "available_remaining": available,
+        "missing_official_routes": missing_routes,
         "deadline_available_remaining": deadline_remaining,
         "stop_reason": reason,
         "unfinished_sources": unfinished_sources,

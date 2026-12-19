@@ -1096,3 +1096,26 @@ When the only disagreement between primary sources is inclusion of an identical
 weight boundary for the same cohort, show equality for individual screening with
 a warning, including browse results. Preserve other exclusions. Keep factual
 conflicts in the evidence queue. See [decision and scope](research/audit-runs/owner-decisions-20261217/report.md).
+
+## Daily execution integrity and disk-safe checkout — 2026-12-19
+
+The observed full checkout stopped with No space left on device. At head
+394945d03eb37c5ff3e13f26e50f1061a4743059, audit-runs occupied 2,977,646,107
+uncompressed bytes, including 1,882,959,504 bytes in segment directories.
+Identical audit blobs already deduplicate in Git; deleting paths would break
+checkpoint manifests, current evidence pointers and historical proofs without
+removing Git history. Use the sparse startup documented in the contract;
+include historical care regression fixtures for the full matcher checks.
+A skipped committed evidence file is read from its exact HEAD blob only when
+the index confirms sparse exclusion; a deleted local artifact is not rescued.
+
+The December19 final recovery receipt used search-result records as direct
+attempts and included requests after its recorded end. The prior gate accepted
+completed insufficient sources without comparing mandatory configured routes.
+Revalidation with the corrected gate fails the historical completion claim;
+retain that report, receipt and journal as recorded history, not a validated
+completion. See [technical incident and scope](docs/audit-execution-20261219-incident.md).
+New starts freeze mandatory routes, account for explicit exact restrictions,
+require real timed direct requests and linked individual gap reviews, and
+publish final report and gate in the same verified terminal checkpoint/journal
+commit. No clinical data, source dates, access restrictions or UI are changed.

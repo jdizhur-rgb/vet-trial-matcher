@@ -213,5 +213,34 @@ class CheckpointTest(unittest.TestCase):
             save(self.run, "segment-id", "sources", self.report, now=self.now)
 
 
+class SparseEvidenceTests(unittest.TestCase):
+    def test_excluded_committed_file_read_without_expanding_archive(self):
+        import subprocess
+        from audit_workspace import artifact_bytes, artifact_exists
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            def git(*args):
+                return subprocess.run(["git", "-C", str(root), *args], check=True,
+                                      capture_output=True)
+            git("init")
+            git("config", "user.email", "fixture@example.org")
+            git("config", "user.name", "Fixture")
+            p = root / "research/audit-runs/old/evidence.json"
+            p.parent.mkdir(parents=True)
+            p.write_bytes(b"committed evidence")
+            (root / "scripts").mkdir()
+            (root / "scripts/fixture").touch()
+            git("add", ".")
+            git("commit", "-m", "fixture")
+            git("sparse-checkout", "set", "--cone", "scripts")
+            self.assertFalse(p.exists())
+            self.assertEqual(artifact_bytes(p), b"committed evidence")
+            self.assertFalse(artifact_exists(p.parent / "missing.json"))
+            self.assertFalse(p.exists())
+            git("sparse-checkout", "add", "research/audit-runs/old")
+            p.unlink()
+            self.assertFalse(artifact_exists(p))  # local deletion is not sparse exclusion
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,8 @@ from zoneinfo import ZoneInfo
 
 
 from audit_execution_gate import PASSES, REGIONS
+from audit_workspace import artifact_bytes
+from audit_source_routes import actual_request, configured_routes, route_coverage
 from validate_audit_gap_review import validate as validate_gap_review
 
 
@@ -47,9 +49,9 @@ def read_input(root, name):
     if not rel.parts or rel.is_absolute() or any(x in (".", "..") for x in rel.parts):
         raise ValueError(f"expected a relative run artifact: {name}")
     raw = root / rel
-    if raw.resolve() != raw or not raw.is_file():
+    if raw.resolve() != raw:
         raise ValueError(f"expected a regular run artifact, not a link: {name}")
-    return raw.read_bytes()
+    return artifact_bytes(raw)
 
 
 def statistics(baseline, review, receipt=None):
@@ -72,7 +74,7 @@ def statistics(baseline, review, receipt=None):
             raise ValueError("receipt source is outside this run's inventory")
         reporting = {
             "sources_with_actual_request": sum(
-                any(a.get("method") != "restriction_review_no_request"
+                any(actual_request(a)
                     and a.get("completed_at") for a in row.get("attempted_urls", []))
                 for row in rows
             ),
@@ -247,12 +249,26 @@ def continuation_plan(root):
         *sorted(pending_sources - late_source_ids - set(earlier_priorities)),
         *sorted(pending_sources & late_source_ids),
     ]
+    inventory_path = root / "data/source_inventory.json"
+    inventory = {s["id"]: s for s in load_json(read_input(root, "data/source_inventory.json"))["sources"]} if inventory_path.is_file() else {}
+    restriction_path = root / "data/source_access_restrictions.json"
+    restrictions = load_json(read_input(root, "data/source_access_restrictions.json")).get("routes", []) if restriction_path.is_file() else []
+    frozen_routes = baseline.get("source_routes_at_start", {})
     source_reviews_to_finish = []
     previous_external_source_gaps = []
     for sid, item in sorted(source_reviews.items()):
         steps = item.get("remaining_available_steps") or []
         gap = gap_rows.get(sid, {})
         if not steps and gap.get("processing_assessment") == "external_blocker":
+            routes = list(dict.fromkeys([*frozen_routes.get(sid, []),
+                                        *configured_routes(inventory.get(sid, {}))]))
+            missing = route_coverage(routes, receipt_rows.get(sid, {}), restrictions, root,
+                                     timestamp(manifest["started_at"]), timestamp(manifest["captured_at"]))
+            if missing:
+                source_reviews_to_finish.append({"source_id": sid, "next_steps": [
+                    f"Resolve recorded route accounting or run exact-route preflight: {url}"
+                    for url in missing]})
+                continue
             previous_external_source_gaps.append({
                 "source_id": sid,
                 "remaining_fact": gap["completion_decision"]["remaining_fact"],

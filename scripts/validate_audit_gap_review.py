@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from audit_source_routes import actual_request
 
 CATEGORIES = {
     "source_unavailable", "roster_unestablished", "freshness_uncertain",
@@ -38,8 +39,17 @@ def validate(review, receipt):
                 errors.append(f"{sid}: missing {key}")
         evidence = row.get("evidence", {})
         source = gaps.get(sid, {})
-        recorded = {a.get("url") for a in source.get("attempted_urls", []) if a.get("url")}
+        recorded = {a.get("url") for a in source.get("attempted_urls", [])
+                    if a.get("url") and (not a.get("method") or actual_request(a))}
         urls = evidence.get("attempted_urls")
+        withheld = {a.get("url") for a in source.get("withheld_routes", [])
+                    if a.get("url") and a.get("origin") and a.get("restriction_url") and a.get("observed_at")}
+        withheld_urls = evidence.get("withheld_urls", [])
+        # Exact restrictions are separately verified against the persisted ledger by
+        # the execution gate; this review must not call them direct visits.
+        explicit_withheld = (isinstance(withheld_urls, list) and bool(withheld_urls)
+                             and set(withheld_urls) <= withheld and urls == []
+                             and source.get("opened_this_run") is False and not recorded)
         # An interruption before a request must stay distinguishable from an
         # external blocker or a source with actual attempt evidence.
         explicitly_unvisited = (
@@ -48,9 +58,11 @@ def validate(review, receipt):
             and assessment in {"executor_unfinished", "not_established"}
         )
         actual_attempts = isinstance(urls, list) and bool(urls) and set(urls) <= recorded
-        if evidence.get("source_id") != sid or not (explicitly_unvisited or actual_attempts):
+        if evidence.get("source_id") != sid or not (explicitly_unvisited or actual_attempts or explicit_withheld):
             errors.append(f"{sid}: evidence must reference actual receipt attempts or document an unvisited gap")
         if assessment == "external_blocker":
+            if source.get("withheld_routes") and set(withheld_urls) != withheld:
+                errors.append(f"{sid}: external blocker must identify every withheld route")
             # A partial label alone is never evidence that all available work finished.
             decision = row.get("completion_decision", {})
             for key in ("remaining_fact", "routes_exhausted_evidence", "available_reconciliation_done_evidence"):

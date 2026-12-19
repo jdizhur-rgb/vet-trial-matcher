@@ -172,8 +172,14 @@ os._exit(79)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["execution"])
         write(workspace / "execution-validation.json", {**validation, **summary})
-        record_progress(fresh, record, self.backup, later, "complete", None, None,
-                        str(report.relative_to(fresh)))
+        final_at = later + timedelta(seconds=1)
+        write(workspace / "execution-review.json", review)
+        save(fresh / rel_run, "segment-final", "validation", f"INCOMPLETE {rid}",
+             artifacts=["execution-validation.json"], receipt="receipt-working.json",
+             now=final_at, workdir=workspace)
+        final_path = rel_run / "segment-final"
+        record_progress(fresh, record, self.backup, final_at, "complete",
+                        str(final_path / "checkpoint.json"), None, str(final_path / "report.md"))
         self.assertEqual("COMPLETE", claim(record, self.retry, "recovery", later))
 
 

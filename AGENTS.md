@@ -2,6 +2,12 @@
 
 Read `PROJECT_OPERATIONS.md` in full before changing code, catalog data, source inventory, SEO, UI, workflows, or deployment. It is the canonical engineering and operations memory for this repository. Do not rely on chat history and do not rediscover settled architecture from scratch.
 
+For trial audits, avoid full archive checkout; use the disk-safe startup in
+`data/AUDIT_EXECUTION_CONTRACT.md` (Daily recovery journal). A fresh clone
+starts with `git clone --depth=1 --no-checkout` and sparse checkout of scripts,
+data, docs, seo, pages, configuration and research/audit-control before checkout.
+Preserve all historical evidence.
+
 ## Project purpose
 
 Vet Cancer Care Finder is a free, treatment-focused service for owners of dogs and cats with cancer. The public matcher must favor accuracy over record count and must not create false hope. A truthful “no matches” result is acceptable.

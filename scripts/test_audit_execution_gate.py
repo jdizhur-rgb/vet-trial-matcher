@@ -59,6 +59,58 @@ class ExecutionTests(unittest.TestCase):
     def test_complete_current_accounting_passes(self):
         self.assertEqual(self.check()[0], [])
 
+    def test_required_fallback_cannot_be_hidden_by_complete_processing(self):
+        self.baseline["source_routes_at_start"] = {"s": [
+            "https://example.org/trials", "https://example.org/trials?cohort=2"]}
+        self.source.update(content_sufficient=False, opened_this_run=True)
+        self.receipt["content_sufficient_total"] = 0
+        self.source["attempted_urls"][0]["url"] = "https://example.org/trials"
+        self.decision["roster_complete"] = False
+        errors, summary, _ = self.check()
+        self.assertTrue(any("unaccounted official routes" in e for e in errors))
+        self.assertEqual(summary["missing_official_routes"], {
+            "s": ["https://example.org/trials?cohort=2"]})
+        self.assertEqual(summary["execution"], "INCOMPLETE")
+
+    def test_exact_saved_hold_is_not_an_attempt_but_accounts_for_route(self):
+        url = "https://example.org/trials?cohort=2"
+        self.baseline["source_routes_at_start"] = {"s": [url]}
+        self.source.update(content_sufficient=False, opened_this_run=False,
+                           attempted_urls=[], processing_complete=True)
+        self.receipt["content_sufficient_total"] = 0
+        self.decision["roster_complete"] = False
+        (self.root / "data").mkdir()
+        hold = {"url": url, "do_not_retry": True, "origin": "evidence.json",
+                "observed_at": self.start.isoformat()}
+        write(self.root / "data/source_access_restrictions.json", {"routes": [hold]})
+        self.source["withheld_routes"] = [{**hold, "restriction_url": url}]
+        self.review["gap_review_ref"] = "gap.json"
+        gap = {"source_id": "s", "category": "source_unavailable",
+               "processing_assessment": "external_blocker",
+               "question": "Roster", "reason": "Exact prior denial", "next_action": "Recheck on allowed route",
+               "evidence": {"source_id": "s", "attempted_urls": [], "withheld_urls": [url]},
+               "completion_decision": {"remaining_fact": "Roster unknown",
+                   "routes_exhausted_evidence": "Exact only route held",
+                   "available_reconciliation_done_evidence": "No other permitted official route is configured"},
+               "unperformed_steps": []}
+        write(self.root / "gap.json", {"original_run_id": "run", "rows": [gap]})
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["execution"], "PASS")
+        self.assertEqual(summary["source_sufficient"], 0)
+        self.source["withheld_routes"][0]["origin"] = "missing-evidence.json"
+        self.assertTrue(any("unaccounted official routes" in e for e in self.check()[0]))
+
+    def test_search_only_and_late_attempt_are_not_current_requests(self):
+        self.source.update(content_sufficient=False, processing_complete=False)
+        self.decision["roster_complete"] = False
+        self.receipt["content_sufficient_total"] = 0
+        self.source["attempted_urls"][0]["method"] = "web_search_exact_public_followup"
+        self.assertTrue(any("non-request" in e for e in self.check()[0]))
+        self.source["attempted_urls"][0].update(method="direct_public_web_open",
+            completed_at=(self.end + timedelta(minutes=1)).isoformat())
+        self.assertTrue(any("outside execution window" in e for e in self.check()[0]))
+
     def test_runtime_failure_cannot_mark_execution_complete(self):
         self.review["stop"] = {
             "reason": "runtime_failure", "detail": "Connection lost",
