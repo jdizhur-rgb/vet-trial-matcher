@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "test_scope": "Existing catalog screening logic only. 23 lb exclusion exposes the effect of unresolved 11 kg / 22 lb Tufts wording; it is not proof of medical eligibility.",
+  "source_ref": "b47-00-usa-tufts-clinical-trials-00.txt",
+  "results": [
+    {
+      "example": "Weight above both published numbers; keep medical screen",
+      "patient_fields": {},
+      "observed": {
+        "confidence": "Possible match",
+        "unknown": [
+          "required minimum tumor size (cm): 2",
+          "required chemo washout days: 14",
+          "required tumor size strictly below (cm): 8",
+          "exclusion: pregnant or lactating",
+          "exclusion: autoimmune disease",
+          "exclusion: prior checkpoint inhibitor"
+        ]
+      }
+    },
+    {
+      "example": "20 lb, below both numbers",
+      "patient_fields": {
+        "weight_lb": 20
+      },
+      "observed": null
+    },
+    {
+      "example": "23 lb, inside conflicting written band",
+      "patient_fields": {
+        "weight_lb": 23
+      },
+      "observed": null
+    },
+    {
+      "example": "Unknown weight must remain a screening item",
+      "patient_fields": {
+        "weight_known": false
+      },
+      "observed": {
+        "confidence": "Possible match",
+        "unknown": [
+          "required minimum tumor size (cm): 2",
+          "required chemo washout days: 14",
+          "required tumor size strictly below (cm): 8",
+          "exclusion: pregnant or lactating",
+          "exclusion: autoimmune disease",
+          "exclusion: prior checkpoint inhibitor",
+          "minimum weight of 24.3 lb"
+        ]
+      }
+    }
+  ]
+}
