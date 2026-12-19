@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "method": "source-derived tests run against deployed application logic in repository; no admission determination",
+  "cases": [
+    {
+      "trial": "penn-flash-rt-extremity-sts",
+      "name": "source-positive: no known pulmonary/nodal metastases and local radiation considered",
+      "expected": "review",
+      "actual": {
+        "confidence": "Potential broad-treatment trial — prescreening required",
+        "unknown": [
+          "required extremity sts",
+          "required tumor size strictly below (cm): 10",
+          "exclusion: pulmonary metastasis",
+          "required study radiation has not yet been confirmed",
+          "Soft tissue sarcoma of a forelimb or hindlimb: any histologic subtype and grade may be screened. Tumor must be less than 10 cm and in a location amenable to salvage amputation; usual surgery must be infeasible or declined. No lung or regional lymph-node metastasis; anesthesia and wound-healing suitability require Penn assessment.",
+          "investigator must confirm diagnosis-specific eligibility"
+        ]
+      }
+    },
+    {
+      "trial": "penn-flash-rt-extremity-sts",
+      "name": "source-negative: confirmed metastases and positive nodes",
+      "expected": "exclude",
+      "actual": null
+    },
+    {
+      "trial": "penn-flash-rt-extremity-sts",
+      "name": "source-unknown: size must still be strictly below 10 cm",
+      "expected": "screen",
+      "actual": {
+        "confidence": "Potential broad-treatment trial — prescreening required",
+        "unknown": [
+          "required extremity sts",
+          "required tumor size strictly below (cm): 10",
+          "exclusion: pulmonary metastasis",
+          "exclusion: regional lymph node metastasis",
+          "required study radiation has not yet been confirmed",
+          "whether staging confirms no metastasis",
+          "Soft tissue sarcoma of a forelimb or hindlimb: any histologic subtype and grade may be screened. Tumor must be less than 10 cm and in a location amenable to salvage amputation; usual surgery must be infeasible or declined. No lung or regional lymph-node metastasis; anesthesia and wound-healing suitability require Penn assessment.",
+          "investigator must confirm diagnosis-specific eligibility"
+        ]
+      }
+    },
+    {
+      "trial": "penn-glioma-flash-gilvetmab-2026",
+      "name": "source-positive: receiving radiation, compatible diagnosis",
+      "expected": "review",
+      "actual": {
+        "confidence": "Possible match",
+        "unknown": [
+          "exclusion: prior gilvetmab",
+          "exclusion: anesthesia contraindicated",
+          "required study radiation has not yet been confirmed",
+          "Glioma may be established by pathology or diagnostic MRI showing a supratentorial lesion. Three FLASH radiation treatments are required, with randomization to Gilvetmab. No systemic chemotherapy or immunotherapy within three weeks and no previous Gilvetmab; anesthesia suitability and compatibility with FLASH equipment require Penn assessment."
+        ]
+      }
+    },
+    {
+      "trial": "penn-glioma-flash-gilvetmab-2026",
+      "name": "source-negative: requests Gilvetmab only and declines radiation",
+      "expected": "exclude",
+      "actual": null
+    },
+    {
+      "trial": "penn-glioma-flash-gilvetmab-2026",
+      "name": "source-unknown: diagnostic MRI/histology must confirm when form lacks evidence",
+      "expected": "review",
+      "actual": {
+        "confidence": "Possible match",
+        "unknown": [
+          "exclusion: prior gilvetmab",
+          "exclusion: anesthesia contraindicated",
+          "required study radiation has not yet been confirmed",
+          "Glioma may be established by pathology or diagnostic MRI showing a supratentorial lesion. Three FLASH radiation treatments are required, with randomization to Gilvetmab. No systemic chemotherapy or immunotherapy within three weeks and no previous Gilvetmab; anesthesia suitability and compatibility with FLASH equipment require Penn assessment."
+        ]
+      }
+    }
+  ]
+}
