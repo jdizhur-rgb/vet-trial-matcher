@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "description": "Persistent discovery inventory for veterinary oncology treatment trials. Every source is checked daily. If master_url is inaccessible or incomplete, official fallback_urls must be tried before the source is marked NOT CHECKED. Newly discovered official source pages are added even when their current lead is a duplicate, closed, ineligible or unresolved.",
   "sources": [
     {
@@ -16408,6 +16408,50 @@
       ],
       "last_check_time_basis": "actual attempt completed time",
       "last_sufficient_audit_at": "2026-12-18T03:39:03.652221-05:00"
+    },
+    {
+      "id": "canada-toronto-acc-oncology-research",
+      "name": "Toronto Animal Cancer Centre — current oncology research studies",
+      "country": "Canada",
+      "source_type": "hospital_program",
+      "master_url": "https://www.torontoacc.com/research",
+      "fallback_urls": [],
+      "required_cadence": "daily",
+      "last_checked": "2026-12-19",
+      "last_checked_at": "2026-12-19T03:32:04.044655-05:00",
+      "last_result": "reachable",
+      "content_fingerprint": "sha256:54f21269c7ecdd504460abe6ac9a040578ca76af30c14153fb18c1984d683f10",
+      "fingerprint_method": "current dated normalized visible page text",
+      "last_audit_run_id": "daily-20261219T025902-0500-46725607",
+      "last_attempts": [
+        {
+          "url": "https://www.torontoacc.com/research",
+          "started_at": "2026-12-19T03:31:58.583163-05:00",
+          "completed_at": "2026-12-19T03:32:04.044655-05:00",
+          "http_status": 200,
+          "method": "shell_curl",
+          "origin_url": "https://www.torontoacc.com/research",
+          "error": null,
+          "bytes": 360434,
+          "sha256": "2d8fd465162d22fa578b7c223fa2ef907d3302caca19842c479afa94b25d4113",
+          "barrier": null,
+          "try_number": 1,
+          "content_type": "text/html",
+          "link_inventory_file": "research/audit-runs/daily-20261219T025902-0500-46725607/evidence/b17-05-canada-toronto-acc-lead-today-00-links.json",
+          "links_total": 13,
+          "evidence_file": "research/audit-runs/daily-20261219T025902-0500-46725607/evidence/b17-05-canada-toronto-acc-lead-today-00.txt",
+          "extraction_sha256": "54f21269c7ecdd504460abe6ac9a040578ca76af30c14153fb18c1984d683f10"
+        }
+      ],
+      "last_route_used": "https://www.torontoacc.com/research",
+      "processing_complete": true,
+      "content_sufficient": true,
+      "last_run_source_finding": "Official oncology research page published seven named programs, five recruiting; all diagnostic, predictive, observational or sample-based. No therapeutic candidate established from these exact projects.",
+      "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261219T025902-0500-46725607/evidence/b17-05-canada-toronto-acc-lead-today-00.txt",
+        "research/audit-runs/daily-20261219T025902-0500-46725607/evidence/b17-transport.json"
+      ],
+      "last_check_time_basis": "actual completed attempt; no registry or catalog trial status is inferred."
     }
   ],
   "last_audit_run_id": "daily-20261218T030318-0500-ebe4c962",
