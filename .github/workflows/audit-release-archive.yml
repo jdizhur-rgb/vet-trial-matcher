@@ -1,0 +1,43 @@
+name: Verified audit release storage
+on:
+  schedule:
+    - cron: '47 10 * * 6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/audit-release-archive.yml'
+      - 'scripts/audit_release_archive.py'
+      - 'scripts/test_audit_release_archive.py'
+permissions:
+  contents: write
+concurrency:
+  group: audit-release-storage
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.repository == 'jdizhur-rgb/vet-trial-matcher' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Disk-safe fresh main (full current Git objects, sparse worktree)
+        run: |
+          git clone --depth=1 --no-checkout --branch main https://github.com/jdizhur-rgb/vet-trial-matcher.git repo
+          cd repo
+          git sparse-checkout init --cone
+          git sparse-checkout set scripts
+          git checkout --detach HEAD
+          git rev-parse HEAD
+          df -h .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test archive publication and recovery
+        working-directory: repo
+        run: python -m unittest discover -s scripts -p 'test_audit_release_archive.py'
+      - name: Verify actual storage and upload eligible completed runs
+        working-directory: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: python scripts/audit_release_archive.py

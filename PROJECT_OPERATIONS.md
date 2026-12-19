@@ -1140,3 +1140,21 @@ archive health. No current candidate passes the 14-day verified-completion
 retention rule. No deletion, history rewrite or independent archive migration
 has occurred. See [storage report](docs/audit-storage-20261219.md) and
 [exact restoration record](docs/audit-archive-20261219-restorations.json).
+
+## Interim GitHub release archive storage — 2026-12-19
+
+Owner prefers no new service/account or manual token setup. Use the existing
+public repository's **release assets**, not committed ZIP blobs, with the
+repository-scoped ephemeral GitHub Actions token. This is an interim copy
+outside the Git tree, not protection against GitHub/account loss. It preserves
+the existing public visibility of already committed evidence; there is no
+outreach or clinical change. A technical probe is intentionally kept in a
+nonpublic draft and proves upload plus actual byte readback. Only the archive
+inventory's verified 14-day eligible runs may be published as prereleases
+(not product releases or latest). Read back the ZIP/tar payload and every
+original SHA-256/Git blob digest; never overwrite an existing asset. Failed
+uploads remain drafts and fail closed. A weekly run and initial push test use a
+shallow clone with sparse checkout; no daily audit is started. No source file
+is removed, no ref history rewritten, and a release asset alone is not
+permission to migrate or prune original paths. See
+[release storage notes](docs/audit-release-storage.md).
