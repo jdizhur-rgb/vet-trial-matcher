@@ -5,6 +5,7 @@ on a public page is not permission to republish them in audit evidence.
 This targeted gate is not a replacement for GitHub secret scanning.
 """
 import argparse
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -37,6 +38,27 @@ def check_files(paths, *, redact=False):
             original = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        # New intermediate checkpoints may store references to identical JSON ledgers. Scan
+        # resolved complete streams, not just the manifest. Never rewrite a manifest.
+        if path.name == "checkpoint.json" and "exact-file-ref-v1" in original:
+            from audit_snapshot_storage import restore
+            from audit_workspace import raw_artifact_bytes
+            try:
+                manifest = json.loads(original)
+                for name in manifest.get("storage", {}).get("files", {}):
+                    payload = restore(path.absolute().parent / name, raw_artifact_bytes)
+                    count = len(GOOGLE_API_KEY.findall(payload.decode("utf-8")))
+                    if count:
+                        print(f"{path}/{name}: {count} Google API key occurrence(s) in referenced ledger")
+                        findings += count
+                        if redact:
+                            raise ValueError("referenced evidence cannot be redacted in-place")
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                # Do not print invalid data, potentially containing credentials.
+                print(f"{path}: invalid referenced checkpoint or forbidden mutation ({type(exc).__name__})")
+                if redact:
+                    raise
+                findings += 1
         matches = list(GOOGLE_API_KEY.finditer(original))
         if not matches:
             continue

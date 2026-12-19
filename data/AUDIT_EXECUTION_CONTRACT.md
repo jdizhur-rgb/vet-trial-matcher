@@ -74,6 +74,59 @@ INCOMPLETE and never replaces the durable queue. Publish it and confirm its
 remote existence before relying on it. A remote checkpoint is a report-delivery
 fallback, not permission to turn historical evidence into today's visits.
 
+### Lossless checkpoint storage and retention (2026-12-19)
+
+Intermediate checkpoints written by `audit_checkpoint.py save` reference
+byte-identical named working JSON ledgers from the current committed journal
+predecessor rather than copying them again. Changed JSON stays native text:
+Git's delta compression is more space-efficient than separate ZIP bundles.
+The manifest still hashes every logical file's original exact bytes.
+A direct reference is flattened to its original physical file in the same
+run, whose bytes and Git blob ID must match the fresh parent; never follow
+recursive reference chains. Without a committed predecessor the new checkpoint
+is self-contained. Reports, source evidence and terminal checkpoints containing
+`execution-validation.json` stay ordinary files. No change to coverage or
+dates. A failed reconstruction blocks verification.
+
+Use `python scripts/audit_checkpoint.py publish-plan SEGMENT` to obtain every
+physical file's byte length, SHA-256 and exact Git blob ID, plus the parent
+file dependencies. Stage the verified physical segment explicitly
+(`git add -f -- SEGMENT`, because required .log files can be ignored by Git)
+or transfer every planned blob through the connector. Compare the complete
+plan with the candidate tree and actual remote commit, including .log files.
+Check that every referenced file exists with its exact blob ID in the fresh remote
+parent. Publish the new segment, journal and actual new source evidence in the
+same CAS. Never recreate an omitted logical ledger by hand. Do not use `--raw`
+to avoid normal deduplication; it is a self-contained compatibility option if
+a technical blocker requires it, and that blocker must be recorded.
+
+Read a referenced logical ledger with:
+```sh
+python scripts/audit_checkpoint.py extract research/audit-runs/<run_id>/segment-<id> execution-review.json --output /tmp/unique-review.json
+```
+Use an output outside the immutable segment; `verify`, recovery, preview,
+continuation and the credential scanner understand exact references.
+
+The weekly full-integrity workflow records `python scripts/audit_storage_report.py --verify`.
+The read-only report distinguishes current tree bytes, unique uncompressed
+blob bytes, old legacy manifests, missing files, digest mismatches and
+retention candidates. It does not conflate a historical storage failure
+with a current execution result. For retention, keep all reports, unique
+clinical evidence, current data dependencies, active or incomplete runs,
+unverified terminal runs and all snapshots for at least 14 days after
+confirmed terminal completion. Older candidates require full hash validation;
+a candidate is not deletion authorization. Export only an eligible run:
+```sh
+python scripts/audit_storage_report.py --export-run <run_id> --output /external/staging/<run_id>.tar.gz
+```
+Export verifies every file and retains its original Git blob ID, SHA-256,
+journal and source commit. Local export is not independent remote storage.
+Before ever removing a path from main, independently store and read back its
+archive, prove all current and historical references resolve, verify recovery
+and validate the new main by non-force CAS. No automatic deletion or history
+rewrite; a storage destination and verified migration are separate requirements.
+Preserve legacy originals and all invalid evidence for investigation.
+
 ## Current source decisions
 
 `source_reviews` must cover every frozen `source_id` exactly once. Each row has:

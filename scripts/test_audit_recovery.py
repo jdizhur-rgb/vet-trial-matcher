@@ -72,7 +72,7 @@ class AuditRecoveryTest(unittest.TestCase):
                     "execution_deadline": self.record["attempts"][0]["deadline"],
                     "source_ids": ["first", "second"], "catalog_ids": [], "public_ids": [], "issues": []}
         review = {"run_id": rid, "source_reviews": [{"source_id": "first"}], "issue_updates": [],
-                  "leads": [], "discovery_queries": []}
+                  "leads": [], "discovery_queries": [], "fixture_padding": "abcdefghij" * 4000}
         write(self.root / journal_path(self.day), self.record)
         write(run / "execution-baseline.json", baseline)
         write(run / "execution-review.json", review)
@@ -114,6 +114,7 @@ os._exit(79)
         shutil.copyfile(self.root / journal, fresh / journal)
         segment = rel_run / "segment-before-crash"
         shutil.copytree(self.root / segment, fresh / segment)
+        self.assertTrue((fresh / segment / "execution-review.json").is_file())
         record = read_journal(fresh, self.day)
         later = self.now + timedelta(minutes=41)
         self.assertEqual("RESUME", claim(record, self.backup, "recovery", later))

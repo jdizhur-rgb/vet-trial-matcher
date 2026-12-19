@@ -41,11 +41,19 @@ def read_excluded(path):
     return git("cat-file", "blob", "HEAD:" + rel)
 
 
-def artifact_bytes(path):
+def raw_artifact_bytes(path):
     path = Path(path)
     if path.is_file():
         return path.read_bytes()
     return read_excluded(path)
+
+
+def artifact_bytes(path):
+    try:
+        return raw_artifact_bytes(path)
+    except FileNotFoundError:
+        from audit_snapshot_storage import restore
+        return restore(path, raw_artifact_bytes)
 
 
 def artifact_exists(path):

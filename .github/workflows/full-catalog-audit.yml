@@ -8,6 +8,12 @@ on:
       - 'seo/static/matcher/trials.json'
       - 'scripts/audit_preflight.py'
       - 'scripts/audit_checkpoint.py'
+      - 'scripts/audit_snapshot_storage.py'
+      - 'scripts/audit_workspace.py'
+      - 'scripts/audit_storage_report.py'
+      - 'scripts/test_audit_storage_report.py'
+      - 'scripts/check_evidence_keys.py'
+      - 'scripts/test_evidence_keys.py'
       - 'scripts/test_audit_checkpoint.py'
       - 'scripts/audit_recovery.py'
       - 'scripts/test_audit_recovery.py'
@@ -42,3 +48,6 @@ jobs:
           python scripts/audit_preflight.py
           python scripts/validate_catalog_sanitation.py
           python scripts/full_catalog_audit.py
+      - name: Inspect archival growth and historical checkpoint integrity
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python scripts/audit_storage_report.py --verify

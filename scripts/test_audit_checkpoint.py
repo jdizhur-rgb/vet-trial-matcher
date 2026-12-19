@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from audit_checkpoint import continuation_plan, save, verify
+from audit_checkpoint import continuation_plan, save, verify, publication_plan
 
 
 class CheckpointTest(unittest.TestCase):
@@ -211,6 +211,98 @@ class CheckpointTest(unittest.TestCase):
         self.write("execution-review.json", {**self.review, "run_id": "another-run"})
         with self.assertRaisesRegex(ValueError, "run ID mismatch"):
             save(self.run, "segment-id", "sources", self.report, now=self.now)
+
+
+    def test_first_snapshot_stores_changed_ledger_as_native_json(self):
+        self.review["padding"] = "abcdefghij" * 4000
+        self.write("execution-review.json", self.review)
+        result = save(self.run, "segment-first", "sources", self.report, now=self.now)
+        self.assertNotIn("storage", result)
+        self.assertEqual((self.run / "execution-review.json").read_bytes(),
+                         (self.run / "segment-first/execution-review.json").read_bytes())
+        self.assertEqual(result, verify(self.run / "segment-first"))
+
+    def test_terminal_snapshot_remains_raw(self):
+        self.review["padding"] = "abcdefghij" * 4000
+        self.write("execution-review.json", self.review)
+        self.write("execution-validation.json", {"status": "PASS"})
+        result = save(self.run, "segment-final", "validation", self.report,
+                      artifacts=["execution-validation.json"], now=self.now)
+        self.assertNotIn("storage", result)
+        self.assertTrue((self.run / "segment-final/execution-review.json").is_file())
+
+    def test_compaction_contains_no_unredacted_key(self):
+        self.review["padding"] = "abcdefghij" * 4000 + "AIza" + "a" * 35
+        self.write("execution-review.json", self.review)
+        with self.assertRaisesRegex(ValueError, "unredacted Google API key"):
+            save(self.run, "segment-secret", "sources", self.report, now=self.now)
+        self.assertFalse((self.run / "segment-secret").exists())
+
+
+class CommittedChunkReuseTests(unittest.TestCase):
+    def test_reuse_committed_predecessor_and_fresh_sparse_checkout(self):
+        import subprocess
+        from audit_workspace import artifact_bytes
+        from audit_recovery import claim, restore
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            def git(*args):
+                return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+            git("init")
+            git("config", "user.email", "fixture@example.org")
+            git("config", "user.name", "Fixture")
+            run = root / "research/audit-runs/daily-20261205T100000-0500"
+            run.mkdir(parents=True)
+            now = datetime(2026, 12, 5, 15, tzinfo=timezone.utc)
+            baseline = {"run_id": run.name, "started_at": now.isoformat(),
+                        "execution_deadline": (now + timedelta(hours=3)).isoformat(),
+                        "source_ids": [], "catalog_ids": [], "public_ids": [], "issues": [],
+                        "padding": "abcdefghij" * 4000}
+            review = {"run_id": run.name, "source_reviews": [], "issue_updates": [],
+                      "leads": [], "discovery_queries": []}
+            for filename, row in (("execution-baseline.json", baseline), ("execution-review.json", review)):
+                (run / filename).write_text(json.dumps(row))
+            (run / "receipt-working.json").write_text(json.dumps({"run_id": run.name, "sources": []}))
+            a = save(run, "segment-first", "initialized", f"INCOMPLETE {run.name}",
+                     receipt="receipt-working.json", now=now)
+            control = root / "research/audit-control/2026-12-05.json"
+            control.parent.mkdir()
+            control.write_text(json.dumps({"run_id": run.name, "checkpoint":
+                str((run / "segment-first/checkpoint.json").relative_to(root))}))
+            (root / "scripts").mkdir()
+            (root / "scripts/fixture").touch()
+            git("add", ".")
+            git("commit", "-m", "first checkpoint")
+            b = save(run, "segment-second", "sources", f"INCOMPLETE {run.name}",
+                     receipt="receipt-working.json", now=now)
+            self.assertNotIn("storage", a)
+            self.assertEqual(b["storage"]["files"]["execution-baseline.json"]["segment"], "segment-first")
+            self.assertFalse((run / "segment-second/execution-baseline.json").exists())
+            plan = publication_plan(run / "segment-second", root)
+            self.assertEqual(set(entry["path"] for entry in plan["parent_dependencies"]),
+                             {str((run / "segment-first" / name).relative_to(root)) for name in
+                              ("execution-baseline.json", "execution-review.json", "receipt-working.json")})
+            self.assertNotIn("execution-baseline.json", [Path(x["path"]).name for x in plan["publish"]])
+            git("add", ".")
+            git("commit", "-m", "second checkpoint")
+            git("sparse-checkout", "set", "--cone", "scripts")
+            self.assertFalse((run / "segment-first/execution-baseline.json").exists())
+            self.assertEqual(b, verify(run / "segment-second"))
+            self.assertEqual(json.dumps(baseline).encode(),
+                             artifact_bytes(run / "segment-second/execution-baseline.json"))
+            journal = {"run_id": run.name, "checkpoint": str((run / "segment-second/checkpoint.json").relative_to(root)),
+                       "attempts": [{"owner": "1" * 32, "status": "STOPPED"}]}
+            later = now + timedelta(minutes=41)
+            self.assertEqual(claim(journal, "2" * 32, "recovery", later), "RESUME")
+            result = restore(root, journal, "2" * 32, later)
+            self.assertEqual(json.loads((root / result["workdir"] / "execution-review.json").read_text()), review)
+            # Corrupting the physical prior reference is detected, even if
+            # a stray logical file was materialized in the second checkpoint.
+            git("sparse-checkout", "add", str(run.relative_to(root)))
+            (run / "segment-second/execution-baseline.json").write_text(json.dumps(baseline))
+            (run / "segment-first/execution-baseline.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                verify(run / "segment-second")
 
 
 class SparseEvidenceTests(unittest.TestCase):

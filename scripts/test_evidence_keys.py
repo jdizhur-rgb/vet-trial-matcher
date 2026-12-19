@@ -41,5 +41,27 @@ class EvidenceKeyTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["name"], "Clinic")
 
 
+    def test_scanner_checks_referenced_credential(self):
+        import hashlib
+        key = "AIza" + "q" * 35
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory) / "daily-fixture"
+            old, segment = run / "segment-one", run / "segment-two"
+            old.mkdir(parents=True)
+            segment.mkdir()
+            body = b"a" * 1000 + key.encode() + b"b" * 1000
+            sha = hashlib.sha256(body).hexdigest()
+            (old / "execution-review.json").write_bytes(body)
+            m = segment / "checkpoint.json"
+            m.write_text(json.dumps({"run_id": run.name, "segment": segment.name,
+                "files": {"execution-review.json": sha},
+                "storage": {"format": "exact-file-ref-v1", "files": {"execution-review.json":
+                    {"segment": old.name, "sha256": sha, "bytes": len(body)}}}}))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(check_files([m]), 1)
+            self.assertNotIn(key, out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

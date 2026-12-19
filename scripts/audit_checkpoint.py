@@ -17,6 +17,9 @@ from zoneinfo import ZoneInfo
 
 from audit_execution_gate import PASSES, REGIONS
 from audit_workspace import artifact_bytes
+from audit_snapshot_storage import deduplicate, restore as restore_reference, FORMAT, LEDGERS
+from audit_workspace import raw_artifact_bytes
+import subprocess
 from audit_source_routes import actual_request, configured_routes, route_coverage
 from validate_audit_gap_review import validate as validate_gap_review
 
@@ -99,7 +102,50 @@ def statistics(baseline, review, receipt=None):
     }
 
 
-def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, workdir=None):
+def committed_predecessor(run):
+    """Reuse only the journal's previous checkpoint from the current Git HEAD.
+
+    The caller must still prove that HEAD is the remote CAS parent. When the
+    shell cannot see that commit, checkpoint compression remains self-contained.
+    """
+    if not re.fullmatch(r"daily-(\d{8})T.*", run.name):
+        return None
+    root = run.parent.parent.parent
+    day = datetime.strptime(run.name[6:14], "%Y%m%d").date()
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+    try:
+        journal_name = f"research/audit-control/{day.isoformat()}.json"
+        record = load_json(git("show", "HEAD:" + journal_name))
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if record.get("run_id") != run.name or not record.get("checkpoint"):
+        return None
+    path = root / record["checkpoint"]
+    if (path.name != "checkpoint.json" or path.parent.parent != run
+            or not re.fullmatch(r"segment-[A-Za-z0-9][A-Za-z0-9_-]*", path.parent.name)):
+        raise ValueError("invalid predecessor checkpoint path")
+    committed = git("show", "HEAD:" + record["checkpoint"])
+    if read_input(path.parent, path.name) != committed:
+        raise ValueError("predecessor differs from committed manifest")
+    previous = verify(path.parent)
+    # Only reuse physical ledger bytes committed in the parent. Compare all
+    # potential direct targets, including flattened references in the predecessor.
+    for name in LEDGERS & previous["files"].keys():
+        owner = previous.get("storage", {}).get("files", {}).get(name, {}).get(
+            "segment", previous["segment"])
+        source = run / owner / name
+        rel = str(source.relative_to(root))
+        expected = git("rev-parse", "HEAD:" + rel).decode().strip()
+        local = subprocess.run(["git", "-C", str(root), "hash-object", "--stdin"],
+                               input=raw_artifact_bytes(source), capture_output=True, check=True)
+        if local.stdout.decode().strip() != expected:
+            raise ValueError("predecessor ledger differs from committed blob")
+    return previous
+
+
+def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, workdir=None,
+         compact_payload=True):
     run = run.resolve()
     if (not re.fullmatch(r"segment-[A-Za-z0-9][A-Za-z0-9_-]*", segment)
             or stage not in STAGES):
@@ -138,14 +184,24 @@ def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, w
         manifest["receipt"] = receipt
     data["report.md"] = (report + "\n").encode()
     manifest["files"] = {name: digest(payload) for name, payload in data.items()}
+    # Keep terminal validation/report/receipts independently readable.
+    use_compact = compact_payload and "execution-validation.json" not in data
+    previous = committed_predecessor(run) if use_compact else None
     temp = Path(tempfile.mkdtemp(prefix=".audit-checkpoint-", dir=run))
     try:
+        storage = deduplicate(segment, data, previous) if use_compact else None
+        if storage:
+            manifest["storage"] = storage
         for name, payload in data.items():
+            if storage and name in storage["files"]:
+                continue
             target = temp / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(payload)
         (temp / "checkpoint.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         temp.rename(final)
+        # Never report a saved checkpoint before reconstructing its original bytes.
+        verify(final)
     finally:
         if temp.exists():
             shutil.rmtree(temp)
@@ -166,11 +222,39 @@ def verify(directory):
         raise ValueError("checkpoint receipt is missing from its digests")
     if not set((*REQUIRED, "report.md")) <= files.keys():
         raise ValueError("checkpoint is missing required artifacts")
+    storage = manifest.get("storage")
+    referenced = {}
+    if storage is not None:
+        referenced = storage.get("files")
+        if (storage.get("format") != FORMAT or not isinstance(referenced, dict)
+                or not referenced or not set(referenced) <= set(files) or "report.md" in referenced):
+            raise ValueError("invalid deduplicated checkpoint storage index")
     for name, expected in files.items():
-        if digest(read_input(directory, name)) != expected:
+        # Even if someone materialized an extra logical ledger, verify the
+        # immutable referenced representation independently before publication.
+        if name in referenced:
+            payload = restore_reference(directory / name, raw_artifact_bytes)
+        else:
+            payload = read_input(directory, name)
+        if digest(payload) != expected:
             raise ValueError(f"checkpoint digest mismatch: {name}")
     return manifest
 
+
+def publication_plan(directory, root):
+    """List exact physical blobs and committed file dependencies, not logical paths."""
+    directory, root = directory.resolve(), root.resolve()
+    manifest = verify(directory)
+    storage = manifest.get("storage", {}).get("files", {})
+    physical = {"checkpoint.json", *(name for name in manifest["files"] if name not in storage)}
+    def entry(path):
+        body = raw_artifact_bytes(path)
+        return {"path": str(path.relative_to(root)), "bytes": len(body), "sha256": digest(body),
+                "git_blob": hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()}
+    return {"checkpoint": str((directory / "checkpoint.json").relative_to(root)),
+            "publish": [entry(directory / name) for name in sorted(physical)],
+            "parent_dependencies": [entry(directory.parent / ref["segment"] / name)
+                                    for name, ref in sorted(storage.items())]}
 
 def read_late_handoff(root, pointer, segment, manifest_name):
     name = pointer.get("actual_final_summary")
@@ -322,6 +406,14 @@ def main():
     capture.add_argument("--receipt")
     capture.add_argument("--workdir", type=Path)
     capture.add_argument("--artifact", action="append", default=[])
+    capture.add_argument("--raw", action="store_true", help="save self-contained files without deduplication")
+    extract = sub.add_parser("extract")
+    extract.add_argument("directory", type=Path)
+    extract.add_argument("name")
+    extract.add_argument("--output", type=Path, required=True)
+    plan = sub.add_parser("publish-plan")
+    plan.add_argument("directory", type=Path)
+    plan.add_argument("--root", type=Path, default=Path.cwd())
     check = sub.add_parser("verify")
     check.add_argument("directory", type=Path)
     resume = sub.add_parser("plan")
@@ -330,7 +422,22 @@ def main():
     try:
         if args.command == "save":
             result = save(args.run, args.segment, args.stage,
-                          args.report.read_text(), args.artifact, args.receipt, workdir=args.workdir)
+                          args.report.read_text(), args.artifact, args.receipt, workdir=args.workdir,
+                          compact_payload=not args.raw)
+        elif args.command == "extract":
+            manifest = verify(args.directory)
+            if args.name not in manifest["files"]:
+                raise ValueError("artifact not listed in checkpoint")
+            if args.output.exists() or args.output.is_symlink():
+                raise ValueError("refusing to overwrite extraction target")
+            if args.output.resolve().is_relative_to(args.directory.resolve()):
+                raise ValueError("extract outside the immutable checkpoint directory")
+            payload = read_input(args.directory.resolve(), args.name)
+            with args.output.open("xb") as handle:
+                handle.write(payload)
+            result = {"extracted": str(args.output), "sha256": digest(payload)}
+        elif args.command == "publish-plan":
+            result = publication_plan(args.directory, args.root)
         elif args.command == "verify":
             result = verify(args.directory)
         else:

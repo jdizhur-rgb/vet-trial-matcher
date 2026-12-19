@@ -1119,3 +1119,24 @@ New starts freeze mandatory routes, account for explicit exact restrictions,
 require real timed direct requests and linked individual gap reviews, and
 publish final report and gate in the same verified terminal checkpoint/journal
 commit. No clinical data, source dates, access restrictions or UI are changed.
+
+## Audit storage and historical restoration — 2026-12-19
+
+The full committed-tree inventory checked 640 checkpoints. Restore only
+artifacts whose existing committed bytes exactly match the original SHA-256;
+78 paths were restored, without modifying original manifests, reports, journals
+or clinical review dates. The resulting scan verifies 615 checkpoints, keeps 14
+legacy manifests unverified and identifies 11 invalid checkpoints with 36
+remaining missing or mismatched entries. Preserve them for investigation.
+
+A controlled Git pack benchmark rejected separately compressed ZIP snapshots:
+they increased the sample pack by 7.46 times. Use exact-file references to
+unchanged committed working ledgers, leaving changed JSON as native Git blobs.
+The December19 sample predicts a 33.23% reduction in expanded segment bytes;
+this is not a claim of the same reduction in Git's already-deduplicated pack.
+Keep terminal checkpoints self-contained; verify physical publication plans
+including ignored logs. The weekly full-integrity workflow scans retention and
+archive health. No current candidate passes the 14-day verified-completion
+retention rule. No deletion, history rewrite or independent archive migration
+has occurred. See [storage report](docs/audit-storage-20261219.md) and
+[exact restoration record](docs/audit-archive-20261219-restorations.json).
