@@ -11033,7 +11033,7 @@
     {
       "trial_id": "uf-boxer-glioma-autogenic-vaccine",
       "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
-      "reviewed_at": "2026-12-10T08:58:13.878891-05:00",
+      "reviewed_at": "2026-12-20T04:15:05.900816-05:00",
       "criteria": "UF Gainesville, набор Boxer при вероятной злокачественной глиоме по прошлому MRI и без прежнего лечения опухоли или жизнеугрожающих болезней. Порода, наличие MRI и прочие критерии подтверждаются клиникой. В финансирование входят указанные биопсия, забор узла, наркоз, госпитализация, три дозы, исследования и связанное ведение. Оплата прежнего MRI в опубликованном тексте не указана. Календарный предел не указан, телефон Neurology подтверждён.",
       "cases": [
         {
@@ -11118,20 +11118,69 @@
             "cancer": "Brain tumor / glioma"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-20 UF MRI suspicion requires clinical prescreen, including any previous treatment and serious illness",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "Boxer breed",
+            "suspected or confirmed glioma",
+            "prior brain tumor therapy",
+            "other life threatening disease"
+          ]
+        },
+        {
+          "name": "2026-12-20 UF treated with radiation for this tumor is excluded",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-20 UF missing timing and other treatment history remains uncertain",
+          "patient": {
+            "country": "USA",
+            "species": "Dog",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "I don't know",
+            "radiation": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "whether prior chemotherapy is excluded",
+            "whether prior radiation is excluded",
+            "prior brain tumor therapy",
+            "other life threatening disease"
+          ]
         }
       ],
-      "selection_sha256": "0075003fe37f757620f4d434fd8d3b2979f7a3734b9115734d9b264114b7807c",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261210T030000-0500-dd5c2abe",
+      "selection_sha256": "6cf4d16f338a3a750565da20f1ae6c5cd260b7a41b04fcfabbf058f3f3721daf",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261220T030452-0500-f3536f69",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261210T030000-0500-dd5c2abe",
-      "previous_reviewed_at": "2026-12-08T05:23:18.013148-05:00",
-      "previous_primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/uf-virginia-ohio-barc-review.json",
-      "source_read_at": "2026-12-10T07:51:29.675665-05:00",
-      "source_evidence_file": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-validation-65/recovery-evidence.json",
-      "primary_evidence_ref": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-validation-65/recovery-evidence.json",
-      "current_primary_evidence": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-validation-65/recovery-evidence.json",
-      "primary_evidence_key": "0e1873830fc392fc48f16d694f4272026fa1f460874c6d4be036cdd95ccd1d02"
+      "primary_evidence_source_run": "daily-20261220T030452-0500-f3536f69",
+      "previous_reviewed_at": "2026-12-10T08:58:13.878891-05:00",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-validation-65/recovery-evidence.json",
+      "source_read_at": "2026-12-20T03:41:44.325825-05:00",
+      "source_evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
+      "current_primary_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
+      "primary_evidence_key": "65c10c9ab9030693c4add6fa378e91b0f25ae0a81eaf962c679d67c471af98a7"
     },
     {
       "trial_id": "mvh-hifu-doxorubicin-lymphoma",
@@ -25242,7 +25291,7 @@
             "cancer": "Other solid tumor",
             "tumor_status": "Tumor still present / measurable",
             "prefs": [
-            "Chemotherapy",
+              "Chemotherapy",
               "Experimental drug"
             ]
           },
