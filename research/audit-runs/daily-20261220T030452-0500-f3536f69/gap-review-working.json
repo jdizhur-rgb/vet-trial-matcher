@@ -1135,20 +1135,27 @@
     },
     {
       "source_id": "india-actrec-comparative-oncology-program",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника india-actrec-comparative-oncology-program?",
-      "reason": "ACTREC Hindi вернул 503, разрешённый Web не показал содержимое по тому же URL. Клиническая доступность по двум вызовам не подтверждена.",
-      "next_action": "Найти независимый именной официальный маршрут ACTREC, не подменять набор проектом или вакансией.",
-      "unperformed_steps": [
-        "Найти независимый именной официальный маршрут ACTREC, не подменять набор проектом или вакансией."
-      ],
+      "category": "source_unavailable",
+      "processing_assessment": "external_blocker",
+      "question": "Опубликован ли доступный текущий ACTREC companion-animal oncology treatment protocol?",
+      "reason": "Две реальные попытки точного ACTREC URL дали 503 и timeout; протокольное содержимое недоступно.",
+      "next_action": "Перепроверить после восстановления ACTREC или публикации отдельной официальной veterinary protocol page.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "india-actrec-comparative-oncology-program",
         "attempted_urls": [
           "https://actrec.gov.in/hi/node/997"
         ],
-        "withheld_urls": []
+        "withheld_urls": [],
+        "related_evidence": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/india-actrec-comparative-oncology-program-00-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/india-actrec-comparative-oncology-program-00-0-1.json"
+        ]
+      },
+      "completion_decision": {
+        "remaining_fact": "Current ACTREC veterinary oncology protocol roster and enrollment terms remain unavailable.",
+        "routes_exhausted_evidence": "The only configured official ACTREC URL was actually requested twice and returned HTTP 503 and timeout evidence.",
+        "available_reconciliation_done_evidence": "No returned body supplied a trial identity; non-protocol ACTREC projects, jobs and human material were excluded."
       }
     },
     {
@@ -1230,14 +1237,12 @@
     },
     {
       "source_id": "australia-anzcvs-oncology-research-news",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника australia-anzcvs-oncology-research-news?",
-      "reason": "После сетевого сбоя точное новостное URL вернуло 500; клинический список из этого ответа недоступен.",
-      "next_action": "На допустимом Web-маршруте проверить то же объявление и публичные альтернативные страницы ANZCVS.",
-      "unperformed_steps": [
-        "На допустимом Web-маршруте проверить то же объявление и публичные альтернативные страницы ANZCVS."
-      ],
+      "category": "source_unavailable",
+      "processing_assessment": "external_blocker",
+      "question": "Какой текущий именованный oncology-trial roster публикует ANZCVS?",
+      "reason": "Разрешённый exact news route дал timeout и HTTP 500; document library удержан по ранее зафиксированному ограничению.",
+      "next_action": "Перепроверить после восстановления news page или новой отдельной официальной protocol page.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "australia-anzcvs-oncology-research-news",
         "attempted_urls": [
@@ -1245,7 +1250,16 @@
         ],
         "withheld_urls": [
           "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary"
+        ],
+        "related_evidence": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/australia-anzcvs-oncology-research-news-00-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/australia-anzcvs-oncology-research-news-00-0-1.json"
         ]
+      },
+      "completion_decision": {
+        "remaining_fact": "Current named ANZCVS oncology trial roster remains unavailable.",
+        "routes_exhausted_evidence": "The permitted exact news URL was actually requested twice (timeout and HTTP 500); the only other exact configured route remains withheld with recorded provenance.",
+        "available_reconciliation_done_evidence": "No usable protocol body was returned, so no secondary or search-only listing was treated as an actual visit or roster."
       }
     },
     {
@@ -1324,20 +1338,28 @@
     {
       "source_id": "australia-adelaide-fido-mammary-research",
       "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника australia-adelaide-fido-mammary-research?",
-      "reason": "Прямая ссылка на объявление FiDo перенаправила на общий College of Health (200); назначение лечения и набор FiDo на возвращённой странице не подтверждены.",
-      "next_action": "Найти действующий университетский или клинический адрес конкретно FiDo и проверить набор.",
-      "unperformed_steps": [
-        "Найти действующий университетский или клинический адрес конкретно FiDo и проверить набор."
-      ],
+      "processing_assessment": "external_blocker",
+      "question": "Существует ли текущий Adelaide FiDo mammary-cancer treatment cohort с owner intake?",
+      "reason": "Старый exact flyer перенаправляет на общий College of Health без FiDo protocol или recruitment content.",
+      "next_action": "Перепроверить после публикации нового университетского или clinic-level FiDo protocol page.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "australia-adelaide-fido-mammary-research",
         "attempted_urls": [
           "https://health.adelaide.edu.au/dame-roma-mitchell-cancer-research-laboratories/ua/media/583/fido-flyer-for-pet-owners-v9-5-apr-2023.pdf",
           "https://adelaide.edu.au/about/college/health/"
         ],
-        "withheld_urls": []
+        "withheld_urls": [],
+        "related_evidence": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/australia-adelaide-fido-mammary-research-00-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/australia-adelaide-fido-mammary-research-00-0-1.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/australia-adelaide-fido-mammary-research-00-1-0.json"
+        ]
+      },
+      "completion_decision": {
+        "remaining_fact": "Current FiDo protocol identity, treatment and owner enrollment remain unpublished at the resolved official destination.",
+        "routes_exhausted_evidence": "The exact flyer URL was actually requested twice and its redirect destination was actually fetched successfully; all three receipts are saved.",
+        "available_reconciliation_done_evidence": "The final College of Health page contains no FiDo protocol, and the legacy filename alone was not treated as current recruitment."
       }
     },
     {
