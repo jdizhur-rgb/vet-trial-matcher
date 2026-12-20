@@ -5287,11 +5287,11 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-20",
-      "last_checked_at": "2026-12-20T03:08:18.264988-05:00",
-      "last_result": "unreachable",
-      "last_http_status": 302,
-      "content_fingerprint": null,
-      "fingerprint_method": "sha256 of sorted currently saved extraction or response digests by actual URL; not proof of clinical coverage",
+      "last_checked_at": "2026-12-20T05:12:21.116499-05:00",
+      "last_result": "partial",
+      "last_http_status": 403,
+      "content_fingerprint": "sha256:036b7aae5deb79ed0d270cd74c20c801d7bae11d9e14e3e7f93ce4f654815cb2",
+      "fingerprint_method": "SHA-256 of sorted exact URL and normalized extraction digest pairs from this run; transport only.",
       "last_attempts": [
         {
           "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
@@ -5325,21 +5325,96 @@
           "evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/china-dongjun-oncology-trials-00-0-1.json",
           "links_total": 0,
           "redirect_target": "https://mp.weixin.qq.com/s/OyPK-n4iKrdQt29i_rix0A"
+        },
+        {
+          "url": "https://www.caudjlab.com/index.aspx",
+          "started_at": "2026-12-20T05:10:46.437949-05:00",
+          "completed_at": "2026-12-20T05:10:53.336189-05:00",
+          "http_status": 200,
+          "method": "shell_curl",
+          "origin_url": "https://www.caudjlab.com/index.aspx",
+          "error": null,
+          "bytes": 43889,
+          "sha256": "d3751978163eab61f7f637b1a99581d49d05fd8b9f345e24c1518dd495aabb95",
+          "barrier": null,
+          "try_number": 1,
+          "content_type": "text/html; charset=utf-8",
+          "evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-dongjun-home-0-0.json",
+          "extraction_sha256": "84bdffc330926477deec3ac9486adda0769ef661513859c8a68469e63e3ec877",
+          "links_total": 20
+        },
+        {
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=90",
+          "started_at": "2026-12-20T05:12:11.969842-05:00",
+          "completed_at": "2026-12-20T05:12:16.982452-05:00",
+          "http_status": null,
+          "method": "shell_curl",
+          "origin_url": "https://www.caudjlab.com/newdetail.aspx?id=90",
+          "error": "curl: (28) Connection timed out after 5002 milliseconds",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "barrier": null,
+          "try_number": 1,
+          "content_type": "",
+          "evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-0-0.json",
+          "links_total": 0
+        },
+        {
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=90",
+          "started_at": "2026-12-20T05:12:16.983018-05:00",
+          "completed_at": "2026-12-20T05:12:17.426578-05:00",
+          "http_status": 302,
+          "method": "shell_curl",
+          "origin_url": "https://www.caudjlab.com/newdetail.aspx?id=90",
+          "error": null,
+          "bytes": 166,
+          "sha256": "39715d3385d48ee04baf613aa0e3b728fbf0130f6abecc31234012fa61b79117",
+          "barrier": null,
+          "try_number": 2,
+          "content_type": "text/html; charset=utf-8",
+          "evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-0-1.json",
+          "links_total": 0,
+          "redirect_target": "https://mp.weixin.qq.com/s/z3opf6I_l5MC9OADgJefWw"
+        },
+        {
+          "url": "https://mp.weixin.qq.com/s/z3opf6I_l5MC9OADgJefWw",
+          "started_at": "2026-12-20T05:12:17.469993-05:00",
+          "completed_at": "2026-12-20T05:12:21.116499-05:00",
+          "http_status": 403,
+          "method": "shell_curl",
+          "origin_url": "https://www.caudjlab.com/newdetail.aspx?id=90",
+          "error": null,
+          "bytes": 195,
+          "sha256": "5b131ca14aa96311d3432b0062c7443d3b0e6346ec279bd376a75f0a76bcd5d7",
+          "barrier": "explicit_http_denial",
+          "try_number": 1,
+          "content_type": "text/html; charset=utf-8",
+          "evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-1-0.json",
+          "links_total": 0
         }
       ],
-      "last_route_used": "https://www.caudjlab.com/newdetail.aspx?id=73",
+      "last_route_used": "https://www.caudjlab.com/index.aspx",
       "notes": "Zhongnong Dongjun Laboratory oncology recruitment: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 3 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261220T030452-0500-f3536f69",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Zhongnong Dongjun Laboratory oncology recruitment: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: 新闻详细页 - 中农董军实验室 - 用户服务系统 注册 | 登录 首页 实验室 送检流程 学习园地 新闻资讯 下载专区 联系我们 登录 注册 最新新闻资讯 实验室检验课程合集 | 中农董军实验室 2026-10-22 炎症未必是细菌，培养请搭配细胞学 2026-09-16 全新上线 | 犬猫认知功能障碍症（CDS）精准诊断方案 2026-09-09 2026年度宠物医院合作赋能计划 2026-09-08 新闻资讯详情 临床招募｜犬三类肿 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "fingerprint_routes": [],
-      "last_run_source_finding": "Главный Dongjun вернул timeout затем redirect к удержанному URL. Не опубликовано читаемое содержимое; не объявляем открытыми отдельные 2026 MCT, oral SCC и OSA группы.",
+      "fingerprint_routes": [
+        "https://www.caudjlab.com/index.aspx"
+      ],
+      "last_run_source_finding": "Точный clinical master id=73 дал timeout, затем 302 к сохранённому отказу WeChat. Отдельный официальный Dongjun home текущий: три декабрьских ссылки о диагностике/осмотрах и конкретный targeted diagnostics id=90 ведёт к другому 403. Ни один из результатов не подтверждает новое активное место в прежних MCT, oral SCC, OSA группах.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/china-dongjun-oncology-trials-00-0-0.json",
-        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/china-dongjun-oncology-trials-00-0-1.json"
+        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/china-dongjun-oncology-trials-00-0-1.json",
+        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-dongjun-home-0-0.json",
+        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-0-0.json",
+        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-0-1.json",
+        "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/ind18-cau-targeted-diagnostics-1-0.json"
       ],
-      "last_check_time_basis": "Actual latest completed direct request in this receipt; transport is distinct from roster sufficiency."
+      "last_check_time_basis": "Actual latest completed direct request in this receipt; transport is distinct from roster sufficiency.",
+      "fallback_urls": [
+        "https://www.caudjlab.com/index.aspx"
+      ]
     },
     {
       "id": "china-petcura-mrna-iit",
