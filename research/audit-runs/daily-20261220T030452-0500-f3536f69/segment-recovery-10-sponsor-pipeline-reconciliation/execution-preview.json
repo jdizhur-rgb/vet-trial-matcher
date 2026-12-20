@@ -1,0 +1,865 @@
+{
+  "issues_remaining": 98,
+  "trials_with_open_issues": 93,
+  "issue_states": {
+    "OWNER_DECISION": 7,
+    "OPEN_AVAILABLE": 37,
+    "BLOCKED": 54,
+    "RESOLVED": 1
+  },
+  "blocked_by_gap": {
+    "recruitment": 12,
+    "funding": 11,
+    "eligibility": 8,
+    "identity": 5,
+    "sites": 2,
+    "source_access": 16
+  },
+  "owner_questions": [
+    {
+      "issue_id": "full_protocol:auburn-palbociclib-solid-cancers",
+      "question": "Юля, оставить общую предварительную карточку с проверкой размера у Auburn или разделить четыре AVMA-гистологии с порогом от 3 см и отдельную больничную HS-ветвь с неполными критериями?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить единый кандидатский экран и обозначить локальную проверку размера для всех групп.",
+          "Разделить четыре точно перечисленные AVMA гистологии с порогом ≥3 см и отдельную больничную HS-ветвь с индивидуальным предскринингом."
+        ],
+        "impact": "Порог и доступность меняются для маленьких измеримых опухолей и для только локально названной histiocytic sarcoma.",
+        "why_policy_insufficient": "Источники одного центра и препарата перечисляют разный набор гистологий и разную степень конкретности порога. Правило реестровой календарной даты не разрешает, к каким гистологиям применять 3 см.",
+        "material_change": "В текущем exact AVMA VCT24005818 виден числовой минимум 3 cm, в актуальном local PDF и листе отдельно назван HS без этого числа.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/global16-auburn-palbociclib-main-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/global16-auburn-palbociclib-flyer-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/avma-auburn-381754-0-1.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/avma-auburn-381754-protocol.json"
+        ]
+      }
+    },
+    {
+      "issue_id": "full_protocol:tufts-sts-fap-car-t",
+      "question": "Для Tufts оставить порог 11 кг до уточнения или в диапазоне 22–24,25 фунта показывать необходимость индивидуального скрининга?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Retain current local matcher floor of 11 kg and wait for Tufts clarification.",
+          "Flag uncertain 22–24.25 lb at Tufts for individual screening without advertising automatic eligibility; leave Davis 11 kg unchanged."
+        ],
+        "impact": "Changes whether dogs such as a 23 lb patient see the Tufts opportunity for team screening.",
+        "why_policy_insufficient": "Owner equality rule compares the same numerical threshold; 11 kg and 22 lb are genuinely different thresholds and no independent Tufts consent resolves them.",
+        "distinct_scope": "This is same-site weight units, separate from prior decision about excluding CSU 5269 from Tufts/Davis and site-specific dates."
+      }
+    },
+    {
+      "issue_id": "full_protocol:csu-brain-cart-verdinexor:weight-units",
+      "question": "Как показывать CSU glioma CAR-T между 10 lb и 10 kg, пока источники показывают разные критерии?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить порог именной CSU 5335 и показывать расхождение для индивидуального уточнения.",
+          "Помечать диапазон между двумя порогами как требующий скрининга без утверждения о соответствии."
+        ],
+        "impact": "Влияет на выдачу для собак между 10 lb и 10 kg; превышение обоих порогов не решает другие критерии.",
+        "why_policy_insufficient": "Правило равенства не применимо к разным порогам. У CSU есть два отличающихся описания графика.",
+        "material_change": "Текущий именной CSU Brain Research Center опубликован с порогом >10 kg; воспроизведена независимая запись AVMA с тем же >10 kg и проверена точная CSU 5335 API.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/csu-5335-primary-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/csu-5335-studypages-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/csu-5335-api-current-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/csu-5335-api-current-0-1.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/csu-5335-api-allowlist.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/avma-active-20713-protocol.json"
+        ],
+        "distinct_scope": "Вес и версия графика; прежний вопрос первичной MRI сохраняется отдельным."
+      }
+    },
+    {
+      "issue_id": "full_protocol:cornell-oscc-trametinib",
+      "question": "Юля: показывать ли неподтверждённые случаи только как прескрининг Cornell, сохранив подтверждение для включения?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить подтверждённый оральный SCC как условие подбора.",
+          "Отдельно обозначить доступность предварительной оценки strongly suspected при неизменном условии диагноза перед включением."
+        ],
+        "impact": "Меняет подсказку для владельцев с подозрением на диагноз; не подтверждает допуск к исследованию.",
+        "why_policy_insufficient": "Два официальных листа не разделяют эти стадии одинаковыми словами.",
+        "distinct_scope": "Предварительная оценка против включения; не общая клиническая доступность и не финансирование."
+      }
+    },
+    {
+      "issue_id": "full_protocol:ethos-epush-hsa:first-coast-recruiting-scope",
+      "question": "Юля: сохранять First Coast как заявку при точном AVMA site и противоречащей локальной разметке или пометить набор площадки неподтверждённым до датированного объявления?",
+      "choice": {
+        "kind": "status",
+        "options": [
+          "Сохранить площадку с предупреждением об отсутствии подтверждения текущей записи.",
+          "Убрать площадку из подбора до датированного местного объявления о наборе."
+        ],
+        "impact": "Решение затрагивает только Jacksonville Beach, FL и не закрывает ePUSH в других центрах.",
+        "why_policy_insufficient": "Точный AVMA теперь включает площадку, но локальный раздел остаётся Closed. Действующее старое решение исходило также из отсутствия в координирующем списке.",
+        "distinct_scope": "Локальный набор, отдельно от разбивки расходов и общего окончания VCT21005266."
+      }
+    },
+    {
+      "issue_id": "protocol_identity:umn-orbit-lymphoma",
+      "question": "Считать подтверждённый местный набор Tufts отдельной локальной фазой ORBIT или общей карточкой с жёстко раздельными местными критериями, если появится связующий идентификатор?",
+      "choice": {
+        "kind": "duplicate",
+        "options": [
+          "Оставить Tufts отдельно как локальный потенциальный вариант до подтверждения фазового ID.",
+          "После единого ID показывать одну запись с раздельными жёсткими site-specific eligibility и финансированием."
+        ],
+        "impact": "Влияет на то, будет ли собака 7.5–9.99 kg видеть Tufts и к какой площадке относится заявленное покрытие.",
+        "why_policy_insufficient": "Название и комбинация совпадают, но текущий разрешённый Minnesota index не называет фазу Tufts или её локальный протокол, а критерии расходятся.",
+        "distinct_scope": "Tufts/UMN protocol identity, отдельно от доступности и финансов в Minnesota."
+      }
+    },
+    {
+      "issue_id": "full_protocol:ethos-solid-first-line-chop-access",
+      "question": "Юля, вернуть в подбор только подтверждённую площадку CASE Boulder для первой линии SOLID или сохранить паузу до датированного подтверждения возобновления?",
+      "choice": {
+        "kind": "status",
+        "options": [
+          "Сохранить паузу для первой линии до датированного объявления о возобновлении.",
+          "Вернуть только CASE Boulder как проверенный локальный набор первой линии, без расширения остальных мест."
+        ],
+        "impact": "Отдельно влияет на доступ к стандартной CHOP у ранее не леченных собак; не меняет SOLID-Relapse.",
+        "why_policy_insufficient": "В двух сохранённых версиях первичного материала на 18 декабря расходится статус, различаются актуальные списки мест, а нынешний Metropolitan roster смешивает первую линию и рецидив.",
+        "material_change": "Новый прямой VCT, текущая версия спонсора и текущий Metropolitan отдельно подтверждают несогласованность площадок и локальных описаний.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/issue13-ethos-solid-first-line-chop-access-0-1.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-registry-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-registry-0-0-protocol.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-metropolitan-current-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-metropolitan-flyer-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-case-trials-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/solid14-case-exact-0-0.json"
+        ]
+      }
+    }
+  ],
+  "status": "CHECKPOINT_INCOMPLETE",
+  "finalized": false,
+  "queue_updated": false,
+  "checked_at": "2026-12-20T07:42:31.124667-05:00",
+  "source_sufficient": 42,
+  "source_total": 191,
+  "issues_before": 96,
+  "current_issue_decisions": 99,
+  "pending": {
+    "source_decisions": [],
+    "inherited_issue_decisions": [],
+    "discovery_region_passes": []
+  },
+  "available_remaining": [
+    "registry-avma-veterinary-clinical-trials: Перепроверить местный статус двух спорных наборов и индивидуальные протоколы с новыми признаками; сравнить каждую оставшуюся карточку.",
+    "registry-uk-vcsr: Сверить, раскрывает ли реестр дополнительные результаты после загрузки фильтров текущего списка; из публичных четырёх карточек нового набора нет.",
+    "usa-auburn-vet-clinical-trials: Проверить опубликованный местный consent, который уточняет связь порогов и HS; свежие доступные документы сопоставлены.",
+    "usa-colorado-state-vth-clinical-trials: Разобрать обе структурированные выдачи и сверить точные названия, отдельные ветви 5335/6276 и хвост CSU deadline.",
+    "usa-cornell-vet-clinical-trials: Сверить остальные страницы/категории Cornell roster и разобрать отдельный feline HSA research.",
+    "usa-johns-hopkins-cigat: Проверить именные датированные разрешённые consent отдельной когорты.",
+    "usa-lsu-vet-clinical-trials: Сверить именной действующий LSU SCC лист с расписанием, площадкой и ссылкой для владельца, если будет доступен.",
+    "usa-michigan-state-oncology-trials: Читать отдельные разрешённые Michigan State named primary trial cards и scoped cost docs.",
+    "usa-minnesota-current-clinical-trials: Найти разрешённое ясное Minnesota ORBIT site/phase approval с актуальными локальными данными.",
+    "usa-missouri-oncology-clinical-trials: Обособить все девять canonical matches по секциям и уточнить отдельное LEAH Missouri consent.",
+    "usa-nc-state-clinical-trials: Прочитать самобытные четыре листа NC State и сравнить календарь отдельно.",
+    "usa-ohio-state-current-trials: Сверить остальные видимые ссылки roster и их клиническое влияние.",
+    "usa-penn-vet-clinical-trials: Заканчивать только разрешённые clinical leaves и отдельно документировать ограничения.",
+    "usa-purdue-wcorc-clinical-trials: Искать разрешённые независимые точные primary dossiers для отдельных Purdue studies; не повторять held.",
+    "usa-tufts-clinical-trials: Продолжить пагинацию и сопоставить все именно терапевтические карточки; exact lung SBRT hold не повторять.",
+    "usa-uc-davis-vcct: Проверить глубину выдачи и независимую точную карточку Davis FAP, затем остальные именованные oncology-ветки.",
+    "usa-florida-oncology-trials: Завершить сверку каждого UF leaf (две OSA вакцины, HSA, HS, cementoplasty) без обобщения по разделу.",
+    "usa-florida-feline-oncology-trials: Сверить статус доступности и отдельные визиты с точной публичной памяткой, не повышать limited до свободных мест.",
+    "usa-georgia-clinical-trials: Сверить отдельно допустимый exact UGA primary publication по IVP и другим названным cohorts.",
+    "usa-illinois-clinical-trials: Проверить точно текущий December FAM010 PDF и остальные отдельно не завершённые формы.",
+    "usa-bluepearl-science-clinical-studies: Сверять каждую связанную с BluePearl именную карточку, включая независимые актуальные объявления, не повторять held master.",
+    "usa-virginia-tech-current-studies: Сверить точные liver и cerebral branches VT и отдельно новый dated HeEV, если опубликован; даты не переносить.",
+    "usa-wisconsin-oncology-studies: Найти отдельный разрешённый current UW названный flyer для каждой точной группы.",
+    "usa-utsw-vroc-clinical-trials: Разобрать четыре PDF отдельно, проверить идентичность treatment/access и отдельно HSA, которую общий индекс не показывает.",
+    "usa-ethos-clinical-studies: Искать доступные отдельные same trial local hospital sources; held URLs не открывать.",
+    "usa-ethos-discovery-studies: Подтвердить каждую отдельную разрешённую named partner sheet и не переносить local status.",
+    "canada-ovc-active-oncology-trials: Сверить каждую именную текущую карточку OVC и условия местного срока, включая точные HIFU/PDT.",
+    "europe-esvonc-ongoing-trials: Сопоставить отдельные ветви стран и именованные Oncowaf материалы, не превращать индекс в набор.",
+    "europe-oncowaf-clinical-trials: Сопоставить каждую видимую онкологическую карточку с актуальной именной страницей центра.",
+    "netherlands-utrecht-interventional-oncology: Проверить отдельно разрешённые именные Utrecht объявления или перечни для владельцев для двух записей; старую дату подтверждения не двигать.",
+    "switzerland-zurich-clinical-studies: Закончить сравнение трёх иных именных листов: oral vinorelbine, feline ADAM12, cardiac-base SBRT; отделить диагностику от лечения.",
+    "italy-milan-veterinary-studies: Сверить точную страницу отдельного профиля OncoFAP–MMAE и текущий screening ещё до фиксации полного покрытия.",
+    "uk-rvc-clinical-investigation-centre: Найти раздельное допустимое опубликованное clinical protocol by cohort; удержанные точные URL не повторять.",
+    "usa-kansas-state-vhc-oncology: Сверить только официальный current clinical trials roster и именную интервенцию, если опубликованы.",
+    "usa-amcny-current-clinical-trials: Использовать отдельные прямые схемы уже разрешённых независимых AMC study; master не повторять.",
+    "usa-penn-comparative-immunotherapy-trials: Сравнить разрешённые точные Penn clinical cards без обхода master hold.",
+    "australia-uq-school-veterinary-clinical-trials: Сверить точную свежую страницу Enzistat; не активировать по старой пресс-публикации.",
+    "australia-pettrials-directory: Проверить допустимый отображаемый список oncology и именные университетские ссылки, если выдача подгружается отдельно.",
+    "australia-sash-clinical-research: Сопоставить текущую именную ссылку на комбинацию с канонической когортой, набором и расходами.",
+    "australia-caninecancer-state-research-guide: Сверить точный протокол Auranofin с именными площадками и каталогом.",
+    "australia-bvsc-foundation: Разобрать отдельные ссылки проектов BVSC и точные рекрутинговые условия.",
+    "usa-barc-clinical-trials: Сверить дату каждой программы и точные дозовые/финансовые и географические условия с каталогом.",
+    "usa-penn-atherton-laboratory: Сверить обновлённое именное consent Penn Vet по местному cap при публикации.",
+    "usa-canine-cancer-alliance-research: Сверить десять упомянутых площадок по именному актуальному локальному набору; Stamford/VCCS scope не переносится.",
+    "usa-vrcco-clinical-trials: Сверить отдельный разрешённый VRCCO site-specific protocol document, не повторять master.",
+    "usa-wsu-vth-clinical-studies: Нужны отдельные допустимые именные местные карточки; не расширять known exact hold.",
+    "china-dongjun-oncology-trials: Войти только в независимо опубликованный новый Dongjun clinic-level protocol с датой/идентификатором для названной гистологии; не повторять две exact denied WeChat ссылки.",
+    "china-petcura-mrna-iit: Сверить каждую клинику по текущей версии локатора и местные правила о замороженной ткани и расходах отдельно; удержанный корпоративный маршрут не запрашивать.",
+    "usa-nci-comparative-oncology-trials: Сопоставить дословные COTC IDs с разрешёнными отдельными institution owners и датами.",
+    "japan-university-of-tokyo-vmc-clinical-research: Разобрать именные онкологические ссылки и сформировать фактический roster сравнения.",
+    "japan-kamogawa-oncology-news: Сверить по текущему multicenter protocol дополнительные местные условия и нынешний срок, без переноса контактов других сайтов.",
+    "japan-yamaguchi-vmc-clinical-trials: Проверить полный список именных ветвей, дату и финансовые условия anti-CD20.",
+    "japan-veterinary-cancer-society-clinical-trials: Извлечь именные онкологические объявления из раздела 本文 и сверить с независимыми сайтами площадок.",
+    "japan-jsamc-current-clinical-trials: Установить альтернативную клиническую страницу JSAMC/iCAT и точно сверить HIFU.",
+    "global-vettrials-directory: Сверить клинические leads из страниц API с первичными карточками; убрать нерелевантные виды и наблюдения.",
+    "canada-saskatchewan-wcvm-research-requests: Установить актуальные календарь и условия для каждого лучевого протокола по сегодняшней странице и именным материалам.",
+    "usa-veterinary-cancer-care-clinical-trials: Подтверждать только отдельные допустимые именованные клинические листы организации.",
+    "japan-jvcog-current-clinical-trials: Проверить другие независимо опубликованные актуальные японские именные терапевтические протоколы; даты удержаний не восстанавливать по догадке.",
+    "brazil-usp-loct-oncolytic-virus-program: Если найдётся отдельно опубликованный разрешённый набор, сверить точное исследование по публичному собственному протоколу.",
+    "japan-nvlu-vmc-clinical-research: Сверить именной BVNU/BCNU лист на датированное продление и ранжировать отдельные текущие источники.",
+    "brazil-estima-coe-clinical-studies: Проверить именные публикации клинического исследования Estima, отдельно от сайта услуг.",
+    "france-alfort-innovative-clinical-trials: Сверить отдельно именные листки обоих проектов, статус, полные критерии и даты.",
+    "france-oniris-biokera-osa-trial: Сверить с датированным материалом текущего спонсора и площадок, не активировать по старому обращению.",
+    "sponsor-evvivax-clinical-trials: Искать независимо датированные именные Pisa объявления на каждый существующий протокол.",
+    "sponsor-curelab-veterinary-research: При появлении датированного owner-facing recruitment сравнить не объединяя ElenaVet и человеческие исследования.",
+    "india-the-cancer-vet-clinical-trials: Проверить именные официальные проекты клиники по прямым ссылкам и отдельному поиску.",
+    "japan-hokkaido-vmth-clinical-research: Сверить отдельную точную публичную листовку по тому, какие не-меланомные группы реально активны и за какие расходы отвечает клиника.",
+    "usa-florida-neurology-clinical-trials: Сверить именные материалы и владельческие расходы Boxer study без расширения на другие породы.",
+    "sponsor-leah-labs-clinical-trial: Проверить самостоятельные Missouri and Ohio LEAH site terms separately; do not transfer the Minnesota dose cohorts or proof of active local intake.",
+    "usa-oklahoma-state-clinical-trials: Искать отдельный разрешённый named Oklahoma oncology clinical protocol; не копировать исторический статус.",
+    "usa-veterinary-oncology-services-trials: Сверять только разрешённые точные AVMA документы; не обходить сохранённые VOS ограничения.",
+    "italy-bologna-oncology-clinical-trials: Восстановить действие каждого протокола по точным ссылкам; не смешивать гетерологичную и аутологичную вакцины.",
+    "usa-mars-veterinary-health-clinical-trials: Извлечь public study data из сохранённого JSON без доступа к закрытому маршруту, разобрать независимые BluePearl/VCA/Ethos clinical leaves.",
+    "uk-valirx-animal-health: Перепроверить будущие именные объявления, не считать набором призыв сотрудничать.",
+    "belgium-ghent-small-animal-clinical-research: Сверить остальные видимые исследования списка и клинический статус двух разных программ хирургической визуализации.",
+    "germany-lmu-small-animal-research: Установить реальный именной материал Palladia и проверить его точный дизайн; не считать ошибочный ответ содержанием Palladia.",
+    "germany-dvg-veterinary-clinical-studies: Разобрать отдельно текущие именные ссылки Цюриха и отделить датированную лучевую когорту от диагностических проектов.",
+    "uk-edinburgh-small-animal-clinical-trials: Разобрать именные ссылки и датированные статусы исследования при университетской программе.",
+    "sponsor-akston-oncology-pipeline: Найти именной датированный публичный Purdue consent по AKS-619d и реальный site scope; не повторять удержанные точные маршруты.",
+    "usa-metropolitan-vet-current-trials: Сверить официальное именное описание Cleveland East bladder и отдельные HIFU источники, не подменять сайтом Akron.",
+    "sponsor-elias-clinical-studies: Не запрашивать удержанный ECI/chemo URL; если появится разрешённый именной документ этой группы, сравнить с текущим статусом.",
+    "fr-armonia-current-clinical-studies: Искать отдельный опубликованный первичный протокол/партнёрскую клиническую карточку без возврата к hold URL.",
+    "fr-vetagro-cicv-current-studies: Разобрать остальные протоколы списка и подтвердить статус, расходы, контакт WOOF-01.",
+    "foundation-mibagents-canine-trials: Сверить в пределах разрешённого независимый опубликованный протокольный путь MIB listings и оставшееся фактическое перенаправление.",
+    "india-actrec-comparative-oncology-program: Найти независимый именной официальный маршрут ACTREC, не подменять набор проектом или вакансией.",
+    "sponsor-aurelius-biotherapies-pilot: Проверить именной пилот, площадку, критерии и источник оплаты отдельно от общего описания.",
+    "new-zealand-kode-veterinary-sciences-trials: Установить точное согласие/протокол кошачьей группы и её собственную площадку без тиражирования FAQ.",
+    "uk-ukri-antigenesis-canine-immunotherapy-project: Проверять разрешённое именованное сообщение испытательной площадки, не грант как roster.",
+    "uk-cambridge-veterinary-clinical-trials: Искать независимую и точную датированную публикацию по конкретной canine/feline Cambridge когорте.",
+    "australia-anzcvs-oncology-research-news: На допустимом Web-маршруте проверить то же объявление и публичные альтернативные страницы ANZCVS.",
+    "sponsor-vmd-sciences-clinical-studies: Сверить только конкретные именованные клинические страницы VMD, если сейчас опубликованы.",
+    "sweden-slu-oxc101-canine-oncology: Проверить именной owner recruitment в SLU и отдельно датированную локальную бразильскую когорту.",
+    "australia-dog-oncology-group-cancv: Сравнить любой новый официально опубликованный trial и eligibility для направления из-за рубежа отдельно от коммерческого доступа.",
+    "spain-auna-oncology-clinical-studies: Сверить текущие именные объявленные протоколы Aúna отдельно, а не из общей инфостраницы.",
+    "spain-ucm-mammary-oncology-studies: Искать именное датированное открытие, точный препарат и условие финансирования; не приписывать UCM программы Instituto VOC.",
+    "brazil-usp-onvex-precision-oncology: Сверить разрешённый отдельный hospital trial с точной связью ONVEX и именованной терапией.",
+    "sponsor-therajan-egfr-her2-trial: Сверить каждую новую локальную площадку отдельно; не подменять локальные цены или eligibility общим FAQ.",
+    "japan-vmdp-clinical-development: Найти отдельные разрешённые протоколы VMDP с их исследовательскими ID и не переносить места коллег.",
+    "japan-yamaguchi-mizuno-clinical-trials: Проверить живой текст каждого клинического листка и не переносить результаты anti-PD-1 на anti-CD20.",
+    "japan-tokyo-maeda-clinical-research: Сверить точную активную группу сорафениба, каждую именную текущую ссылку и опубликованные сроки.",
+    "australia-thekids-sarcoma-gel-research: Проверить публикации института и Perth Veterinary Specialists на действующую отдельную когорту.",
+    "australia-adelaide-fido-mammary-research: Найти действующий университетский или клинический адрес конкретно FiDo и проверить набор.",
+    "jp-jasmine-oncology-studies: Проверить именованные принимающие протоколы JASMINE и их текущие условия.",
+    "tw-gongwin-animal-oncology: Найти отдельное разрешённое официальное participant study либо местный реестр с точным совпадением sponsor/project.",
+    "kr-namc-solid-tumor-study: Сверить отдельный разрешённый именованный корейский протокол NAMC или копию именно этой когорты с подтверждённым происхождением.",
+    "in-ivri-oncology-research: Проверить, есть ли отдельный актуальный официальный протокол набора владельческих собак.",
+    "au-aacf-research: Сверить датированные primary clinical calls непосредственных центров и не переносить исторический исход.",
+    "global-pettrialfinder-secondary: Индивидуально сопоставить видимые именные leads с первичными сайтами; не применять общие цифры как roster.",
+    "usa-calusa-uconn-study-signal: Найти независимый официальный именной протокол Calusa/UConn и сверить идентификатор, критерии, площадку и набор.",
+    "usa-familiar-therapeutics-pipeline: Проверить наличие независимого местного согласия/датированной поправки по первичным расходам, не подменять одно обещание другим.",
+    "korea-vaxcell-animal-oncology-platform: Искать точное первичное 모집 объявление с площадкой и протоколом mammary; approval не заменяет набор.",
+    "directory-dogcancertcc-clinical-trials: Сверять точные AMC neobladder и resiniferatoxin по разным официальным источникам; не переносить лечение между ними.",
+    "south-africa-saaca-research-foundation: Проверить актуальную страницу конкретного проекта University of Pretoria, отдельно от сайдбара услуг.",
+    "japan-icat-translational-cancer-research: Проверить фактические разрешённые конечные страницы и отдельные ветеринарные протоколы.",
+    "brazil-ufpel-electroporation-oncology-project: Сверить отдельное разрешённое hospital recruitment объявление UFPel по той же когорте.",
+    "tw-protectvac-pt001-recruitment: Сверить полный текущий список мест спонсора и отдельный local intake; не переносить Fur Baby финансирование.",
+    "tw-evergreen-ntu-il15-recruitment: Сверить датировку Evergreen, независимый первичный материал NTU и клинический статус проекта.",
+    "at-vetmeduni-feline-lymphoma-study: Проверить текущий список Vetmeduni и страницу группы на предмет именного действующего протокола.",
+    "es-hifasvet-oncology-research: Сверить датированную owner outreach-free объявленную карточку Hospital Mediterráneo/Clinica Surbatán или результаты exact phase II.",
+    "no-immuvera-nebumet-development: Найти самостоятельный clinic-level study ID и местный опубликованный набор; не присваивать странам статусы по пресс-релизу.",
+    "pl-sggw-nanooncology-research: Проверить именное действующее clinical-owner объявление SGGW при появлении; не включать доклинику.",
+    "uk-liverpool-dogfight-glioma-trial: Проверить именной owner protocol DOG-FIGhT на фактический набор, даты и географию; не смешивать с Dallas.",
+    "usa-cuvs-stamford-clinical-trials: Сверить именные проекты и отдельные клинические ссылки; исключить меню средств записи/консультаций.",
+    "spain-instituto-voc-clinical-trials: Проверить четыре разные когорты на текущую датированную запись и точный статус AB07008; не выдавать общую надпись Abiertos за новое место.",
+    "france-envt-companion-clinical-research: Проверить текущий именной ECVD/ENVT объявленный oncology protocol в допустимом официальном разделе.",
+    "avammune-resources: Сверить exact UQ protocol Enzistat отдельно от technology papers.",
+    "mt3-clinical-news: Не активировать US по новости 2023; искать отдельный датированный owner recruitment или current VCT при появлении.",
+    "canivax-clinical-development: Проверить именные британские площадки, протокол, текущий набор и точные условия доступа.",
+    "singapore-nus-msc-5fc-chemoimmunotherapy: Найти отдельный разрешённый клинический протокол NUS/Vet partner, различить прежние результаты и новый набор.",
+    "usa-first-coast-clinical-studies: Сверить статус Jacksonville Beach с датированным подтверждением и решением Юли; до этого не переносить набор или условия других центров.",
+    "usa-case-ethos-epush-clinical-study: Проверить отдельно датированное местное подтверждение доступности; арбитраж общей даты не изменяет site scope.",
+    "netherlands-utrecht-owner-trial-index: Сверить именные status/плату для каждой локации Utrecht, включая отдельную oncolytic OSA.",
+    "china-zhejiang-zijingang-vjt301-recruitment: При наличии другого независимо опубликованного именного источника клиники сверить идентификатор, сроки и критерии; точный Weibo не открывать.",
+    "korea-vetclinicals-study-recruitment: Разобрать доступные именные ссылки корейского индекса в исходном языке.",
+    "usa-uc-davis-toedebusch-lab-trials: Найти отдельный точный разрешённый lab-sponsored participant protocol for active scope.",
+    "japan-gifu-vmc-neurology-clinical-trials: Сопоставить соответствующий NVLU BCNU лист и проверить, есть ли документированное продление после 31.03.2026.",
+    "belgium-liege-companion-clinical-trials: Проверить отдельную точную Liège именованную клиническую страницу и не переносить Leuven/Ghent.",
+    "foundation-morris-penn-urothelial-gilvetmab-rt: Найти точный разрешённый Penn urothelial gilvetmab + RT protocol или registry ID.",
+    "australia-selvax-veterinary-clinical-development: По точному имени Selvax проверить сайт клинической площадки и отдельный протокол набора.",
+    "japan-nagai-clinical-announcements: Проверить каждое именное новое сообщение и точные даты; не переносить исторический PDF на новые когорты.",
+    "chile-uchile-anid-canine-mammary-pipeline: Проверить разрешённый именной проект ANID и открытие набора со свежим документом.",
+    "usa-umn-modiano-lab-clinical-roster: Найти отдельное независимое разрешённое ORBIT owner study с лечением, не использовать shortcut для доступа к удержанному URL.",
+    "usa-vsh-north-county-clinical-studies: Сопоставить именные bladder/combination карточки по текущему протоколу и проверить все остальные онкологические разделы отдельно.",
+    "usa-wvrc-waukesha-clinical-studies: Завершить разбор остальных именных разделов WVRC и отдельно сверить условия оплаты Waukesha.",
+    "usa-penn-vet-cancer-center-clinical-trials: Сверить каждый текущий именной блок Penn и отдельно опубликованные сроки и покрытия.",
+    "full_protocol:csu-brain-cart-verdinexor",
+    "full_protocol:ethos-mimic-osa-lung",
+    "full_protocol:leah-bcell-cart-2026",
+    "full_protocol:spain-puchol-reachglio-2026",
+    "full_protocol:taiwan-protect-pt001-oral-melanoma",
+    "full_protocol:china-petcura-personalized-mrna-iit-2026",
+    "full_protocol:tufts-cotc034-osa-funded-amputation-2026",
+    "full_protocol:eu-ch-large-tumor-lattice-sbrt",
+    "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
+    "full_protocol:it-turin-meravax-visceral-cardiac-hsa",
+    "full_protocol:uk-liverpool-dogfight-glioma-ferumoxytol-rt",
+    "full_protocol:jp-vsec-ucc-mogamulizumab-radiation",
+    "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
+    "full_protocol:csu-sarcoma-engineered-tcells",
+    "full_protocol:wisc-ptcl-90y-nm600-rpt",
+    "full_protocol:purdue-hifu-lymphoma",
+    "full_protocol:msu-hs-quasiorganelle",
+    "full_protocol:jp-yamaguchi-canine-lymphoid-anti-cd20",
+    "full_protocol:jp-hokkaido-canine-oral-melanoma-anti-pdl1",
+    "full_protocol:utsw-hsa-temozolomide-propranolol",
+    "full_protocol:wsu-sts-local-immunotherapy",
+    "full_protocol:vt-sts-histotripsy-before-resection-2026",
+    "full_protocol:eu-fr-oral-intratumoral-immunotherapy",
+    "full_protocol:eu-it-unimi-oncofap-mmae",
+    "full_protocol:korea-vaxleukin15-mammary-2026",
+    "protocol_identity:lsu-scc-intratumoral-chemo",
+    "full_protocol:msu-feline-mammary-met",
+    "full_protocol:eu-pt-chemodectoma-microwave",
+    "full_protocol:csu-brain-chemo",
+    "full_protocol:mizzou-osa-carboplatin-timing",
+    "full_protocol:ncsu-canine-sts-xcsgel",
+    "full_protocol:ncsu-feline-oral-pivot-c",
+    "full_protocol:ncsu-mammary-inspire",
+    "full_protocol:ethos-solid-relapse",
+    "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+    "full_protocol:au-melbourne-hsa-autologous-vaccine-multicenter",
+    "full_protocol:purdue-bladder-pdl1-vinblastine-deracoxib",
+    "Сверить VCT18004609 и текущий набор по точным площадкам.",
+    "Проверить официальный именной источник площадки: VCT26005984.",
+    "Проверить официальный именной источник площадки: VCT26005953.",
+    "Finish institution or scope reconciliation for VCT21005334; candidate IDs ['ethos-mimic-osa-lung'].",
+    "Finish institution or scope reconciliation for VCT25005880; candidate IDs ['ethos-solid-first-line-chop-access'].",
+    "Finish institution or scope reconciliation for VCT26005951; candidate IDs ['ncsu-canine-ucc-il12'].",
+    "Finish institution or scope reconciliation for VCT26005952; candidate IDs ['jhu-cigat-osa-cryo-immunotherapy-2026'].",
+    "Finish institution or scope reconciliation for VCT26005971; candidate IDs ['usa-vsnt-vct26005971-hsa-combination-chemotherapy'].",
+    "Finish institution or scope reconciliation for VCT26005964; candidate IDs ['csu-aml-trametinib'].",
+    "Finish institution or scope reconciliation for VCT26005966; candidate IDs ['wsu-sts-local-immunotherapy', 'castr-vrcco-sts-tcell-engager'].",
+    "Проверить именной первичный протокол DeepScan в Port Orange и подтвердить, назначается ли лечение.",
+    "Найти отдельную действующую clinical-trial выдачу VCA или именные больничные карточки.",
+    "Найти независимое именное университетское описание ANCHORS/TUAT с кодом и условиями назначения; не приписывать всем клиникам протокол CT002.",
+    "Сверить датированный действующий HeEV recruiting notice или дату закрытия; старый consent не создаёт новую карточку.",
+    "Проверить датированную локальную VOC запись по этому точному протоколу перед любым включением в каталог.",
+    "Проверить датированную локальную VOC запись по этому точному протоколу перед любым включением в каталог.",
+    "Проверить датированную локальную VOC запись по этому точному протоколу перед любым включением в каталог.",
+    "Проверить датированную локальную VOC запись по этому точному протоколу перед любым включением в каталог.",
+    "Допустимый текущий именной protocol or site owner statement confirming VJT301 intake and calendar.",
+    "Допустимая точная clinical primary Calusa/UConn с идентификатором, условиями и датой; исходное объявление не считалось прочитанной страницей.",
+    "Найти только отдельную датированную именную карточку или registry ID, если опубликован.",
+    "Сверить только по exact Melbourne 35274, не считать грант отдельным набором."
+  ],
+  "missing_official_routes": {},
+  "deadline_available_remaining": [
+    {
+      "record_id": "uk-rvc-insulinoma-toceranib",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.rvc.ac.uk/research/projects/toceranib-phosphate-therapy"
+      ]
+    },
+    {
+      "record_id": "umn-lyra3",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials"
+      ]
+    },
+    {
+      "record_id": "ill-osa-immuno",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.illinois.edu/research/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "vt-osa-standard",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://research.vetmed.vt.edu/clinical-trials/current-studies/amputation-and-chemotherapy-for-osteosarcoma.html"
+      ]
+    },
+    {
+      "record_id": "umn-melanoma-mab",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/oral"
+      ]
+    },
+    {
+      "record_id": "msu-sting-solid",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://cvm.msu.edu/hospital/services/oncology/clinical-trials-2"
+      ]
+    },
+    {
+      "record_id": "csu-bcell-immunomod",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical-trials/safety-and-biologic-effects-of-intranodal-injection-of-a-nonspecific-immunomodulator-in-canine-b-cell-lymphoma/"
+      ]
+    },
+    {
+      "record_id": "csu-bcell-study",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-brain-chemo",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "wisc-ctla4",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vetmed.wisc.edu/"
+      ]
+    },
+    {
+      "record_id": "ethos-gilvetmab-melanoma",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ethosvet.com/clinical-study/melanoma-treatment-study/"
+      ]
+    },
+    {
+      "record_id": "ucd-liver-rna",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://clinicaltrials.vetmed.ucdavis.edu/"
+      ]
+    },
+    {
+      "record_id": "cornell-hsa-targeted-biobank",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-veterinary-biobank/open-studies"
+      ]
+    },
+    {
+      "record_id": "vt-osa-histotripsy-control",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html"
+      ]
+    },
+    {
+      "record_id": "isu-lymphoma-cerumen",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.iastate.edu/vmc/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "ill-osa-car-t-current",
+      "next_steps": [
+        "Нужен именной Illinois или registry protocol ID CAR-T: июльский обзор several ongoing immunotherapies не даёт дату этой конкретной когорты."
+      ]
+    },
+    {
+      "record_id": "auburn-mct-sln-mapping",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vetmed.auburn.edu/vets-fight-cancer/"
+      ]
+    },
+    {
+      "record_id": "penn-lung-nir",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.upenn.edu/veterinary_specialty/oncology/"
+      ]
+    },
+    {
+      "record_id": "mizzou-lymphoma-nci-therapy",
+      "next_steps": [
+        "Новость относится к трём собакам в начальной когорте и описывает дальнейшее намерение; найти именной протокол и точный статус."
+      ]
+    },
+    {
+      "record_id": "csu-glioma-spi",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/glioma-tumor/"
+      ]
+    },
+    {
+      "record_id": "csu-brain-barc",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/neurology/"
+      ]
+    },
+    {
+      "record_id": "csu-doxorubicin-observational",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "csu-targeted-agent-pk",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/malignant-neoplasia/"
+      ]
+    },
+    {
+      "record_id": "mizzou-osa-carboplatin-timing",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "ucd-brain-fluorescence-surgery",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vetmed.ucdavis.edu/index.php/news/brain-tumor-clinical-trial-latest-neurosurgical-advancement"
+      ]
+    },
+    {
+      "record_id": "msu-feline-iris-melanocytic-imaging",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://cvm.msu.edu/hospital/veterinarians/clinical-trials/msu-ophthalmology-clinical-trial"
+      ]
+    },
+    {
+      "record_id": "purdue-dlbcl-bdi",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.purdue.edu/wcorc/clinical-trials/canine-b-cell-lymphoma.php"
+      ]
+    },
+    {
+      "record_id": "umn-canine-brain-tumor-program",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.umn.edu/canine-brain-tumor-program/about"
+      ]
+    },
+    {
+      "record_id": "wisc-feline-pevonedistat",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://uwveterinarycare.wisc.edu/wp-content/uploads/2025/08/Sept-2025-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf"
+      ]
+    },
+    {
+      "record_id": "csu-cancer-diet-observational",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/"
+      ]
+    },
+    {
+      "record_id": "mizzou-chemo-parasite",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-pdl1",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-pdl1-vinblastine-deracoxib",
+      "next_steps": [
+        "Найти exact dated combination cohort deadline; regulatory periods 2024–2027 в SEC не являются датами набора."
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-cdk9",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "purdue-bladder-screening",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.uga.edu/research/research-labs/canine-bladder-cancer-consortium/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "case-cosmyc-it",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.coloradoanimalspecialty.com/clinical-studies/COSMyc-IT"
+      ]
+    },
+    {
+      "record_id": "ethos-solid-relapse",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/"
+      ]
+    },
+    {
+      "record_id": "ethos-mimic-osa-lung",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic-2/"
+      ]
+    },
+    {
+      "record_id": "illinois-feline-oscc-sbrt-olaparib-bexa",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.morrisanimalfoundation.org/study/evaluating-combination-therapy-approach-oral-cancer-cats"
+      ]
+    },
+    {
+      "record_id": "uk-ndsr-osa-rfil2-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ndsr.co.uk/information-sheets/osteosarcoma-2/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-utrecht-brain-holmium",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetoncology.sites.uu.nl/research/interventional/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-utrecht-feline-scc-nbpdt-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetoncology.sites.uu.nl/research/interventional/"
+      ]
+    },
+    {
+      "record_id": "eu-it-bari-feline-nasal-scc-ect-access-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://onlinelibrary.wiley.com/doi/full/10.1111/vco.70087"
+      ]
+    },
+    {
+      "record_id": "eu-si-vetinspect-feline-ect-network-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://link.springer.com/article/10.1186/s12917-026-05605-6"
+      ]
+    },
+    {
+      "record_id": "eu-ch-sinonasal-heterogeneous-rt",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/"
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-televax-pisa-contactable",
+      "next_steps": [
+        "Сверить AAHSD000080 Tel-eVax canine/feline отдельно с допустимым Pisa local owner/registry; текущая sponsor page называет Pisa/VOS вместе, но не даёт даты или мест для итальянской когорты."
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-osa-pisa-contactable",
+      "next_steps": [
+        "Сверить AAHSD000081 Erb-eVax canine osteosarcoma отдельно с допустимым Pisa local owner/registry; текущая sponsor page называет Pisa/VOS вместе, но не даёт даты или мест для итальянской когорты."
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-tcc-pisa-contactable",
+      "next_steps": [
+        "Сверить AAHSD000085 Erb-eVax canine TCC отдельно с допустимым Pisa local owner/registry; текущая sponsor page называет Pisa/VOS вместе, но не даёт даты или мест для итальянской когорты."
+      ]
+    },
+    {
+      "record_id": "eu-it-evvivax-erbevax-feline-mammary-pisa-contactable",
+      "next_steps": [
+        "Сверить AAHSD000082 Erb-eVax feline mammary отдельно с допустимым Pisa local owner/registry; текущая sponsor page называет Pisa/VOS вместе, но не даёт даты или мест для итальянской когорты."
+      ]
+    },
+    {
+      "record_id": "eu-sp-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "Найти отдельную первичную страницу Nebumet для Spain; общий текущий sponsor POC advanced oral melanoma не называет сайт или календарь для этой страны."
+      ]
+    },
+    {
+      "record_id": "eu-po-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "Найти отдельную первичную страницу Nebumet для Portugal; общий текущий sponsor POC advanced oral melanoma не называет сайт или календарь для этой страны."
+      ]
+    },
+    {
+      "record_id": "eu-it-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "Найти отдельную первичную страницу Nebumet для Italy; общий текущий sponsor POC advanced oral melanoma не называет сайт или календарь для этой страны."
+      ]
+    },
+    {
+      "record_id": "eu-ge-immuvera-nebumet-registration-contactable",
+      "next_steps": [
+        "Найти отдельную первичную страницу Nebumet для Germany; общий текущий sponsor POC advanced oral melanoma не называет сайт или календарь для этой страны."
+      ]
+    },
+    {
+      "record_id": "eu-nl-versican-vaccine-invuc-contactable",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://cimcure.com/"
+      ]
+    },
+    {
+      "record_id": "eu-nl-cimcure-hsa-vaccine-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://cimcure.com/news/"
+      ]
+    },
+    {
+      "record_id": "eu-fr-oniris-cd22-radioimmunotherapy-watch",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://onlinelibrary.wiley.com/doi/10.1111/vco.12951"
+      ]
+    },
+    {
+      "record_id": "eu-uk-ndsr-high-grade-mammary-current",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ndsr.co.uk/insights/canine-mammary-cancer/"
+      ]
+    },
+    {
+      "record_id": "ncsu-canine-osa-rt-surgery",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://cvm.ncsu.edu/research/clinical-trials/oncology/"
+      ]
+    },
+    {
+      "record_id": "illinois-osa-radiation",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf"
+      ]
+    },
+    {
+      "record_id": "purdue-ucc-aks701d",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/canine-urinary-bladder-cancer.php"
+      ]
+    },
+    {
+      "record_id": "castr-vrcco-sts-tcell-engager",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vrcvet.com/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "vt-osa-histotripsy",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://research.vetmed.vt.edu/clinical-trials/current-studies/histotripsy-osteo-no-amputation.html"
+      ]
+    },
+    {
+      "record_id": "utsw-vroc-rt-histotripsy-solid-tumors",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html"
+      ]
+    },
+    {
+      "record_id": "ch-anicura-aoi-superficial-tumor-immunocytokines",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.anicura.ch/standorte/aoi/onkologie/weitere-therapien/"
+      ]
+    },
+    {
+      "record_id": "be-ghent-fluorescence-lifetime-cancer-surgery",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ugent.be/di/khd/nl/onderzoek/fluorescentie-levensduur-beeldvorming"
+      ]
+    },
+    {
+      "record_id": "umn-trike-sarcoma-2026",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/trike-new"
+      ]
+    },
+    {
+      "record_id": "purdue-aks619d-solid-tumors",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.akstonbio.com/in-the-news/akston-pioneers-a-new-generation-of-cancer-therapy-for-dogs-in-clinical-trial-launch/"
+      ]
+    },
+    {
+      "record_id": "jhu-cigat-brain-rt-tmz-2026",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials"
+      ]
+    },
+    {
+      "record_id": "csu-ucc-icg-surgery",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.csuanimalcancercenter.org/clinical-trial/near-infrared-fluorescence-imaging-with-indocyanine-green-for-intraoperative-detection-of-canine-urothelial-carcinoma/"
+      ]
+    },
+    {
+      "record_id": "penn-mammary-margin-imaging-2026",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.upenn.edu/clinical-trial/intraoperative-assessment-of-surgical-margins-after-simulated-breast-conserving-surgery-using-topical-application-of-cathepsin-targeted-molecular-pribes/"
+      ]
+    },
+    {
+      "record_id": "penn-osa-car-inkt-newly-diagnosed",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/"
+      ]
+    },
+    {
+      "record_id": "umn-orbit-lymphoma",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv"
+      ]
+    },
+    {
+      "record_id": "purdue-hifu-lymphoma",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/tumor-ablation.php"
+      ]
+    },
+    {
+      "record_id": "au-melbourne-hsa-autologous-vaccine-multicenter",
+      "next_steps": [
+        "Грантовая запись CRF 2026 не указывает календарный cutoff специально для MediPaws Sydney. Сверить новый exact project 35274 document."
+      ]
+    },
+    {
+      "record_id": "jp-jsamc-feline-anti-pd1",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.jsamc.jp/dr_info/clinical/clinical07.html"
+      ]
+    },
+    {
+      "record_id": "tufts-primary-pulmonary-carcinoma-sbrt",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study"
+      ]
+    },
+    {
+      "record_id": "penn-oral-scc-nir-margin-2026",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.vet.upenn.edu/clinical-trial/intraoperative-detection-of-oral-squamous-cell-carcinoma-margins-in-dogs-using-cathepsin-activated-near-infrared-nir-imaging/"
+      ]
+    },
+    {
+      "record_id": "purdue-osa-functional-imaging-treatment-access",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php"
+      ]
+    },
+    {
+      "record_id": "purdue-osa-biodynamic-imaging-treatment-access",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php"
+      ]
+    },
+    {
+      "record_id": "uf-appendicular-osa-cementoplasty-after-sbrt",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/percutaneous-cementoplasty-in-dogs-with-appendicular-osteosarcoma-treated-with-stereotactic-body-radiation-therapy-evaluation-of-safety-and-efficacy-in-reducing-pain-and-risk-of-pathological-fracture/"
+      ]
+    },
+    {
+      "record_id": "es-ucm-mammary-immunotherapy-2025",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.ucm.es/hcv/noticias/inmunoterapia-para-tratar-el-cancer-de-mama-en-perras-y-gatas"
+      ]
+    },
+    {
+      "record_id": "calusa-uconn-aso-lymphoma-2026",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://www.facebook.com/cvcboca/videos/advancing-the-future-of-veterinary-cancer-care-in-collaboration-with-uconn-cance/2562206010951178/"
+      ]
+    },
+    {
+      "record_id": "br-ufpel-cutaneous-tumor-ect-vs-calcium-electroporation",
+      "next_steps": [
+        "Сверить действующий срок, когорту и площадки по именным разрешённым источникам: https://institucional.ufpel.edu.br/projetos/id/u10335"
+      ]
+    }
+  ],
+  "run_id": "daily-20261220T030452-0500-f3536f69",
+  "ended_at": null,
+  "errors": []
+}
