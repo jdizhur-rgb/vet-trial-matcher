@@ -3,12 +3,18 @@
 
 from __future__ import annotations
 
+import hashlib
 import subprocess
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
+# The reviewed release archive job needs contents: write to create and verify
+# release assets. Pin its definition so a change that could use that grant for
+# something else must be reviewed explicitly. The git-push ban still applies.
+REVIEWED_RELEASE_WORKFLOW = "audit-release-archive.yml"
+REVIEWED_RELEASE_WORKFLOW_SHA256 = "cc306eb3142676c0d2985d8cd8689ecf0c309decd8d09773f94bf3952ab2fbca"
 RETIRED_PATHS = (
     ROOT / "data" / "trial_updates.json",
     ROOT / "rollback",
@@ -32,9 +38,13 @@ def main() -> None:
     problems: list[str] = []
 
     for workflow in sorted(WORKFLOWS.glob("*.yml")):
-        text = workflow.read_text(encoding="utf-8")
+        payload = workflow.read_bytes()
+        text = payload.decode("utf-8")
         if "contents: write" in text:
-            problems.append(f"{workflow.relative_to(ROOT)} grants contents: write")
+            if workflow.name != REVIEWED_RELEASE_WORKFLOW:
+                problems.append(f"{workflow.relative_to(ROOT)} grants contents: write")
+            elif hashlib.sha256(payload).hexdigest() != REVIEWED_RELEASE_WORKFLOW_SHA256:
+                problems.append(f"{workflow.relative_to(ROOT)} changed since its write permission was reviewed")
         if "git push" in text:
             problems.append(f"{workflow.relative_to(ROOT)} runs git push")
 
