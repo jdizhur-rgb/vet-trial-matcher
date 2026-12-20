@@ -1611,19 +1611,26 @@
     {
       "source_id": "france-envt-companion-clinical-research",
       "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника france-envt-companion-clinical-research?",
-      "reason": "Официальный ENVT Recherche clinique вернул читаемый общий university research page, но не доказал конкретный набор собаки/кошки с онкологией в клубе hospital.",
-      "next_action": "Проверить текущий именной ECVD/ENVT объявленный oncology protocol в допустимом официальном разделе.",
-      "unperformed_steps": [
-        "Проверить текущий именной ECVD/ENVT объявленный oncology protocol в допустимом официальном разделе."
-      ],
+      "processing_assessment": "external_blocker",
+      "question": "Опубликован ли текущий именной ENVT owner-enrolling oncology treatment protocol?",
+      "reason": "Текущая официальная ENVT research page публикует только общую clinical-research infrastructure; именной лечебный онкологический протокол, критерии и project-specific intake отсутствуют.",
+      "next_action": "Перепроверить после публикации ENVT отдельной датированной oncology recruitment page; сейчас разрешённого доступного leaf нет.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "france-envt-companion-clinical-research",
         "attempted_urls": [
           "https://envt.fr/recherche/recherche-clinique/"
         ],
-        "withheld_urls": []
+        "withheld_urls": [],
+        "related_evidence": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/france-envt-companion-clinical-research-00-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/france-envt-companion-clinical-research-00-0-1.json"
+        ]
+      },
+      "completion_decision": {
+        "remaining_fact": "Whether ENVT has a current named owner-enrolling oncology treatment protocol with project-specific eligibility and intake.",
+        "routes_exhausted_evidence": "The single configured official ENVT clinical-research URL was actually requested twice; the second response was a complete HTTP 200 extract and link inventory with no named oncology trial leaf.",
+        "available_reconciliation_done_evidence": "All published sections on the configured page were classified as general research infrastructure or non-project material; no catalog trial identity, treatment assignment or owner intake could be reconciled."
       }
     },
     {
@@ -1776,19 +1783,26 @@
     {
       "source_id": "belgium-liege-companion-clinical-trials",
       "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника belgium-liege-companion-clinical-trials?",
-      "reason": "Текущий Liège exact research response только подтверждает общий заголовок Essais cliniques, recherches et traitements novateurs; нет извлечённой именной терапии конкретной опухоли. Нет основания объявить весь университет без набора.",
-      "next_action": "Проверить отдельную точную Liège именованную клиническую страницу и не переносить Leuven/Ghent.",
-      "unperformed_steps": [
-        "Проверить отдельную точную Liège именованную клиническую страницу и не переносить Leuven/Ghent."
-      ],
+      "processing_assessment": "external_blocker",
+      "question": "Опубликован ли текущий именной Liège owner-enrolling oncology treatment protocol?",
+      "reason": "Текущая официальная Liège CVU page даёт общий clinical-trials heading, но не публикует именованную опухолевую treatment cohort, criteria, dates или intake.",
+      "next_action": "Перепроверить после публикации Liège отдельной датированной oncology recruitment page; не переносить cohorts других бельгийских университетов.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "belgium-liege-companion-clinical-trials",
         "attempted_urls": [
           "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs"
         ],
-        "withheld_urls": []
+        "withheld_urls": [],
+        "related_evidence": [
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/belgium-liege-companion-clinical-trials-00-0-0.json",
+          "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/belgium-liege-companion-clinical-trials-00-0-1.json"
+        ]
+      },
+      "completion_decision": {
+        "remaining_fact": "Whether Liège CVU has a current named owner-enrolling oncology treatment protocol with project-specific eligibility and intake.",
+        "routes_exhausted_evidence": "The single configured official Liège clinical-trials URL was actually requested twice; the second response was a complete HTTP 200 extract and link inventory without a named oncology trial leaf.",
+        "available_reconciliation_done_evidence": "The current returned page was separated from Leuven and Ghent materials and checked for protocol names, tumor cohorts, treatment assignment and intake; none were published for Liège."
       }
     },
     {
