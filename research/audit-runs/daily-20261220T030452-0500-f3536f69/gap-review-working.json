@@ -1240,20 +1240,32 @@
     },
     {
       "source_id": "sponsor-paccal-vet-owner-trials",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
+      "category": "source_unavailable",
+      "processing_assessment": "external_blocker",
       "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника sponsor-paccal-vet-owner-trials?",
-      "reason": "Две разрешённые попытки по точному paccalvet.com вернули 503. Не выводим ни закрытие, ни текущий набор; отдельные собачья и кошачья программы требуют независимой сверки.",
-      "next_action": "Проверить разрешённое прямое Web-чтение и именные клинические листки площадок отдельно по виду.",
-      "unperformed_steps": [
-        "Проверить разрешённое прямое Web-чтение и именные клинические листки площадок отдельно по виду."
-      ],
+      "reason": "Две разрешённые прямые попытки по точному paccalvet.com вернули HTTP 503 с одинаковым ответом. Доступного текущего owner roster нет, поэтому ни закрытие, ни набор собачьей или кошачьей программы не выводятся.",
+      "next_action": "Перепроверить точный официальный маршрут после восстановления сайта или появления отдельного датированного owner protocol площадки.",
+      "unperformed_steps": [],
       "evidence": {
         "source_id": "sponsor-paccal-vet-owner-trials",
         "attempted_urls": [
           "https://www.paccalvet.com/"
         ],
         "withheld_urls": []
+      },
+      "completion_decision": {
+        "remaining_fact": "Какие отдельные собачьи и кошачьи Paccal Vet программы сейчас действительно принимают владельческих пациентов?",
+        "routes_exhausted_evidence": {
+          "actual": [
+            "https://www.paccalvet.com/"
+          ],
+          "withheld": [],
+          "linked_current_evidence": [
+            "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/sponsor-paccal-vet-owner-trials-00-0-0.json",
+            "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/sponsor-paccal-vet-owner-trials-00-0-1.json"
+          ]
+        },
+        "available_reconciliation_done_evidence": "Для Paccal Vet отдельно сопоставлены обе фактические попытки одного точного официального owner route; оба HTTP 503 не содержат протокол, а независимой доступной площадочной карточки в конфигурации этого источника нет."
       }
     },
     {
@@ -1270,26 +1282,6 @@
         "source_id": "brazil-estima-coe-clinical-studies",
         "attempted_urls": [
           "https://estima.com.br/coe/"
-        ],
-        "withheld_urls": []
-      }
-    },
-    {
-      "source_id": "sponsor-ardent-oncology-clinical-trial",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Подтверждён ли актуальный состав лечебных онкологических протоколов источника sponsor-ardent-oncology-clinical-trial?",
-      "reason": "Отдельные Ardent и Unleash описывают K9-ACV/CD200AR-L после ампутации против carboplatin, Stage IIB appendicular OSA; текущая точная AVMA запись VCT25005864 Completed, совпадающая прежняя ethos-osa-vaccine. Сообщение о разработке не объявляет новый набор.",
-      "next_action": "Перепроверять только отдельный датированный протокол/повторный запуск, не переносить закрытие на другие вакцины.",
-      "unperformed_steps": [
-        "Перепроверять только отдельный датированный протокол/повторный запуск, не переносить закрытие на другие вакцины."
-      ],
-      "evidence": {
-        "source_id": "sponsor-ardent-oncology-clinical-trial",
-        "attempted_urls": [
-          "https://ardentanimalhealth.com/k9-acv-checkpoint-inhibitor-trial/",
-          "https://studypages.com/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/",
-          "https://www.unleashtx.com/"
         ],
         "withheld_urls": []
       }
