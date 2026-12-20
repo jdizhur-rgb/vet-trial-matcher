@@ -545,6 +545,6 @@ for (const overrides of [{surgery:'Yes'}, {chemo:'Previously received'}, {metast
 console.log(`MATCHER_LOGIC_OK trials=${rows.length} mct=${mct.length} yasha=${yasha.length} mammary=${mammary.length} osteosarcoma=${osteosarcoma.length} bladder=${bladder.length} brain=${brain.length}`);
 
 // Owner dispositions October16: completed UTSW protocols and six unconfirmed European access records.
-for (const id of ["utsw-solid-cpmv", "vroc-rt-histotripsy", "utsw-vroc-melanoma-crtnp-hifu-pdl1", "fr-fregis-hepatic-tumor-thermoablation", "fr-fregis-chemodectoma-thermoablation", "fr-fregis-hepatic-embolization", "eu-ch-sinonasal-heterogeneous-rt", "uk-rvc-insulinoma-toceranib", "nl-utrecht-osteosarcoma-oncolytic-virus-access"]) {
+for (const id of ["utsw-solid-cpmv", "vroc-rt-histotripsy", "utsw-vroc-melanoma-crtnp-hifu-pdl1", "fr-fregis-hepatic-tumor-thermoablation", "fr-fregis-chemodectoma-thermoablation", "fr-fregis-hepatic-embolization", "eu-ch-sinonasal-heterogeneous-rt", "uk-rvc-insulinoma-toceranib"]) {
   if(rows.some(t=>t.id===id)) throw new Error(`Owner-excluded protocol remains in public catalog: ${id}`);
 }

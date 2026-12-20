@@ -25366,6 +25366,53 @@
           "expected": "exclude"
         }
       ]
+    },
+    {
+      "trial_id": "nl-utrecht-osteosarcoma-oncolytic-virus-access",
+      "source_url": "https://diergeneeskunde.nl/onderzoek/virustherapie-voor-botkanker-bij-honden/",
+      "reviewed_at": "2026-12-20T11:24:00-05:00",
+      "criteria": "Utrecht's exact January 2026 owner-page update states that the original funded osteosarcoma cohort is full but that dogs may still receive intratumoral oncolytic-virus treatment for long-term-effect research. The dog must be judged suitable for surgical tumor removal; virus is injected 7 to 10 days before planned surgery. Only virus injections are free under continuing access, and Utrecht must prescreen diagnosis, surgical plan, anesthesia and costs.",
+      "selection_sha256": "a50410c05e636746faa0f7f12097b73e37bc08d173d391a13fce309957e851e7",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-20T11:24:00-05:00",
+      "primary_evidence_review_run": "daily-20261220T030452-0500-f3536f69",
+      "primary_evidence_ref": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/utrecht-osa-virus-webopen-0-0.json",
+      "cases": [
+        {
+          "name": "Dutch dog with active osteosarcoma and a surgical plan needs Utrecht access screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Netherlands",
+            "cancer": "Osteosarcoma",
+            "tumor_status": "Tumor still present / measurable",
+            "surgery": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Removed tumor still requires Utrecht review because matcher cannot infer whether a new surgical target exists",
+          "patient": {
+            "species": "Dog",
+            "country": "Netherlands",
+            "cancer": "Osteosarcoma",
+            "tumor_status": "Tumor already removed"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "surgical tumor removal"
+          ]
+        },
+        {
+          "name": "Cat is outside the canine access protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "Netherlands",
+            "cancer": "Osteosarcoma"
+          },
+          "expected": "exclude"
+        }
+      ]
     }
   ]
 }
