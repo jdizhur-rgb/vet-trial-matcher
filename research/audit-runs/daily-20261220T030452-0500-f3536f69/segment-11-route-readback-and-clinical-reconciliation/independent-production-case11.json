@@ -1,0 +1,263 @@
+{
+  "tests": [
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "case_name": "MRI suspicion, no prior chemo/RT",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "Boxer",
+          "brain tumor therapy",
+          "life threatening disease",
+          "suspected or confirmed glioma"
+        ]
+      },
+      "basis": "Exact UF current owner leaf permits suspected MRI-positive Boxer, which remains a team-reviewed case.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "required Boxer breed",
+          "required suspected or confirmed glioma",
+          "exclusion: prior brain tumor therapy",
+          "exclusion: other life threatening disease"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "case_name": "prior chemo",
+      "expect": {
+        "matches": false
+      },
+      "basis": "The published protocol excludes prior cancer treatment.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "case_name": "prior radiation",
+      "expect": {
+        "matches": false
+      },
+      "basis": "Prior radiation is a previous treatment for this test case.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "case_name": "unknown treatment history",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "prior chemotherapy",
+          "prior radiation"
+        ]
+      },
+      "basis": "Unknown history may warrant review without asserting enrollment.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "required Boxer breed",
+          "required suspected or confirmed glioma",
+          "exclusion: prior brain tumor therapy",
+          "exclusion: other life threatening disease",
+          "whether prior radiation is excluded",
+          "whether prior chemotherapy is excluded"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "uf-boxer-glioma-autogenic-vaccine",
+      "case_name": "feline",
+      "expect": {
+        "matches": false
+      },
+      "basis": "This is a canine Boxer study.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "utsw-vroc-glioma-ferumoxytol-rt",
+      "case_name": "canine, no earlier local RT",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "prednisone",
+          "washout"
+        ]
+      },
+      "basis": "Exact VCT25005902 and Study 7 have same independently checked taper and washout framework.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "required ability to receive prednisone with a six-week taper",
+          "required study-team-defined washout or stopping other anticancer treatment",
+          "required chemo washout days: 14",
+          "exclusion: severe systemic disease",
+          "exclusion: antioxidant supplements that cannot be stopped",
+          "required study radiation has not yet been confirmed",
+          "For prescreening, canine glioma can be confirmed at biopsy or surgery, or suspected on an MRI reviewed by a board-certified specialist. Prior radiation for this tumor excludes enrollment. Allow at least 14 days after prior chemotherapy. The study team checks other anticancer therapies, prednisone eligibility, antioxidant supplements and anesthesia risk."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "utsw-vroc-glioma-ferumoxytol-rt",
+      "case_name": "previous local RT",
+      "expect": {
+        "matches": false
+      },
+      "basis": "Exact AVMA and Study 7 exclude previous local radiation.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "utsw-vroc-glioma-ferumoxytol-rt",
+      "case_name": "unknown RT",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "prior local radiation"
+        ]
+      },
+      "basis": "Unknown local RT remains flagged.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "required ability to receive prednisone with a six-week taper",
+          "required study-team-defined washout or stopping other anticancer treatment",
+          "required chemo washout days: 14",
+          "exclusion: severe systemic disease",
+          "exclusion: antioxidant supplements that cannot be stopped",
+          "whether prior local radiation is excluded",
+          "required study radiation has not yet been confirmed",
+          "For prescreening, canine glioma can be confirmed at biopsy or surgery, or suspected on an MRI reviewed by a board-certified specialist. Prior radiation for this tumor excludes enrollment. Allow at least 14 days after prior chemotherapy. The study team checks other anticancer therapies, prednisone eligibility, antioxidant supplements and anesthesia risk."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
+      "case_name": "confirmed B-cell",
+      "expect": {
+        "matches": true
+      },
+      "basis": "Current exact ANMEC B-cell leaf includes dogs and cats and requires B-cell confirmation.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "For a leukemia diagnosis, only chronic lymphocytic leukemia with confirmed B-cell lineage is within the published scope. The study team must confirm the B-cell lymphoid neoplasm by histopathology, cytology and PCR clonality; the animal must maintain normal daily activities, attend visits, and have no change to prior treatment during the week before study start."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
+      "case_name": "known T-cell",
+      "expect": {
+        "matches": false
+      },
+      "basis": "Contradictory specific T-cell lineage prevents the B-cell match.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
+      "case_name": "unknown lineage",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "B-cell"
+        ]
+      },
+      "basis": "Do not make unknown lineage a likely match.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "required confirmed B-cell lymphoma lineage",
+          "For a leukemia diagnosis, only chronic lymphocytic leukemia with confirmed B-cell lineage is within the published scope. The study team must confirm the B-cell lymphoid neoplasm by histopathology, cytology and PCR clonality; the animal must maintain normal daily activities, attend visits, and have no change to prior treatment during the week before study start."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "case_name": "confirmed STS age 2",
+      "expect": {
+        "matches": true
+      },
+      "basis": "Direct Glendale local leaf lists STS and age 12 months or more.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "case_name": "puppy age 11 months",
+      "expect": {
+        "matches": false
+      },
+      "basis": "Explicit age rule, not extrapolated to other programs.",
+      "actual": {
+        "matches": false,
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "case_name": "unknown previous steroids",
+      "expect": {
+        "matches": true,
+        "notLikely": true,
+        "unknown": [
+          "previous systemic steroid"
+        ]
+      },
+      "basis": "Protocol excludes previous corticosteroids, unknown use must be visible.",
+      "actual": {
+        "matches": true,
+        "confidence": "Possible match",
+        "unknown": [
+          "whether previous systemic steroid treatment is excluded (topical-only use needs study-team review)",
+          "Dogs must be at least 12 months old with a confirmed eligible cancer. No previous corticosteroids, chemotherapy, immunotherapy or radiation. The study team screens for conditions that could interfere with treatment and excludes dogs with procedures under general anesthesia planned during the study."
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}
