@@ -1,0 +1,79 @@
+{
+  "run_id": "daily-20261221T030513-0500-52b5ce74",
+  "source_id": "canada-saskatchewan-wcvm-research-requests",
+  "reviewed_at": "2026-12-21T11:53:08.248436+00:00",
+  "finding": "Текущий WCVM master roster и две именные страницы содержат ровно три онкологических исследования. Два протокола лучевой онкологии сравнивают методы планирования/стадирования (cone-beam CT для носовых опухолей и PET-CT/MRI для оральной меланомы) у собак, которым лечение уже выбрано; они не назначают экспериментальную противоопухолевую терапию. Третий протокол изучает распространение рака с PET-CT, RNA sequencing и некропсией и также не назначает лечение. Все три относятся к диагностике, планированию или наблюдению и исключены из treatment matcher. Нового matchable trial нет.",
+  "configured_routes": [
+    "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+    "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+    "https://vmctest.usask.ca/care/research-requests/list-research-requests-vets.php",
+    "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php"
+  ],
+  "attempted_evidence": [
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-01-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-00-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-02-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-03-1.json"
+  ],
+  "withheld_routes": [],
+  "current_comparison": [
+    {
+      "document": "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php",
+      "current_evidence": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-01-1.json",
+      "previous_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/canada-saskatchewan-wcvm-research-requests-01-0-0.json",
+      "whole_text_equal": true,
+      "comparison_basis": "exact captured response SHA-256"
+    },
+    {
+      "document": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
+      "current_evidence": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-00-1.json",
+      "previous_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/canada-saskatchewan-wcvm-research-requests-00-0-0.json",
+      "whole_text_equal": true,
+      "comparison_basis": "exact captured response SHA-256"
+    },
+    {
+      "document": "https://vmctest.usask.ca/care/research-requests/list-research-requests-vets.php",
+      "current_evidence": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-02-1.json",
+      "previous_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/canada-saskatchewan-wcvm-research-requests-02-0-0.json",
+      "whole_text_equal": true,
+      "comparison_basis": "exact captured response SHA-256"
+    },
+    {
+      "document": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php",
+      "current_evidence": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-03-1.json",
+      "previous_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/canada-saskatchewan-wcvm-research-requests-03-0-0.json",
+      "whole_text_equal": true,
+      "comparison_basis": "exact captured response SHA-256"
+    }
+  ],
+  "current_official_content": true,
+  "roster_complete": true,
+  "protocols": [
+    {
+      "id": "wcvm-nasal-cone-beam-ct-radiation-planning",
+      "disposition": "not_treatment_diagnostic_planning"
+    },
+    {
+      "id": "wcvm-oral-melanoma-pet-ct-mri-staging",
+      "disposition": "not_treatment_diagnostic_staging"
+    },
+    {
+      "id": "wcvm-spreading-cancer-pet-ct-rna-necropsy",
+      "disposition": "not_treatment_observational"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "disposition": "no_matchable_treatment_protocol",
+      "comparison": "All three current oncology requests were classified individually; none assigns an investigational anticancer treatment."
+    }
+  ],
+  "roster_evidence_refs": [
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-00-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-01-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/canada-saskatchewan-wcvm-research-requests-03-1.json"
+  ],
+  "completion_basis": "The current participant master, radiation-oncology detail page and spreading-cancer owner page were directly loaded; the duplicate test master was also compared and each listed oncology study was classified.",
+  "remaining_available_steps": [],
+  "supersedes": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/source-decision-evidence/canada-saskatchewan-wcvm-research-requests.json"
+}
