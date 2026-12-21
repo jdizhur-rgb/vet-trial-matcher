@@ -1,0 +1,186 @@
+{
+  "issues_remaining": 32,
+  "trials_with_open_issues": 31,
+  "issue_states": {
+    "OWNER_DECISION": 4,
+    "RESOLVED": 67,
+    "OPEN_AVAILABLE": 27,
+    "BLOCKED": 1
+  },
+  "blocked_by_gap": {
+    "funding": 1
+  },
+  "owner_questions": [
+    {
+      "issue_id": "full_protocol:uf-feline-oscc",
+      "question": "Юля, снять ограничение limited enrollment для UF feline OSCC по текущему листу Currently Enrolling или оставить limited до отдельного подтверждения наличия мест?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Оставить Currently enrolling / limited enrollment до явного подтверждения мест.",
+          "Снять limited и оставить Currently enrolling по текущему официальному листу."
+        ],
+        "impact": "Меняет доступность карточки для владельцев кошек с oral SCC.",
+        "why_policy_insufficient": "Текущий лист говорит Currently Enrolling, но не сообщает наличие мест и не опровергает прежнее ожидание.",
+        "material_change": "На доступном сегодня официальном пути отсутствует прежнее предупреждение о многонедельном ожидании.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-03-discovery-complete/evidence/lead-uf-feline-oscc.json"
+        ]
+      }
+    },
+    {
+      "issue_id": "full_protocol:uf-hsa-vaccine",
+      "question": "Юля, открыть UF HSA по текущей локальной protocol page или сохранить closed до текущего прямого подтверждения exact AVMA VCT24005800?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить closed до текущего прямого AVMA подтверждения.",
+          "Открыть UF HSA по текущей локальной protocol page и отметить конфликт реестра."
+        ],
+        "impact": "Меняет доступность вакцинационного протокола для недавно splenectomized dogs с узким временным окном.",
+        "why_policy_insufficient": "Официальный локальный протокол и последнее сохранённое состояние exact AVMA противоречат друг другу, а exact AVMA сегодня недоступен.",
+        "material_change": "Текущая локальная UF page прямо публикует currently recruiting.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-ccd710ed792fd93668ec.json",
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-05-clinical-issues/evidence/avma-uf-hsa-current.json"
+        ]
+      }
+    },
+    {
+      "issue_id": "full_protocol:uf-appendicular-osa-cementoplasty-after-sbrt",
+      "question": "Юля, какой текущий UF документ считать определяющим для cementoplasty: индивидуальную page Currently Enrolling или oncology roster Closed Enrollment?",
+      "choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить closed по текущему oncology roster.",
+          "Открыть по точной индивидуальной protocol page и отметить конфликт roster."
+        ],
+        "impact": "Меняет доступность invasive pain/fracture intervention after SBRT.",
+        "why_policy_insufficient": "Два текущих официальных документа одного учреждения дают противоположные статусы одной точной когорты.",
+        "material_change": "Индивидуальная page публикует explicit Currently Enrolling, roster — explicit Closed Enrollment.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-56afd60e356caf38c4c7.json",
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-florida-oncology-trials-00-1.json"
+        ]
+      }
+    },
+    {
+      "issue_id": "protocol_identity:cornell-cancer-pain-epidural",
+      "question": "Юля, объединить две Cornell pain-card в одну активную canonical карточку или сохранить две записи с разными scopes?",
+      "choice": {
+        "kind": "editorial",
+        "options": [
+          "Оставить cornell-cancer-pain-epidural-port как единственную активную карточку и закрыть legacy duplicate.",
+          "Сохранить две карточки только при документированном различии scope."
+        ],
+        "impact": "Убирает двойной показ одного protocol fingerprint и возвращает текущий recruiting trial в подбор.",
+        "why_policy_insufficient": "Текущий источник показывает один протокол, а две canonical записи имеют одинаковый fingerprint; выбор surviving ID требует решения о совместимости и ссылках.",
+        "material_change": "Cornell current page снова явно включает protocol в recruiting trials.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-03-discovery-complete/evidence/lead-cornell-open-trials.json",
+          "data/protocol_selection_baseline.json"
+        ]
+      }
+    }
+  ],
+  "status": "CHECKPOINT_INCOMPLETE",
+  "finalized": false,
+  "queue_updated": false,
+  "checked_at": "2026-12-21T08:28:02.328768-05:00",
+  "source_sufficient": 128,
+  "source_total": 191,
+  "issues_before": 96,
+  "current_issue_decisions": 99,
+  "pending": {
+    "source_decisions": [],
+    "inherited_issue_decisions": [],
+    "discovery_region_passes": []
+  },
+  "available_remaining": [
+    "registry-avma-veterinary-clinical-trials: Перепроверить местный статус двух спорных наборов и индивидуальные протоколы с новыми признаками; сравнить каждую оставшуюся карточку.",
+    "directory-veterinary-cancer-society: Сверить выведенные наружу терапевтические карточки в работе отдельных официальных источников.",
+    "usa-colorado-state-vth-clinical-trials: Разобрать обе структурированные выдачи и сверить точные названия, отдельные ветви 5335/6276 и хвост CSU deadline.",
+    "usa-cornell-vet-clinical-trials: Сверить остальные страницы/категории Cornell roster и разобрать отдельный feline HSA research.",
+    "usa-purdue-wcorc-clinical-trials: Искать разрешённые независимые точные primary dossiers для отдельных Purdue studies; не повторять held.",
+    "usa-tufts-clinical-trials: Продолжить пагинацию и сопоставить все именно терапевтические карточки; exact lung SBRT hold не повторять.",
+    "usa-uc-davis-vcct: Проверить глубину выдачи и независимую точную карточку Davis FAP, затем остальные именованные oncology-ветки.",
+    "netherlands-utrecht-interventional-oncology: Проверить и восстановить подтверждаемую дату exact-URL ограничения либо выполнить разрешённую прямую проверку; до этого не обновлять исторические статусы.",
+    "usa-canine-cancer-alliance-research: Сверить десять упомянутых площадок по именному актуальному локальному набору; Stamford/VCCS scope не переносится.",
+    "china-dongjun-oncology-trials: Войти только в независимо опубликованный новый Dongjun clinic-level protocol с датой/идентификатором для названной гистологии; не повторять две exact denied WeChat ссылки.",
+    "japan-jsamc-current-clinical-trials: Установить альтернативную клиническую страницу JSAMC/iCAT и точно сверить HIFU.",
+    "global-vettrials-directory: Сверить клинические leads из страниц API с первичными карточками; убрать нерелевантные виды и наблюдения.",
+    "foundation-dog-cancer-foundation-trial-directory: Сверить клинические строки по именным primary листам и не переносить дисклеймер о trial listing в статус.",
+    "sponsor-leah-labs-clinical-trial: Проверить самостоятельные Missouri and Ohio LEAH site terms separately; do not transfer the Minnesota dose cohorts or proof of active local intake.",
+    "germany-dvg-veterinary-clinical-studies: Разобрать отдельно текущие именные ссылки Цюриха и отделить датированную лучевую когорту от диагностических проектов.",
+    "uk-edinburgh-small-animal-clinical-trials: Разобрать именные ссылки и датированные статусы исследования при университетской программе.",
+    "foundation-mibagents-canine-trials: Сверить в пределах разрешённого независимый опубликованный протокольный путь MIB listings и оставшееся фактическое перенаправление.",
+    "brazil-usp-onvex-precision-oncology: Проверить и восстановить подтверждаемую дату exact-URL ограничения либо выполнить разрешённую прямую проверку; до этого не обновлять исторические статусы.",
+    "japan-tokyo-maeda-clinical-research: Сверить точную активную группу сорафениба, каждую именную текущую ссылку и опубликованные сроки.",
+    "australia-adelaide-fido-mammary-research: Найти действующий университетский или клинический адрес конкретно FiDo и проверить набор.",
+    "global-pettrialfinder-secondary: Индивидуально сопоставить видимые именные leads с первичными сайтами; не применять общие цифры как roster.",
+    "directory-dogcancertcc-clinical-trials: Сверять точные AMC neobladder и resiniferatoxin по разным официальным источникам; не переносить лечение между ними.",
+    "japan-icat-translational-cancer-research: Проверить фактические разрешённые конечные страницы и отдельные ветеринарные протоколы.",
+    "at-vetmeduni-feline-lymphoma-study: Проверить текущий список Vetmeduni и страницу группы на предмет именного действующего протокола.",
+    "usa-cuvs-stamford-clinical-trials: Сверить именные проекты и отдельные клинические ссылки; исключить меню средств записи/консультаций.",
+    "usa-first-coast-clinical-studies: Сверить статус Jacksonville Beach с датированным подтверждением и решением Юли; до этого не переносить набор или условия других центров.",
+    "belgium-liege-companion-clinical-trials: Проверить отдельную точную Liège именованную клиническую страницу и не переносить Leuven/Ghent.",
+    "netherlands-mcv-amsterdam-osteosarcoma-research: Сверить текущее приглашение владельцев, партнёрскую площадку и идентичность CP1; не открывать по старой формулировке.",
+    "full_protocol:jhu-cigat-brain-rt-tmz-2026",
+    "full_protocol:penn-osa-carinkt",
+    "full_protocol:eu-ch-large-tumor-lattice-sbrt",
+    "full_protocol:leah-bcell-cart-2026",
+    "full_protocol:penn-osa-car-inkt-newly-diagnosed",
+    "full_protocol:wisc-osa-flash-radiotherapy",
+    "full_protocol:wisc-lymphoma-half-body-rt-chop",
+    "full_protocol:mexico-ensenada-silver-nanoparticle-cancer-2026",
+    "full_protocol:china-dongjun-mct-new-drug-2026",
+    "full_protocol:china-dongjun-oral-scc-new-drug-2026",
+    "full_protocol:china-dongjun-osa-new-drug-2026",
+    "full_protocol:au-melbourne-hsa-autologous-vaccine-multicenter",
+    "full_protocol:it-turin-meravax-visceral-cardiac-hsa",
+    "full_protocol:eu-fr-hifu-urothelial",
+    "full_protocol:eu-pt-chemodectoma-microwave",
+    "full_protocol:ch-anicura-aoi-superficial-tumor-immunocytokines",
+    "full_protocol:eu-uk-ndsr-high-grade-mammary-current",
+    "full_protocol:uk-ndsr-osa-rfil2-watch",
+    "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
+    "full_protocol:utsw-hsa-temozolomide-propranolol",
+    "protocol_identity:utsw-hsa-temozolomide-propranolol",
+    "full_protocol:jp-jsamc-feline-anti-pd1",
+    "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
+    "full_protocol:ethos-gilvetmab-melanoma",
+    "full_protocol:ethos-solid-relapse",
+    "full_protocol:tamu-mct-acid-suppressant",
+    "protocol_identity:lsu-scc-intratumoral-chemo",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Выполнить разрешённый прямой запрос после exact-route preflight и сопоставить протокол.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Разобрать каждую видимую лечебную protocol link отдельно и сопоставить с exact canonical IDs.",
+    "Найти официальный именной owner-facing BTX001 osteosarcoma protocol or receiving-clinic announcement and map it to an exact canonical ID.",
+    "Найти разрешённое официальное named UK centre/protocol announcement for CaniVive and map it to an exact canonical ID."
+  ],
+  "missing_official_routes": {},
+  "deadline_available_remaining": [],
+  "run_id": "daily-20261221T030513-0500-52b5ce74",
+  "ended_at": null,
+  "errors": []
+}
