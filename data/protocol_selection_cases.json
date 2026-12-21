@@ -18147,8 +18147,8 @@
     {
       "trial_id": "jhu-cigat-brain-rt-tmz-2026",
       "source_url": "https://www.hopkinsmedicine.org/radiology/veterinarians/clinical-trials",
-      "reviewed_at": "2026-09-07",
-      "criteria": "Published protocol combines five consecutive weekdays of radiation with concurrent oral temozolomide. Both radiation and chemotherapy must be acceptable.",
+      "reviewed_at": "2026-12-21T13:34:00Z",
+      "criteria": "Current Johns Hopkins CIGAT protocol: dog at least one year old and strictly over 10 kg, MRI intra-axial suspected glioma over 1 cm and confined to one side, no prior/current oncologic treatment of this brain tumor; five weekdays of radiation plus concurrent oral temozolomide.",
       "cases": [
         {
           "name": "published diagnosis with missing material answers remains for screening",
@@ -18158,6 +18158,21 @@
             "cancer": "Brain tumor / glioma"
           },
           "expected": "review"
+        },
+        {
+          "name": "exact 10 kg boundary excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 22.046226218,
+            "prefs": [
+              "Radiation",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
         },
         {
           "name": "wrong species outside protocol",
@@ -18206,10 +18221,15 @@
           "expected": "review"
         }
       ],
-      "source_evidence_reused": true,
-      "selection_reconciled_at": "2026-10-22T01:20:49.544983+00:00",
-      "source_visit_refreshed_this_run": false,
-      "selection_sha256": "7783b02569ee40ba9784984248f5d9aceb427a9f045d0351463bbca844d0f822"
+      "source_evidence_reused": false,
+      "selection_reconciled_at": "2026-12-21T13:34:00+00:00",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261221T030513-0500-52b5ce74",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-41-jhu-current-protocols/evidence/jhu-current-brain-and-mammary-protocols-20261221.json"
+      ],
+      "selection_sha256": "c3ec12b84d9c1e225ba178c61976116bb21b812589ac53cf852e0a9fb1607980"
     },
     {
       "trial_id": "mizzou-feline-highgrade-lymphoma-wart",
