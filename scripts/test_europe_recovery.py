@@ -63,6 +63,7 @@ def before_later_ri_pass(rows, path):
     hashes, dates and branch-identity assertions below remain unchanged.
     """
     for run in (
+        'ia-ne-care-20261221',
         'ri-providence-pcc-20261216',
         'five-us-states-coverage-20261212',
         'five-us-states-deep-followup-20261212',
@@ -554,6 +555,18 @@ def test_data():
             old_tele[ix][index] = change['old_value']
     assert sha(old_tele) == proof['baseline_tele_reversed_delta_sha256']
     pairs = read(ROOT / 'data/oncology_care_distinct_sites.json')['pairs']
+    omaha_pair = [pair for pair in pairs if pair.get('review_reference') ==
+                  'research/audit-runs/ia-ne-care-20261221/review.json']
+    assert len(omaha_pair) == 1
+    assert set(omaha_pair[0]['source_ids']) == {
+        'ne-the-ridge-veterinary-clinic', 'ne-ridgeview-animal-hospital',
+    }
+    a, b = [next(row for row in catalog['centers'] if row.get('source_id') == identity)
+            for identity in omaha_pair[0]['source_ids']]
+    assert a['region'] == b['region'] == 'NE'
+    assert a['street'] != b['street'] and a['phone'] != b['phone']
+    assert not center_match(a, b) and not center_match(b, a)
+    pairs = [pair for pair in pairs if pair not in omaha_pair]
     coverage_pairs = [pair for pair in pairs if pair.get('review_reference') ==
                       'research/audit-runs/five-us-states-coverage-20261212/review.json']
     assert len(coverage_pairs) == 3
