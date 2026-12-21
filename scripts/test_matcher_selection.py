@@ -39,9 +39,8 @@ assert protocol_screening({'requires': {'planned_surgical_resection': True}}, {'
 csu = by_id['csu-osa-car-t-met']
 for kg in [19.99, 20, 20.01, None]:
     lb = None if kg is None else kg * 2.2046226218
-    assert universal_limits_pass(csu['requires'], {'weight_known': lb is not None, 'weight_lb': lb}) == (kg != 19.99)
-    assert bool(minimum_weight_note(csu, lb)) == (kg in (None, 20))
-assert 'ask CSU' in minimum_weight_note(csu, 20 * 2.2046226218)
+    assert universal_limits_pass(csu['requires'], {'weight_known': lb is not None, 'weight_lb': lb}) == (kg is None or kg > 20)
+    assert not minimum_weight_note(csu, lb)
 caalm = by_id['ucd-pdl1-metastatic']['requires']
 for kg, accepted in [(14.9, False), (15, False), (15.1, True), (35.9, True), (36, False), (36.1, False)]:
     assert universal_limits_pass(caalm, {'weight_known': True, 'weight_lb': kg * 2.2046226218}) == accepted

@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-21T13:22:00Z",
+  "status": "PASS_AFFECTED_SCOPE",
+  "commands": [
+    {
+      "command": "python scripts/build_static_site.py",
+      "result": "affected matcher/data stages passed; final Europe controller regression fixture is intentionally absent from the sparse checkpoint workspace and is deferred to the mandatory terminal archive-fixture expansion"
+    },
+    {
+      "command": "node scripts/test_matcher_selection.js",
+      "result": "MATCHER_SELECTION_OK canonical=358 public=179 checks=1705 criteria=229"
+    },
+    {
+      "command": "python scripts/test_matcher_selection.py",
+      "result": "MATCHER_SELECTION_PARITY_OK public=179 disease_checks=21480"
+    },
+    {
+      "command": "node scripts/test_matcher_protocol_sources.js --reviewed-since=2026-12-21T00:00:00Z",
+      "result": "SOURCE_DERIVED_SELECTION_OK public_reviewed=3/179; all three changed matcher selections have current independent source-derived cases"
+    },
+    {
+      "command": "python scripts/check_evidence_keys.py && git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "archive_fixture_deferred": true,
+  "archive_fixture_reason": "Disk-safe contract permits adding mandatory historical regression fixtures only for terminal validation; this is a non-terminal clinical checkpoint."
+}

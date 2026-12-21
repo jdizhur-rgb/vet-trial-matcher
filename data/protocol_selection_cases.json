@@ -1908,8 +1908,8 @@
     {
       "trial_id": "csu-osa-car-t-met",
       "source_url": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
-      "reviewed_at": "2026-12-17T21:55:12Z",
-      "criteria": "CSU IACUC 3398 includes 20 kg and AVMA VCT23005734 requires more than 20 kg. Below 20 kg exclude. At equality show only for CSU screening with the discrepancy visible. Preserve removal of the appendicular primary, measurable lung-only metastasis and drug exclusions.",
+      "reviewed_at": "2026-12-21T13:13:00Z",
+      "criteria": "Current AVMA VCT23005734 requires weight strictly over 20 kg, prior removal of appendicular osteosarcoma, and measurable lung-only metastasis. Exact 20 kg and below exclude. Preserve chemotherapy washouts and the published immunomodulatory-drug exclusions.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -2025,7 +2025,7 @@
           "expected": "exclude"
         },
         {
-          "name": "CSU / AVMA screening exactly 20 kg",
+        "name": "Current AVMA exact 20 kg boundary",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2036,11 +2036,7 @@
             "weight_known": true,
             "weight_lb": 44.092452436
           },
-          "expected": "screen",
-          "unknown_contains": [
-            "exactly 20 kg",
-            "ask CSU"
-          ]
+        "expected": "exclude"
         },
         {
           "name": "2026-12-14 primary AVMA just above 20 kg",
@@ -2057,7 +2053,7 @@
           "expected": "review"
         },
         {
-          "name": "CSU / AVMA screening weight unknown",
+        "name": "Current AVMA weight unknown",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2069,16 +2065,15 @@
           },
           "expected": "screen",
           "unknown_contains": [
-            "exactly 20 kg",
-            "ask CSU"
+          "weight strictly above 20 kg"
           ]
         }
       ],
-      "selection_sha256": "3f82858dc808ac1ab4fcf70fad73e780767d5b7f74922c54669a2d13ff589577",
-      "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261217T030609-0500-91da948d",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_source_run": "daily-20261217T030609-0500-91da948d",
+      "selection_sha256": "fe9f4db743819ff6e4107cf57fe84f23a8e1e97155c6c84fbb65f1b652f69e88",
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261221T030513-0500-52b5ce74",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_source_run": "daily-20261221T030513-0500-52b5ce74",
       "previous_reviewed_at": "2026-12-14T09:27:30.322906+00:00",
       "evidence_refs": [
         "research/audit-runs/daily-20261217T030609-0500-91da948d/csu-current-protocol-delta-18.json",
@@ -2090,14 +2085,14 @@
         "research/audit-runs/daily-20261214T030209-0500-a184f411/deep-02.json",
         "research/audit-runs/daily-20261214T030209-0500-a184f411/avma-named-capsules.json"
       ],
-      "review_limitation": "Owner-authorized weight boundary only. Same-day captured protocol evidence. No new full clinical verification.",
+      "review_limitation": "Current exact AVMA embedded protocol and current CSU card were both reviewed; AVMA's strict over-20-kg boundary governs the matcher.",
       "institution_url": "https://clinicaltrials.csuveterinaryhealth.org/s/car-t-cell-immunotherapy-for-metastatic-osteosarcoma-in-dogs-888207/"
     },
     {
       "trial_id": "csu-brain-cart-verdinexor",
       "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/immunotherapy-car-t-treatment-for-canine-glioma-tumors-780192/?ref=gallery",
-      "reviewed_at": "2026-11-09T09:41:53.719038-05:00",
-      "criteria": "Canine MRI glioma, >10 lb, no prior chemotherapy/RT, fit for anesthesia and home oral therapy.",
+      "reviewed_at": "2026-12-21T13:13:00Z",
+      "criteria": "Current CSU protocol: canine MRI-diagnosed, surgically accessible brain tumor, weight strictly over 10 kg, no prior chemotherapy or radiation for this tumor, and fit for anesthesia and home oral verdinexor.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -2105,16 +2100,16 @@
             "cancer": "Brain tumor / glioma",
             "diagnosis_status": "Suspected / not confirmed",
             "weight_known": true,
-            "weight_lb": 11
+            "weight_lb": 50
           },
           "expected": "review"
         },
         {
-          "name": "exact10lb excluded",
+          "name": "exact 10 kg excluded",
           "patient": {
             "cancer": "Brain tumor / glioma",
             "weight_known": true,
-            "weight_lb": 10
+            "weight_lb": 22.046226218
           },
           "expected": "exclude"
         },
@@ -2124,7 +2119,7 @@
             "cancer": "Brain tumor / glioma",
             "diagnosis_status": "Suspected / not confirmed",
             "weight_known": true,
-            "weight_lb": 11,
+            "weight_lb": 50,
             "species": "Cat"
           },
           "expected": "exclude"
@@ -2187,7 +2182,7 @@
           "patient": {
             "cancer": "Brain tumor / glioma",
             "weight_known": true,
-            "weight_lb": 11,
+            "weight_lb": 50,
             "prefs": [
               "Chemotherapy",
               "Immunotherapy"
@@ -2201,7 +2196,7 @@
           "patient": {
             "cancer": "Brain tumor / glioma",
             "weight_known": true,
-            "weight_lb": 11
+            "weight_lb": 50
           },
           "expected": "review"
         },
@@ -2210,7 +2205,7 @@
           "patient": {
             "cancer": "Brain tumor / glioma",
             "weight_known": true,
-            "weight_lb": 10
+            "weight_lb": 22.046226218
           },
           "expected": "exclude"
         },
@@ -2222,11 +2217,15 @@
           "expected": "screen"
         }
       ],
-      "selection_sha256": "24bc11bbcb1d2500e05a820f6bb4393774ae63c9d11907b457eb1132751c1506",
+      "selection_sha256": "df49da975961f3a81b6b0b11dd2da86e2dc773fe4a2b3be0365bdd47b765985a",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "continue-20261109T075757-0500",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now"
+      "primary_evidence_review_run": "daily-20261221T030513-0500-52b5ce74",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_source_run": "daily-20261221T030513-0500-52b5ce74",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-38-csu-and-ethos-protocols/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
+      ],
+      "review_limitation": "Two current official CSU pages conflict on the owner charge ($1,000 versus fully funded). Eligibility is verified; the funding conflict remains explicit for owner review."
     },
     {
       "trial_id": "tufts-met-osa-vaccine-tme",
@@ -25362,6 +25361,67 @@
             "species": "Cat",
             "country": "Belgium",
             "cancer": "Squamous cell carcinoma"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-brain-chemo",
+      "source_url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
+      "reviewed_at": "2026-12-21T13:13:00Z",
+      "criteria": "Current CSU Brain Research Center protocol: dog with an MRI-diagnosed brain tumor, weight strictly over 10 kg, otherwise systemically healthy, and no prior chemotherapy or radiation for this tumor. Oral verdinexor is given twice weekly without brain surgery.",
+      "selection_sha256": "157052251c0dc2ab4e4d165444204b8bd94bac0d3ee24db0ed11d615a8c00956",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261221T030513-0500-52b5ce74",
+      "primary_evidence_source_run": "daily-20261221T030513-0500-52b5ce74",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-38-csu-and-ethos-protocols/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
+      ],
+      "cases": [
+        {
+          "name": "Current protocol candidate over 10 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 50
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Exact 10 kg boundary is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 22.046226218
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior chemotherapy is excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 50,
+            "chemo": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat is outside the canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "weight_known": true,
+            "weight_lb": 50
           },
           "expected": "exclude"
         }

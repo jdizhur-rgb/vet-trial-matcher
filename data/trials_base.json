@@ -1865,18 +1865,23 @@
     "cancers": [
       "Brain tumor / glioma"
     ],
-    "status": "No longer listed on the current CSU/Flint oncology roster — reconfirm before matching",
+    "status": "Listed on the current CSU Brain Research Center clinical-trials roster — confirm an available slot",
     "species": "Dog",
-    "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
-    "contacts": "CSU Veterinary Teaching Hospital — 970-297-5000",
-    "funding": "CSU's current public trial material does not provide a protocol-specific cost breakdown. CSU notes that diagnosis costs may apply before enrollment and that each study's costs are disclosed in the consent document; confirm current coverage with the trial team.",
+    "url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
+    "contacts": "CSU Neurology Clinical Trials — csuneurotrials@colostate.edu; 970-297-4405",
+    "funding": "🟡 Partially funded. The owner pays a one-time $700 enrollment charge for verdinexor. The study sponsors examinations, bloodwork and the month-3 and month-6 recheck MRIs.",
     "requires": {
       "confirmed": true,
-      "active_treatment_target": true
+      "active_treatment_target": true,
+      "min_weight_kg_exclusive": 10
     },
-    "excludes": {},
-    "notes": "Current CSU oncology study of non-surgical chemotherapy treatment for canine brain tumors.",
-    "verified": "2026-09-02",
+    "excludes": {
+      "prior_chemo": true,
+      "prior_radiation": true,
+      "major_systemic_comorbidity": true
+    },
+    "notes": "Current CSU Brain Research Center trial of twice-weekly oral verdinexor without brain surgery. Dogs must have an MRI-diagnosed brain tumor, weigh more than 10 kg, be otherwise systemically healthy and have had no prior chemotherapy or radiation for this tumor. The published protocol schedules six visits through month 6.",
+    "verified": "2026-12-21",
     "study_type": "treatment",
     "sites": [
       {
@@ -1886,15 +1891,16 @@
         "state": "CO"
       }
     ],
-    "available_for_matching": false,
-    "status_confidence": "needs_reconfirmation",
-    "contact": "CSU Veterinary Teaching Hospital — 970-297-5000",
+    "available_for_matching": true,
+    "status_confidence": "confirmed_current",
+    "contact": "CSU Neurology Clinical Trials — csuneurotrials@colostate.edu; 970-297-4405",
     "owner_prescreen_required": true,
-    "contact_source": "verified institution fallback",
+    "contact_source": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/",
     "location_source": "seo/center_directory.py",
-    "funding_status": "Not publicly specified",
-    "funding_source": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/non-surgical-chemotherapy-treatment-for-canine-brain-tumors/",
-    "funding_verified": "2026-09-21"
+    "funding_status": "Partially funded — $700 owner enrollment charge",
+    "funding_source": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
+    "funding_verified": "2026-12-21",
+    "protocol_reviewed_at": "2026-12-21T13:13:00+00:00"
   },
   {
     "id": "oregon-lymphoma-microbiome",
@@ -2325,7 +2331,7 @@
       "appendicular_location": true,
       "prior_surgery": true,
       "planned_chemo": true,
-      "min_weight_kg": 20
+      "min_weight_kg_exclusive": 20
     },
     "excludes": {
       "metastases_outside_lungs": true,
@@ -2334,10 +2340,9 @@
       "current_steroids": true,
       "immunosuppressive": true
     },
-    "min_weight_screening_note": "CSU lists at least 20 kg, while the AVMA registry says over 20 kg. If your dog weighs exactly 20 kg, ask CSU whether screening is possible",
-    "notes": "Appendicular OSA primary removed; measurable metastasis limited to lungs. CSU lists a minimum of 20 kg. AVMA requires more than 20 kg. At exactly 20 kg, eligibility needs confirmation from CSU. No chemotherapy in preceding 2–3 weeks; no current steroids or immune-modifying medication. Blood collection about two weeks before treatment, preparatory chemotherapy, CAR T-cell infusion and daily oral medications; visits days 1, 3, 7, 14, 28, 60.",
+    "notes": "Appendicular OSA primary removed; measurable pulmonary metastasis with at least one lesion 10 mm; weight strictly over 20 kg. No chemotherapy without the published washout (three weeks for carboplatin, two weeks for other drugs), no metastasis outside the lungs and no current corticosteroid or other immune-modifying therapy. Blood collection about two weeks before treatment, preparatory chemotherapy, CAR T-cell infusion and daily oral medications; visits days 1, 3, 7, 14, 28, 60.",
     "study_type": "treatment",
-    "verified": "2026-11-17",
+    "verified": "2026-12-21",
     "sites": [
       {
         "hospital": "📍 Colorado State Flint Animal Cancer Center",
@@ -2397,7 +2402,8 @@
     },
     "avma_vct_code": "VCT23005734",
     "eligibility_source": "https://veterinaryclinicaltrials.org/s/car-t-cell-immunotherapy-for-treatment-of-metastatic-osteosarcoma-in-dogs-450020/?ref=gallery",
-    "eligibility_reviewed_at": "2026-12-14T08:22:09.046554+00:00"
+    "eligibility_reviewed_at": "2026-12-21T13:13:00+00:00",
+    "protocol_reviewed_at": "2026-12-21T13:13:00+00:00"
   },
   {
     "id": "csu-malignant-tram-sapan",
@@ -4224,13 +4230,13 @@
     "requires": {
       "active_treatment_target": true,
       "planned_chemo": true,
-      "min_weight_kg_exclusive": 4.535923700100354
+      "min_weight_kg_exclusive": 10
     },
     "excludes": {
       "prior_chemo": true,
       "prior_radiation": true
     },
-    "notes": "CSU protocol IACUC 5335 enrolls dogs over 10 lb with a presumptive or confirmed glioma. The protocol combines autologous engineered CAR T cells with oral verdinexor; radiation therapy is optional. Dogs may not have received prior chemotherapy or radiation. CSU lists recruitment through December 31, 2028; final neurologic and anesthesia eligibility requires study-team prescreening.",
+    "notes": "CSU protocol IACUC 5335 enrolls dogs over 10 kg with an MRI-diagnosed, surgically accessible brain tumor; dogs must be fit for anesthesia and may not have received prior chemotherapy or radiation for this tumor. The protocol combines autologous engineered CAR T cells with oral verdinexor; the current CSU registry also offers radiation. CSU lists recruitment through December 31, 2028; final neurologic and anesthesia eligibility requires study-team prescreening.",
     "sites": [
       {
         "hospital": "Colorado State University Veterinary Teaching Hospital",
@@ -4239,7 +4245,7 @@
         "state": "CO"
       }
     ],
-    "verified": "2026-11-17",
+    "verified": "2026-12-21",
     "study_type": "treatment",
     "available_for_matching": true,
     "status_confidence": "confirmed_current",
@@ -4261,7 +4267,7 @@
     "registry_url_verified": "2026-09-30",
     "location_source": "official CSU protocol page",
     "special_requirement": "Glioma must be confirmed on MRI; a brain biopsy is case-dependent rather than required for every patient. Anesthesia suitability, CAR-T treatment, home verdinexor and radiation-study requirements need CSU review. Prior chemotherapy or radiation is excluded.",
-    "protocol_reviewed_at": "2026-11-17T09:22:40.278732-05:00",
+    "protocol_reviewed_at": "2026-12-21T13:13:00+00:00",
     "recruitment_end_timezone": "America/Denver",
     "recruitment_end_basis": {
       "type": "published_recruitment_end",

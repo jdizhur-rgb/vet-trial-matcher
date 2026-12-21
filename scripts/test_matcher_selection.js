@@ -41,10 +41,11 @@ const csu = browser.find(t => t.id === 'csu-osa-car-t-met');
 for (const cancer of ['Osteosarcoma', 'Cancer — any type']) {
   for (const kg of [19.99, 20, 20.01, null]) {
     const result = matchTrial(csu, patient(csu, {cancer, weight_known:kg !== null, weight_lb:kg === null ? null : kg * 2.2046226218}));
-    if (kg === 19.99) { assert.strictEqual(result, null); continue; }
+    if (kg !== null && kg <= 20) { assert.strictEqual(result, null); continue; }
     assert(result && result.confidence !== 'Likely match');
-    assert.strictEqual(result.unknown.some(x => x.includes('ask CSU')), kg === 20 || kg === null);
-    if (kg === 20) assert(!result.reasons.some(x => x.includes('weight is within')));
+    if (kg === null && cancer === 'Osteosarcoma') {
+      assert(result.unknown.some(x => x.includes('weight')));
+    }
   }
 }
 check(csu,{weight_lb:44, cancer:'Osteosarcoma'},false,'no rounding up to 20 kg');
