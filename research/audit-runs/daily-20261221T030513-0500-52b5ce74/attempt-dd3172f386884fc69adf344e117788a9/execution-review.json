@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "daily-20261221T030513-0500-52b5ce74",
-  "ended_at": null,
+  "ended_at": "2026-12-21T14:37:47+00:00",
   "source_reviews": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
@@ -6431,19 +6431,24 @@
       "issue_id": "full_protocol:tamu-feline-small-cell-gi-lymphoma-wart",
       "trial_id": "tamu-feline-small-cell-gi-lymphoma-wart",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Whole-abdomen radiation therapy for relapsed feline small-cell gastrointestinal lymphoma» была запрошена напрямую и учтена в deadline ledger: https://studypages.com/s/evaluating-whole-abdomen-radiation-therapy-as-a-treatment-for-feline-small-cell-gastrointestinal-lymphoma-358215/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:26:00+00:00",
+      "finding": "Текущая каноническая Studypages-карточка 358215 реально открыта через web open и прямой HTTP GET. Embedded primary data подтверждают identity, активный join/recruitment, Texas A&M site, biopsy-confirmed feline small-cell GI lymphoma prescreen, six-hour travel boundary, seven visits, whole-abdomen radiation schedule, funding exclusions and named contact. Точная длительность chemo/steroid washout на текущей странице не опубликована и не была выведена из вопроса формы.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-f5a4a26d90b4acf15eab.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/tamu-feline-gi-wart-current-protocol-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
+      ],
+      "question": "Подтверждены ли пять обязательных протокольных групп текущим первичным документом?",
+      "next_action": "Закрыто: current identity, recruitment/site, eligibility/prescreen, funding and contacts сохранены; непубликованный точный washout оставлен для investigator prescreen.",
       "gap_type": "eligibility",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:tufts-sts-fap-car-t",
@@ -6485,54 +6490,53 @@
       "issue_id": "full_protocol:jhu-cigat-brain-rt-tmz-2026",
       "trial_id": "jhu-cigat-brain-rt-tmz-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Radiation therapy plus temozolomide for canine brain tumors» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:34:00+00:00",
+      "finding": "Текущая Johns Hopkins CIGAT trials page реально открыта. Именной brain protocol подтверждает open/enrolling identity and Baltimore site, MRI/age/strict >10 kg eligibility and exclusions, five-day RT plus concurrent TMZ, full protocol funding with progression-treatment exclusion, and CIGAT phone/email route. Matcher boundary corrected from inclusive 10 kg to strictly over 10 kg and covered by source-derived regression.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/jhu-current-brain-and-mammary-protocols-20261221.json"
       ],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто; current JHU primary reconciled and strict boundary tested.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:ethos-mimic-osa-lung",
       "trial_id": "ethos-mimic-osa-lung",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «MIMIC — minimally invasive metastasectomy for osteosarcoma lung metastases» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:05:00+00:00",
+      "finding": "Альтернативная официальная protocol-level page участвующей Ethos-клиники VSH North County фактически открыта: VATS для lung metastases; >5 kg, OSA/other malignancy, controlled/controllable local tumor и presumed radiographic pulmonary metastasis; fully funded; San Marcos site и телефон. Точный restricted Ethos route не использован для решения.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/ethos-alternate-official-protocols-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "funding",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
       "issue_id": "full_protocol:csu-sarcoma-engineered-tcells",
       "trial_id": "csu-sarcoma-engineered-tcells",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Engineered canine T cells with oral immunotherapy for soft tissue sarcoma» была запрошена напрямую и учтена в deadline ledger: https://clinicaltrials.csuveterinaryhealth.org/s/clinical-testing-of-canine-t-cells-engineered-to-target-soft-tissue-sarcoma-with-oral-immunotherapy-511687/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:11:00+00:00",
+      "finding": "Прямой GET текущей CSU protocol page вернул embedded primary JSON: active Fort Collins cohort, engineered autologous T cells + oral immunotherapy, published visit/procedure obligations, funding caps and direct contact. Числовые weight/washout thresholds на текущей странице не опубликованы и не были перенесены как свежие.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-ba0704ebd9ad1a861fb7.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "identity",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
@@ -6630,19 +6634,22 @@
       "issue_id": "full_protocol:penn-osa-carinkt",
       "trial_id": "penn-osa-carinkt",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «CAR-iNKT cell therapy for canine metastatic osteosarcoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Точный Penn CAR-iNKT route и все три настроенных маршрута программы удержаны сохранёнными do_not_request. Текущий Penn Cancer Center roster реально прочитан, но metastatic CAR-iNKT в его шести текущих протоколах отсутствует; опубликованная карточка уже недоступна для matcher и помечена hold. Разрешённых protocol-level шагов без outreach не осталось.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторно проверить только новый опубликованный Penn protocol-level документ либо снятие exact-route restriction; outreach не выполнять.",
       "gap_type": "recruitment",
       "topic": "suspension",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/usa-penn-comparative-immunotherapy-trials-external-gap.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-penn-vet-cancer-center-clinical-trials-00-1.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:barc-gold-nanoparticle-photothermal-2026",
@@ -6794,19 +6801,24 @@
       "issue_id": "full_protocol:eu-ch-large-tumor-lattice-sbrt",
       "trial_id": "eu-ch-large-tumor-lattice-sbrt",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Lattice or SBRT radiotherapy for large inoperable canine tumors» была запрошена напрямую и учтена в deadline ledger: https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:31:00+00:00",
+      "finding": "Текущая UZH study page и официальный PDF flyer реально получены прямыми HTTP GET. Они подтверждают identity, Studienteilnahme möglich at the single Zurich site, canine large/inoperable-or-RT-preferred eligibility, randomized five-day Lattice/SBRT treatment, exact owner-versus-research cost split and oncology email/phone. Catalog contact and verification dates updated from the current sources.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-af16ea15fa638d9f65e6.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/uzh-lattice-current-page-and-flyer-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
+      ],
+      "question": "Подтверждены ли пять обязательных протокольных групп текущими UZH primary documents?",
+      "next_action": "Закрыто; current page and flyer reconciled and catalog contact/date fields updated.",
       "gap_type": "funding",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:jp-hokkaido-canine-oral-melanoma-anti-pdl1",
@@ -6850,19 +6862,24 @@
       "issue_id": "full_protocol:leah-bcell-cart-2026",
       "trial_id": "leah-bcell-cart-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Fully funded CAR-T cell therapy trial for canine B-cell lymphoma» была запрошена напрямую и учтена в deadline ledger: https://leahlabs.com/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:30:00+00:00",
+      "finding": "Три текущих official routes реально получены прямыми HTTP GET. LEAH подтверждает active enrollment at Minnesota, Ohio and Missouri and no-cost treatment. UMN and Missouri independently publish exact site-specific eligibility, funding, visit schedules and contacts. Ohio-specific public terms не найдены; они не перенесены с других sites, а catalog уже требует подтвердить Ohio slot/criteria before travel.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/sponsor-leah-labs-clinical-trial-00-1.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/leah-umn-mizzou-current-protocols-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
+      ],
+      "question": "Подтверждены ли identity/sites и site-specific published protocol terms без переноса критериев между площадками?",
+      "next_action": "Закрыто: sponsor identity/three-site status plus UMN/Missouri full terms saved; Ohio-specific terms remain explicit prescreen rather than invented criteria.",
       "gap_type": "sites",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:usa-vos-vct24005857-nasal-ect",
@@ -7012,19 +7029,22 @@
       "issue_id": "full_protocol:penn-osa-car-inkt-newly-diagnosed",
       "trial_id": "penn-osa-car-inkt-newly-diagnosed",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «B7H3-targeted CAR-iNKT cell therapy for newly diagnosed canine osteosarcoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Точный Penn Comparative Immunotherapy route удержан do_not_request; все настроенные маршруты программы исчерпаны. Текущий Penn Cancer Center roster реально прочитан и newly diagnosed B7H3 CAR-iNKT среди шести текущих протоколов не содержит; canonical record уже suspended и недоступен для matcher. Разрешённых protocol-level шагов без outreach не осталось.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторно проверить только новый опубликованный Penn protocol-level документ либо снятие exact-route restriction; outreach не выполнять.",
       "gap_type": "recruitment",
       "topic": "suspension",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/usa-penn-comparative-immunotherapy-trials-external-gap.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-penn-vet-cancer-center-clinical-trials-00-1.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
@@ -7123,19 +7143,21 @@
       "issue_id": "full_protocol:csu-brain-cart-verdinexor",
       "trial_id": "csu-brain-cart-verdinexor",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «CAR T-cell immunotherapy plus verdinexor for canine glioma» была запрошена напрямую и учтена в deadline ledger: https://clinicaltrials.csuveterinaryhealth.org/s/immunotherapy-car-t-treatment-for-canine-glioma-tumors-780192/?ref=gallery. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:11:00+00:00",
+      "finding": "Текущие официальные CSU pages совпадают по identity/site/eligibility/contact, но расходятся по funding: active Studypages record говорит, что все study activities и lifetime chemotherapy fully covered; текущая BRC protocol page требует $1,000 upfront. Без outreach нельзя честно выбрать одну сумму.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-d7d0d72c10245d093cd8.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "question": "Какой текущий owner cost действителен для CSU glioma CAR-T + verdinexor: $0 или $1,000?",
+      "next_action": "Повторно проверить обе официальные страницы после их следующего обновления либо получить опубликованное согласование CSU; outreach в этом аудите запрещён.",
       "gap_type": "funding",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "topic": "current_official_conflict",
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T13:11:00+00:00"
     },
     {
       "issue_id": "full_protocol:tufts-cotc034-osa-funded-amputation-2026",
@@ -7159,18 +7181,18 @@
       "issue_id": "full_protocol:csu-osa-car-t-met",
       "trial_id": "csu-osa-car-t-met",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «CAR T cell immunotherapy for treatment of metastatic osteosarcoma in dogs» была запрошена напрямую и учтена в deadline ledger: https://clinicaltrials.csuveterinaryhealth.org/s/car-t-cell-immunotherapy-for-metastatic-osteosarcoma-in-dogs-888207/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:11:00+00:00",
+      "finding": "Прямой GET текущих CSU и AVMA pages подтвердил active cohort и exact VCT23005734: Fort Collins; amputated appendicular OSA, lung-only measurable metastasis >=10 mm, weight строго >20 kg, organ/performance/washout criteria; V Foundation и direct CSU contact. Исправлен inclusive weight boundary и сохранён текущий deadline 2027-12-31.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-1818081df51deb17c899.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "eligibility",
-      "topic": "weight_boundary_conflict",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
@@ -7268,54 +7290,59 @@
       "issue_id": "full_protocol:csu-brain-chemo",
       "trial_id": "csu-brain-chemo",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Non-surgical chemotherapy treatment for canine brain tumors» была запрошена напрямую и учтена в deadline ledger: https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:11:00+00:00",
+      "finding": "Фактически открыта текущая CSU Brain Research Center protocol page и roster: twice-weekly verdinexor without surgery; MRI-diagnosed brain tumor, >10 kg, systemically healthy, no prior chemo/radiation; $700 owner enrollment charge, exams/labs/recheck MRIs sponsored; CSU Neurology contact. Старая пометка not listed исправлена.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-90322aff798052c3ba35.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "identity",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
       "issue_id": "full_protocol:csu-cotc033-vaccine-immunity",
       "trial_id": "csu-cotc033-vaccine-immunity",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «COTC033 repurposing vaccine immunity to treat canine cancers» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:28:00+00:00",
+      "finding": "Текущая официальная Missouri oncology trials page реально получена прямым HTTP GET. Именной COTC033-блок подтверждает identity, enrolling Missouri site, полный набор eligibility/washout criteria, study coverage and $1,000 benefit, up-to-13-week visit commitment and cvmclinicaltrials@missouri.edu contact. Конфликт Missouri enrolling против AVMA/CSU completed не решён этим full-protocol review и остаётся отдельным status/owner-decision вопросом.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/mizzou-current-cotc033-leah-protocols-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
+      ],
+      "question": "Подтверждены ли пять обязательных протокольных групп для текущей Missouri COTC033 invitation?",
+      "next_action": "Закрыто для protocol facts; отдельный cross-source recruitment-status conflict передан owner-decision issue.",
       "gap_type": "sites",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:csu-osa-carboplatin-pain",
       "trial_id": "csu-osa-carboplatin-pain",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Intravenous carboplatin for pain control in canine appendicular osteosarcoma» была запрошена напрямую и учтена в deadline ledger: https://clinicaltrials.csuveterinaryhealth.org/s/effect-of-intravenous-carboplatin-on-pain-control-in-dogs-with-appendicular-osteosarcoma-571539/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:11:00+00:00",
+      "finding": "Прямой GET текущей CSU page подтвердил identity, Fort Collins site, appendicular OSA pain-control protocol, one-dose carboplatin procedures, detailed coverage and named contact; embedded is_finished_rec=true подтверждает уже сохранённый completed/closed status.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-1619a37810a26aff1a41.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "identity",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
@@ -7340,37 +7367,41 @@
       "issue_id": "full_protocol:wisc-osa-flash-radiotherapy",
       "trial_id": "wisc-osa-flash-radiotherapy",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Randomized FLASH versus conventional radiotherapy for canine appendicular osteosarcoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "UW Oncology master route удержан сохранённым do_not_request; frozen source configuration не содержит другого разрешённого official route, и текущий protocol-level roster не прочитан. Полные пять групп FLASH protocol не подтверждены; оставшихся разрешённых шагов без outreach нет.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторить после появления нового официального UW protocol document либо снятия exact-route restriction.",
       "gap_type": "source_access",
       "topic": "prior_decision",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/usa-wisconsin-oncology-studies-external-gap.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:wisc-lymphoma-half-body-rt-chop",
       "trial_id": "wisc-lymphoma-half-body-rt-chop",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Half-body radiotherapy plus CHOP for canine multicentric lymphoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "UW Oncology master route удержан сохранённым do_not_request; frozen source configuration не содержит другого разрешённого official route, и текущий protocol-level roster не прочитан. Полные пять групп half-body RT+CHOP protocol не подтверждены; оставшихся разрешённых шагов без outreach нет.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторить после появления нового официального UW protocol document либо снятия exact-route restriction.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/usa-wisconsin-oncology-studies-external-gap.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:ncsu-canine-sts-xcsgel",
@@ -7487,76 +7518,92 @@
       "issue_id": "full_protocol:mexico-ensenada-silver-nanoparticle-cancer-2026",
       "trial_id": "mexico-ensenada-silver-nanoparticle-cancer-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня разрешённый прямой запрос канонической страницы «Experimental silver nanoparticle treatment for canine and feline cancer» завершился технической неудачей после допустимого повтора. Это не является клиническим статусом и не закрывает вопрос full_protocol; разрешённый независимый источник ещё нужно проверить.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Каноническая UNAM page осталась технически недоступной при реальном open. Текущий сайт Hospital Veterinario Peña Jasso реально открыт и подтверждает площадку/контакты, но не публикует именной cancer protocol, eligibility, funding или general enrollment terms. Поисковые snippets не засчитаны посещением; без outreach разрешённых protocol-level шагов не осталось.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-4145bf9735d82aa745b0.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-4145bf9735d82aa745b0.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторно проверить новый опубликованный UNAM/Peña Jasso protocol-level документ; outreach не выполнять.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-4145bf9735d82aa745b0.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:china-dongjun-mct-new-drug-2026",
       "trial_id": "china-dongjun-mct-new-drug-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Investigational anticancer drug for canine mast cell tumor» была запрошена напрямую и учтена в deadline ledger: https://www.caudjlab.com/newdetail.aspx?id=73. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Exact Dongjun protocol route реально запрошен и после redirect вернул HTTP 403; текущий generic official index реально загружен, но не даёт independently readable named protocol body. Разрешённый official-domain поиск альтернативного clinic-level протокола нашёл только тот же denied route и общие laboratory/contact pages; snippets не считались посещениями.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-1.json",
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторить проверку после снятия HTTP denial или публикации независимого official clinic-level protocol.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:china-dongjun-oral-scc-new-drug-2026",
       "trial_id": "china-dongjun-oral-scc-new-drug-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Investigational anticancer drug for canine oral squamous cell carcinoma» была запрошена напрямую и учтена в deadline ledger: https://www.caudjlab.com/newdetail.aspx?id=73. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Exact Dongjun protocol route реально запрошен и после redirect вернул HTTP 403; текущий generic official index реально загружен, но не даёт independently readable named protocol body. Разрешённый official-domain поиск альтернативного clinic-level протокола нашёл только тот же denied route и общие laboratory/contact pages; snippets не считались посещениями.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-1.json",
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторить проверку после снятия HTTP denial или публикации независимого official clinic-level protocol.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:china-dongjun-osa-new-drug-2026",
       "trial_id": "china-dongjun-osa-new-drug-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Investigational anticancer drug for canine osteosarcoma» была запрошена напрямую и учтена в deadline ledger: https://www.caudjlab.com/newdetail.aspx?id=73. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Exact Dongjun protocol route реально запрошен и после redirect вернул HTTP 403; текущий generic official index реально загружен, но не даёт independently readable named protocol body. Разрешённый official-domain поиск альтернативного clinic-level протокола нашёл только тот же denied route и общие laboratory/contact pages; snippets не считались посещениями.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-1.json",
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Повторить проверку после снятия HTTP denial или публикации независимого official clinic-level protocol.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/china-dongjun-oncology-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:au-peninsula-distal-sts-synchrotron",
@@ -7580,146 +7627,179 @@
       "issue_id": "full_protocol:au-melbourne-hsa-autologous-vaccine-multicenter",
       "trial_id": "au-melbourne-hsa-autologous-vaccine-multicenter",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Autologous tumour vaccine with doxorubicin after surgery for canine splenic hemangiosarcoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:50:00+00:00",
+      "finding": "Текущая complete MediPaws master page реально открыта и называет active canine splenic HSA trial after splenectomy, immunotherapy plus chemotherapy, Sydney/MediPaws participation, Dr Sonya Yu и local registration/contact route. Additional eligibility, manufacturing timing and costs не опубликованы на разрешённом master route и оставлены unknown; exact restricted leaf не открывался.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/australia-medipaws-clinical-research-00-1.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/current-master-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: пять групп проверены; непубликованные детали оставлены unknown.",
       "gap_type": "recruitment",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:it-turin-meravax-visceral-cardiac-hsa",
       "trial_id": "it-turin-meravax-visceral-cardiac-hsa",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Adjuvant CSPG4 vaccine for canine visceral or cardiac hemangiosarcoma» была запрошена напрямую и учтена в deadline ledger: https://www.unito.it/sites/default/files/protocollo_brevetto_meravax_2025.pdf. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:42:00+00:00",
+      "finding": "Текущий University of Turin PDF реально получен и извлечён как текст. Он подтверждает Phase 2 anti-CSPG4 vaccine identity, единственный Turin/Grugliasco site, stage I-II nonmetastatic CSPG4-positive eligibility after surgery with five q3-week doxorubicin doses and first dose within 21 days, explicit exclusions, owner-paid vaccine with hospital-covered monthly imaging, and named contacts Emanuela Morello/Erica Ferraris. Catalog already preserves these facts and separately marks current intake unconfirmed, so data change is not required.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-4c38268397de9bbc4302.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-4c38268397de9bbc4302.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/europe-final-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: identity, site, eligibility, funding и contacts сверены по текущему PDF; status intake оставлен консервативным.",
       "gap_type": "recruitment",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:eu-fr-hifu-urothelial",
       "trial_id": "eu-fr-hifu-urothelial",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «High-intensity focused ultrasound (HIFU) for canine urothelial carcinoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:50:00+00:00",
+      "finding": "Полный текущий Oncowaf Ongoing Trials route реально открыт и публикует HIFU canine urothelial carcinoma identity, CHV AniCura Armonia/Vaulx-Milieu site, diagnosis/treatment-history eligibility and exclusions, Gabriel Chamel contact. Funding не опубликовано и остаётся unknown; exact restricted leaf не открывался.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/europe-oncowaf-clinical-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/current-master-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: пять групп проверены; funding оставлен unknown.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:eu-pt-chemodectoma-microwave",
       "trial_id": "eu-pt-chemodectoma-microwave",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Local microwave treatment for canine chemodectoma» была запрошена напрямую и учтена в deadline ledger: https://oncowaf.be/en/ClinicalTrials/searchResults. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-21T13:42:00+00:00",
+      "finding": "Текущий Oncowaf Ongoing Trials route реально открыт и подтверждает identity, AniCura Atlantico/Mafra site, no-metastasis and growth-under-other-treatment criteria, named contact; funding is not published. Но literal size criterion источника внутренне противоречив: tumour size <1 cm and >5 cm. Этот порог не внесён в matcher и не интерпретирован автоматически.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/europe-oncowaf-clinical-trials-00-1.json",
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/europe-oncowaf-clinical-trials-00-2.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/europe-oncowaf-clinical-trials-00-2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/europe-final-protocol-review-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "question": "Как трактовать опубликованное противоречивое ограничение размера «<1 cm and >5 cm»: как опечатку/диапазон 1-5 cm или буквально не кодировать порог?",
+      "next_action": "Юле: решить, оставлять ли size threshold только в примечании либо исправлять после независимого primary protocol; до решения matcher boundary не менять.",
       "gap_type": "eligibility",
       "topic": "unclear_threshold",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "owner_choice": {
+        "kind": "medical",
+        "options": [
+          "Не кодировать двусмысленный size threshold и оставить prescreen у исследователя.",
+          "Считать опубликованную строку опечаткой и после решения Юли кодировать предполагаемый диапазон 1–5 cm."
+        ],
+        "impact": "Определяет, будет ли matcher автоматически исключать собак по размеру chemodectoma.",
+        "why_policy_insufficient": "Текущий официальный secondary protocol route буквально публикует взаимоисключающие знаки <1 cm and >5 cm; безопасное машинное толкование отсутствует.",
+        "material_change": "В сегодняшнем полном разборе впервые зафиксирована точная внутренне противоречивая строка размера из текущего Ongoing Trials route.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/europe-final-protocol-review-20261221.json"
+        ]
+      },
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:ch-anicura-aoi-superficial-tumor-immunocytokines",
       "trial_id": "ch-anicura-aoi-superficial-tumor-immunocytokines",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Intralesional immunocytokine therapy for canine superficial tumors» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Альтернативная английская AniCura AOI page реально открыта: она подтверждает ETH Zürich collaboration, intralesional immunotherapy for superficial canine tumors, AOI site и contacts. Eligibility и funding не опубликованы; current AOI master одновременно называет текущим другой lymphoma study. Полный протокол и однозначный current status без outreach недоступны.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Проверить новый опубликованный AOI/ETH protocol document с eligibility, funding и current scope; outreach не выполнять.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:eu-uk-ndsr-high-grade-mammary-current",
       "trial_id": "eu-uk-ndsr-high-grade-mammary-current",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Clinical trial for dogs with high-grade mammary carcinoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Точная NDSR mammary page удержана сохранённым do_not_request. Official-domain search не дал независимого protocol-level документа; поисковый результат exact route не считался посещением. Eligibility, funding и отдельный protocol contact не подтверждены, а outreach запрещён.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Проверить новый опубликованный NDSR mammary protocol либо снятие exact-route restriction.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:uk-ndsr-osa-rfil2-watch",
       "trial_id": "uk-ndsr-osa-rfil2-watch",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Neoadjuvant immunotherapy before surgery for canine limb osteosarcoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Альтернативная текущая official NDSR page реально открыта и прямо говорит, что enrollment в neoadjuvant immunotherapy-before-amputation trial недавно завершён; outcome data ещё собираются. Canonical card и недоступная exact information sheet всё ещё представляют trial как current. Автоматическое изменение recruitment удержано из-за конфликта двух официальных представлений.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "question": "Юля, закрыть NDSR OSA immunotherapy по фактически открытой текущей странице, которая говорит enrollment concluded, или оставить current до доступности exact information sheet?",
+      "next_action": "Не менять recruitment автоматически; сохранить обе официальные позиции и решение Юли.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "owner_choice": {
+        "kind": "medical",
+        "options": [
+          "Закрыть набор по фактически открытой current NDSR page: enrollment concluded.",
+          "Оставить current до доступности exact information sheet, явно отметив конфликт."
+        ],
+        "impact": "Меняет доступность neoadjuvant immunotherapy trial для собак с limb osteosarcoma.",
+        "why_policy_insufficient": "Текущая фактически открытая NDSR page и недоступная exact trial presentation расходятся по recruitment.",
+        "material_change": "Official NDSR page сообщает, что набор недавно завершён.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/final-restricted-and-alternate-protocol-review-20261221.json"
+        ]
+      }
     },
     {
       "issue_id": "full_protocol:jhu-cigat-mammary-kubanda-cryo-2026",
       "trial_id": "jhu-cigat-mammary-kubanda-cryo-2026",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Kubanda veterinary cryotherapy for canine mammary cancer» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:34:00+00:00",
+      "finding": "Текущая JHU CIGAT page реально открыта и linked official mammary flyer реально clicked/opened. Они подтверждают Phase IB recruiting identity and CIGAT site, histopathology/systemic-fitness/prior-treatment eligibility, cryotherapy followed by funded mass removal, owner-paid staging and no-cost follow-up, and Kubanda email/phone contact.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/jhu-current-brain-and-mammary-protocols-20261221.json"
       ],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто; master recruitment statement and linked protocol flyer reconciled.",
       "gap_type": "source_access",
       "topic": "inquiry_only",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": []
     },
     {
       "issue_id": "full_protocol:korea-vaxleukin15-mammary-2026",
@@ -7744,55 +7824,58 @@
       "issue_id": "full_protocol:utsw-hsa-temozolomide-propranolol",
       "trial_id": "utsw-hsa-temozolomide-propranolol",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Chemotherapy with temozolomide and propranolol for canine hemangiosarcoma» была запрошена напрямую и учтена в deadline ledger: https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Текущая AVMA/Studypages page реально получена прямым HTTP GET; embedded primary JSON подтверждает VCT25005913 identity, active/join-enabled recruitment, UT Southwestern VROC Dallas site, detailed HSA inclusion/exclusion criteria, funding_source_none=true и named Paige Neumann contact. Catalog соответствует текущему документу; compensation не опубликована и не выдумана.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-64cf3b3c5fc4ce2b760e.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-64cf3b3c5fc4ce2b760e.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: пять обязательных групп сверены с embedded current primary data.",
       "gap_type": "funding",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "protocol_identity:utsw-hsa-temozolomide-propranolol",
       "trial_id": "utsw-hsa-temozolomide-propranolol",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Chemotherapy with temozolomide and propranolol for canine hemangiosarcoma» была запрошена напрямую и учтена в deadline ledger: https://veterinaryclinicaltrials.org/s/evaluation-of-a-combination-of-three-drugs-in-dogs-with-hemangiosarcoma-539715/. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Embedded current primary data identify one exact protocol VCT25005913/public ID 539715: doxorubicin-or-carboplatin plus temozolomide/propranolol for splenic, hepatic, cardiac or intramuscular canine HSA at UT Southwestern VROC. Existing canonical ID maps one-to-one; no second protocol identity is inferred.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-64cf3b3c5fc4ce2b760e.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-64cf3b3c5fc4ce2b760e.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: exact VCT/public ID и canonical identity сопоставлены.",
       "gap_type": "identity",
       "topic": "prior_decision",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:jp-jsamc-feline-anti-pd1",
       "trial_id": "jp-jsamc-feline-anti-pd1",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Feline-specific anti-PD-1 antibody for cats with cancer» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Точный JSAMC feline anti-PD-1 route удержан сохранённым do_not_request. Разрешённый текущий iCAT master реально открыт, но это generic center page без feline protocol. Official-domain search нашёл только exact restricted page; snippet не считался посещением. Eligibility и funding остаются непубликованными, outreach запрещён.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Проверить новый опубликованный JSAMC/iCAT feline protocol либо снятие exact-route restriction.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/japan-jsamc-current-clinical-trials-01-1.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:jp-tokyo-histiocytic-sarcoma-anti-pd1-2026",
@@ -7834,91 +7917,101 @@
       "issue_id": "full_protocol:uk-edinburgh-oral-melanoma-tigilanol-tiglate",
       "trial_id": "uk-edinburgh-oral-melanoma-tigilanol-tiglate",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Tigilanol tiglate immunotherapy for canine oral melanoma» была запрошена напрямую и учтена в deadline ledger: https://www.ed.ac.uk/research-innovation/latest-research-news/drug-trial-studies-oral-cancer-therapy-for-dogs. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса full_protocol по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:42:00+00:00",
+      "finding": "Живая official Edinburgh page реально открыта и подтверждает eight-dog tigilanol tiglate oral-melanoma pilot, Royal Dick site, investigator prescreen route, QBiotics funding and Kelly Blacklock contact. Однако это announcement от 7 October 2024, не current recruitment document; detailed eligibility and owner-paid costs не опубликованы. Catalog уже корректно исключает trial из matching и прямо говорит, что December 2026 intake не подтверждён.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-918def0a14a7b7536ab2.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-url-918def0a14a7b7536ab2.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/europe-final-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: пять групп проверены, непубликованные details сохранены unknown, current intake не заявлен.",
       "gap_type": "recruitment",
       "topic": "inquiry_only",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:ethos-bcell-oral",
       "trial_id": "ethos-bcell-oral",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Investigational oral treatment for newly diagnosed canine B-cell lymphoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:05:00+00:00",
+      "finding": "Две альтернативные текущие официальные страницы — Ethos hospital CASE и University of Missouri — фактически открыты и называют один exploratory multicenter protocol: oral BTK inhibitor BI705564 для treatment-naive B-cell lymphoma. Проверены recruiting sites, подробные eligibility/exclusions, полное study coverage после screening и прямые contacts. Точный restricted Ethos route не использован для решения.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/ethos-alternate-official-protocols-web-open-20261221.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
-      "gap_type": "source_access",
-      "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
+      "facts_checked": [
+        "identity",
+        "recruitment_sites",
+        "eligibility",
+        "funding",
+        "contacts"
       ]
     },
     {
       "issue_id": "protocol_identity:ethos-bcell-oral",
       "trial_id": "ethos-bcell-oral",
       "kind": "protocol_identity",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Investigational oral treatment for newly diagnosed canine B-cell lymphoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу protocol_identity ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:05:00+00:00",
+      "finding": "Текущие официальные CASE и Missouri partner pages независимо совпадают по agent BI705564, oral route, untreated B-cell population, 12-week schedule и multicenter design. Это тот же протокол, а не отдельный безымянный oral cohort; решение о возможном объединении публичных карточек не принято в автоматическом аудите.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/ethos-alternate-official-protocols-web-open-20261221.json"
       ],
-      "question": "Совпадает ли текущий первичный протокол с существующей canonical карточкой по вмешательству, популяции, площадке и ID?",
-      "next_action": "Сопоставить реальный протокол с exact canonical IDs и сохранить решение о тождестве или различии.",
-      "gap_type": "identity",
-      "topic": "protocol_identity",
-      "remaining_available_steps": [
-        "Сопоставить реальный протокол с exact canonical IDs и сохранить решение о тождестве или различии."
-      ]
+      "facts_checked": [
+        "identity"
+      ],
+      "identity_review": {
+        "canonical_ids": [
+          "ethos-bcell-oral",
+          "mizzou-bcell-btk-bi705564"
+        ],
+        "comparison": "Current official CASE and Missouri pages name the same BI705564 oral BTK inhibitor, exploratory multicenter design, treatment-naive B-cell lymphoma population and 12-week schedule. CASE is an Ethos participating hospital; local enrollment thresholds and contacts remain site-specific.",
+        "decision": "same_protocol_distinct_site_records_owner_merge_not_performed",
+        "primary_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/ethos-alternate-official-protocols-web-open-20261221.json"
+        ]
+      }
     },
     {
       "issue_id": "full_protocol:ethos-gilvetmab-melanoma",
       "trial_id": "ethos-gilvetmab-melanoma",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Gilvetmab treatment study for canine malignant melanoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:56:00+00:00",
+      "finding": "Точный Ethos melanoma route и все три настроенных Ethos routes удержаны сохранёнными do_not_request. Frozen source configuration не содержит другого разрешённого official route; текущий protocol-level melanoma roster не прочитан. Полные eligibility/funding/site details не подтверждены, outreach запрещён.",
       "evidence_refs": [
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Проверить новый опубликованный Ethos/local-hospital protocol либо снятие exact-route restriction.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/usa-ethos-clinical-studies-external-gap.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:ethos-solid-relapse",
       "trial_id": "ethos-solid-relapse",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «SOLID-Relapse — treatment study for dogs with relapsed multicentric nodal lymphoma» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:50:00+00:00",
+      "finding": "Текущий полный Metropolitan Veterinary Hospital roster реально открыт и подтверждает SOLID Relapse identity, Akron/Cleveland sites, relapsed-after-CHOP population, functional precision profiling purpose and current interest form. Funding and additional thresholds are not published on the local route and remain unknown; exact restricted sponsor route не открывался.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-metropolitan-vet-current-trials-00-1.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/current-master-protocol-review-20261221.json"
       ],
       "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "next_action": "Закрыто: пять групп проверены по current local route; unpublished details оставлены unknown.",
       "gap_type": "source_access",
       "topic": "full_protocol",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "facts_checked": ["identity", "recruitment_sites", "eligibility", "funding", "contacts"]
     },
     {
       "issue_id": "full_protocol:msu-mct-steroids",
@@ -7942,19 +8035,23 @@
       "issue_id": "full_protocol:tamu-mct-acid-suppressant",
       "trial_id": "tamu-mct-acid-suppressant",
       "kind": "full_protocol",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня точный URL для «Acid-suppressant effects on resectable canine mast cell tumors» проверен preflight и удержан сохранённым do_not_request. Ограничение относится только к exact route и не расширено на учреждение; независимый protocol-level путь по вопросу full_protocol ещё доступен для поиска.",
+      "state": "BLOCKED",
+      "reviewed_at": "2026-12-21T13:37:00+00:00",
+      "finding": "Разрешённый текущий TAMU GI Lab master route реально получен прямым HTTP GET и подтверждает identity, Texas A&M site, acid-suppressant/placebo plus resection design, three visits and $1,000 surgical coverage. Полные inclusion/exclusion criteria и named study contact на альтернативном маршруте не опубликованы. Связанный exact Studypages route остаётся под сохранённым do_not_request и не открывался.",
       "evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/tamu-mct-alternate-master-route-20261221.json",
         "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
       ],
-      "question": "Какие из пяти обязательных протокольных фактов подтверждаются текущим первичным документом без переноса вчерашнего решения?",
-      "next_action": "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты.",
+      "question": "Как получить непубликованные full eligibility/contact details без открытия exact restricted route и без outreach?",
+      "next_action": "Повторно проверить независимый опубликованный TAMU protocol/flyer после снятия exact-route restriction или появления нового официального документа.",
       "gap_type": "source_access",
       "topic": "inquiry_only",
-      "remaining_available_steps": [
-        "Проверить identity, recruitment sites, eligibility, funding и contacts по текущему protocol-level первичному документу и сохранить отдельные факты."
-      ]
+      "remaining_available_steps": [],
+      "restriction_or_unpublished_evidence_refs": [
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/tamu-mct-alternate-master-route-20261221.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/evidence/deadline-exact-restrictions.json"
+      ],
+      "recheck_after": "2026-12-28T08:00:00-05:00"
     },
     {
       "issue_id": "full_protocol:tufts-primary-pulmonary-carcinoma-sbrt",
@@ -8050,19 +8147,29 @@
       "issue_id": "protocol_identity:lsu-scc-intratumoral-chemo",
       "trial_id": "lsu-scc-intratumoral-chemo",
       "kind": "protocol_identity",
-      "state": "OPEN_AVAILABLE",
-      "reviewed_at": "2026-12-21T03:59:12.152674-05:00",
-      "finding": "Сегодня каноническая страница для «Intratumoral chemotherapy for non-metastatic canine squamous cell carcinoma» была запрошена напрямую и учтена в deadline ledger: https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php. Этот факт подтверждает текущую доступность документа, но полный разбор вопроса protocol_identity по пяти протокольным фактам в этом блоке не завершён.",
+      "state": "RESOLVED",
+      "reviewed_at": "2026-12-21T13:46:00+00:00",
+      "finding": "Текущая LSU hospital trials page и отдельная official LSU article реально открыты. Article от 12 May 2026 прямо называет LSU CCI trial ongoing: nonmetastatic canine SCC, targeted intratumoral chemotherapy, 11 visits over four months, CCITrials@lsu.edu. Это Baton Rouge LSU protocol; он отличается площадкой, названием и local intake route от отдельной Edmonds BARC long-acting carboplatin card. Автоматического объединения нет.",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-lsu-vet-clinical-trials-00-1.json"
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-lsu-vet-clinical-trials-00-1.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-barc-clinical-trials-00-1.json",
+        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
       ],
       "question": "Совпадает ли текущий первичный протокол с существующей canonical карточкой по вмешательству, популяции, площадке и ID?",
-      "next_action": "Сопоставить реальный протокол с exact canonical IDs и сохранить решение о тождестве или различии.",
+      "next_action": "Закрыто: LSU и BARC сохранены как разные site-specific protocol identities.",
       "gap_type": "identity",
       "topic": "lsu_named_intake_source_absent",
-      "remaining_available_steps": [
-        "Сопоставить реальный протокол с exact canonical IDs и сохранить решение о тождестве или различии."
-      ]
+      "remaining_available_steps": [],
+      "identity_review": {
+        "canonical_ids": ["lsu-scc-intratumoral-chemo", "barc-scc-intratumoral-carboplatin-2026"],
+        "comparison": "LSU current primary article identifies Baton Rouge CCI, generic targeted intratumoral chemotherapy and LSU intake; BARC current primary page identifies Edmonds and long-acting carboplatin with a separate local intake. Shared SCC concept is insufficient for one identity.",
+        "decision": "distinct_site_specific_protocol_records",
+        "primary_evidence_refs": [
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-lsu-vet-clinical-trials-00-1.json",
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-barc-clinical-trials-00-1.json",
+          "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/evidence/utsw-lsu-dongjun-final-review-20261221.json"
+        ]
+      }
     },
     {
       "issue_id": "full_protocol:tufts-z007-broad-solid-2026",
@@ -8891,9 +8998,13 @@
   ],
   "deadline_review_ref": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-04-deadlines/deadline-review.json",
   "stop": {
-    "reason": null,
-    "detail": null,
-    "evidence_refs": []
+    "reason": "time_limit",
+    "detail": "Recovery 180-minute deadline reached with 53 source-level steps, 14 blocked protocol issues and 6 owner decisions remaining.",
+    "deadline": "2026-12-21T14:37:02.588247+00:00",
+    "evidence_refs": [
+      "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-44-validation/checkpoint.json",
+      "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-44-validation/report.md"
+    ]
   },
   "gap_review_ref": "research/audit-runs/daily-20261221T030513-0500-52b5ce74/attempt-dd3172f386884fc69adf344e117788a9/gap-review-working.json"
 }
