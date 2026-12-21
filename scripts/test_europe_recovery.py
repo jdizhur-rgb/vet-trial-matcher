@@ -63,6 +63,7 @@ def before_later_ri_pass(rows, path):
     hashes, dates and branch-identity assertions below remain unchanged.
     """
     for run in (
+        'ia-ne-care-followup-20261221',
         'ia-ne-care-20261221',
         'ri-providence-pcc-20261216',
         'five-us-states-coverage-20261212',
