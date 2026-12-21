@@ -1,0 +1,57 @@
+{
+  "run_id": "daily-20261221T030513-0500-52b5ce74",
+  "source_id": "usa-metropolitan-vet-current-trials",
+  "reviewed_at": "2026-12-21T05:18:08.054566-05:00",
+  "finding": "The full current Metropolitan Veterinary Hospital roster was directly read. Its oncology section contains two assigned-treatment studies: SOLID Relapse at Akron and Cleveland, exactly matching ethos-solid-relapse, and PUSH at Akron, exactly matching ethos-epush-hsa. The repeated SOLID heading is one protocol, not a second cohort. Volition feline LSA, oncologic sample collection, and cutaneous epitheliotropic lymphoma sample collection are diagnostic/sample studies and do not assign anticancer treatment. The existing catalog already preserves the treatment protocols and current local sites/funding; no data change is required.",
+  "configured_routes": [
+    "https://www.metropolitanvet.com/current-clinical-trials"
+  ],
+  "attempted_evidence": [
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-metropolitan-vet-current-trials-00-1.json"
+  ],
+  "withheld_routes": [
+    {
+      "url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
+      "restriction_url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
+      "origin": "research/audit-runs/selection-restart-20261016/source-attempts.json",
+      "observed_at": "2026-10-16T19:00:07.177324+00:00",
+      "decision": "do_not_request"
+    }
+  ],
+  "protocols": [
+    {
+      "name": "SOLID Relapse",
+      "canonical_id": "ethos-solid-relapse",
+      "disposition": "current_treatment_exact_match"
+    },
+    {
+      "name": "Precision Medicine Umbrella Study for Hemangiosarcoma (PUSH)",
+      "canonical_id": "ethos-epush-hsa",
+      "disposition": "current_treatment_exact_match"
+    },
+    {
+      "name": "Volition Feline LSA",
+      "disposition": "diagnostic_only"
+    },
+    {
+      "name": "Oncologic Sample Collection",
+      "disposition": "sample_collection_only"
+    },
+    {
+      "name": "Canine Cutaneous Epitheliotropic Lymphoma Sample Collection",
+      "disposition": "sample_collection_only"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "disposition": "two_exact_existing_treatment_canonicals",
+      "canonical_ids": [
+        "ethos-solid-relapse",
+        "ethos-epush-hsa"
+      ],
+      "comparison": "Current site/funding facts are already represented; diagnostic/sample rows remain outside treatment matching."
+    }
+  ],
+  "remaining_available_steps": [],
+  "completion_basis": "Full current roster read; each oncology row classified and both treatment rows mapped to exact canonical IDs."
+}
