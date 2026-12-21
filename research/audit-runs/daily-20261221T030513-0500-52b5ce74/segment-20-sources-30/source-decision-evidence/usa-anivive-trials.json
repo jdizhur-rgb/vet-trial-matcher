@@ -1,0 +1,35 @@
+{
+  "run_id": "daily-20261221T030513-0500-52b5ce74",
+  "source_id": "usa-anivive-trials",
+  "reviewed_at": "2026-12-21T05:20:37.954312-05:00",
+  "finding": "The complete current Anivive Join Studies roster was directly read. Its only oncology treatment card is SINE/Laverdia-CA1 (verdinexor) plus carboplatin for canine osteosarcoma, exactly matching anivive-sine-osa-carboplatin. The Anivive roster still labels it Recruiting, while exact AVMA VCT24005828 and the existing canonical record close recruitment; the stale general-card label was preserved as a source conflict and did not reopen the trial. Other current cards are non-oncology treatment or diagnostic studies. The two alternate corporate routes returned TLS 525 twice; the independently successful official roster was sufficient, and the preserved AniTrial restriction was not retried. No catalog change is required.",
+  "configured_routes": [
+    "https://www.anivive.com/trials"
+  ],
+  "attempted_evidence": [
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/usa-anivive-trials-00-1.json"
+  ],
+  "withheld_routes": [],
+  "protocols": [
+    {
+      "name": "SINE/Laverdia-CA1 plus carboplatin for canine osteosarcoma",
+      "canonical_id": "anivive-sine-osa-carboplatin",
+      "disposition": "exact_match_current_roster_label_conflicts_with_exact_registry_closed"
+    },
+    {
+      "name": "Other current Anivive cards",
+      "disposition": "non_oncology_or_diagnostic"
+    }
+  ],
+  "catalog_comparison": [
+    {
+      "disposition": "one_exact_existing_oncology_canonical",
+      "canonical_ids": [
+        "anivive-sine-osa-carboplatin"
+      ],
+      "comparison": "Exact AVMA closure remains controlling; general roster Recruiting label is documented but does not reopen the canonical."
+    }
+  ],
+  "remaining_available_steps": [],
+  "completion_basis": "Full current official roster read and all oncology content classified; the exact registry conflict is preserved without reopening or retrying restricted AniTrial."
+}
