@@ -1,0 +1,30 @@
+{
+  "run_id": "daily-20261221T030513-0500-52b5ce74",
+  "source_id": "australia-anzcvs-oncology-research-news",
+  "reviewed_at": "2026-12-21T05:26:32.028845-05:00",
+  "finding": "The original exact ANZCVS clinical-trials news URL returned HTTP 500 twice and the exact document-library fallback remains under its saved do-not-request restriction. An official-domain search was used only to discover the current chapter and News routes; both were then directly opened. The chapter page is a professional education/examinations/meetings resource, not a clinical-trial roster, and its current News page explicitly contains no news. Therefore this discovery-news source exposes no current named owner-facing oncology treatment lead. No institution-wide restriction was inferred and no catalog change is required.",
+  "configured_routes": [],
+  "attempted_evidence": [
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/australia-anzcvs-oncology-research-news-web-open-1.json",
+    "research/audit-runs/daily-20261221T030513-0500-52b5ce74/evidence/australia-anzcvs-oncology-research-news-web-open-2.json"
+  ],
+  "withheld_routes": [
+    {
+      "url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+      "restriction_url": "https://www.anzcvs.org.au/chapters/veterinary%2Boncology/documentlibrary",
+      "origin": "research/audit-runs/daily-20261018T030540-0400/discovery-primary-recovery-3.json",
+      "observed_at": "2026-10-18T04:01:20-04:00",
+      "decision": "do_not_request"
+    }
+  ],
+  "protocols": [],
+  "catalog_comparison": [
+    {
+      "disposition": "current_discovery_news_empty",
+      "canonical_ids": [],
+      "comparison": "No current named treatment lead; the chapter page is educational/professional rather than a care or trial roster."
+    }
+  ],
+  "remaining_available_steps": [],
+  "completion_basis": "Current chapter home and News page were directly opened; the source role is discovery news, and the current News roster is explicitly empty. Search was route discovery only and the exact held document library was not requested."
+}
