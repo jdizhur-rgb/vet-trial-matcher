@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the reviewed Iowa and Nebraska care guides in the shared site shell."""
+"""Publish reviewed state care guides in the shared site shell."""
 from __future__ import annotations
 
 import json
@@ -12,7 +12,9 @@ from site_shell import wrap_html
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDES = (
+    ('AR', 'Arkansas', 'arkansas', 'Find veterinary oncology, local chemotherapy and tumor surgery for dogs and cats in Arkansas.'),
     ('IA', 'Iowa', 'iowa', 'Find veterinary oncology, chemotherapy, radiation therapy and tumor surgery for dogs and cats in Iowa.'),
+    ('KS', 'Kansas', 'kansas', 'Find veterinary oncology, chemotherapy, radiation therapy and tumor surgery for dogs and cats in Kansas.'),
     ('NE', 'Nebraska', 'nebraska', 'Find veterinary oncology, local chemotherapy and tumor surgery for dogs and cats in Nebraska.'),
 )
 
