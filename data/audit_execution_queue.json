@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_run_id": "daily-20261221T030513-0500-52b5ce74",
+  "last_run_id": "daily-20261222T030200-0500-01a13fa7",
   "issues": [
     {
       "issue_id": "full_protocol:uf-hsa-vaccine",
@@ -6701,6 +6701,38 @@
         "new_evidence_refs": [
           "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-03-discovery-complete/evidence/lead-cornell-open-trials.json",
           "data/protocol_selection_baseline.json"
+        ]
+      }
+    },
+    {
+      "issue_id": "recruitment_status:ncsu-canine-ucc-il12",
+      "trial_id": "ncsu-canine-ucc-il12",
+      "kind": "recruitment_status",
+      "state": "OWNER_DECISION",
+      "reviewed_at": "2026-12-22T04:00:00-05:00",
+      "finding": "Fresh NC State exact protocol page still publishes Enrollment Finish 09/30/2026, while today’s exact AVMA protocol page is in the Recruiting view and publishes study end 09/30/2028 for the same VCT26005951 cohort. The two current official sources conflict.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261222T030200-0500-01a13fa7/deadline-evidence/5740f5e52bedfb9bebfb9a217137f9f6c8f494a8.json",
+        "research/audit-runs/daily-20261222T030200-0500-01a13fa7/discovery-evidence/avma-vct26005951.json",
+        "research/audit-runs/daily-20261222T030200-0500-01a13fa7/discovery-intake.json"
+      ],
+      "question": "Юля, открыть NCSU VCT26005951 по текущей AVMA protocol page до 30 сентября 2028 года или сохранить исключение по точной странице NC State с прошедшим сроком 30 сентября 2026 года?",
+      "next_action": "Не менять matcher status до решения; сохранить обе текущие официальные позиции.",
+      "gap_type": "recruitment",
+      "topic": "cross_source_current_status_conflict",
+      "remaining_available_steps": [],
+      "owner_choice": {
+        "kind": "medical",
+        "options": [
+          "Сохранить исключение по NC State exact page.",
+          "Открыть по AVMA exact protocol page и отметить конфликт NC State."
+        ],
+        "impact": "Меняет доступность intravesical IL-12 immunotherapy for canine invasive urothelial carcinoma.",
+        "why_policy_insufficient": "Два текущих официальных документа дают разные даты и противоположный вывод о наборе одной exact VCT cohort.",
+        "material_change": "AVMA now publishes Recruiting and 09/30/2028 while NC State publishes 09/30/2026.",
+        "new_evidence_refs": [
+          "research/audit-runs/daily-20261222T030200-0500-01a13fa7/deadline-evidence/5740f5e52bedfb9bebfb9a217137f9f6c8f494a8.json",
+          "research/audit-runs/daily-20261222T030200-0500-01a13fa7/discovery-evidence/avma-vct26005951.json"
         ]
       }
     }
