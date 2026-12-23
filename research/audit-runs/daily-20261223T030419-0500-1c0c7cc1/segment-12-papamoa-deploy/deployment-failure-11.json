@@ -1,0 +1,135 @@
+{
+  "checked_at": "2026-12-23T09:49:02.698Z",
+  "commit": "42515719e7f1e66b43cb7fa72adfe3b69ecc97f2",
+  "workflow_runs": [
+    {
+      "id": 51300818612,
+      "name": "Semantic dedupe catalog",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51300818714,
+      "name": "Trial catalog validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51300818580,
+      "name": "Check copied evidence keys",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51300818462,
+      "name": "Build and deploy static site",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 51300818365,
+      "name": "Full catalog integrity audit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51300818549,
+      "name": "Validate active trial links",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "deploy_jobs": [
+    {
+      "id": 158475136305,
+      "name": "build-candidate",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reject copied Google API keys before building",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify committed trial catalog and matcher selection before building",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Build production site from committed source",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify searches wait for catalog loading",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Validate production site with current catalog",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Save exact candidate artifact",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/configure-pages@v5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-pages-artifact@v4",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 158475754095,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 158475754728,
+      "name": "notify-indexnow",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "failure_log": [
+    "2026-12-23T09:43:55.3283055Z \u001b[36;1mgit diff --exit-code -- seo/static/matcher/trials.json\u001b[0m",
+    "2026-12-23T09:43:55.3797923Z MATCHER_DATA_OK total=180 treatment=173 access=7",
+    "2026-12-23T09:43:55.3947952Z diff --git a/seo/static/matcher/trials.json b/seo/static/matcher/trials.json",
+    "2026-12-23T09:43:55.9355368Z ##[error]Process completed with exit code 1."
+  ],
+  "production_confirmation": "Not deployed; workflow failed because generated matcher snapshot was out of sync. Corrected generated file in next commit."
+}
