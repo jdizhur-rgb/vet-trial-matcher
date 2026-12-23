@@ -169,3 +169,10 @@ After this block, **OPEN_AVAILABLE = 0**. One explicit owner decision remains; t
 - The earlier exact SLU OXC-101 project ended in December 2025; the current catalogue publishes no patient-level intake protocol. The two current Ethos MIMIC pages remain mutually inconsistent on cancer scope and funding, so that conflict remains BLOCKED.
 
 After this block, source rows with a still-permitted action decreased from **64 to 58**. Gate preview remains structurally valid with **errors = 0**, **missing_official_routes = {}**, 12 resolved issues, 49 externally blocked issues and one owner decision.
+
+
+## Recovery block R31 — R30 source-mapping correction (2026-12-23T08:51:30-05:00)
+
+- Corrected two source-review text assignments caused by non-unique placeholder wording in the local R30 edit: the Penn finding is now attached only to the Morris/Penn source, and the VRCCO finding only to the VRCCO source.
+- Restored the unchanged restricted-route findings for `br-usp-fmvz-clinical-recruitment-news` and `usa-nci-comparative-oncology-trials`.
+- No catalog, matcher, clinical decision, issue state or source action count changed. This is an accounting-only correction; R30 remains an immutable historical checkpoint and R31 supersedes its working ledger.
