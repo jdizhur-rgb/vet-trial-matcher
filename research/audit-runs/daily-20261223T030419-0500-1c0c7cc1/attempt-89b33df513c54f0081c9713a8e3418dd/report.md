@@ -230,3 +230,12 @@ Source rows with a still-permitted action decreased from **46 to 43**. No catalo
 - Wisconsin's exact September 2025 roster and named 2026 protocol documents do not establish a complete December 2026 roster. That capacity gap remains externally blocked.
 
 Source rows with a still-permitted action decreased from **43 to 40**. No catalog change was required because the canonical rows already preserve these status distinctions.
+
+
+## Recovery block R38 — UGA B-cell lymphoma IVP (2026-12-23T09:12:00-05:00)
+
+- Direct HTTPS read of the exact official UGA page confirms that the oral investigational veterinary product study for untreated primary large B-cell lymphoma is **currently OPEN**.
+- Reverified age/weight and treatment-naïve criteria, daily home dosing, 84-day follow-up schedule, contacts and the covered initial screening/follow-up/IVP limits.
+- Refreshed the existing canonical record `uga-bcell-ivp`; no duplicate was created and the investigational product identity was not guessed.
+
+Catalog changes: **NEW 0 / UPDATE 1**. Source rows with a still-permitted action decreased from **40 to 39**.
