@@ -185,3 +185,11 @@ After this block, source rows with a still-permitted action decreased from **64 
 - All remaining facts stay explicit external gaps. No search result was counted as an official visit, no outreach occurred and no absence/closure was inferred from a missing page.
 
 Source rows with a still-permitted action decreased from **58 to 52**.
+
+
+## Recovery block R33 — non-protocol source closures (2026-12-23T08:57:00-05:00)
+
+- Closed six already-reviewed source searches that did not publish a current owner-facing treatment protocol: IVRI staffing/historical projects, VSSO retrospective data collection, Immuvera development documents, SGGW preclinical research, Auna's general study explainer and VOS routine commercial care.
+- No trial was activated or removed. Published research and commercial service were not misclassified as enrollment, and unresolved unpublished/current-capacity facts remain external gaps.
+
+Source rows with a still-permitted action decreased from **52 to 46**.
