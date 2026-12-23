@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261223T030419-0500-1c0c7cc1",
+  "attempt_owner": "89b33df513c54f0081c9713a8e3418dd",
+  "captured_at": "2026-12-23T07:31:42.249076-05:00",
+  "rule": "Search-result snippets were not counted as visits. Each Ethos page was opened as an actual official page; Metropolitan was also read directly over HTTPS.",
+  "pages": [
+    {
+      "url": "https://www.ethosdiscovery.org/clinical-study/ethos-precision-medicine-umbrella-study-for-hemangiosarcoma-epush/",
+      "method": "web_open_actual_page",
+      "web_ref": "turn378956894view0",
+      "finding": "Current official page marks ePUSH Open; gives entry before splenectomy, no metastasis, >5 and <45 kg, Phase 2 treatment, funding, and 12 current sponsor-listed hospitals."
+    },
+    {
+      "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic-2/",
+      "method": "web_open_actual_page",
+      "web_ref": "turn378956894view1",
+      "finding": "Current official MIMIC-2 page says currently enrolling osteosarcoma dogs, >5 kg, controlled/controllable primary and lung metastasis; it calls procedures subsidized and lists San Marcos and Houston."
+    },
+    {
+      "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
+      "method": "web_open_actual_page",
+      "web_ref": "turn378956894view3",
+      "finding": "A second current official MIMIC page says OSA or other malignancy and fully funded, creating a material scope/funding conflict with MIMIC-2."
+    },
+    {
+      "url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
+      "method": "web_open_actual_page",
+      "web_ref": "turn378956894view2",
+      "finding": "Current official SOLID-Relapse page marks Open and publishes exact prior-SOLID/CHOP, biopsy, washout, randomized treatment, funding up to $4,500 and four sponsor-listed hospitals."
+    },
+    {
+      "url": "https://www.metropolitanvet.com/current-clinical-trials",
+      "method": "shell_urllib_direct_https",
+      "web_ref": "turn229291317view0",
+      "http_status": 200,
+      "bytes": 284299,
+      "sha256": "a85d1cb5896ea4839abbed8760add80f5f85068a8499e79f41f693bccec3c0a2",
+      "finding": "Current local roster independently confirms SOLID-Relapse at both Akron and Cleveland."
+    }
+  ],
+  "catalog_change": {
+    "record_id": "ethos-solid-relapse",
+    "type": "UPDATE",
+    "change": "Removed Atlantic and SAGE after the current sponsor roster no longer listed them; retained the four sponsor-listed hospitals and both independently current Metropolitan locations."
+  },
+  "production_readback_before_r9_publication": {
+    "url": "https://vettrialfinder.com/matcher/trials.json",
+    "http_status": 200,
+    "bytes": 533679,
+    "sha256": "7a4300a6f64c43be3186c6a39c8f615b917f8471ef32834b6e31708d8e45c500",
+    "local_sha256": "7a4300a6f64c43be3186c6a39c8f615b917f8471ef32834b6e31708d8e45c500",
+    "exact_sha256_match": true,
+    "wsu_pullman_present": true,
+    "wsu_bend_present": true
+  },
+  "tests": [
+    {
+      "command": "python scripts/build_static_site.py",
+      "result": "PASS",
+      "includes_required_historical_fixtures": true
+    },
+    {
+      "command": "node scripts/test_matcher_selection.js",
+      "result": "PASS",
+      "checks": 1712
+    },
+    {
+      "command": "python scripts/test_matcher_selection.py",
+      "result": "PASS",
+      "disease_checks": 21600
+    },
+    {
+      "command": "node scripts/test_matcher_logic.js",
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/test_matcher_catalog_loading.js",
+      "result": "PASS",
+      "usa": 117,
+      "japan": 14
+    },
+    {
+      "command": "python scripts/validate_production_sync.py",
+      "result": "PASS",
+      "records": 180
+    },
+    {
+      "command": "python scripts/check_evidence_keys.py",
+      "result": "PASS"
+    }
+  ]
+}
