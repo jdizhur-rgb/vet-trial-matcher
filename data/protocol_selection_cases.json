@@ -7489,8 +7489,8 @@
     {
       "trial_id": "tufts-sts-fap-car-t",
       "source_url": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
-      "reviewed_at": "2026-11-15T03:30:43.656929-05:00",
-      "criteria": "Tufts FAP CAR-T requires STS>=2cm and strictly<8cm; >=11kg,14day chemotherapy washout and checkpoint/personalizedT-cell restrictions remain. Current UC Davis IACUC 24677 has a local May 31, 2027 cutoff. Age at least one year, weight at least 11 kg, external biopsy-accessible sarcoma, 8 visits. No transfer of these local facts or dates to Tufts. CSU overlap remains open.",
+      "reviewed_at": "2026-12-23T03:28:51.102943-05:00",
+      "criteria": "Tufts: STS at least 2 cm and strictly under 8 cm, >=11 kg, 14-day chemotherapy washout, no prior checkpoint inhibitor or personalized T-cell immunotherapy; no concurrent experimental cancer therapy, pregnancy/lactation, incompatible comorbidity, metastatic anticipated survival <3 months or autoimmune disease except atopic dermatitis. UC Davis IACUC 24677 exact AVMA VCT26005984 Completed; its historical eligibility and end date remain site-specific. No evidence of CSU recruitment from these sources.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -7581,10 +7581,45 @@
             "weight_known": false
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 23 Tufts candidate still possible after UC Davis completion",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "weight_known": true,
+            "weight_lb": 33,
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 23 Tufts less than 11 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "weight_known": true,
+            "weight_lb": 20
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 23 Tufts unknown diagnosis and weight require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "I don't know",
+            "weight_known": false
+          },
+          "expected": "review"
         }
       ],
-      "selection_sha256": "36157547ed8d4a4bf9cfdfad51bb5228bd2a8450556be3179cef0720ace45ee6",
-      "primary_evidence_review_run": "daily-20261115T030028-0500",
+      "selection_sha256": "98734585040db079a1bb9e12afd7db489943d4ba5b4767821a3fdffae45e701d",
+      "primary_evidence_review_run": "daily-20261223T030419-0500-1c0c7cc1",
       "primary_evidence_source_run": "continue-20261109T075757-0500",
       "source_visit_refreshed_this_run": true,
       "full_protocol_reverified": true,
@@ -7595,7 +7630,10 @@
         "evidence_ref": "research/audit-runs/daily-20261216T030226-0500-670a3f22/evidence/VCT26005984-extraction.json",
         "exact_identity": "VCT26005984 is UC Davis IACUC 24677 / VCCT-26-017. Do not apply this code to other sites.",
         "full_protocol_reverified": false
-      }
+      },
+      "source_read_at": "2026-12-23T03:14:01.091152-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/evidence-packs/native-030.json",
+      "previous_reviewed_at": "2026-11-15T03:30:43.656929-05:00"
     },
     {
       "trial_id": "utsw-vroc-melanoma-carboplatin-hifu",
@@ -14006,7 +14044,7 @@
     {
       "trial_id": "tufts-z007-broad-solid-2026",
       "source_url": "https://vet.tufts.edu/clinical-trials/evaluation-tlr-agonist-z-007-dogs-cancer",
-      "reviewed_at": "2026-11-09T20:05:58.604052-05:00",
+      "reviewed_at": "2026-12-23T03:28:51.102943-05:00",
       "criteria": "Tufts Z-007: eligible solid tumors generally 2–7 cm with repeat-biopsy access, dog at least 7 kg and expected survival at least 8 weeks, no prior immunotherapy; metastasis is not automatically exclusionary. Liver tumor eligibility requires explicit site review. Dated recruitment endpoint not published.",
       "cases": [
         {
@@ -14090,13 +14128,50 @@
           "unknown_contains": [
             "expected survival"
           ]
+        },
+        {
+          "name": "Dec 23 prior immune therapy incompatible",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "immunotherapy_history": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 23 metastatic dog needs investigator screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 22
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 23 missing prior therapy details require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "expected survival"
+          ]
         }
       ],
       "selection_sha256": "ef15a4afccb359e9872277a56c51a4fd758dbeb04d6ee212ca28eba707b35634",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "recovery-20261109T195819-0500",
+      "primary_evidence_review_run": "daily-20261223T030419-0500-1c0c7cc1",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "recovery-20261109T195819-0500"
+      "primary_evidence_source_run": "recovery-20261109T195819-0500",
+      "source_read_at": "2026-12-23T03:14:01.091224-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/evidence-packs/native-030.json",
+      "previous_reviewed_at": "2026-11-09T20:05:58.604052-05:00"
     },
     {
       "trial_id": "eu-ch-pnst-plexus-fluorescence-surgery",
