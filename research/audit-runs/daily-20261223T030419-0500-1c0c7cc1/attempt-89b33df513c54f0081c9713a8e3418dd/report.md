@@ -239,3 +239,31 @@ Source rows with a still-permitted action decreased from **43 to 40**. No catalo
 - Refreshed the existing canonical record `uga-bcell-ivp`; no duplicate was created and the investigational product identity was not guessed.
 
 Catalog changes: **NEW 0 / UPDATE 1**. Source rows with a still-permitted action decreased from **40 to 39**.
+
+Production readback completed at **09:11:41 ET**: live matcher JSON has 179 records and is byte-identical to the local artifact (SHA-256 `5ab4270ecf751700ed11feac3b17c9aebfbbd81bd820c21da44b8e5a429c5796`). The live `uga-bcell-ivp` record contains the December 23 verification and 84-day protocol details.
+
+
+## Терминальная контрольная точка recovery — 23 декабря 2026, 09:36:42 ET
+
+Статус попытки: **STOPPED / INCOMPLETE** по фактическому лимиту времени. Это не `COMPLETE`: recovery-дедлайн `2026-12-23T14:36:25.648929+00:00` достигнут, а внешние пробелы и одна редакционно-медицинская развилка остаются. Логический `run_id` сохранён: `daily-20261223T030419-0500-1c0c7cc1`.
+
+- Источники: 193 в receipt; 163 реально открыты; 93 дали достаточный контент.
+- Строгая проверка receipt: 0 ошибок учёта, 107 видимых coverage gaps.
+- Оставшаяся очередь: 39 действий по источникам и 133 действий по leads.
+- Issues: 12 `RESOLVED`, 49 `BLOCKED`, 1 `OWNER_DECISION`.
+- Deadline review: 291 `completed`, 67 `external_blocker`, 0 `executor_unfinished`.
+- `missing_official_routes = {}`; поисковая выдача не засчитывалась как посещение официальной страницы.
+- Полный regression suite прошёл, включая обязательные архивные fixtures и 21 480 Python/JavaScript parity checks.
+- Production проверен напрямую: 179 записей, локальный и live SHA-256 совпадают — `5ab4270ecf751700ed11feac3b17c9aebfbbd81bd820c21da44b8e5a429c5796`.
+- Никакого outreach не выполнялось.
+
+За recovery подтверждены и опубликованы технические/data-изменения по ORBIT, WSU, Ethos, Tokyo, OncoFAP, Zurich, Frégis, Cornell, Melbourne/MediPaws и UGA; спорные статусы и пользовательские формулировки не расширялись без основания. Последнее live-изменение — актуализация открытого UGA B-cell lymphoma IVP protocol.
+
+### Решение Юли по Gamgee
+
+Текущая enrollment-страница принимает только MCT, а актуальный sponsor guide называет MCT и osteosarcoma. Нужен выбор:
+
+1. оставить запись только MCT до появления фактической OSA enrollment-страницы; или
+2. добавить OSA только как prescreen с явным предупреждением о конфликте источников того же спонсора.
+
+До решения сохранён более узкий вариант MCT-only.
