@@ -221,3 +221,12 @@ The mandatory full matcher regression suite passed after the inventory synchroni
 - BluePearl calls Paccal fully funded and active until 2026, while the later sponsor result says the dog study completed. UTSW's master says dogs and cats for Study 5 while its exact brochure describes dogs. Both conflicts remain externally blocked.
 
 Source rows with a still-permitted action decreased from **46 to 43**. No catalog change was justified.
+
+
+## Recovery block R37 — Hopkins, Penn Atherton and Wisconsin (2026-12-23T09:10:00-05:00)
+
+- Opened the current Johns Hopkins CIGAT roster: osteosarcoma, brain-cancer and Kubanda mammary cohorts are recruiting; HSA is closed and lumps-and-bumps is complete.
+- Opened both the current Penn Cancer Center roster and Atherton laboratory page; both independently confirm STEAP1-positive histiocytic-sarcoma CAR-T, including hemophagocytic exclusion, study-funded manufacture/treatment/monitoring and owner-paid screening.
+- Wisconsin's exact September 2025 roster and named 2026 protocol documents do not establish a complete December 2026 roster. That capacity gap remains externally blocked.
+
+Source rows with a still-permitted action decreased from **43 to 40**. No catalog change was required because the canonical rows already preserve these status distinctions.
