@@ -193,3 +193,22 @@ Source rows with a still-permitted action decreased from **58 to 52**.
 - No trial was activated or removed. Published research and commercial service were not misclassified as enrollment, and unresolved unpublished/current-capacity facts remain external gaps.
 
 Source rows with a still-permitted action decreased from **52 to 46**.
+
+
+## Production readback R34 (2026-12-23T08:55:37-05:00)
+
+- Direct HTTPS read of `https://vettrialfinder.com/matcher/trials.json` succeeded with **179** public records.
+- Production SHA-256 `a9905012b5e7cce2da0435b40ef25bf3883511320a505d3119b04d476c19e4d9` is byte-identical to the locally generated matcher artifact.
+- Frégis is correctly exposed as an owner-paid current surgical service rather than an experimental recruiting trial. The Melbourne/MediPaws HSA vaccine record carries the December 23 verification and the free-vaccine/owner-paid-standard-care split.
+- Zurich sinonasal and Cornell dietary GI-lymphoma rows are correctly absent from the public matcher artifact because they are nonmatchable/supportive records.
+
+
+## Recovery block R35 — strict receipt/inventory reconciliation (2026-12-23T09:02:00-05:00)
+
+- Corrected the working receipt's attempted-source total from 160 to the actual **163** and attached the already-saved direct official routes/timestamps for MSU, Penn and WSU.
+- Mechanically synchronized only the five persisted audit fields (`last_audit_run_id`, sufficiency, processing completion and two checked timestamps) for opened sources into `data/source_inventory.json`.
+- `validate_source_inventory.py` passes for all **193** sources. Strict receipt validation now has **0 accounting errors**; it remains honestly **INCOMPLETE** with **107 coverage gaps**.
+
+This clears bookkeeping drift but does not claim clinical completeness or reduce any external gap.
+
+The mandatory full matcher regression suite passed after the inventory synchronization, including archived historical fixtures, source-derived selection, Python/JavaScript parity, production sync and matcher logic (**179 public records; 21,480 parity checks**).
