@@ -212,3 +212,12 @@ Source rows with a still-permitted action decreased from **52 to 46**.
 This clears bookkeeping drift but does not claim clinical completeness or reduce any external gap.
 
 The mandatory full matcher regression suite passed after the inventory synchronization, including archived historical fixtures, source-derived selection, Python/JavaScript parity, production sync and matcher logic (**179 public records; 21,480 parity checks**).
+
+
+## Recovery block R36 — current UTSW, NC State and BluePearl rosters (2026-12-23T09:05:00-05:00)
+
+- Opened the current official UTSW roster and Study 5 PDF, NC State oncology roster plus exact XCSgel/PIVOT-C/UCC/mammary pages, and BluePearl's complete current list plus exact Paccal HSA page.
+- NC State XCSgel, PIVOT-C and mammary INSPIRE remain current through 2027. The UCC page remains linked but still publishes the expired September 30, 2026 cutoff; it stays nonmatchable without an inferred extension.
+- BluePearl calls Paccal fully funded and active until 2026, while the later sponsor result says the dog study completed. UTSW's master says dogs and cats for Study 5 while its exact brochure describes dogs. Both conflicts remain externally blocked.
+
+Source rows with a still-permitted action decreased from **46 to 43**. No catalog change was justified.
