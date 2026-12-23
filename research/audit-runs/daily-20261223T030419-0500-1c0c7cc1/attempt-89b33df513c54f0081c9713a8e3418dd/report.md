@@ -176,3 +176,12 @@ After this block, source rows with a still-permitted action decreased from **64 
 - Corrected two source-review text assignments caused by non-unique placeholder wording in the local R30 edit: the Penn finding is now attached only to the Morris/Penn source, and the VRCCO finding only to the VRCCO source.
 - Restored the unchanged restricted-route findings for `br-usp-fmvz-clinical-recruitment-news` and `usa-nci-comparative-oncology-trials`.
 - No catalog, matcher, clinical decision, issue state or source action count changed. This is an accounting-only correction; R30 remains an immutable historical checkpoint and R31 supersedes its working ledger.
+
+
+## Recovery block R32 — exhausted official source routes (2026-12-23T08:54:00-05:00)
+
+- Closed six source-level searches whose permitted official and independent routes had already been exhausted: Adelaide/FIDO, ANZCVS, Selvax, ACTREC, The Cancer Vet and UPM Malaysia.
+- None was promoted to a current trial. Adelaide redirects to a general page; ANZCVS returned HTTP 500; Selvax names a study but not its university or intake details; ACTREC and The Cancer Vet publish no named patient protocol; UPM's overview is dated 2015.
+- All remaining facts stay explicit external gaps. No search result was counted as an official visit, no outreach occurred and no absence/closure was inferred from a missing page.
+
+Source rows with a still-permitted action decreased from **58 to 52**.
