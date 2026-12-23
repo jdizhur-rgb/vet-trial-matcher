@@ -1,0 +1,71 @@
+# Vet Trial Finder — recovery аудита за 23 декабря 2026
+
+Логический run_id: `daily-20261223T030419-0500-1c0c7cc1`. Recovery-attempt начат в 06:36 EST после штатной остановки основного исполнителя в 06:00. Исходный проверенный snapshot восстановлен без изменения прежних дат запросов и клинических решений.
+
+## Состояние в 06:40 EST
+
+Recovery-claim опубликован и проверен на удалённом `main` (`22375a0d93cb346a886bf4db9539e6189bb942ed`). Восстановлены baseline, execution review и working receipt из `segment-21-final-resumable`; обязательный preview реально запущен.
+
+Все 31 источника, у которых к дедлайну не было индивидуального решения, теперь получили честную строку учёта по уже сохранённым прямым попыткам или persisted route restrictions. Ни один search result не засчитан посещением, ни один неуспешный маршрут не назван клинически достаточным. Число отсутствующих source decisions уменьшилось с 31 до 0. Доказательства и конкретные невыполненные шаги сохранены; это не повышает clinical sufficiency.
+
+Текущий preview: **FAIL / INCOMPLETE**. Достаточны 82 из 193 источников; 60 вопросов остаются открытыми или внешне заблокированными (2 resolved, 20 open available, 40 blocked). `missing_official_routes={}`. Остаются проверки сроков набора, разрешённые protocol-level действия и исправление связей индивидуальных gap rows. Каталог и production в этом recovery-блоке не менялись. Outreach отсутствует.
+
+Предыдущий полный отчёт основного исполнителя: [attempt 1 report](../attempt-1c0c7cc14f59404a936fdc01db2dc4d7/report.md).
+
+Работа продолжается; этот checkpoint не является COMPLETE.
+
+
+## Recovery block R2 — direct official rosters (06:42–06:50 ET)
+
+- **Ohio State:** actual current roster, December 2026 PDF and all seven oncology cards opened. Three exact treatment matches already exist (`osu-oral-melanoma`, `osu-sts-mic-nk`, `osu-osa-ai-sbrt`); four cards are observational/diagnostic or standard-surgery research. New catalog changes: **0**.
+- **Oregon State:** one current lymphoma microbiome study, observational sampling during owner-paid standard chemotherapy; exact nonmatchable record already exists. New catalog changes: **0**.
+- **Veterinary Cancer Society:** current page is an outbound resource index, not an individual protocol roster; its named resources remain separately accountable sources.
+- **MIB Agents:** page became reachable, but it is a directory labeled “Updated March 19, 2024”; its listings cannot independently prove current recruitment and still need primary reconciliation.
+- **ANZCVS:** permitted exact route again returned HTTP 500; the known held document-library route was not requested.
+- **Selvax:** official page confirms a phase 1/2 “Heeler Study” expected in Q4 2026, but publishes no named university, eligibility, owner contact, costs or live intake. It remains pending evidence and was not activated.
+
+Search-result snippets were not counted as visits. No user-facing data change was justified by this block.
+
+
+## Recovery block R3 — ORBIT, Ghent and Zurich (2026-12-23T06:54:16.673359-05:00)
+
+- **ORBIT:** direct current Minnesota and Tufts pages confirm the same Phase 2 VSV + anti-PD-1 protocol at two enrolling sites. The existing canonical record was updated with the Tufts site, its 10 kg minimum, local funding limits and `clinicaltrials@tufts.edu`; no duplicate trial was created.
+- **Ghent:** the previously timed-out Nanobody fluorescence-guided carcinoma referral page was directly opened and remains recruiting; the exact canonical record already exists.
+- **Zurich:** direct PET-CT and post-radiotherapy hormone-monitoring pages are diagnostic/monitoring studies, not new treatment opportunities.
+
+Catalog changes in this block: **UPDATE 1 / NEW 0**.
+
+
+## Recovery block R4 — Purdue, Penn and Cornell discrepancy (2026-12-23T07:06:06.043286-05:00)
+
+- **Purdue:** current master plus tumor-ablation and bladder pages were opened directly; the named roster maps to existing records. The three ablation trials and cPD-L1 combination are explicitly enrolling; the earlier monotherapy is explicitly completed.
+- **Penn:** the official recruiting archive and current index map to existing records. A broad recruiting label was not allowed to override the more specific CAR-iNKT hold evidence.
+- **Cornell:** a current page again advertises the implantable epidural-port study for cancer pain. Two inactive duplicate supportive-care records exist; activation/consolidation is left visible for Yulia because this is a medical/editorial scope decision, not a technical data correction.
+
+Catalog changes in this block: **NEW 0 / UPDATE 0**.
+
+
+## Recovery block R5 — Penn, MSU and unresolved LSU (2026-12-23T07:09:59.796076-05:00)
+
+- Full-protocol reviews closed with direct official pages: **Penn feline OSCC** and **MSU CHOP/LOPP T-cell lymphoma**.
+- The complete current MSU oncology roster now maps to five existing canonical records; protocol-specific gaps for other MSU studies stay open separately.
+- **LSU SCC remains unresolved:** the current hospital roster omits it, while an official May 2026 article calls it ongoing. Search output was not treated as a visit, and no unsupported status change was made.
+
+Catalog changes in this block: **NEW 0 / UPDATE 0**.
+
+
+## Recovery block R6 — MSU exact protocols (2026-12-23T07:14:05.039941-05:00)
+
+- The exact current MSU protocol for **metastatic feline mammary carcinoma** was opened and fully reconciled, including eligibility, imaging/treatment schedule, funded items, owner-paid unrelated care and contact.
+- Exact current CMP-002 and histiocytic-sarcoma quasiorganelle pages were also opened and preserved as direct protocol evidence; no search-only result was treated as a visit.
+
+Catalog changes in this block: **NEW 0 / UPDATE 0**. One full-protocol issue was resolved.
+
+
+## Recovery block R7 — CSU and production readback (2026-12-23T07:18:18.841255-05:00)
+
+- The full-protocol issue for **CSU engineered T cells in soft-tissue sarcoma** was resolved: the current institutional roster and detailed registry purpose establish the active cohort as STS despite the legacy title mentioning osteosarcoma.
+- The **CSU glioma CAR-T/verdinexor** issue remains open because two current CSU pages materially disagree on mandatory biopsy and whether the owner pays $1,000. No cheaper interpretation was silently selected.
+- Production readback succeeded: live `matcher/trials.json` has **180 records**, exactly matches the generated local SHA-256, and ORBIT now includes both Minnesota and Tufts.
+
+Catalog changes in this block: **NEW 0 / UPDATE 0**. One issue resolved; one institutional discrepancy remains explicit.
