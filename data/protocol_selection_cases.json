@@ -21823,43 +21823,47 @@
     {
       "trial_id": "umn-orbit-lymphoma",
       "source_url": "https://vetmed.umn.edu/departments/centers-and-programs/clinical-investigation-center/current-clinical-trials/orbit-vsv",
-      "reviewed_at": "2026-11-23T03:26:18.251226-05:00",
-      "criteria": "Independent cases derived from current canonical source fields for umn-orbit-lymphoma: species=Dog, disease=Lymphoma, requires={\"active_treatment_target\": true, \"aggressive_lymphoma\": true, \"confirmed\": true, \"min_weight_kg\": 7.5}, excludes={\"alternative_herbal_medications\": true, \"indolent_lymphoma\": true}. Today's exact protocol URL decision is saved in the current protocol evidence.",
+      "reviewed_at": "2026-12-23T06:53:00-05:00",
+      "criteria": "The same Phase 2 VSV plus anti-PD-1 ORBIT protocol is currently open at Minnesota and Tufts. Minnesota publishes a minimum weight of 7.5 kg; Tufts publishes 10 kg plus at least two enlarged lymph nodes with one at least 3 cm. The matcher keeps the shared lower 7.5 kg threshold and requires site prescreening; the Tufts site entry retains its stricter local criteria.",
       "cases": [
         {
-          "name": "23 Nov source-derived candidate",
+          "name": "Dec 23 Minnesota candidate at 8 kg requires site review",
           "patient": {
             "species": "Dog",
             "country": "USA",
-            "cancer": "Lymphoma"
+            "cancer": "Lymphoma",
+            "weight_known": true,
+            "weight_lb": 17.63698
           },
           "expected": "review"
         },
         {
-          "name": "23 Nov species contradiction",
+          "name": "Dec 23 below shared protocol minimum",
           "patient": {
-            "species": "Cat",
+            "species": "Dog",
             "country": "USA",
-            "cancer": "Lymphoma"
+            "cancer": "Lymphoma",
+            "weight_known": true,
+            "weight_lb": 15.43236
           },
           "expected": "exclude"
         },
         {
-          "name": "23 Nov unknown diagnosis requires screening",
+          "name": "Dec 23 unknown diagnosis requires screening",
           "patient": {
             "species": "Dog",
             "country": "USA",
             "cancer": "Lymphoma",
             "diagnosis_status": "I don't know"
           },
-          "expected": "screen"
+          "expected": "review"
         }
       ],
-      "selection_sha256": "e5435d15e5f06b53fb72f7ba297c2a34a145a492df98887a5330e3b70b74862d",
-      "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261123T030529-0500",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_ref": "research/audit-runs/daily-20261123T030529-0500/current-protocol-web-summary.json"
+      "selection_sha256": "a58bf075b8d3108b6df0b3a0399a3a248c5e4cb6e5ac3fdfcbd8880ee0c87f85",
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261223T030419-0500-1c0c7cc1",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_ref": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/attempt-89b33df513c54f0081c9713a8e3418dd/evidence-r3-web.json"
     },
     {
       "trial_id": "penn-atherton-steap1-car-t-hs",
