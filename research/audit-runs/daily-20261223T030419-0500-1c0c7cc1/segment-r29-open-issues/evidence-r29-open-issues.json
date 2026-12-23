@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261223T030419-0500-1c0c7cc1",
+  "attempt_owner": "89b33df513c54f0081c9713a8e3418dd",
+  "captured_at": "2026-12-23T08:41:42.308992-05:00",
+  "rule": "Only opened official pages count as visits.",
+  "pages": [
+    {
+      "web_ref": "turn744434997view0",
+      "url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-immunotherapy-car-t-cell-and-chemotherapy-verdinexor-trial/",
+      "finding": "Current CSU page requires accessible tumor/biopsy and says owners pay $1,000; this conflicts with the current registry version preserved in the run."
+    },
+    {
+      "web_ref": "turn513639179view0",
+      "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic-2/",
+      "finding": "Current MIMIC-2 page is OSA-only and calls care subsidized/low-cost; lists San Marcos and Houston."
+    },
+    {
+      "web_ref": "turn513639179view1",
+      "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
+      "finding": "Parallel current MIMIC page allows OSA or other malignancy and says fully funded; lists the same two hospitals."
+    },
+    {
+      "web_ref": "turn744434997view1",
+      "url": "https://www.gamgee.io/dog-cancer-vaccine/",
+      "finding": "Current sponsor guide explicitly says the Australian trial considers mast-cell tumor and osteosarcoma."
+    },
+    {
+      "web_ref": "turn744434997view2",
+      "url": "https://www.gamgee.io/trial/",
+      "finding": "Current enrollment landing page explicitly recruits mast-cell cancer only."
+    }
+  ],
+  "decisions": [
+    {
+      "issue_id": "full_protocol:csu-brain-cart-verdinexor",
+      "state": "BLOCKED",
+      "finding": "Two simultaneously current CSU descriptions still conflict on mandatory biopsy/radiation and $1,000 versus fully funded coverage; no dated supersession was found."
+    },
+    {
+      "issue_id": "full_protocol:ethos-mimic-osa-lung",
+      "state": "BLOCKED",
+      "finding": "Two simultaneously current Ethos pages still conflict on cancer scope and subsidized versus fully funded care; both list San Marcos and Houston."
+    },
+    {
+      "issue_id": "full_protocol:au-gamgee-personalized-mrna-vaccine",
+      "state": "OWNER_DECISION",
+      "finding": "Two current sponsor pages conflict on osteosarcoma access; the narrow enrollment landing page is MCT-only while the current guide explicitly accepts MCT and OSA registrations."
+    },
+    {
+      "issue_id": "full_protocol:nz-kvs-kv9-solid-tumor-pilot",
+      "state": "BLOCKED",
+      "finding": "Existing owner hold on feline access remains; no new regulator/veterinarian protocol or unequivocal Onewa site evidence was published in the permitted search."
+    }
+  ]
+}

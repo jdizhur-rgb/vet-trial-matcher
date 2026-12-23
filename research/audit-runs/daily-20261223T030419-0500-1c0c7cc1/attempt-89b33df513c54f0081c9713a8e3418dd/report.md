@@ -140,3 +140,22 @@ Catalog changes in this block: **NEW 0 / UPDATE 2**. Deadline review: 6 addition
 - Historical pilots and completed projects were closed out without hiding unresolved external gaps. Eight rows remain explicit external-evidence blockers because current capacity/intake/cost details are not published.
 
 Catalog changes in this block: **NEW 0 / UPDATE 2 / VERIFY 1**. Deadline review: 14 additional rows completed and 8 moved to evidence-complete external blockers.
+
+
+## Recovery block R28 — final deadline rows (2026-12-23T08:38:21.649720-05:00)
+
+- Cornell's current participation page confirms the feline GI lymphoma dietary study as supportive/nutrition research, not an anticancer treatment match.
+- MediPaws Sydney explicitly remains actively enrolling University of Melbourne project 35274; major eligibility and the free-vaccine/owner-paid-standard-care split were reverified. Zhejiang's official VJT301 recruitment announcement was also reverified.
+- The Wisconsin pevonedistat protocol and Turin CSPG4 protocol were read in full, but neither publishes a current December 2026 capacity statement. UGA, UNAM, JSAMC and UFPel exact routes failed to open; their search results were not counted as visits. SLU and Calusa/UConn still lack an opened owner-facing protocol with sufficient current details.
+
+Catalog changes in this block: **NEW 0 / VERIFY 2**. Deadline review now has **0 executor-unfinished rows**; the remaining unknown facts are explicit external evidence blockers, not silently completed clinical checks.
+
+
+## Recovery block R29 — four open protocol issues (2026-12-23T08:41:13.346084-05:00)
+
+- CSU CAR-T/verdinexor: the current institutional page still conflicts with the current registry copy on mandatory biopsy/radiation and $1,000 versus full coverage. No dated supersession exists; the strict disclosure remains and the factual gap is externally blocked.
+- Ethos MIMIC: two current official pages still conflict on OSA-only versus broader malignancies and subsidized versus fully funded care. Both list San Marcos and Houston; the narrower scope remains in use and the conflict is blocked pending a superseding protocol.
+- Gamgee: the current sponsor guide explicitly accepts MCT and osteosarcoma registrations while the actual enrollment page remains MCT-only. This is a medical/editorial scope choice for Yulia; no silent expansion was made.
+- KV9: the existing feline-access hold remains. No unequivocal current approval/site evidence was found, so the dog-only scope is preserved and the factual gap is blocked.
+
+After this block, **OPEN_AVAILABLE = 0**. One explicit owner decision remains; the other three conflicts are externally blocked with no permitted immediate step left.
