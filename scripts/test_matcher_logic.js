@@ -530,8 +530,9 @@ for (const steroids of ['Prescribed but NOT started', UNKNOWN]) {
 }
 if (rows.some(x=>['castr-vrcco-sts-tcell-engager','elias-eci-novel-adjuvant-osa'].includes(x.id))) throw new Error('Closed ECIP-OSA-01 and confirmed TCE duplicate must not be public');
 const tce = rows.filter(x=>/534230/.test(x.protocol_registry_url || x.registry_url || ''));
-if (tce.length !== 1 || tce[0].sites?.length !== 1 || tce[0].sites[0].city !== 'Bend') {
-  throw new Error('Registry 534230 must have one public protocol with only the confirmed VRCCO site');
+const tceCities = new Set(tce[0]?.sites?.map(site => site.city));
+if (tce.length !== 1 || tce[0].sites?.length !== 2 || !tceCities.has('Bend') || !tceCities.has('Pullman')) {
+  throw new Error('Registry 534230 must have one public multicenter protocol with confirmed VRCCO and WSU sites');
 }
 for (const id of ['mizzou-osa-carboplatin-timing', 'mexico-ensenada-silver-nanoparticle-cancer-2026']) {
   if (rows.some(row => row.id === id)) throw new Error(`Unconfirmed enrollment is still public: ${id}`);

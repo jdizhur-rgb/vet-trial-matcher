@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261223T030419-0500-1c0c7cc1",
+  "attempt_owner": "89b33df513c54f0081c9713a8e3418dd",
+  "captured_at": "2026-12-23T07:24:40.194804-05:00",
+  "rule": "Both WSU pages were fetched directly over HTTPS; search results alone were not counted as visits.",
+  "pages": [
+    {
+      "source_id": "usa-wsu-vth-clinical-studies",
+      "url": "https://hospital.vetmed.wsu.edu/appointments/",
+      "method": "direct_https_read",
+      "http_status": 200,
+      "bytes": 84097,
+      "sha256": "ec7f69f8f357708f961a9a625cf986a4470c1d9bdda6a3c0d56998cfed52796b",
+      "finding": "Current WSU appointments/clinical-studies roster explicitly links “Testing the effectiveness and tolerance of local immunotherapy on soft tissue sarcomas in dogs.”"
+    },
+    {
+      "source_id": "usa-wsu-vth-clinical-studies",
+      "url": "https://hospital.vetmed.wsu.edu/2025/11/03/feasibility-and-dose-escalation-clinical-trial-of-local-immunotherapy-for-solid-and-brain-tumors-in-canine-cancer-patient/",
+      "method": "direct_https_read",
+      "http_status": 200,
+      "bytes": 76348,
+      "sha256": "30fa370c03d7878645803edfab76622ad9f03545795cfb2c212b9bce93c551c1",
+      "finding": "Exact WSU protocol requires an easily accessible canine STS at least 2 cm, surgical candidacy, standard diagnostics and protocol bloodwork. TCE plus hydrogel is injected 2–7 days before surgery. WSU pays $1,000 toward the bill and covers study ICU, medications and bloodwork. Jennifer Heusser, 509-592-3668, jpmarcus3@wsu.edu is the current contact."
+    }
+  ],
+  "catalog_change": {
+    "record_id": "wsu-sts-local-immunotherapy",
+    "type": "UPDATE",
+    "change": "Reactivated the confirmed WSU Pullman site within the existing multicenter VCT26005966 / study 534230 record; retained VRCCO and site-specific criteria and funding; no duplicate record created."
+  },
+  "tests": [
+    {
+      "command": "python scripts/build_matcher_data.py",
+      "result": "PASS",
+      "records": 180
+    },
+    {
+      "command": "node scripts/test_matcher_selection.js",
+      "result": "PASS",
+      "checks": 1712
+    },
+    {
+      "command": "python scripts/test_matcher_selection.py",
+      "result": "PASS",
+      "disease_checks": 21600
+    },
+    {
+      "command": "node scripts/test_matcher_logic.js",
+      "result": "PASS"
+    },
+    {
+      "command": "node scripts/test_matcher_catalog_loading.js",
+      "result": "PASS",
+      "usa": 117,
+      "japan": 14
+    },
+    {
+      "command": "python scripts/validate_production_sync.py",
+      "result": "PASS",
+      "records": 180
+    },
+    {
+      "command": "python scripts/check_evidence_keys.py",
+      "result": "PASS"
+    },
+    {
+      "command": "python scripts/build_static_site.py",
+      "result": "PASS"
+    }
+  ]
+}
