@@ -159,3 +159,13 @@ Catalog changes in this block: **NEW 0 / VERIFY 2**. Deadline review now has **0
 - KV9: the existing feline-access hold remains. No unequivocal current approval/site evidence was found, so the dog-only scope is preserved and the factual gap is blocked.
 
 After this block, **OPEN_AVAILABLE = 0**. One explicit owner decision remains; the other three conflicts are externally blocked with no permitted immediate step left.
+
+
+## Recovery block R30 — source-level closure reconciliation (2026-12-23T08:45:30-05:00)
+
+- Closed six already-performed source follow-ups without converting external gaps into verified facts: Minnesota ORBIT, VRCCO, SLU OXC-101, both Ethos source inventories, and Penn urothelial gilvetmab/radiation.
+- Minnesota and Tufts official ORBIT pages were independently opened and compared; their site-specific weight thresholds differ, while restricted unpublished Minnesota protocols remain an explicit external gap.
+- The current VRCCO page confirms the active soft-tissue-sarcoma T-cell-engager study already represented by the merged multicenter record. Penn's current roster separately confirms radiation plus gilvetmab and keeps it distinct from the historical anti-PD-1 pilot.
+- The earlier exact SLU OXC-101 project ended in December 2025; the current catalogue publishes no patient-level intake protocol. The two current Ethos MIMIC pages remain mutually inconsistent on cancer scope and funding, so that conflict remains BLOCKED.
+
+After this block, source rows with a still-permitted action decreased from **64 to 58**. Gate preview remains structurally valid with **errors = 0**, **missing_official_routes = {}**, 12 resolved issues, 49 externally blocked issues and one owner decision.
