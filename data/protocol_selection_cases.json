@@ -1223,9 +1223,9 @@
     },
     {
       "trial_id": "ill-osa-z007-current",
-      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/Canine-Osteosarcoma-pulmonary-metastases.pdf",
-      "reviewed_at": "2026-12-08T04:55:24.898384-05:00",
-      "criteria": "OSA любого первичного места, КТ-узлы лёгких ≥5 мм, контролируемая боль без ампутации, прогноз ≥9 недель; RT 7 дней, химио/иммуно 21 день, исключены гипоксия, выпот и иммуносупрессия. Z‑007, визиты, кровь и КТ после отбора покрыты. Tufts Z‑007 имеет иной отбор; старый alias illinois-osa-pulm-met-treatment скрыт. Контакт: Illinois VTH / Rebecca Kamerer, 217‑300‑6453; место Urbana. Точная дата закрытия на официальной карточке не опубликована.",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Clinical-Trial-Z-007x.pdf",
+      "reviewed_at": "2026-12-23T04:36:35.443390-05:00",
+      "criteria": "Pathology or cytology-confirmed osteosarcoma, malignant melanoma (not a benign melanocytic lesion), or soft tissue sarcoma, with lung nodules at least 5 mm on CT. The study team must confirm radiation washout of at least one week and chemotherapy/immunotherapy washout of at least three weeks, controlled primary-tumor pain if not previously treated, general health and expected survival of at least nine weeks. Pleural effusion, hypoxia or respiratory distress exclude enrollment; concurrent immunosuppressive drugs are prohibited.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -1234,7 +1234,8 @@
             "country": "USA",
             "cancer": "Osteosarcoma"
           },
-          "expected": "review"
+          "expected": "review",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "source-specific contradiction",
@@ -1244,7 +1245,8 @@
             "cancer": "Osteosarcoma",
             "metastasis": "No known metastases"
           },
-          "expected": "exclude"
+          "expected": "exclude",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "different species outside protocol",
@@ -1253,7 +1255,8 @@
             "country": "USA",
             "cancer": "Osteosarcoma"
           },
-          "expected": "exclude"
+          "expected": "exclude",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "source-supported candidate",
@@ -1307,7 +1310,8 @@
             "diagnosis_status": "Confirmed by pathology/cytology",
             "osa_location": "Axial — skull, spine, rib, or pelvis"
           },
-          "expected": "review"
+          "expected": "review",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "Without known metastases no access to metastatic study",
@@ -1317,7 +1321,8 @@
             "cancer": "Osteosarcoma",
             "metastasis": "No known metastases"
           },
-          "expected": "exclude"
+          "expected": "exclude",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "Unknown lung-lesion size and timing require screening",
@@ -1332,7 +1337,8 @@
             "5 mm",
             "washout",
             "respiratory"
-          ]
+          ],
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "17 Nov current primary: expected candidate",
@@ -1345,7 +1351,8 @@
             "metastasis": "Confirmed metastases",
             "surgery": "Yes"
           },
-          "expected": "review"
+          "expected": "review",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "17 Nov current primary: explicit exclusion",
@@ -1358,7 +1365,8 @@
             "metastasis": "No known metastases",
             "surgery": "Yes"
           },
-          "expected": "exclude"
+          "expected": "exclude",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "17 Nov current primary: unknown needs pre-screen",
@@ -1369,7 +1377,8 @@
             "diagnosis_status": "I don't know",
             "metastasis": "I don't know"
           },
-          "expected": "screen"
+          "expected": "screen",
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
         },
         {
           "name": "Study team verifies the 21-day immunotherapy washout",
@@ -1382,23 +1391,124 @@
           "expected": "review",
           "unknown_contains": [
             "immunotherapy washout"
-          ]
+          ],
+          "retained_from_reviewed_at": "2026-12-08T04:55:24.898384-05:00"
+        },
+        {
+          "name": "December protocol expands to malignant oral melanoma with lung metastases",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "December protocol expands to nonoral malignant melanoma",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Melanoma — other"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Malignant ocular melanoma with documented metastases still requires tumor confirmation and CT screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Ocular melanoma / iris melanocytic tumor"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "December protocol expands to metastatic soft tissue sarcoma",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Local STS without metastases excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unrelated primary mast cell cancer excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Mast cell tumor"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Melanoma cat outside canine protocol",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Concurrent immunosuppression remains exclusion",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases",
+            "cancer": "Soft tissue sarcoma",
+            "immunosuppressive": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Unknown metastatic status requires screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "I don't know",
+            "cancer": "Soft tissue sarcoma"
+          },
+          "expected": "review"
         }
       ],
-      "selection_sha256": "822c986e0b15f2b17a6d3adc205d73a03e2903ab0d0c037802a0e5002929043d",
+      "selection_sha256": "12045803c45e5e67e1265a5c793a5faa4a852219dd06cc91fda114002c52ca48",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
+      "primary_evidence_review_run": "daily-20261223T030419-0500-1c0c7cc1",
       "selection_reconciled_at": "2026-11-09T08:05:42.439080-05:00",
       "selection_reconciled_run": "continue-20261109T075757-0500",
-      "previous_reviewed_at": "2026-12-05T16:27:49.969416-05:00",
+      "previous_reviewed_at": "2026-12-08T04:55:24.898384-05:00",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/illinois-current-protocol-reconciliation.json",
       "primary_evidence_key": "3447822d00ad2dcd3194",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/illinois-missouri-exact-review.json",
-      "source_read_at": "2026-12-08T03:17:15.383161-05:00",
-      "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/illinois-missouri-exact-review.json",
-      "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/illinois-current-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/evidence-packs/native-047.json",
+      "source_read_at": "2026-12-23T04:34:27.677591-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/evidence-packs/native-047.json",
+      "previous_primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/illinois-missouri-exact-review.json"
     },
     {
       "trial_id": "illinois-sts-surgery",
