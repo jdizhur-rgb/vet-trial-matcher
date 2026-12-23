@@ -130,3 +130,13 @@ Catalog changes in this block: **NEW 0 / UPDATE 1** (`eu-it-unimi-oncofap-mmae`,
 - Penn historical anti-PD1 UC and the distinct current radiation/gilvetmab trial were reconciled. Purdue biodynamic-imaging OSA recruitment, criteria and $1,000 credit were reverified.
 
 Catalog changes in this block: **NEW 0 / UPDATE 2**. Deadline review: 6 additional rows completed and 3 moved to evidence-complete external blockers.
+
+
+## Recovery block R27 — current programs and historical watches (2026-12-23T08:32:07.555219-05:00)
+
+- Reviewed exact official CSU glioma/BARC, UC Davis, Missouri, Wisconsin, Kyrexa, SLU, Utrecht, Ljubljana, Bari, Zurich, CimCure, Oniris, Nicosia, Vivesto, VRCCO, Frégis, Akston/Purdue and PETcura pages.
+- Corrected two misleading classifications: Zurich sinonasal radiotherapy is a current service/access signal, not a currently listed sinonasal trial; Frégis Dissectron/CUSA liver surgery is a current owner-paid treatment service, not an experimental study.
+- PETcura's current limited multicenter enrollment was reverified at protocol level, including nine cities, specimen/laboratory requirements, exclusions, dosing course and split funding.
+- Historical pilots and completed projects were closed out without hiding unresolved external gaps. Eight rows remain explicit external-evidence blockers because current capacity/intake/cost details are not published.
+
+Catalog changes in this block: **NEW 0 / UPDATE 2 / VERIFY 1**. Deadline review: 14 additional rows completed and 8 moved to evidence-complete external blockers.
