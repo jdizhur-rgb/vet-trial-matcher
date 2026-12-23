@@ -15,7 +15,9 @@ GUIDES = (
     ('AR', 'Arkansas', 'arkansas', 'Find veterinary oncology, local chemotherapy and tumor surgery for dogs and cats in Arkansas.'),
     ('IA', 'Iowa', 'iowa', 'Find veterinary oncology, chemotherapy, radiation therapy and tumor surgery for dogs and cats in Iowa.'),
     ('KS', 'Kansas', 'kansas', 'Find veterinary oncology, chemotherapy, radiation therapy and tumor surgery for dogs and cats in Kansas.'),
+    ('LA', 'Louisiana', 'louisiana', 'Find veterinary oncology, chemotherapy, radiation therapy and tumor surgery for dogs and cats in Louisiana.'),
     ('NE', 'Nebraska', 'nebraska', 'Find veterinary oncology, local chemotherapy and tumor surgery for dogs and cats in Nebraska.'),
+    ('OK', 'Oklahoma', 'oklahoma', 'Find veterinary oncology, chemotherapy, tumor surgery and out-of-state radiation options for dogs and cats in Oklahoma.'),
 )
 
 TABLE_CSS = '''
