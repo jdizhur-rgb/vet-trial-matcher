@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261223T030419-0500-1c0c7cc1",
+  "attempt_owner": "89b33df513c54f0081c9713a8e3418dd",
+  "captured_at": "2026-12-23T07:43:18.729639-05:00",
+  "rule": "Only actual opened pages count as visits. Search output for the inaccessible LSU mirror is inventory evidence only and was not used to resolve status, eligibility or funding.",
+  "pages": [
+    {
+      "url": "https://afrotc.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+      "method": "web_open_actual_page",
+      "web_ref": "turn311379216view0",
+      "finding": "Current LSU hospital clinical-trials page was opened and lists antibiotic, dermatitis and puppy-vaccine studies, but no SCC study."
+    },
+    {
+      "url": "https://lsuonline.lsu.edu/vetmed/blog/2026/cancer_research.php",
+      "method": "web_open_actual_page",
+      "web_ref": "turn311379216view1",
+      "published_at": "2026-05-12",
+      "finding": "Official dated LSU article explicitly calls the non-metastatic canine SCC intratumoral-chemotherapy study ongoing, describes 11 visits over four months and gives CCITrials@lsu.edu."
+    },
+    {
+      "url": "https://uas.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+      "method": "search_inventory_only_open_failed",
+      "search_ref": "turn438138665search0",
+      "open_ref": "turn359018495view0",
+      "finding": "Search inventory reproduces an exact former LSU SCC protocol including free treatment and a $400 completion gift card, but actual open failed and direct HTTPS returned 503. It is not counted as a visit or used to resolve the current roster/article conflict."
+    },
+    {
+      "url": "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/",
+      "method": "web_open_actual_page",
+      "web_ref": "turn965159650view0",
+      "finding": "Current Hokkaido VMC page actively seeks canine anti-PD-L1 participants, particularly oral malignant melanoma with lung metastasis; regular Hokkaido visits and safety/efficacy testing are required and investigator contact is published. Strict health/prior-treatment rules and all owner/study cost allocation are absent."
+    }
+  ],
+  "decisions": [
+    {
+      "record_id": "lsu-scc-intratumoral-chemo",
+      "decision": "No catalog change. Keep the present official-source contradiction visible and do not treat search output as a visit."
+    },
+    {
+      "record_id": "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
+      "decision": "Current recruitment reverified; full-protocol issue moved from OPEN_AVAILABLE to BLOCKED because the permitted official individual study notice itself omits strict eligibility and cost allocation. Recheck for a newer protocol notice; no outreach."
+    }
+  ]
+}
