@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261223T030419-0500-1c0c7cc1",
+  "checked_at": "2026-12-23T08:52:00-05:00",
+  "checks": [
+    {
+      "record_ids": ["ethos-solid-relapse", "ethos-mimic-osa-lung"],
+      "actual_visit_refs": ["turn128933661view0", "turn128933661view1"],
+      "result": "both exact Ethos pages explicitly say Open; MIMIC-2 also says currently enrolling and publishes current hospitals"
+    },
+    {
+      "record_id": "ethos-epush-hsa",
+      "actual_visit_ref": "turn797829578view0",
+      "result": "exact master page is open and lists twelve sites; site reconciliation was completed in R14"
+    },
+    {
+      "record_id": "lsu-scc-intratumoral-chemo",
+      "actual_visit_refs": ["turn631679851view0", "turn631679851view1"],
+      "result": "dated LSU article describes the trial as ongoing, while the current hospital roster omits it",
+      "decision": "external institutional conflict retained"
+    },
+    {
+      "record_id": "vt-osa-histotripsy",
+      "actual_visit_ref": "turn128933661view2",
+      "result": "the URL now describes a distinct histotripsy plus anti-PD-1 protocol starting January 2027; historical row updated to make the transition explicit and remains non-matching"
+    },
+    {
+      "record_ids": ["utsw-vroc-melanoma-carboplatin-hifu", "utsw-vroc-compassionate-advanced-unresectable"],
+      "actual_visit_ref": "turn600548089view0",
+      "result": "current VROC master lists the compassionate-use protocol but omits the older carboplatin/HIFU protocol",
+      "decision": "compassionate-use current; carboplatin/HIFU current status remains externally unresolved because the brochure URL persists"
+    },
+    {
+      "record_id": "csu-cotc033-vaccine-immunity",
+      "actual_visit_ref": "turn600548089view1",
+      "result": "Missouri currently says enrolling, conflicting with completed AVMA/CSU disposition",
+      "decision": "external protocol-status conflict retained"
+    },
+    {
+      "record_ids": ["umn-canine-brain-tumor-program", "umn-car-t-bcell-lymphoma", "umn-trike-sarcoma-2026"],
+      "actual_visit_refs": ["turn752041719view1", "turn112573659view0"],
+      "result": "Minnesota master explicitly lists brain program and CAR-T open; TriKE is absent and its exact page was inaccessible",
+      "decision": "brain and CAR-T rows reconciled; TriKE remains an external status gap"
+    }
+  ]
+}
