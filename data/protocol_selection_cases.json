@@ -2025,7 +2025,7 @@
           "expected": "exclude"
         },
         {
-        "name": "Current AVMA exact 20 kg boundary",
+          "name": "Current AVMA exact 20 kg boundary",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2036,7 +2036,7 @@
             "weight_known": true,
             "weight_lb": 44.092452436
           },
-        "expected": "exclude"
+          "expected": "exclude"
         },
         {
           "name": "2026-12-14 primary AVMA just above 20 kg",
@@ -2053,7 +2053,7 @@
           "expected": "review"
         },
         {
-        "name": "Current AVMA weight unknown",
+          "name": "Current AVMA weight unknown",
           "patient": {
             "country": "USA",
             "species": "Dog",
@@ -2065,7 +2065,7 @@
           },
           "expected": "screen",
           "unknown_contains": [
-          "weight strictly above 20 kg"
+            "weight strictly above 20 kg"
           ]
         }
       ],
@@ -25491,6 +25491,159 @@
             "cancer": "Osteosarcoma"
           },
           "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "utsw-vroc-vct26006003-mammary-cpmv-polymer",
+      "source_url": "https://veterinaryclinicaltrials.org/s/cpmv-polymer-based-immunotherapy-for-canines-with-mammary-tumors-188046/?ref=gallery",
+      "reviewed_at": "2026-12-23T03:20:31.297287-05:00",
+      "criteria": "Cytology or histology must confirm a malignant bulky mammary tumor accessible for repeat injection and sampling. All prior cancer treatments require a minimum two-week washout, and additional cancer therapies are excluded during the study. Metastases require investigator approval; repeat anesthesia (at least twice), adequate organ and marrow function, sampling and travel to Dallas are required.",
+      "selection_sha256": "8b0a06d4b2bc51461f38f2c9d3e1ae60a57194add3d7d90cc404a87ad0356ffc",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
+      "source_read_at": "2026-12-23T03:16:39.225934-05:00",
+      "primary_evidence_review_run": "daily-20261223T030419-0500-1c0c7cc1",
+      "primary_evidence_ref": "research/audit-runs/daily-20261223T030419-0500-1c0c7cc1/protocol-evidence/VCT26006003.json",
+      "cases": [
+        {
+          "name": "Malignant mammary tumor for repeat-injection screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Wrong animal species",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Non-mammary tumor excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current chemotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "chemo": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current radiation excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "radiation": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current immunotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "immunotherapy_history": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Histology or cytology still needs confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Metastases may be eligible only at investigator discretion",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ],
+            "metastasis": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Other mammary histology requires malignant confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Mammary tumor — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
         }
       ]
     }
