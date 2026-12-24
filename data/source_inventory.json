@@ -841,9 +841,9 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:02:27.738170-05:00",
-      "last_result": "unreachable",
-      "last_http_status": null,
+      "last_checked_at": "2026-12-24T07:33:00.360322-05:00",
+      "last_result": "partial",
+      "last_http_status": 200,
       "content_fingerprint": "sha256:c2604e8c809fc72099a3cc6335112fbaa1e61a9421dff772f2c407f26bef36b2",
       "fingerprint_method": "historical fingerprint retained, no usable current document",
       "last_attempts": [
@@ -884,21 +884,38 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
           "extraction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "links_total": 0
+        },
+        {
+          "url": "https://vetcancersociety.org/resources/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:32:55.952843-05:00",
+          "completed_at": "2026-12-24T07:33:00.360322-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=UTF-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 61773,
+          "sha256": "e20306c1beb6455b19f9f39ecf904ded54fe1a5a00ade75affeac6ebbc469f1f",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
       "last_route_used": "https://vetcancersociety.org/resources/clinical-trials/",
       "notes": "Veterinary Cancer Society clinical-trial resources: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Cancer Society clinical-trial resources: 2 current route decisions; HTTP statuses ['none']; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://vetcancersociety.org/resources/clinical-trials/"
       ],
-      "last_run_source_finding": "Web rendering crawled yesterday links AVMA, named US/Canadian universities, and specialty practices; it explicitly does not sponsor or name individual active protocols. Both native attempts timed out.",
+      "last_run_source_finding": "Direct current Veterinary Cancer Society page is explicitly a referral directory. University links refer to the same programs already tracked, including CSU, UC Davis/OVC, Michigan State, Cornell, Florida, Missouri, WSU and Tufts. It also points at authoritative AVMA and NCI resources. Older PetCure URL now leads to the separately verified no-current-intake national page. No named exact treatment protocol is published on the VCS page itself.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/avma-dual-intake.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r33-us-sources.json"
       ],
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "last_sufficient_audit_at": "2026-12-17T03:08:11.575991-05:00",
@@ -4500,11 +4517,13 @@
       "notes": "Royal Veterinary College Clinical Investigation Centre: reviewed 2 configured current routes; readable=0, exact restrictions preserved=2. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "RVC investigation centre and projects pages: configured route(s) withheld without a request under exact saved restriction: https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre (2026-10-12T03:45:55.691096-04:00; research/audit-runs/daily-20261012T033906-0400/native-reader-evidence.json); https://www.rvc.ac.uk/research/facilities-and-resources/clinical-investigation-centre/projects (2026-10-14T03:50:30-04:00; research/audit-runs/daily-20261017T025640-0400/inherited-gates.json). No present roster or enrollment conclusion; separate allowed sources remain.",
+      "processing_complete": true,
+      "last_run_source_finding": "Exact RVC toceranib insulinoma route is held. Current ESVONC/ONCOWAF tables continue to name the treatment study, while separately published retrospective toceranib outcome reports concern historical care and cannot establish current intake or dates. No permitted current RVC exact owner invitation or alternate newly posted cutoff was established in focused search.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261012T033906-0400/native-reader-evidence.json",
-        "research/audit-runs/daily-20261017T025640-0400/inherited-gates.json"
+        "research/audit-runs/daily-20261017T025640-0400/inherited-gates.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-cotc-rvc.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
       ],
       "last_check_time_basis": "previous actual visit retained; current run no direct request, exact dispositions in receipt",
       "last_withheld_routes": [
@@ -6252,32 +6271,39 @@
       "master_url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
       "required_cadence": "daily",
       "recheck_after": "2026-10-20",
-      "last_checked": "2026-12-19",
-      "last_checked_at": "2026-12-19T07:02:00-05:00",
-      "last_result": "partial",
-      "last_http_status": 200,
+      "last_checked": "2026-12-24",
+      "last_checked_at": "2026-12-24T07:35:33.354595-05:00",
+      "last_result": "unreachable",
+      "last_http_status": 403,
       "content_fingerprint": null,
       "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
       "last_attempts": [
         {
-          "url": "https://ccr.cancer.gov/comparative-oncology-program/trials",
-          "started_at": "2026-12-19T07:02:00-05:00",
-          "completed_at": "2026-12-19T07:02:00-05:00",
-          "http_status": 200,
-          "method": "web_search_exact_public_followup",
+          "url": "https://ccr.cancer.gov/comparative-oncology-program/trials-consortium",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:35:30.159643-05:00",
+          "completed_at": "2026-12-24T07:35:33.354595-05:00",
+          "http_status": 403,
           "error": null,
-          "barrier": null,
-          "evidence_file": "research/audit-runs/daily-20261219T025902-0500-46725607/evidence/recovery-source-followups.json"
+          "content_type": "text/html",
+          "barrier": "explicit_http_denial",
+          "redirect_url": null,
+          "bytes": 118,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-cotc-rvc.json"
         }
       ],
       "last_route_used": "https://ccr.cancer.gov/comparative-oncology-program/trials",
       "notes": "NCI Comparative Oncology Program open trials: reviewed 1 configured current routes; readable=0, exact restrictions preserved=1. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "NCI comparative oncology trials page: configured route(s) withheld without a request under exact saved restriction: https://ccr.cancer.gov/comparative-oncology-program/trials (2026-10-12T03:46:44.325156-04:00; research/audit-runs/daily-20261012T033906-0400/native-reader-evidence.json). No present roster or enrollment conclusion; separate allowed sources remain.",
+      "processing_complete": true,
+      "last_run_source_finding": "The configured NCI trial roster, exact COTC033 and closed-trials routes are held; the separate consortium route returned 403. Same nominal COTC033 appears in Missouri's current direct roster while exact independent AVMA data and earlier primary names give a completed-cohort distinction; preserve the established conflict instead of propagating active enrollment. COTC034 is observational characterization. A currently complete NCI sponsor roster remains externally unavailable.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261012T033906-0400/native-reader-evidence.json"
+        "research/audit-runs/daily-20261012T033906-0400/native-reader-evidence.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-cotc-rvc.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/avma-dual-intake.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/sources-010.json"
       ],
       "last_check_time_basis": "previous actual visit retained; current run no direct request, exact dispositions in receipt",
       "fingerprint_routes": [],
@@ -7634,7 +7660,7 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:02:36.169240-05:00",
+      "last_checked_at": "2026-12-24T07:33:01.461868-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:13a3abff0a3ec6fe3f44e5af5592cf04c9af1d517439076850e6fc1f637566ca",
@@ -7677,20 +7703,37 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
           "extraction_sha256": "13a3abff0a3ec6fe3f44e5af5592cf04c9af1d517439076850e6fc1f637566ca",
           "links_total": 43
+        },
+        {
+          "url": "https://www.theperseusfoundation.com/clinical-trials",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:32:55.956670-05:00",
+          "completed_at": "2026-12-24T07:33:01.461868-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=UTF-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 767515,
+          "sha256": "6ba8491429b7a3d27d0799f9094be744f206d46cfda2a0aabc81bbbb7c5cf80e",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
       "last_route_used": "https://www.theperseusfoundation.com/clinical-trials",
       "notes": "The Perseus Foundation clinical-trial discovery: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The Perseus Foundation clinical-trial discovery: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials top of page The Perseus Foundation Researching Cures. Saving Lives. Research & Innovation Perseus Foundation The MiliDog Fund T Cell Therapy Cancer Resources Triad Cancer Care Clinical Trials About Us Our 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.theperseusfoundation.com/clinical-trials"
       ],
-      "last_run_source_finding": "Native HTTP 200 page is an educational explanation and referral list with a Fall 2020 proposed app, hospital program URLs and no named therapeutic cohort. Several school links are legacy; directory claims do not establish current enrollment.",
+      "last_run_source_finding": "Direct Perseus page describes trial phases and a Fall 2020 proposed app, and gives older referral links for CSU, Cornell, Missouri, UC Davis, Auburn, NC State, Florida, Illinois, Georgia, Minnesota, Purdue, Penn, Tufts, Wisconsin and WSU. These source offices and available exact current material are independently tracked. No present independent recruiting protocol, cohort or date is offered here.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/avma-dual-intake.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r33-us-sources.json"
       ],
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "last_sufficient_audit_at": "2026-12-21T04:55:56.522889-05:00",
@@ -7896,9 +7939,9 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:02:27.749763-05:00",
-      "last_result": "unreachable",
-      "last_http_status": null,
+      "last_checked_at": "2026-12-24T07:33:00.990984-05:00",
+      "last_result": "partial",
+      "last_http_status": 200,
       "content_fingerprint": "sha256:8a62542b1aa2734a07e537f6bbab476a3f9e3064ff7501490c653f0be4991257",
       "fingerprint_method": "historical fingerprint retained, no usable current document",
       "last_attempts": [
@@ -7939,21 +7982,38 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
           "extraction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "links_total": 0
+        },
+        {
+          "url": "https://www.dogcancerfoundation.org/clinical-trials-for-dogs-with-cancer",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:32:55.951084-05:00",
+          "completed_at": "2026-12-24T07:33:00.990984-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=utf-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 137067,
+          "sha256": "a638d079d03cdf280100373579f29d93cf9dd6ba1c0505f237b8d4d8cd0efc24",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
       "last_route_used": "https://www.dogcancerfoundation.org/clinical-trials-for-dogs-with-cancer",
       "notes": "Dog Cancer Foundation clinical-trial discovery directory: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Dog Cancer Foundation clinical-trial discovery directory: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials for Dogs with Cancer Start Here My Dog Was Just Diagnosed Reduce My Dog's Cancer Risk My Dog is Starting Treatment My Dog Needs Help With Nutrition My Dog is in Palliative Care Help Through The End Of Lif 5 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.dogcancerfoundation.org/clinical-trials-for-dogs-with-cancer"
       ],
-      "last_run_source_finding": "Web rendering crawled today explicitly dates link verification August 20, 2026. Lists AVMA, NCI, PetCure, ACI and university programs, not a trial roster; no primary treatment identity or updated cutoff. Both native attempts timed out.",
+      "last_run_source_finding": "Direct foundation page dates its own link review to August 20, 2026. It links the existing AVMA, NCI, PetCure, ACI, Guardian and listed university programs, with no stand-alone enrollment card. The Guardian link returned 404 and supplies no current trial. Independently verified recruiting and closure statuses take precedence over this reference directory.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/avma-dual-intake.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r33-us-sources.json"
       ],
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "last_sufficient_audit_at": "2026-12-15T03:09:14.942161-05:00",
@@ -8257,8 +8317,8 @@
         "https://www.acibiosciences.com/oral-melanoma"
       ],
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:04:41.159582-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-24T07:33:11.761548-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:5ea2118e0830cfc09348776f8168ac058f714d8337c63ae37ada6d88d1ce731a",
       "fingerprint_method": "sha256-sorted-exact-current-URL-to-extraction-digest-map",
@@ -8300,25 +8360,54 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/sources-012.json",
           "extraction_sha256": "e5cc0d17d8f512642e06aeac990fc2b3ac8eaae5e907376d854c367120488e10",
           "links_total": 24
+        },
+        {
+          "url": "https://www.acibiosciences.com/open-studies",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:33:04.355920-05:00",
+          "completed_at": "2026-12-24T07:33:07.871456-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=UTF-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 155040,
+          "sha256": "ed6ccabcf7c6e47763339dbdc13017ad84b6c0e7c234a8a5b8840192573be867",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
+        },
+        {
+          "url": "https://www.acibiosciences.com/oral-melanoma",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:33:07.630223-05:00",
+          "completed_at": "2026-12-24T07:33:11.761548-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=UTF-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 150989,
+          "sha256": "9be25dcaef278f5be9fb9030001f46d1c9b2b4bf3a9479b0b0aa31ce0765cbac",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
       "last_route_used": "https://www.acibiosciences.com/open-studies",
       "notes": "Read the current sponsor roster and the exact oral-melanoma announcement. Sponsor marked the fully funded placebo-controlled oral melanoma cohort closed. The remaining roster is insulin, CKD sampling, inflammatory enteropathy, epilepsy and non-cancer postoperative pain. No current oncology entry to add.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: ACI Biosciences open clinical studies: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Open Studies - ACI Biosciences Home Services Research & Development CMC Solutions Translational Medicine Open Studies Team Meet ACI Biosciences Our Investigator Network Our Subject Matter Experts Join the Team Brasil New 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.acibiosciences.com/open-studies",
         "https://www.acibiosciences.com/oral-melanoma"
       ],
-      "last_run_source_finding": "Current sponsor master explicitly closed oral melanoma; individual updated Apr6 2026 confirms stage II/III, >3kg, no lung metastasis/no Oncept, fully funded 15 visits over six months, 12 named sites. Unspecified study product, no exact historical canonical ID confirmed; extension only prior participants. Distinct Dec15 2026 GI sample study is nontherapeutic, fully funded, one day, sites Coming Soon. Other five studies nononcology.",
+      "last_run_source_finding": "Named sponsor's current roster expressly closes the exact historical randomized canine oral melanoma cohort, confirmed on the specific patient page. The only currently named oncologic study collects GI lymphoma samples with no allocated cancer therapy. Searches and both primary pages did not establish an AVMA ID, sponsor drug match or connection to a different melanoma cohort. No new protocol or cross-sponsor duplicate inferred.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261224T025952-0500-7f4d4637/discovery-search-27.json",
         "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/leads-n-000.json",
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/sources-012.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/sources-012.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
       ],
-      "last_sufficient_audit_at": "2026-12-23T04:57:30.356929-05:00",
+      "last_sufficient_audit_at": "2026-12-24T07:33:11.761548-05:00",
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "prior_last_sufficient_audit_at": "2026-12-19T04:57:58.965710-05:00",
       "prior_audit_date_at_start": "2026-12-23",
@@ -12348,7 +12437,7 @@
       "required_cadence": "daily",
       "source_role": "discovery_secondary",
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:02:36.302260-05:00",
+      "last_checked_at": "2026-12-24T07:33:01.219966-05:00",
       "last_result": "partial",
       "last_http_status": 200,
       "content_fingerprint": "sha256:6aa65746596183c5cee74327517837e329834453c9c21141225662899728803f",
@@ -12391,20 +12480,38 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
           "extraction_sha256": "6aa65746596183c5cee74327517837e329834453c9c21141225662899728803f",
           "links_total": 40
+        },
+        {
+          "url": "https://www.pettrialfinder.com/registry",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:32:55.961469-05:00",
+          "completed_at": "2026-12-24T07:33:01.219966-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html; charset=utf-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 26312,
+          "sha256": "57a7296c12d8fa1667162b1071ed04fc294f02b11bb50b96a80718cdfcd99565",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
-      "last_route_used": "https://www.pettrialfinder.com/",
+      "last_route_used": "https://www.pettrialfinder.com/registry",
       "notes": "Pet Trial Finder public secondary trial signals: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Pet Trial Finder public secondary trial signals: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Pet Trial Finder — Clinical trial matching for dogs & cats Processing... Pet Trial Finder How it works Why trials? Cancer types Resources Registry Support Find trials — $7 Find trials — $7 Your vet knows cancer. They may 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.pettrialfinder.com/"
       ],
-      "last_run_source_finding": "Current live commercial landing page shows four examples: Cornell trametinib oral SCC (cornell-oscc-trametinib), UGA oral IVP large B-cell lymphoma (uga-bcell-ivp), Ohio anti-MIC/NK STS (osu-sts-mic-nk), UC Davis TACE liver tumor (exact UC Davis cohort still to reconcile). Generic funding wording and counts are secondary and sometimes internally inconsistent. No outreach/application.",
+      "last_run_source_finding": "Public registry page presents commercial summary counts and directs to clinical matching via a paid profile. Public home examples were compared by institution and intervention: Cornell oral SCC trametinib, UGA oral IVP B-cell study, Ohio State NK-cell soft-tissue-sarcoma candidate and UC Davis liver TACE arm 2 (official StudyPages 468706, same VCCT-22-005). The public page does not expose a complete list of individual trials or supply primary evidence.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-leaves.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-cotc-rvc.json"
       ],
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "last_sufficient_audit_at": "2026-12-19T03:19:44.561151-05:00",
@@ -12949,9 +13056,9 @@
       "master_url": "https://www.dogcancertcc.com/clinical-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-24",
-      "last_checked_at": "2026-12-24T03:02:27.750624-05:00",
-      "last_result": "unreachable",
-      "last_http_status": null,
+      "last_checked_at": "2026-12-24T07:33:03.445821-05:00",
+      "last_result": "partial",
+      "last_http_status": 200,
       "content_fingerprint": "sha256:17c28ed597befffcab2001d81ed499fa42631c4e7ec2c4c11feb41fe12de81cb",
       "fingerprint_method": "historical fingerprint retained, no usable current document",
       "last_attempts": [
@@ -12992,21 +13099,39 @@
           "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
           "extraction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "links_total": 0
+        },
+        {
+          "url": "https://www.dogcancertcc.com/clinical-trials",
+          "method": "shell_curl",
+          "started_at": "2026-12-24T07:33:00.368183-05:00",
+          "completed_at": "2026-12-24T07:33:03.445821-05:00",
+          "http_status": 200,
+          "error": null,
+          "content_type": "text/html;charset=utf-8",
+          "barrier": null,
+          "redirect_url": null,
+          "bytes": 352880,
+          "sha256": "7aef1fef346be1e8cd0b63b4fd163972750719cbd037873c9dc7233148a19bd9",
+          "evidence_file": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json"
         }
       ],
       "last_route_used": "https://www.dogcancertcc.com/clinical-trials",
       "notes": "DogCancerTCC clinical-trial discovery directory: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261224T025952-0500-7f4d4637",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: DogCancerTCC clinical-trial discovery directory: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials — Transitional Cell Carcinoma (TCC) in Dogs and Cats 0 Let’s Find a Cure for Transitional Cell Carcinoma… Donate Now to Purdue University’s Bladder Cancer Research Fund for Canines. Skip to Content Transi 4 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": [
         "https://www.dogcancertcc.com/clinical-trials"
       ],
-      "last_run_source_finding": "Web rendering crawled four months ago lists Purdue enitociclib/CDK9 (catalog purdue-bladder-cdk9 now completed), EGFR/HER2 vaccine, anti-PD1 urothelial work (penn-anti-pd1-urothelial-carcinoma completed), IL-12 NCSU (ncsu-canine-ucc-il12 cutoff passed), Probiome (osu-probiome-bladder completed), CSU NIH972, Illinois B7H3, UMN immunotherapy, Wisconsin radiopharmaceutical and AMC neobladder. Secondary claims of recruitment conflict with exact catalog statuses; no status change from this directory.",
+      "last_run_source_finding": "Direct TCC reference page contains material that holds old eligible status: Purdue CDK9, OSU Probiome, NCSU IL-12 and Penn anti-PD1 have separate exact canonical decisions. Ohio State's old link returned 404. AMC neobladder and resiniferatoxin are different, individually readable patient pages. Illinois B7H3 flyer and CSU NIH972 are historical or incompletely current leads. No primary conclusion follows merely from this secondary list.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/priority-000.json",
-        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/priority-web-evidence.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-discovery-sources.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-leaves.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r34-cotc-rvc.json"
       ],
       "last_check_time_basis": "actual latest direct current request completion timestamp",
       "prior_audit_date_at_start": "2026-12-23",
