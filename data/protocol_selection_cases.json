@@ -11698,9 +11698,9 @@
     },
     {
       "trial_id": "penn-feline-oscc",
-      "source_url": "https://veterinaryclinicaltrials.org/s/pilot-study-of-frunevetmab-solensia-and-meloxicam-for-palliative-therapy-of-feline-bone-invasive-oral-squamous-cell-carcinomas-321666/",
-      "reviewed_at": "2026-10-16T19:32:02.907532+00:00",
-      "criteria": "Penn Solensia/meloxicam feline OSCC registry requires mandible/maxilla bone invasion with CT bone lysis,no pulmonary or nodal metastasis,and21day washouts from chemo,immunotherapy,anti-NGF and radiation.",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "reviewed_at": "2026-12-24T06:45:31.935379-05:00",
+      "criteria": "Penn's current bone-invasive OSCC protocol and the exact VCT24005817 refer to the same feline trial. Confirm mandible or maxilla and CT-demonstrated bone lysis. Lung or nodal metastasis, significant anesthesia/meloxicam contraindications and anticancer or anti-NGF treatment within three weeks exclude. All arms receive meloxicam and palliative RT; Solensia or placebo is assigned. Screening is owner-paid; post-enrollment study costs are covered.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -11726,9 +11726,67 @@
             "cancer": "Oral squamous cell carcinoma"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "24 Dec localized feline OSCC with bone invasion still subject to CT screening",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "bone invasion"
+          ]
+        },
+        {
+          "name": "24 Dec proven lung metastasis excludes",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec unknown staging and bone invasion stays prescreen",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "I don't know",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "no metastasis",
+            "bone invasion"
+          ]
         }
       ],
-      "selection_sha256": "abf40f383ee09797b5a9e5e2b5c4a099219c42b65959032922311af0445c6e68"
+      "selection_sha256": "abf40f383ee09797b5a9e5e2b5c4a099219c42b65959032922311af0445c6e68",
+      "previous_reviewed_at": "2026-10-16T19:32:02.907532+00:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/sources-010.json",
+      "source_read_at": "2026-12-24T03:06:58.128413-05:00",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
+      "full_protocol_reverified": true,
+      "source_visit_refreshed_this_run": true
     },
     {
       "trial_id": "penn-psma-theranostic-prostate",
@@ -12795,8 +12853,8 @@
     {
       "trial_id": "eu-ch-large-tumor-lattice-sbrt",
       "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
-      "reviewed_at": "2026-12-08T05:14:57.843078-05:00",
-      "criteria": "UZH current web page updated 26.10.2026 says participation possible for dogs with large and inoperable tumors or preference for RT. Randomisation to Lattice/SBRT, five consecutive days, biopsies only if safe, Zürich. Cats at footer is generic multi-protocol contact, not inclusion. Current HTML has no payment schedule or cutoff; linked flyer remains exact access-held. Retained older verified funding date without fresh credit.",
+      "reviewed_at": "2026-12-24T06:45:31.935379-05:00",
+      "criteria": "Current Zurich HTML specifically enrols dogs with large inoperable tumors or where radiation is preferred. Randomized Lattice versus SBRT over five consecutive days; sampling if accessible and safe. Generic species navigation is not eligibility. Current HTML provides no payment schedule; the held flyer was not retried.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -12890,18 +12948,63 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "24 Dec large solid tumor with required radiotherapy accepted for review",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "large_inoperable_or_rt_preferred": "Yes",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec cat falls outside current dog-specific inclusion",
+          "patient": {
+            "species": "Cat",
+            "country": "Switzerland",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "large_inoperable_or_rt_preferred": "Yes",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec unknown large/inoperable or radiation-preferred criterion",
+          "patient": {
+            "species": "Dog",
+            "country": "Switzerland",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "large_inoperable_or_rt_preferred": "I don't know",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "1b6b6db00a83d3303f3b64406fab9df23189dd2dfa4cbe8387a4123737a0b21b",
-      "previous_reviewed_at": "2026-11-18T12:44:09.838Z",
+      "previous_reviewed_at": "2026-12-08T05:14:57.843078-05:00",
       "full_protocol_reverified": false,
       "primary_evidence_key": "195eea1f6ec9771d3aa8",
-      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/apac-europe-followup-verified-evidence.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/protocol-005.json",
       "review_limitation": "The morning funding refresh depended on an exact held PDF. Restored verified/funding_verified/protocol_reviewed_at to pre-morning values; retained valid eligibility cases and unchanged selection hash.",
       "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/apac-europe-followup-verified-evidence.json",
-      "source_read_at": "2026-12-08T05:08:42.760240-05:00"
+      "source_read_at": "2026-12-24T03:10:05.966462-05:00"
     },
     {
       "trial_id": "uf-hsa-vaccine",
@@ -22031,8 +22134,8 @@
     {
       "trial_id": "tufts-cotc034-osa-funded-amputation-2026",
       "source_url": "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034",
-      "reviewed_at": "2026-12-11T11:56:41.979533+00:00",
-      "criteria": "Tufts COTC034 and matching AVMA VCT24005829 both describe surgery-only characterization in previously untreated dogs with qualifying long-bone OSA, no metastasis, amputation consent and follow-up. Exact AVMA eligibility spells out body weight greater than 25 kg before surgery. Radiographic suspicion can be prescreened if sampling is not clinically indicated or is nondiagnostic. Current local and registry enrollment flags differ, so the comparison establishes the weight limit and does not independently verify every listed site or replace Tufts status.",
+      "reviewed_at": "2026-12-24T06:45:31.935379-05:00",
+      "criteria": "Tufts' current COTC034 document covers previously untreated nonmetastatic long-bone osteosarcoma with funded amputation and monitoring. Distal small bones/digits excluded; characteristic radiographs may permit prescreening when biopsy is contraindicated or nondiagnostic. An opaque local weight glyph does not supersede the earlier exact VCT wording greater than 25 kg; screening boundary carried forward. Local evidence is not confirmation of every registry site's enrollment.",
       "cases": [
         {
           "name": "24 Nov source-derived candidate",
@@ -22195,18 +22298,76 @@
           "unknown_contains": [
             "weight strictly above 25 kg"
           ]
+        },
+        {
+          "name": "24 Dec untreated localized appendicular OSA and 30kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 66.138678654,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec metastatic disease despite otherwise compatible long-bone OSA",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases",
+            "weight_known": true,
+            "weight_lb": 66.138678654,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec incomplete staging and weight stay for confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "weight_known": false,
+            "weight_lb": null,
+            "prefs": [
+              "Surgery"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "no metastasis",
+            "weight"
+          ]
         }
       ],
       "selection_sha256": "40d652441f72289038fc82308ff3f04611835b814d8b04ac00f5ebfe94fa67c2",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261211T030056-0500-74b3fd0f",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
-      "previous_reviewed_at": "2026-12-08T04:35:54.408153-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/protocol-003.json",
+      "previous_reviewed_at": "2026-12-11T11:56:41.979533+00:00",
       "primary_evidence_source_run": "daily-20261211T030056-0500-74b3fd0f",
       "current_primary_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
       "source_evidence_file": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/recovery-03-cotc034-weight.json",
-      "source_read_at": "2026-12-11T11:52:23.312235+00:00"
+      "source_read_at": "2026-12-24T03:11:27.043027-05:00"
     },
     {
       "trial_id": "au-peninsula-distal-sts-synchrotron",
