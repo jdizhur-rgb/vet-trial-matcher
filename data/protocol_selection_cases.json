@@ -3782,9 +3782,9 @@
     },
     {
       "trial_id": "penn-glioma-flash-gilvetmab-2026",
-      "source_url": "https://www.vet.upenn.edu/clinical-trial/flash-based-radioimmunotherapy-in-canine-glioma/",
-      "reviewed_at": "2026-11-11T03:18:00-05:00",
-      "criteria": "Dog; histopathologic glioma OR diagnostic MRI showing supratentorial lesion consistent with glioma; anesthesia and FLASH-equipment suitability; no systemic chemotherapy or immunotherapy within 3 weeks; no prior gilvetmab; three FLASH proton treatments with randomized gilvetmab assignment.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/flash-based-radioimmunotherapy-in-canine-glioma-417438/?ref=gallery",
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "Exact current VCT26005993 at Penn confirms histology or diagnostic MRI of a matching supratentorial glioma, anesthesia/FLASH suitability, three-week systemic chemotherapy and immunotherapy washouts, and no prior gilvetmab. Required FLASH radiation remains explicit; prior treatment dates require review.",
       "cases": [
         {
           "name": "source-supported candidate",
@@ -3812,12 +3812,61 @@
             "diagnosis_status": "Suspected / not confirmed"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Penn FLASH: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Radiation"
+            ],
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec Penn FLASH: explicit contraindication",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Immunotherapy"
+            ],
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Penn FLASH: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "prefs": [
+              "Radiation"
+            ],
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "chemo washout",
+            "immunotherapy washout"
+          ]
         }
       ],
-      "selection_sha256": "950403b235b74dd267de248f59925b4dfaed57cdbb0012a99d7e1835bca81f72",
-      "primary_evidence_review_run": "daily-20261111T030107-0500",
+      "selection_sha256": "6011be26af2a4e61894ed71b712af3afc41b8527de01ba2cf3e94ca94966c5ff",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
-      "full_protocol_reverified": true
+      "full_protocol_reverified": false,
+      "previous_reviewed_at": "2026-11-11T03:18:00-05:00",
+      "source_read_at": "2026-12-24T03:11:16.680389-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json"
     },
     {
       "trial_id": "msu-tcell-lymphoma",
@@ -9687,8 +9736,8 @@
     {
       "trial_id": "csu-ucc-lapatinib-rt",
       "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/combination-of-lapatinib-and-fractionated-radiation-therapy-for-dogs-with-transitional-cell-carcinoma-598674/",
-      "reviewed_at": "2026-12-08T03:40:40.136822-05:00",
-      "criteria": "Current primary AVMA VCT25005925: confirmed bladder TCC dogs age ≥1 year and weight strictly over 6 kg. Required radiation and lapatinib, no radiation in last 6 weeks and no chemo in last 14 days. Age/weight unknown remains prescreen. CSU funding confirmed; fraction timing unresolved.",
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "CSU study 598674 and VCT25005925 / 240431 share local bladder TCC with lapatinib and radiation. Registry specifies age at least one, mass strictly above 6 kg, histopathology, safe NSAID use, 42-day RT and 14-day chemotherapy washouts. Study page specifies $3,000 toward discounted radiation and own costs for initial diagnosis and NSAID. The internally impossible fraction calendar remains a separate source gap.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -9804,17 +9853,77 @@
             "weight_known": false
           },
           "expected": "screen"
+        },
+        {
+          "name": "24 Dec CSU lapatinib plus RT: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial / transitional cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "weight_known": true,
+            "weight_lb": 18.0,
+            "age_known": true,
+            "age": 6,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec CSU lapatinib plus RT: explicit contraindication",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial / transitional cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "weight_known": true,
+            "weight_lb": 13.2277357308,
+            "age_known": true,
+            "age": 6,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec CSU lapatinib plus RT: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Urothelial / transitional cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "weight_known": false,
+            "weight_lb": null,
+            "age_known": true,
+            "age": 6,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ],
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "weight"
+          ]
         }
       ],
       "selection_sha256": "81c9cf8df03e17d7c376ea9195394db79ca4d820ae801eb0760ede050de19440",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261208T025940-0500-963fd5ca",
-      "source_visit_refreshed_this_run": false,
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
+      "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
-      "previous_reviewed_at": "2026-11-09T09:41:53.719038-05:00",
-      "primary_evidence_ref": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/csu-selection-and-deadline-evidence.json",
+      "previous_reviewed_at": "2026-12-08T03:40:40.136822-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
       "current_primary_evidence": "research/audit-runs/daily-20261208T025940-0500-963fd5ca/csu-selection-and-deadline-evidence.json",
-      "source_read_at": "2026-12-08T03:11:58.328226-05:00"
+      "source_read_at": "2026-12-24T03:10:38.049077-05:00"
     },
     {
       "trial_id": "csu-sarcoma-engineered-tcells",
@@ -11198,8 +11307,8 @@
     {
       "trial_id": "uf-boxer-glioma-autogenic-vaccine",
       "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/neurology-2/autogenic-vaccine-study-in-dogs-with-glioma/",
-      "reviewed_at": "2026-12-20T04:15:05.900816-05:00",
-      "criteria": "UF Gainesville, набор Boxer при вероятной злокачественной глиоме по прошлому MRI и без прежнего лечения опухоли или жизнеугрожающих болезней. Порода, наличие MRI и прочие критерии подтверждаются клиникой. В финансирование входят указанные биопсия, забор узла, наркоз, госпитализация, три дозы, исследования и связанное ведение. Оплата прежнего MRI в опубликованном тексте не указана. Календарный предел не указан, телефон Neurology подтверждён.",
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "Current UF participant page explicitly recruits Boxer dogs with preceding MRI supporting malignant glioma, no earlier tumor treatment or life-threatening unrelated illness. Enumerated protocol procedures and repeat MRI are funded; preceding MRI and unrelated care have no new funding confirmation.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -11332,26 +11441,71 @@
             "prior brain tumor therapy",
             "other life threatening disease"
           ]
+        },
+        {
+          "name": "24 Dec UF Boxer vaccine: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec UF Boxer vaccine: explicit contraindication",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec UF Boxer vaccine: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "Boxer breed"
+          ]
         }
       ],
       "selection_sha256": "6cf4d16f338a3a750565da20f1ae6c5cd260b7a41b04fcfabbf058f3f3721daf",
-      "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261220T030452-0500-f3536f69",
+      "full_protocol_reverified": true,
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261220T030452-0500-f3536f69",
-      "previous_reviewed_at": "2026-12-10T08:58:13.878891-05:00",
+      "previous_reviewed_at": "2026-12-20T04:15:05.900816-05:00",
       "previous_primary_evidence_ref": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-validation-65/recovery-evidence.json",
-      "source_read_at": "2026-12-20T03:41:44.325825-05:00",
+      "source_read_at": "2026-12-24T03:11:21.031784-05:00",
       "source_evidence_file": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
-      "primary_evidence_ref": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/evidence-packs/protocol-001.json",
       "current_primary_evidence": "research/audit-runs/daily-20261220T030452-0500-f3536f69/evidence/calendar-pass2-uf-boxer-glioma-autogenic-vaccine-0-0.json",
       "primary_evidence_key": "65c10c9ab9030693c4add6fa378e91b0f25ae0a81eaf962c679d67c471af98a7"
     },
     {
       "trial_id": "mvh-hifu-doxorubicin-lymphoma",
-      "source_url": "https://studypages.com/api/v1/studycontent-latest-version/140763/en",
-      "reviewed_at": "2026-11-17T09:13:52.690Z",
-      "criteria": "Mars VCA Dallas current lymphoma protocol HIFU for accessible prescapular/popliteal lymph node, sedation/general anesthesia and doxorubicin from day 8; covered study imaging, labs, procedures and five doxorubicin cycles. Contact VCA Dallas Wright/Kovac, 972-267-8300.",
+      "source_url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "Current exact patient page uses nodal HIFU and five sponsor-covered doxorubicin doses, with study imaging and labs also covered. Doxorubicin is mandatory. Exact nodal location and current local Dallas contact are not refreshed by the generic displayed location entries.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -11436,17 +11590,62 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "24 Dec Dallas nodal HIFU: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Chemotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec Dallas nodal HIFU: explicit contraindication",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Dallas nodal HIFU: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "I don't know",
+            "prefs": [
+              "Chemotherapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "lymphoma in a prescapular or popliteal"
+          ]
         }
       ],
       "selection_sha256": "e42b908c6d121c41caccfc792031a687a892647825c982b67991eb10d4d71a30",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261117T030023-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_source_run": "daily-20261117T030023-0500",
-      "previous_reviewed_at": "2026-11-09T09:46:31.886282-05:00",
+      "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
       "source_evidence_file": "research/audit-runs/daily-20261117T030023-0500/route-transport.ndjson",
       "primary_evidence_key": "36907c033ca662056a25",
-      "primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv"
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
+      "source_read_at": "2026-12-24T03:11:20.572152-05:00"
     },
     {
       "trial_id": "jp-nihon-mutation-positive-lung-cancer",
@@ -11790,9 +11989,9 @@
     },
     {
       "trial_id": "penn-psma-theranostic-prostate",
-      "source_url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/",
-      "reviewed_at": "2026-10-16T19:32:02.907532+00:00",
-      "criteria": "Penn PSMA primary investigator registry accepts suspected prostatic carcinoma and provides diagnostic aspirate during screening;past therapy is allowed with measurable remaining disease and PI review.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/psma-ligand-based-theranostic-to-treat-canine-prostatic-cancer-518451/?ref=gallery",
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "Exact Penn VCT25005866 accepts suspected prostate carcinoma for a study-covered diagnostic aspirate. Prior cancer treatment is allowed at investigator discretion when measurable disease remains; bloodwork, imaging, handling and all Philadelphia visits remain required.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -11817,9 +12016,47 @@
             "species": "Cat"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Penn PSMA: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Prostate cancer",
+            "diagnosis_status": "Suspected / not confirmed"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec Penn PSMA: explicit contraindication",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Prostate cancer"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Penn PSMA: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Prostate cancer",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "prostatic carcinoma diagnosis"
+          ]
         }
       ],
-      "selection_sha256": "e0f09aa7c51a84448a71f2cbc071e26d69efd11439a6cd8c5355416ac9df8154"
+      "selection_sha256": "e0f09aa7c51a84448a71f2cbc071e26d69efd11439a6cd8c5355416ac9df8154",
+      "previous_reviewed_at": "2026-10-16T19:32:02.907532+00:00",
+      "source_read_at": "2026-12-24T03:10:49.337476-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": false
     },
     {
       "trial_id": "dk-copenhagen-flash-superficial-tumors",
@@ -21457,10 +21694,10 @@
     {
       "trial_id": "jhu-cigat-osa-cryo-immunotherapy-2026",
       "source_url": "https://veterinaryclinicaltrials.org/s/immune-treatment-of-canine-bone-cancer-933248/",
-      "reviewed_at": "2026-11-12T08:20:07.793132-05:00",
-      "criteria": "AVMA VCT26005952: biopsy-confirmed osteosarcoma confined to a limb, no prior chemotherapy or osteosarcoma treatment, and willingness to proceed with amputation and chemotherapy. The exact protocol does not establish cryotherapy enrollment.",
-      "source_visit_refreshed_this_run": false,
-      "full_protocol_reverified": false,
+      "reviewed_at": "2026-12-24T06:55:57.714881-05:00",
+      "criteria": "Exact VCT26005952 Baltimore identity confirms limb osteosarcoma, histopathologic confirmation, local staging, no prior treatment, and amputation plus chemotherapy. Study immunotherapy, center procedures and gilvetmab are covered; owner arranges standard treatment. The active protocol does not name cryoablation.",
+      "source_visit_refreshed_this_run": true,
+      "full_protocol_reverified": true,
       "primary_evidence_source_run": "continue-20261109T075757-0500",
       "selection_sha256": "aee85d34f5e7831b7e9017d0253bb9694c23a87e7b27ec64e40359ead57e3788",
       "cases": [
@@ -21516,8 +21753,66 @@
             "cancer": "Osteosarcoma"
           },
           "expected": "review"
+        },
+        {
+          "name": "24 Dec Hopkins limb OSA: possible candidate",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "24 Dec Hopkins limb OSA: explicit contraindication",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Immunotherapy",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "24 Dec Hopkins limb OSA: unknown information",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "no metastasis"
+          ]
         }
-      ]
+      ],
+      "previous_reviewed_at": "2026-11-12T08:20:07.793132-05:00",
+      "source_read_at": "2026-12-24T03:11:00.654762-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/protocol-structured-observations.json",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637"
     },
     {
       "trial_id": "penn-flash-metastatic-osa-gilvetmab-2026",
