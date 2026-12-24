@@ -1,0 +1,77 @@
+{
+  "reviewed_at": "2026-12-24T07:18:37.535072-05:00",
+  "canonical": "csu-glioma-verdinexor-only-2026",
+  "duplicate": "csu-brain-chemo",
+  "finding": "CSU IACUC 6276 and the CSU Brain Research Center participant page describe one canine nonsurgical study. Both use MRI diagnosis, twice-weekly oral verdinexor, the same six visits, the same $700 owner enrollment charge and funded labs, visits and follow-up MRI. Both exclude major disease and prior chemotherapy or radiation for this tumor. The portal accepts at least 10 kg; the lab page states over 10 kg. At exactly 10 kg show study-team screening according to the standing owner policy.",
+  "evidence_refs": [
+    "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-6276-eligibility.json",
+    "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-glioma-comparison.json"
+  ],
+  "cases": [
+    {
+      "name": "CSU 6276 one MRI-based candidate meeting both weight sources",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed",
+        "prefs": [
+          "Chemotherapy"
+        ],
+        "weight_known": true,
+        "weight_lb": 30
+      },
+      "expected": "review"
+    },
+    {
+      "name": "CSU 6276 weight below both source limits",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed",
+        "prefs": [
+          "Chemotherapy"
+        ],
+        "weight_known": true,
+        "weight_lb": 21.82576395582
+      },
+      "expected": "exclude"
+    },
+    {
+      "name": "CSU 6276 exactly 10 kg stays visible for screening",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed",
+        "prefs": [
+          "Chemotherapy"
+        ],
+        "weight_known": true,
+        "weight_lb": 22.046226218487757
+      },
+      "expected": "review",
+      "unknown_contains": [
+        "exactly 10 kg"
+      ]
+    },
+    {
+      "name": "CSU 6276 unknown weight and health history stay provisional",
+      "patient": {
+        "species": "Dog",
+        "country": "USA",
+        "cancer": "Brain tumor / glioma",
+        "diagnosis_status": "Suspected / not confirmed",
+        "prefs": [
+          "Chemotherapy"
+        ]
+      },
+      "expected": "screen",
+      "unknown_contains": [
+        "minimum weight",
+        "major systemic comorbidity"
+      ]
+    }
+  ]
+}

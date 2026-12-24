@@ -3619,8 +3619,8 @@
     {
       "trial_id": "csu-glioma-verdinexor-only-2026",
       "source_url": "https://clinicaltrials.csuveterinaryhealth.org/api/v1/studycontent-latest-version/836628/en",
-      "reviewed_at": "2026-12-13T04:48:52.154884-05:00",
-      "criteria": "Native IACUC 6276 current oral verdinexor-only brain-tumor protocol: MRI diagnosis, at least 10 kg, no prior chemotherapy/radiation, monitoring at CSU. Owner pays one-time $700 enrollment fee for study drug. Examinations, bloodwork and monitoring MRI after enrollment covered. Separate from CAR-T with verdinexor; exact listed coordinator. CSU limits the prior chemotherapy and radiation exclusion to this tumor. The form captures chemotherapy history globally, so a positive or unknown chemotherapy answer requires prescreening unless same-tumor treatment can be established.",
+      "reviewed_at": "2026-12-24T07:18:37.535072-05:00",
+      "criteria": "CSU IACUC 6276 and the CSU Brain Research Center participant page describe one canine nonsurgical study. Both use MRI diagnosis, twice-weekly oral verdinexor, the same six visits, the same $700 owner enrollment charge and funded labs, visits and follow-up MRI. Both exclude major disease and prior chemotherapy or radiation for this tumor. The portal accepts at least 10 kg; the lab page states over 10 kg. At exactly 10 kg show study-team screening according to the standing owner policy.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -3766,19 +3766,88 @@
           "unknown_contains": [
             "prior chemotherapy for this tumor"
           ]
+        },
+        {
+          "name": "CSU 6276 one MRI-based candidate meeting both weight sources",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "weight_known": true,
+            "weight_lb": 30
+          },
+          "expected": "review"
+        },
+        {
+          "name": "CSU 6276 weight below both source limits",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "weight_known": true,
+            "weight_lb": 21.82576395582
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "CSU 6276 exactly 10 kg stays visible for screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "prefs": [
+              "Chemotherapy"
+            ],
+            "weight_known": true,
+            "weight_lb": 22.046226218487757
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "exactly 10 kg"
+          ]
+        },
+        {
+          "name": "CSU 6276 unknown weight and health history stay provisional",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Brain tumor / glioma",
+            "diagnosis_status": "Suspected / not confirmed",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "minimum weight",
+            "major systemic comorbidity"
+          ]
         }
       ],
-      "selection_sha256": "0cbf60e7232d7169247c2964ae662c788165fa241607d48e66ebaf16df3c593f",
-      "previous_reviewed_at": "2026-12-05T16:34:28.129358-05:00",
+      "selection_sha256": "d8e49176ce3ac9abce60dff577784bd88a4d0a11826375e857232eb97993c6ce",
+      "previous_reviewed_at": "2026-12-13T04:48:52.154884-05:00",
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261213T030009-0500-2fdabe80",
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
+      "primary_evidence_source_run": "daily-20261224T025952-0500-7f4d4637",
       "source_visit_refreshed_this_run": true,
       "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/colorado-current-protocol-reconciliation.json",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/colorado-current-protocol-reconciliation.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-6276-eligibility.json",
       "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/colorado-current-protocol-reconciliation.json",
-      "source_read_at": "2026-12-05T19:54:37.285964+00:00",
-      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-03.json"
+      "source_read_at": "2026-12-24T07:17:05.407684-05:00",
+      "current_evidence_ref": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/selection-review-current-03.json",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-6276-eligibility.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-glioma-comparison.json"
+      ]
     },
     {
       "trial_id": "penn-glioma-flash-gilvetmab-2026",
@@ -26113,16 +26182,17 @@
     },
     {
       "trial_id": "csu-brain-chemo",
-      "source_url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
-      "reviewed_at": "2026-12-21T13:13:00Z",
-      "criteria": "Current CSU Brain Research Center protocol: dog with an MRI-diagnosed brain tumor, weight strictly over 10 kg, otherwise systemically healthy, and no prior chemotherapy or radiation for this tumor. Oral verdinexor is given twice weekly without brain surgery.",
-      "selection_sha256": "157052251c0dc2ab4e4d165444204b8bd94bac0d3ee24db0ed11d615a8c00956",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/api/v1/studycontent-latest-version/836628/en",
+      "reviewed_at": "2026-12-24T07:18:37.535072-05:00",
+      "criteria": "CSU IACUC 6276 and the CSU Brain Research Center participant page describe one canine nonsurgical study. Both use MRI diagnosis, twice-weekly oral verdinexor, the same six visits, the same $700 owner enrollment charge and funded labs, visits and follow-up MRI. Both exclude major disease and prior chemotherapy or radiation for this tumor. The portal accepts at least 10 kg; the lab page states over 10 kg. At exactly 10 kg show study-team screening according to the standing owner policy.",
+      "selection_sha256": "95662ca5edd024f40eaf9da305e36767326112ec8cd2343f69978b03bae2b99c",
       "source_visit_refreshed_this_run": true,
       "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261221T030513-0500-52b5ce74",
-      "primary_evidence_source_run": "daily-20261221T030513-0500-52b5ce74",
+      "primary_evidence_review_run": "daily-20261224T025952-0500-7f4d4637",
+      "primary_evidence_source_run": "daily-20261224T025952-0500-7f4d4637",
       "evidence_refs": [
-        "research/audit-runs/daily-20261221T030513-0500-52b5ce74/segment-38-csu-and-ethos-protocols/evidence/csu-current-protocols-direct-and-web-open-20261221.json"
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-6276-eligibility.json",
+        "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-glioma-comparison.json"
       ],
       "cases": [
         {
@@ -26170,7 +26240,10 @@
           },
           "expected": "exclude"
         }
-      ]
+      ],
+      "previous_reviewed_at": "2026-12-21T13:13:00Z",
+      "source_read_at": "2026-12-24T07:17:05.407684-05:00",
+      "primary_evidence_ref": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-56a35842b5614b7681657e3b67371043/direct-evidence-r30-csu-6276-eligibility.json"
     },
     {
       "trial_id": "nl-utrecht-osteosarcoma-oncolytic-virus-access",
