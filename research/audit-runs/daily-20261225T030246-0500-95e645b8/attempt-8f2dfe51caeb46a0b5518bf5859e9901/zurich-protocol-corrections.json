@@ -1,0 +1,197 @@
+{
+  "run_id": "daily-20261225T030246-0500-95e645b8",
+  "reviewed_at": "2026-12-25T11:29:06.034092+00:00",
+  "corrections": [
+    {
+      "trial_id": "ch-zurich-feline-oscc-flash-proton-rt",
+      "field": "funding",
+      "before": "🟠 Partially funded. Owners pay half the initial diagnostic work-up cost: imaging, biopsy and blood tests. The official study flyer states that no further costs arise from the time of study enrollment. Confirm the current estimate and any unrelated care with the Zurich study team.",
+      "after": "🟠 Partially funded; confirm current charges. The May 2026 University of Zurich study flyer (hosted by DVG) states owners pay half of the initial diagnostics (imaging, biopsy and blood tests), with no further costs from enrollment. The current University of Zurich study webpage instead describes reduced prices for radiotherapy and follow-up examinations. Confirm the exact current owner-paid balance with the study team before enrolling; unrelated care is not assumed covered.",
+      "reason": "Both same cohort current primary fee descriptions retained under owner fee_display policy; no amount inferred. Funding verified date intentionally unchanged.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/017-zurich-protocol-text.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/019-zurich-funding-pdfs.json"
+      ]
+    },
+    {
+      "trial_id": "ch-zurich-oral-vinorelbine-phase1-2026",
+      "field": "requires",
+      "before": {
+        "confirmed": true,
+        "min_weight_kg": 5,
+        "standard_therapy_unavailable": true
+      },
+      "after": {
+        "confirmed": true,
+        "standard_therapy_unavailable": true,
+        "min_weight_kg_exclusive": 5
+      },
+      "reason": "Exact institution page explicitly Körpergewicht >5 kg, not >=5 kg. Existing narrative already states >5; canonical structured numeric boundary corrected, record remains non-matchable single-dose safety research.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/017-zurich-protocol-text.json"
+      ]
+    }
+  ],
+  "full_reviews": [
+    {
+      "trial_id": "ch-zurich-canine-meningioma-genomic-rt",
+      "reviewed_at": "2026-12-25T11:29:06.034092+00:00",
+      "source_read_at": "2026-12-25T11:25:05.420Z",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/016-zurich-exact-actual.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/017-zurich-protocol-text.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/019-zurich-funding-pdfs.json"
+      ],
+      "facts_checked": {
+        "identity": "suspected canine meningioma MRI/CT, genomic biopsy and ten-session standard RT access",
+        "recruitment_sites": "current exact university enrollment and Zurich radiation center",
+        "eligibility": "suspected diagnosis, biopsy consent, standard RT; anesthesia suitability assessed",
+        "funding": "MRI and biopsy covered by study, owner planning CT and RT, followups reduced",
+        "contacts": "direct form, +41 44 635 8324 and onkologie@vetclinics.uzh.ch in exact PDF"
+      },
+      "before": {
+        "verified": "2026-12-05",
+        "funding_verified": "2026-12-05",
+        "protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+      },
+      "after": {
+        "verified": "2026-12-25",
+        "funding_verified": "2026-12-25",
+        "protocol_reviewed_at": "2026-12-25T11:29:06.034092+00:00"
+      },
+      "existing_primary_derived_cases": {
+        "review": [
+          "fresh primary supported candidate",
+          "source-supported candidate",
+          "Nov 9 primary candidate",
+          "17 Nov current primary: expected candidate",
+          "18 Nov primary supported candidate"
+        ],
+        "exclude": [
+          "source-specific contradiction",
+          "different species outside protocol",
+          "source hard contradiction",
+          "source hard contradiction",
+          "Nov 9 published contradiction",
+          "17 Nov current primary: explicit exclusion",
+          "18 Nov rejects required treatment"
+        ],
+        "screen": [
+          "Nov 9 unknown answers require screening",
+          "17 Nov current primary: unknown needs pre-screen",
+          "18 Nov unknown diagnosis requires screening"
+        ]
+      }
+    },
+    {
+      "trial_id": "ch-zurich-sts-fluorescence-guided-surgery",
+      "reviewed_at": "2026-12-25T11:29:06.034092+00:00",
+      "source_read_at": "2026-12-25T11:25:05.715Z",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/016-zurich-exact-actual.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/017-zurich-protocol-text.json"
+      ],
+      "facts_checked": {
+        "identity": "dog/cat confirmed STS fluorescence-guided surgery or re-excision, not separate PNST study",
+        "recruitment_sites": "current exact Zurich study participation possible",
+        "eligibility": "confirmed STS requiring resection or incomplete margin reoperation, no severe anesthesia-prohibiting heart/kidney disease; mild controlled disease allowed",
+        "funding": "SNF supports most surgery cost, other cost details not itemized",
+        "contacts": "direct study contact form and University Zurich surgical team"
+      },
+      "before": {
+        "verified": "2026-12-05",
+        "funding_verified": "2026-12-05",
+        "protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+      },
+      "after": {
+        "verified": "2026-12-25",
+        "funding_verified": "2026-12-25",
+        "protocol_reviewed_at": "2026-12-25T11:29:06.034092+00:00"
+      },
+      "existing_primary_derived_cases": {
+        "review": [
+          "fresh primary supported candidate",
+          "source-supported candidate",
+          "Nov 9 primary candidate",
+          "17 Nov current primary: expected candidate",
+          "18 Nov primary supported candidate",
+          "feline fibrosarcoma surgery can be reviewed",
+          "unconfirmed disease at screening"
+        ],
+        "exclude": [
+          "source-specific contradiction",
+          "source hard contradiction",
+          "source hard contradiction",
+          "Nov 9 published contradiction",
+          "17 Nov current primary: explicit exclusion",
+          "18 Nov rejects required treatment",
+          "explicit decision against surgery"
+        ],
+        "screen": [
+          "Nov 9 unknown answers require screening",
+          "17 Nov current primary: unknown needs pre-screen",
+          "18 Nov unknown diagnosis requires screening"
+        ]
+      }
+    },
+    {
+      "trial_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
+      "reviewed_at": "2026-12-25T11:29:06.034092+00:00",
+      "source_read_at": "2026-12-25T11:25:06.013Z",
+      "source_url": "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/016-zurich-exact-actual.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/017-zurich-protocol-text.json",
+        "research/audit-runs/daily-20261225T030246-0500-95e645b8/attempt-8f2dfe51caeb46a0b5518bf5859e9901/discovery/018-zurich-glioma-pdf.json"
+      ],
+      "facts_checked": {
+        "identity": "exact double-blind Zurich high-grade canine glioma, all RT, random lomustine/TMZ vs placebo",
+        "recruitment_sites": "current university enrollment and two-page owner PDF",
+        "eligibility": "MRI suspicion and biopsy confirmation, adequate marrow/liver/kidney, clinical assessment and normal blood test before drug",
+        "funding": "free biopsy, chemo and associated lab tests; RT discounted, other costs not specified",
+        "contacts": "direct study phone +41 44 635 9595 and neurologie@vetclinics.uzh.ch"
+      },
+      "before": {
+        "verified": "2026-12-05",
+        "funding_verified": "2026-12-05",
+        "protocol_reviewed_at": "2026-12-05T16:05:47.748926-05:00"
+      },
+      "after": {
+        "verified": "2026-12-25",
+        "funding_verified": "2026-12-25",
+        "protocol_reviewed_at": "2026-12-25T11:29:06.034092+00:00"
+      },
+      "existing_primary_derived_cases": {
+        "review": [
+          "fresh primary supported candidate",
+          "MRI-suspected glioma can enter the funded biopsy pathway",
+          "Nov 9 primary candidate",
+          "17 Nov current primary: expected candidate",
+          "18 Nov primary supported candidate",
+          "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: confirmed dog glioma with radiation feasible",
+          "MRI suspected glioma can reach biopsy screening",
+          "uncertain lesion or biopsy"
+        ],
+        "exclude": [
+          "source-specific contradiction",
+          "different species outside protocol",
+          "Confirmed meningioma is a different histology",
+          "Nov 9 published contradiction",
+          "17 Nov current primary: explicit exclusion",
+          "18 Nov rejects required treatment",
+          "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: required radiation declined",
+          "patient will not pursue radiotherapy"
+        ],
+        "screen": [
+          "Nov 9 unknown answers require screening",
+          "17 Nov current primary: unknown needs pre-screen",
+          "18 Nov unknown diagnosis requires screening",
+          "5 Dec ch-zurich-canine-high-grade-glioma-chemoradiation: diagnosis not confirmed"
+        ]
+      }
+    }
+  ],
+  "test_result": "DAILY_MATCHER_CHECKS_PASS; 360 unique/179 active; sanitation no new partial; dedupe 0; source inventory PASS"
+}
