@@ -1,0 +1,89 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=178 treatment=170 access=8
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 116 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+SOURCE_DERIVED_SELECTION_OK public_reviewed=178/178 pending=0 retained_reviews=202 cases=1933
+MATCHER_SELECTION_OK canonical=360 public=178 checks=1706 criteria=229
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/test_matcher_selection.py
+MATCHER_SELECTION_PARITY_OK public=178 disease_checks=21360
+TUFTS_OSA_COHORT_PARITY_OK cases=17
+PRIMARY_SITE_LINEAGE_PHASE_PARITY_OK
+TARGETED_ACCESS_AND_HISTORY_PARITY_OK
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py
+REPOSITORY_HYGIENE_OK
+ADDRESS_PREFLIGHT {"centers": 91, "coverage_placeholders": 10, "missing_centers": 0, "missing_sites": 0, "physical_sites": 107}
+Generated 45 pages from 170 treatment opportunities
+CANCER_PAGES_ENHANCED 44
+CENTER_PAGES_SKIPPED_UNPROFILED 42 | Animal Medical Center, Gifu University; CareVets Glen Eden; CareVets Kilbirnie; CareVets Rototuna; Complutense Veterinary Clinical Hospital — Mammary Oncology Unit; Evergreen Animal Hospital — main hospital oncology clinic; Hokkaido University Veterinary Teaching Hospital; Hospital Clinico Veterinario Complutense; Hospital Veterinario Puchol / ReachGlio; Hospital de Clínicas Veterinárias da UFPel; Japan Small Animal Cancer Center; Kamogawa Animal Medical Center; Kode Veterinary Sciences — New Zealand multicentre pilot; Midwestern University Companion Animal Clinic; Nihon University Animal Medical Center; Nippon Veterinary and Life Science University Veterinary Medical Center; Nippon Zenyaku Kogyo multicenter veterinary trial; Onewa Road Veterinary Hospital; Ontario Veterinary College Health Sciences Centre; Peninsula Vet Emergency & Referral Hospital; Peninsula Vet Emergency & Referral Hospital / Australian Synchrotron; Rappaw Central Veterinary Hospital; Remuera Veterinary Clinic & Hospital; Spring Vets Papamoa; The Hospital for Sick Children (SickKids); Tottori University Veterinary Medical Center; Treeline Veterinary Cancer Care; UFPel Veterinary Clinical Hospital — Veterinary Oncology Service; University of Tokyo Veterinary Medical Center; VCA Dallas Animal Specialty Hospital; VSEC Animal Medical Center (Specialty & Emergency Center); Vet Services Dannevirke; Vet Services Napier; VetAgro Sup — Centre hospitalier universitaire vétérinaire; Veterinary Oncology Services; Veterinary Specialists of North Texas; Veterinary Teaching Hospital of Ghent University; Virginia Tech Small Animal Hospital; Yamaguchi University Veterinary Medical Center; Zhejiang University Teaching Animal Hospital — Zijingang; Zhejiang University Teaching Animal Hospital — Zijingang main campus; 中興梅西動物醫療中心
+CENTER_PAGES_OK 123
+CENTER_OWNER_PAGES_OK 81
+CENTER_PAGES_ENHANCED 81
+CANCER_PAGE_CONSISTENCY_OK 44
+TRIAL_FIRST_PAGES_OK 44
+CANCER_COVERAGE_OK 22 21 1
+HELP_CENTER_OK https://vettrialfinder.com/help/
+CENTER_PROFILES_OK pages=81 verified_profiles=81 redirects_skipped=0
+SITE_SHELL_OK 148
+ABOUT_PAGE_OK
+RETAINED_CENTER_PROFILES_OK restored=3
+CENTER_URL_REDIRECTS_OK redirects=19
+CANCER_DEPTH_VALIDATION_OK 22 diagnoses x 2 species
+CANCER_PAGE_SEMANTIC_BUILD_OK 44 generated pages
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=178 treatment=170 access=8
+ONCOLOGY_CENTER_CATALOG_OK profiles=458 acvim_locations=215 matched=67 supplemental_added=2198 centers=2432
+ONCOLOGY_CENTER_FINDER_OK centers=2432
+ONCOLOGY_CENTERS_OK centers=2432 states=52
+ARTICLE_CATALOG_OK articles=15 categories=4
+RI_STATE_GUIDE_OK locations=15 chemotherapy=3 ECT=1
+AK_STATE_GUIDE_OK physical=19 chemotherapy=8
+ND_STATE_GUIDE_OK physical=20 network=1 restricted=1
+WY_STATE_GUIDE_OK physical=26 mobile=2 chemotherapy=5
+MA_STATE_GUIDE_OK physical=98 mobile=1 network=2 chemotherapy=18
+SD_STATE_GUIDE_OK physical=23 chemotherapy=2
+CT_STATE_GUIDE_OK physical=73 mobile=1 chemotherapy=7
+DE_STATE_GUIDE_OK physical=24 visiting=3 chemotherapy=2
+ME_STATE_GUIDE_OK physical=45 mobile=1 chemotherapy=3
+MN_STATE_GUIDE_OK physical=43 mobile=6 chemotherapy=8
+VT_STATE_GUIDE_OK physical=46 mobile=2 chemotherapy=2
+WV_STATE_GUIDE_OK physical=33 network=1 chemotherapy=2
+GERMANY_CARE_GUIDES_OK languages=2 directory_rows=354
+HI_STATE_GUIDE_OK physical=40 mobile=1 chemotherapy=8
+ID_STATE_GUIDE_OK physical=74 chemotherapy=4
+MS_STATE_GUIDE_OK locations=61 chemotherapy=5
+MT_STATE_GUIDE_OK physical=48 mobile=1 chemotherapy=8
+ONCOLOGY_STATE_GUIDE_OK AR clinics=24
+ONCOLOGY_STATE_GUIDE_OK IA clinics=36
+ONCOLOGY_STATE_GUIDE_OK KS clinics=39
+ONCOLOGY_STATE_GUIDE_OK LA clinics=2
+ONCOLOGY_STATE_GUIDE_OK NE clinics=34
+ONCOLOGY_STATE_GUIDE_OK OK clinics=3
+ONCOLOGY_GUIDE_INDEX_OK
+SEO_INDEX_POLICY_OK indexable=202 noindex=40
+HELP_CONTENT_OK details= 25
+CENTER_DIRECTORY_PICKER_OK sections=4
+CENTER_PROFILES_OK pages=103 verified_profiles=84 redirects_skipped=19
+SENTENCE_CASE_OK pages=244
+SITE_SEARCH_OK pages=221
+Traceback (most recent call last):
+  File "/workspace/scratch/04bbd2562cc4/repo/scripts/test_center_url_redirects.py", line 91, in <module>
+    main()
+  File "/workspace/scratch/04bbd2562cc4/repo/scripts/test_center_url_redirects.py", line 71, in main
+    assert text.count('<article class="card">') == count, slug
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: schwarzman-animal-medical-center
+Traceback (most recent call last):
+  File "/workspace/scratch/04bbd2562cc4/repo/scripts/build_static_site.py", line 239, in <module>
+    main()
+  File "/workspace/scratch/04bbd2562cc4/repo/scripts/build_static_site.py", line 208, in main
+    run("scripts/test_center_url_redirects.py")
+  File "/workspace/scratch/04bbd2562cc4/repo/scripts/build_static_site.py", line 33, in run
+    subprocess.run([sys.executable, *args], cwd=ROOT, env=env, check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'scripts/test_center_url_redirects.py']' returned non-zero exit status 1.
+FAIL /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_static_site.py: exit 1

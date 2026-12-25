@@ -1,0 +1,38 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=178 treatment=170 access=8
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 116 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Independent review is stale: amc-resiniferatoxin-bladder-tcc
++ actual - expected
+
++ '02a3f2b095eb1cdf630c1007a992571be3667b641729952b19ca1c8e8ecfeaa6'
+- '8164c68eced531521684de5359d3d38ca583850bf9a1390368e583f06d2a7cd3'
+
+    at Object.<anonymous> (/workspace/scratch/04bbd2562cc4/repo/scripts/test_matcher_protocol_sources.js:31:9)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/04bbd2562cc4/repo/scripts/test_matcher_selection.js:127:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '02a3f2b095eb1cdf630c1007a992571be3667b641729952b19ca1c8e8ecfeaa6',
+  expected: '8164c68eced531521684de5359d3d38ca583850bf9a1390368e583f06d2a7cd3',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+FAIL node scripts/test_matcher_selection.js: exit 1

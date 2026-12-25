@@ -29,7 +29,7 @@ EXPECTED = {
 }
 
 RESTORED = {
-    "schwarzman-animal-medical-center": 2,
+    "schwarzman-animal-medical-center": 1,  # resiniferatoxin symptom-control study excluded from treatment
     "medvet-clinical-studies-center": 1,
     "anivive-lifesciences-multicenter": 0,
     "european-multicenter-study-floryne-buishand": 0,
@@ -77,6 +77,11 @@ def main():
             assert 'No currently verified treatment opportunity is listed here.' in text, slug
             assert 'name="robots" content="noindex' in text, slug
             assert f'<loc>{url}</loc>' not in sitemap, slug
+    catalog = json.loads((ROOT / "data" / "trials_base.json").read_text(encoding="utf-8"))
+    symptom_only = next(t for t in catalog if t["id"] == "amc-resiniferatoxin-bladder-tcc")
+    assert symptom_only["study_type"] == "supportive" and symptom_only["available_for_matching"] is False
+    amc = (SITE / "centers/schwarzman-animal-medical-center/index.html").read_text(encoding="utf-8")
+    assert "resiniferatoxin" not in amc.lower(), "supportive-only study must not appear as anticancer treatment"
     medvet = (SITE / "centers/medvet-clinical-studies-center/index.html").read_text(encoding="utf-8")
     card = re.search(r'<article class="card">(.*?)</article>', medvet, re.S)[1]
     for hospital in ('Salt Lake City', 'Cincinnati', 'Cleveland', 'Pittsburgh'):
