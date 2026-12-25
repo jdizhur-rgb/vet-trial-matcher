@@ -4,9 +4,9 @@
   "reviews": [
     {
       "trial_id": "uf-osa-vaccine",
-      "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
-      "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
-      "criteria": "Dog with confirmed recent appendicular osteosarcoma, no prior tumor treatment other than required UF amputation and sampling, plus care-backbone chemotherapy. Owner pays evaluation, surgery, chemotherapy and vaccine. The exact protocol limits coverage to vaccine injection-site complication up to $100. Not the radiation/RNA study.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-appendicular-osteosarcoma-830974/?ref=gallery",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "criteria": "Dog with confirmed recent appendicular osteosarcoma, no prior tumor treatment other than required UF amputation and sampling, plus care-backbone chemotherapy. Owner pays evaluation, surgery, chemotherapy and vaccine. The exact protocol limits coverage to vaccine injection-site complication up to $100. Not the radiation/RNA study. Dec 25 exact AVMA criteria update only: Exact current AVMA protocol excludes confirmed metastatic disease; add the existing hard metastasis gate.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -206,20 +206,72 @@
             "metastasis": "No known metastases"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 25 exact AVMA: known nonmetastatic candidate",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 25 exact AVMA: confirmed metastasis excluded",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 25 exact AVMA: staging unknown is not confirmation",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "staging confirms no metastasis"
+          ]
         }
       ],
-      "selection_sha256": "fbbf1f509df254cfd217f327e5963691fe85dc87bf4495533057bf18bfcb70e8",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
+      "selection_sha256": "ffc8f95c0a9e5095fe334ad725e4940306f8ce2a42191ec666bacb3d6456afb7",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261225T030246-0500-95e645b8",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "previous_reviewed_at": "2026-12-05T11:59:12.638374-05:00",
-      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "primary_evidence_key": "6a57f7c4e8b082613d9c",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "previous_primary_evidence_ref": "research/audit-runs/daily-20261118T030402-0500/protocol-decisions-004.json",
-      "source_read_at": "2026-12-05T19:53:53.978317+00:00",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json"
+      "primary_evidence_source_run": "daily-20261225T030246-0500-95e645b8",
+      "previous_reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+      "source_evidence_file": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-6bd0be83eaf2921fc7.json",
+      "primary_evidence_key": "6f581796badf1dda97e975d6",
+      "primary_evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-6bd0be83eaf2921fc7.json",
+      "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+      "source_read_at": "2026-12-25T03:15:18.058984-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-6bd0be83eaf2921fc7.json",
+      "previous_full_protocol_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+        "source_read_at": "2026-12-05T19:53:53.978317+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "fbbf1f509df254cfd217f327e5963691fe85dc87bf4495533057bf18bfcb70e8",
+        "criteria": "Dog with confirmed recent appendicular osteosarcoma, no prior tumor treatment other than required UF amputation and sampling, plus care-backbone chemotherapy. Owner pays evaluation, surgery, chemotherapy and vaccine. The exact protocol limits coverage to vaccine injection-site complication up to $100. Not the radiation/RNA study.",
+        "full_protocol_reverified": true
+      },
+      "criteria_extraction_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/deadline-primary-extractions.json"
     },
     {
       "trial_id": "uf-osa-mrna",
@@ -13494,9 +13546,9 @@
     },
     {
       "trial_id": "uf-melanoma",
-      "source_url": "http://vetmed-research-a2-new.sites.medinfo.ufl.edu/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
-      "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
-      "criteria": "Recently diagnosed canine malignant melanoma, resectable or minimal, without other life-threatening disease. Standalone vaccine is owner-paid, including first evaluation, subsequent visits and elective boosters. This protocol does not require the different trial drug.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-melanoma-138725/?ref=gallery",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "criteria": "Recently diagnosed canine malignant melanoma, resectable or minimal, without other life-threatening disease. Standalone vaccine is owner-paid, including first evaluation, subsequent visits and elective boosters. This protocol does not require the different trial drug. Dec 25 exact AVMA criteria update only: Exact current AVMA protocol excludes confirmed metastatic disease; add the existing hard metastasis gate.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -13609,25 +13661,72 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 25 exact AVMA: known nonmetastatic candidate",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 25 exact AVMA: confirmed metastasis excluded",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 25 exact AVMA: staging unknown is not confirmation",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "staging confirms no metastasis"
+          ]
         }
       ],
-      "selection_sha256": "82d32b4bf7d6b3a26776d9f2e0731c13bc2cba49c749f8bb5f22fe576ef0be27",
+      "selection_sha256": "fd1164bad5652acd8dc0f008ad0b1923ffb4732153ee82675bd3c411c6498d82",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
-      "full_protocol_reverified": true,
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "previous_reviewed_at": "2026-11-18T09:53:59.176175+00:00",
-      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "primary_evidence_key": "6f60adaba8df84918643",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "source_read_at": "2026-12-05T19:53:56.764680+00:00"
+      "primary_evidence_review_run": "daily-20261225T030246-0500-95e645b8",
+      "full_protocol_reverified": false,
+      "primary_evidence_source_run": "daily-20261225T030246-0500-95e645b8",
+      "previous_reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+      "source_evidence_file": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-f069ef907ab4af9463.json",
+      "primary_evidence_key": "baeb5959699eb6e4c66f3c98",
+      "primary_evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-f069ef907ab4af9463.json",
+      "current_primary_evidence": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-f069ef907ab4af9463.json",
+      "source_read_at": "2026-12-25T03:15:21.447505-05:00",
+      "previous_full_protocol_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "http://vetmed-research-a2-new.sites.medinfo.ufl.edu/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+        "source_read_at": "2026-12-05T19:53:56.764680+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "82d32b4bf7d6b3a26776d9f2e0731c13bc2cba49c749f8bb5f22fe576ef0be27",
+        "criteria": "Recently diagnosed canine malignant melanoma, resectable or minimal, without other life-threatening disease. Standalone vaccine is owner-paid, including first evaluation, subsequent visits and elective boosters. This protocol does not require the different trial drug.",
+        "full_protocol_reverified": true
+      },
+      "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+      "criteria_extraction_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/deadline-primary-extractions.json"
     },
     {
       "trial_id": "uf-hs-trametinib",
-      "source_url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
-      "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
-      "criteria": "Gainesville exact institutional call confirms diagnosis of HS and study-paid trametinib, scheduled checks, research sampling, and designated routine labs/imaging. Exact AVMA confirms measurable disease, estimated survival at least four weeks, two-week chemotherapy and one-month radiotherapy windows, and no concurrent relevant malignancy. Mutation testing is exploratory.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/trametinib-for-dogs-with-histiocytic-sarcoma-419867/?ref=gallery",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "criteria": "Gainesville exact institutional call confirms diagnosis of HS and study-paid trametinib, scheduled checks, research sampling, and designated routine labs/imaging. Exact AVMA confirms measurable disease, estimated survival at least four weeks, two-week chemotherapy and one-month radiotherapy windows, and no concurrent relevant malignancy. Mutation testing is exploratory. Dec 25 exact AVMA criteria update only: Exact current AVMA protocol excludes expected survival less than four weeks. In current UI this is a screening criterion without a dedicated owner input, not an automatic exclusion.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -13723,20 +13822,57 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 25 exact AVMA: survival duration needs clinical screening",
+          "patient": {
+            "cancer": "Histiocytic sarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "min expected survival weeks: 4"
+          ]
+        },
+        {
+          "name": "Dec 25 exact AVMA: no measurable tumor excluded",
+          "patient": {
+            "cancer": "Histiocytic sarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "No evidence of disease (NED)"
+          },
+          "expected": "exclude"
         }
       ],
-      "selection_sha256": "1274816d0bf7802e607fb834b9671a7e4d32aca86100525d620032618157c59d",
+      "selection_sha256": "3dd50b83b7ff5c6690fbd9a42c10e492aefcd1ef47bf7784782f1748ecdd4d74",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
-      "full_protocol_reverified": true,
-      "previous_reviewed_at": "2026-12-05T11:59:12.638374-05:00",
-      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "primary_evidence_key": "3412de0771de6c1dd8c4",
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
-      "previous_primary_evidence_ref": "research/audit-runs/daily-20261117T030023-0500/reviewed-protocols.tsv",
-      "source_read_at": "2026-12-05T19:53:56.760456+00:00",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json"
+      "primary_evidence_review_run": "daily-20261225T030246-0500-95e645b8",
+      "full_protocol_reverified": false,
+      "previous_reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+      "source_evidence_file": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-665a3d4eaf92217ee2.json",
+      "primary_evidence_key": "bf76e0dbb4b998340a47d56a",
+      "primary_evidence_source_run": "daily-20261225T030246-0500-95e645b8",
+      "primary_evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-665a3d4eaf92217ee2.json",
+      "previous_primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+      "source_read_at": "2026-12-25T03:15:14.641286-05:00",
+      "current_primary_evidence": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-665a3d4eaf92217ee2.json",
+      "previous_full_protocol_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+        "source_read_at": "2026-12-05T19:53:56.760456+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "1274816d0bf7802e607fb834b9671a7e4d32aca86100525d620032618157c59d",
+        "criteria": "Gainesville exact institutional call confirms diagnosis of HS and study-paid trametinib, scheduled checks, research sampling, and designated routine labs/imaging. Exact AVMA confirms measurable disease, estimated survival at least four weeks, two-week chemotherapy and one-month radiotherapy windows, and no concurrent relevant malignancy. Mutation testing is exploratory.",
+        "full_protocol_reverified": true
+      },
+      "criteria_extraction_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/deadline-primary-extractions.json"
     },
     {
       "trial_id": "uf-feline-oscc",

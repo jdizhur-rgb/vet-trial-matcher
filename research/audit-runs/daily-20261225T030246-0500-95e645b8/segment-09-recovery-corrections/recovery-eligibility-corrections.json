@@ -1,0 +1,213 @@
+{
+  "run_id": "daily-20261225T030246-0500-95e645b8",
+  "scope": "Three machine-data corrections only from captured exact AVMA records; no full review/date refresh, no owner text/UI change.",
+  "corrections": [
+    {
+      "trial_id": "uf-osa-vaccine",
+      "avma_code": "VCT24005824",
+      "source_read_at": "2026-12-25T03:15:18.058984-05:00",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "source_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-appendicular-osteosarcoma-830974/?ref=gallery",
+      "evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-6bd0be83eaf2921fc7.json",
+      "previous_full_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/vaccine-study-for-dogs-with-osteosarcoma/",
+        "source_read_at": "2026-12-05T19:53:53.978317+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "fbbf1f509df254cfd217f327e5963691fe85dc87bf4495533057bf18bfcb70e8",
+        "criteria": "Dog with confirmed recent appendicular osteosarcoma, no prior tumor treatment other than required UF amputation and sampling, plus care-backbone chemotherapy. Owner pays evaluation, surgery, chemotherapy and vaccine. The exact protocol limits coverage to vaccine injection-site complication up to $100. Not the radiation/RNA study.",
+        "full_protocol_reverified": true
+      },
+      "published_exclusion_criteria": "Having the limb removed from a different clinic, is receiving and will not stop receiving study-prohibited medications, has another life-threatening disease, or has metastatic disease.\n\nStudy-prohibited medications:\nNo Glucocorticoids: 7-10 days before/after vaccine visit. Examples: prednisone, prednisolone, triamcinolone, dexamethasone, Claro (mometasone)\nNo Injectable short acting glucocorticoids: 2 weeks before/after vaccine visit. Examples: triamcinolone acetonide (Kenalog), Dexamethasone SP\nNo Cyclosporine (Atopica, Optimmune): 4 weeks before/after vaccine visit\nNo Depo-Medrol: 2 weeks before/after vaccine visit\nNo Cytopoint: 6-8 weeks before/after vaccine visit\nNo Librela: 4 weeks before vaccine/ 2 weeks post vaccine (once in booster phase).\nNo Apoquel: 2-3 weeks before/after vaccine visit\nNo CBD Products, Turkey Tail Mushroom: 2 weeks before/after vaccine visit",
+      "before_requires": {
+        "confirmed": true,
+        "prior_chemo": false,
+        "appendicular_location": true,
+        "planned_amputation_and_chemo": true
+      },
+      "after_requires": {
+        "confirmed": true,
+        "prior_chemo": false,
+        "appendicular_location": true,
+        "planned_amputation_and_chemo": true,
+        "no_metastasis": true
+      },
+      "decision": "Exact current AVMA protocol excludes confirmed metastatic disease; add the existing hard metastasis gate.",
+      "new_cases": [
+        {
+          "name": "Dec 25 exact AVMA: known nonmetastatic candidate",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 25 exact AVMA: confirmed metastasis excluded",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 25 exact AVMA: staging unknown is not confirmation",
+          "patient": {
+            "cancer": "Osteosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "osa_location": "Appendicular — limb bone",
+            "chemo": "Never",
+            "metastasis": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "staging confirms no metastasis"
+          ]
+        }
+      ]
+    },
+    {
+      "trial_id": "uf-melanoma",
+      "avma_code": "VCT25005907",
+      "source_read_at": "2026-12-25T03:15:21.447505-05:00",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "source_url": "https://veterinaryclinicaltrials.org/s/vaccine-study-for-dogs-with-melanoma-138725/?ref=gallery",
+      "evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-f069ef907ab4af9463.json",
+      "previous_full_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "http://vetmed-research-a2-new.sites.medinfo.ufl.edu/clinical-trials/small-animal/melanoma-vaccine-study-for-dogs/",
+        "source_read_at": "2026-12-05T19:53:56.764680+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "82d32b4bf7d6b3a26776d9f2e0731c13bc2cba49c749f8bb5f22fe576ef0be27",
+        "criteria": "Recently diagnosed canine malignant melanoma, resectable or minimal, without other life-threatening disease. Standalone vaccine is owner-paid, including first evaluation, subsequent visits and elective boosters. This protocol does not require the different trial drug.",
+        "full_protocol_reverified": true
+      },
+      "published_exclusion_criteria": "Is receiving and will not stop receiving study-prohibited medications, has another life-threatening disease, or has metastatic disease.",
+      "before_requires": {
+        "confirmed": true,
+        "active_treatment_target": true,
+        "resectable_or_minimal": true
+      },
+      "after_requires": {
+        "confirmed": true,
+        "active_treatment_target": true,
+        "resectable_or_minimal": true,
+        "no_metastasis": true
+      },
+      "decision": "Exact current AVMA protocol excludes confirmed metastatic disease; add the existing hard metastasis gate.",
+      "new_cases": [
+        {
+          "name": "Dec 25 exact AVMA: known nonmetastatic candidate",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Dec 25 exact AVMA: confirmed metastasis excluded",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 25 exact AVMA: staging unknown is not confirmation",
+          "patient": {
+            "cancer": "Oral melanoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "metastasis": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "staging confirms no metastasis"
+          ]
+        }
+      ]
+    },
+    {
+      "trial_id": "uf-hs-trametinib",
+      "avma_code": "VCT25005905",
+      "source_read_at": "2026-12-25T03:15:14.641286-05:00",
+      "reviewed_at": "2026-12-25T09:48:35.580562+00:00",
+      "source_url": "https://veterinaryclinicaltrials.org/s/trametinib-for-dogs-with-histiocytic-sarcoma-419867/?ref=gallery",
+      "evidence_ref": "research/audit-runs/daily-20261225T030246-0500-95e645b8/evidence/deadline-665a3d4eaf92217ee2.json",
+      "previous_full_review": {
+        "reviewed_at": "2026-12-05T15:58:14.456925-05:00",
+        "source_url": "https://research.vetmed.ufl.edu/phase-ii-open-label-non-randomized-multicenter-clinical-trial-of-trametinib-for-dogs-with-histiocytic-sarcoma/",
+        "source_read_at": "2026-12-05T19:53:56.760456+00:00",
+        "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/florida-ovc-full-protocol-review.json",
+        "selection_sha256": "1274816d0bf7802e607fb834b9671a7e4d32aca86100525d620032618157c59d",
+        "criteria": "Gainesville exact institutional call confirms diagnosis of HS and study-paid trametinib, scheduled checks, research sampling, and designated routine labs/imaging. Exact AVMA confirms measurable disease, estimated survival at least four weeks, two-week chemotherapy and one-month radiotherapy windows, and no concurrent relevant malignancy. Mutation testing is exploratory.",
+        "full_protocol_reverified": true
+      },
+      "published_exclusion_criteria": "Dogs without histiocytic sarcoma, dogs without measurable tumors, dogs with a life expectancy of less than four weeks, dogs who have had chemo in the last two weeks or radiation in the last month, or dogs with concurrent relevant malignancy.",
+      "before_requires": {
+        "confirmed": true,
+        "active_treatment_target": true,
+        "measurable": true,
+        "chemo_washout_days": 14,
+        "radiation_washout_days": 28
+      },
+      "after_requires": {
+        "confirmed": true,
+        "active_treatment_target": true,
+        "measurable": true,
+        "chemo_washout_days": 14,
+        "radiation_washout_days": 28,
+        "min_expected_survival_weeks": 4
+      },
+      "decision": "Exact current AVMA protocol excludes expected survival less than four weeks. In current UI this is a screening criterion without a dedicated owner input, not an automatic exclusion.",
+      "new_cases": [
+        {
+          "name": "Dec 25 exact AVMA: survival duration needs clinical screening",
+          "patient": {
+            "cancer": "Histiocytic sarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "min expected survival weeks: 4"
+          ]
+        },
+        {
+          "name": "Dec 25 exact AVMA: no measurable tumor excluded",
+          "patient": {
+            "cancer": "Histiocytic sarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "No evidence of disease (NED)"
+          },
+          "expected": "exclude"
+        }
+      ]
+    }
+  ]
+}
