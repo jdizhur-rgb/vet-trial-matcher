@@ -1301,36 +1301,57 @@
     },
     {
       "source_id": "japan-jsamc-current-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Japan Small Animal Medical Center current clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.jsamc.jp/dr_info/clinical/clinical07.html and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Exact JSAMC clinical trial page held, not visited. Actual fallback iCAT home Web error; separately obtained permitted native research article mentions anti-PD1 and canine B-cell CD20, no exact JSAMC feline antiPD1/HIFU details. No current status change.",
+      "next_action": "Search separately published exact JSAMC current participant protocol for feline PD1, HIFU; retain saved route hold.",
       "unperformed_steps": [
-        "Read and reconcile https://www.jsamc.jp/dr_info/clinical/clinical07.html and configured permitted fallbacks."
+        "Search separately published exact JSAMC current participant protocol for feline PD1, HIFU; retain saved route hold."
       ],
       "evidence": {
         "source_id": "japan-jsamc-current-clinical-trials",
-        "attempted_urls": [],
-        "withheld_urls": [],
-        "evidence_refs": []
+        "attempted_urls": [
+          "https://www.cure-cancer.jp/"
+        ],
+        "withheld_urls": [
+          "https://www.jsamc.jp/dr_info/clinical/clinical07.html"
+        ],
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-jsamc-current-clinical-trials-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-1-1.json"
+        ]
       }
     },
     {
       "source_id": "global-vettrials-directory",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for VetTrials global veterinary clinical-trial directory",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://vettrials.org/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual Web home JS-like sparse aggregator. Native attempts returned JSON page2 100 and page3 92 rows from pagination total 292, page1/all route timeout; direct Web API inaccessible. Individual secondary clinical signals include Penn feline palliative OSCC, PSMA, CAR-T, FLASH, NC State PIVOT-C/INSPIRE, UF vaccine cohorts, Cornell oral SCC, OVC on-hold oral nanoparticles, WSU and VT tumors, OSU NK/FAP and others. Aggregator lastSeen October/November for example records; not current official status. Therapy links still need individual primary reconciliation; no roster sufficiency.",
+      "next_action": "Read missing first page or permitted aggregate route, reconcile actual cancer rows against primary protocols and canonical IDs.",
       "unperformed_steps": [
-        "Read and reconcile https://vettrials.org/ and configured permitted fallbacks."
+        "Read missing first page or permitted aggregate route, reconcile actual cancer rows against primary protocols and canonical IDs."
       ],
       "evidence": {
         "source_id": "global-vettrials-directory",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://vettrials.org/",
+          "https://vettrials.org/api/trials?limit=100&page=2",
+          "https://vettrials.org/api/trials?limit=100&page=3",
+          "https://vettrials.org/api/trials?limit=1000"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-0-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-1-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-2-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-3-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vettrials-directory-3-web.txt"
+        ]
       }
     },
     {
@@ -1533,19 +1554,26 @@
     },
     {
       "source_id": "france-alfort-innovative-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Ecole nationale veterinaire Alfort innovative clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/les-traitements-innovants and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Today official master identifies colorectal diagnostic feces/endoscopy, TG6002 vaccinia+oral treatment CANC_2019_1 three injections, ethics 2017-12-01, no stated end, and CarboPop 2019_2 standard carboplatin pharmacokinetic study ending June 2022. Independent search finds exact ethics and published results for Jan2018-Dec2020 same TG6002 cohort; direct article challenge, no current reopening. No new eligible protocol verified.",
+      "next_action": "Seek separate sponsor dated result confirming historical TG6002 conclusion or current new recruitment; distinguish old invitation from present status.",
       "unperformed_steps": [
-        "Read and reconcile https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/les-traitements-innovants and configured permitted fallbacks."
+        "Seek separate sponsor dated result confirming historical TG6002 conclusion or current new recruitment; distinguish old invitation from present status."
       ],
       "evidence": {
         "source_id": "france-alfort-innovative-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/les-traitements-innovants",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10448017/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/france-alfort-innovative-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/alfort-tg6002-completed-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-fr-alfort.txt"
+        ]
       }
     },
     {
@@ -1622,19 +1650,26 @@
     },
     {
       "source_id": "india-the-cancer-vet-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for The Cancer Vet clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://thecancer.vet/clinical-trials/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual older clinic trial page states general availability and team screening consultation without any named study, intervention, eligibility, funding or dates. Current Hindi/English targeted country searches return generic service/care and unrelated foreign trials. No current exact therapeutic protocol evidenced.",
+      "next_action": "Seek distinct current official clinic or sponsor named participant study; avoid routine care directories.",
       "unperformed_steps": [
-        "Read and reconcile https://thecancer.vet/clinical-trials/ and configured permitted fallbacks."
+        "Seek distinct current official clinic or sponsor named participant study; avoid routine care directories."
       ],
       "evidence": {
         "source_id": "india-the-cancer-vet-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://thecancer.vet/clinical-trials/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/india-the-cancer-vet-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-current.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-hi.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-recent.txt"
+        ]
       }
     },
     {
@@ -1813,19 +1848,23 @@
     },
     {
       "source_id": "global-vsso-open-research-trials",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Veterinary Society of Surgical Oncology — Open Research Trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://vsso.org/research-trials and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual four-month snapshot open research section June2026 amputation surgical infection risk bipolar sealing device, Oct2025 retrospective MCT lymphadenectomy, 2022 oral melanoma lymph node extirpation outcomes spreadsheet, 2021 retrospective intramuscular HSA. Closed GIST/Palladia and additional historical projects. No confirmed new experimental antitumor cohort in open section; current date freshness and independent links remain to check.",
+      "next_action": "Check if newer VSSO owner-enrollment trial independently published; verify 2022 melanoma data-collection design.",
       "unperformed_steps": [
-        "Read and reconcile https://vsso.org/research-trials and configured permitted fallbacks."
+        "Check if newer VSSO owner-enrollment trial independently published; verify 2022 melanoma data-collection design."
       ],
       "evidence": {
         "source_id": "global-vsso-open-research-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://vsso.org/research-trials"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-vsso-open-research-trials-0-web.txt"
+        ]
       }
     },
     {
@@ -1847,19 +1886,24 @@
     },
     {
       "source_id": "italy-bologna-oncology-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for University of Bologna veterinary oncology clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual current hospital master explicitly CONCLUSO for appendicular OSA, malignant melanoma and visceral/cardiac HSA. No newly named ongoing enrollment. The Oncowaf Bologna/Teramo autologous mucosal vaccine may be a different cohort; cannot infer same identity or close from disease alone.",
+      "next_action": "Obtain actual three linked protocol pages, compare interventions to existing Europe records and distinguish ESVONC autologous cohort.",
       "unperformed_steps": [
-        "Read and reconcile https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria and configured permitted fallbacks."
+        "Obtain actual three linked protocol pages, compare interventions to existing Europe records and distinguish ESVONC autologous cohort."
       ],
       "evidence": {
         "source_id": "italy-bologna-oncology-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://site.unibo.it/ospedale-veterinario/it/piccoli-animali/trials-clinici-in-oncologia-veterinaria"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/italy-bologna-oncology-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-it-bologna.txt"
+        ]
       }
     },
     {
@@ -1958,36 +2002,83 @@
     },
     {
       "source_id": "germany-lmu-small-animal-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for LMU Munich small-animal clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.vetmed.lmu.de/kleintierklinik/de/forschung/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Current master lists cancer-specific palliation OSA peripheral nerve blocks and Palladia thyroid function. Exact OSA pain trial uses peripheral nerve block for analgesia, not anti-tumor intervention. Actual Palladia URL title says thyroid function but body is the same nerve-block OSA study; no actual thyroid protocol content; cannot infer treatment or status; German exact search yields same mismatched body.",
+      "next_action": "Obtain actual LMU thyroid protocol or separate official participant study, determine observational vs assigned therapy.",
       "unperformed_steps": [
-        "Read and reconcile https://www.vetmed.lmu.de/kleintierklinik/de/forschung/ and configured permitted fallbacks."
+        "Obtain actual LMU thyroid protocol or separate official participant study, determine observational vs assigned therapy."
       ],
       "evidence": {
         "source_id": "germany-lmu-small-animal-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/",
+          "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/studie-zur-palliativen-linderung-von-osteosarkombedingten-schmerzen-durch-periphere-nervenbloecke/",
+          "https://www.vetmed.lmu.de/kleintierklinik/de/forschung/einfluss-des-tkis-palladia-auf-die-schilddruesenfunktion-von-hunden-mit-neoplasien/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-lmu-small-animal-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-lmu-small-animal-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-lmu-small-animal-research-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-lmu.txt"
+        ]
       }
     },
     {
       "source_id": "germany-dvg-veterinary-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for German Veterinary Medical Society clinical-study registry",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual DVG list yesterday names Zurich glioma chemoradiation, feline OSCC RT, plexus and STS fluorescence surgery, feline injection-site sarcoma vaccine, MCT sentinel staging, PET sarcoma staging and HSA screening. Two Zurich official indexes + oncology page and nine separate exact named primary pages reviewed: Lattice vs SBRT exact participation possible, dog large inoperable or RT preferred; plexus Angiostamp vs ICG, STS dog/cat SNF main surgery cost; meningioma biopsy genomic RT, 10 fractions; glioma TMZ/lomustine vs placebo plus RT; feline FLASH vs standard proton RT; single-dose vinorelbine Phase I and ADAM12 feline Phase 0 remain nonmatchable, heart-base study monitors cardiotoxicity and does not independently establish RT access. PDF meningioma, glioma, feline FLASH actually read; plexus PDF direct error, exact Lattice PDF held. MCT staging and PET are nontherapeutic; remaining linked original PDFs/current list reconciliation pending.",
+      "next_action": "Reconcile actual DVG PDF for plexus and remaining specific PDFs/current source list; respect exact Lattice flyer hold; independent full study details compare.",
       "unperformed_steps": [
-        "Read and reconcile https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/ and configured permitted fallbacks."
+        "Reconcile actual DVG PDF for plexus and remaining specific PDFs/current source list; respect exact Lattice flyer hold; independent full study details compare."
       ],
       "evidence": {
         "source_id": "germany-dvg-veterinary-clinical-studies",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.dvg.de/klinische-studien-in-der-veterinaermedizin/",
+          "https://www.tierspital.uzh.ch/kleintierklinik/kleintierchirurgie/studien-fluoreszenzfarbstoffe-tumorpatienten/",
+          "https://www.tierspital.uzh.ch/ueber-uns/lehre-und-forschung/klinische-studien/",
+          "https://www.tierspital.uzh.ch/kleintiere/onkologie/krebs-tumore-klinische-studien/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/lattice-oder-sbrt-strahlentherapie-bei-grossen-tumoren/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/studie-plexustumore-hunde/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/strahlensensivitaet-hirntumor-meningiom/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/studie-fluoreszenzbildgebung-weichteilsarkome/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/studie-therapie-gliome-hund/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/tumor-maulhoehle-katzen/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/impfstudie-fuer-katzen-mit-weichteilsarkomen/",
+          "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+          "https://www.tierspital.uzh.ch/wp-content/uploads/2025/10/Studie_Radiosensitivitaet-Meningiome.pdf",
+          "https://www.tierspital.uzh.ch/wp-content/uploads/2025/09/250916_Information_Study_english.pdf",
+          "https://www.dvg.de/wp-content/uploads/2026/05/26-05-11_260509-Flyer-FLASH-Studie.pdf",
+          "https://www.dvg.de/wp-content/uploads/2026/03/26-02-09-Studie_Fluoreszenz_Plexustumor_aktualisiert.pdf"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-dvg-veterinary-clinical-studies-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-dvg-veterinary-clinical-studies-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/germany-dvg-veterinary-clinical-studies-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/zurich-oncology-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/eu-ch-large-tumor-lattice-sbrt-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/eu-ch-pnst-plexus-fluorescence-surgery-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-canine-meningioma-genomic-rt-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-sts-fluorescence-guided-surgery-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-canine-high-grade-glioma-chemoradiation-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-feline-oscc-flash-proton-rt-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-oral-vinorelbine-phase1-2026-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-uzh-feline-sts-adam12-phase0-2026-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-heart-base-sbrt-monitoring-2026-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-canine-meningioma-genomic-rt-flyer-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-canine-high-grade-glioma-chemoradiation-flyer-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/ch-zurich-feline-oscc-flash-proton-rt-flyer-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/eu-ch-pnst-plexus-fluorescence-surgery-flyer-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-de-current.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-de-recent.txt"
+        ]
       }
     },
     {
@@ -2120,19 +2211,26 @@
     },
     {
       "source_id": "india-actrec-comparative-oncology-program",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for ACTREC — Pradip Chaudhari comparative oncology research programme",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://actrec.gov.in/hi/node/997 and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual institutional investigator profile today describes comparative oncology spontaneous pet cancers, veterinary clinical samples, biorepository, preclinical imaging and radiotherapy facility. No named owner-facing current anticancer intervention, no eligibility or intake. No independently located current participant protocol in India search.",
+      "next_action": "Seek separately published current Indian spontaneous canine tumor clinical protocol or invitation at named collaborator, not preclinical/human radiotherapy.",
       "unperformed_steps": [
-        "Read and reconcile https://actrec.gov.in/hi/node/997 and configured permitted fallbacks."
+        "Seek separately published current Indian spontaneous canine tumor clinical protocol or invitation at named collaborator, not preclinical/human radiotherapy."
       ],
       "evidence": {
         "source_id": "india-actrec-comparative-oncology-program",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://actrec.gov.in/hi/node/997"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/india-actrec-comparative-oncology-program-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-current.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-hi.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-recent.txt"
+        ]
       }
     },
     {
@@ -2601,19 +2699,29 @@
     },
     {
       "source_id": "in-ivri-oncology-research",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for ICAR-IVRI veterinary oncology research projects",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Direct first PDF October1 2026 temporary jobs for DBT tumour-specific gene constructs canine mammary project, second 37-page historical research projects includes canine mammary biomarker/vaccine research. Neither is a participant protocol or named intake. Targeted local research search finds ICAR 2024 plan for biomarkers/DNA vaccine and no current clinic recruitment.",
+      "next_action": "Check independent IVRI current clinical study invitation or clinical site publication for this gene construct.",
       "unperformed_steps": [
-        "Read and reconcile https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf and configured permitted fallbacks."
+        "Check independent IVRI current clinical study invitation or clinical site publication for this gene construct."
       ],
       "evidence": {
         "source_id": "in-ivri-oncology-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.ivri.nic.in/jobs/Advertisement_DBT%20Project.pdf",
+          "https://www.ivri.nic.in/NAAC_Re-DVV_Appeal/pdf/comprhensive%20list%20of%20projects.pdf"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/in-ivri-oncology-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/in-ivri-oncology-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-india-ivri.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-current.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-hi.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-in-recent.txt"
+        ]
       }
     },
     {
@@ -2670,19 +2778,23 @@
     },
     {
       "source_id": "global-pettrialfinder-secondary",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Pet Trial Finder public secondary trial signals",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.pettrialfinder.com/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual today secondary commercial landing page claims 105+ US trials; four highlighted signals: NY canine oral SCC trametinib (funding label conflicts with body), Georgia IVP B-cell lymphoma, Ohio NK STS, UC Davis liver TACE. Site offers paid application service; no outreach or application. Need actual institutional protocol, secondary dates not clinical verification.",
+      "next_action": "Reconcile four named source protocols to canonical IDs; check accessible full trial listing and compare primary sites, avoid application.",
       "unperformed_steps": [
-        "Read and reconcile https://www.pettrialfinder.com/ and configured permitted fallbacks."
+        "Reconcile four named source protocols to canonical IDs; check accessible full trial listing and compare primary sites, avoid application."
       ],
       "evidence": {
         "source_id": "global-pettrialfinder-secondary",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.pettrialfinder.com/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/global-pettrialfinder-secondary-0-web.txt"
+        ]
       }
     },
     {
@@ -2813,19 +2925,32 @@
     },
     {
       "source_id": "japan-icat-translational-cancer-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for iCAT — JSAMC Integrative Center for Animal Translational Research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.cure-cancer.jp/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Web home and original research URL unavailable; native research URL redirect to cure-cancer.jp/research/ reached actual text, describes canine/feline PD1 inhibitor research and current canine B-cell anti-CD20 development. Clinical trial menu points exact JSAMC clinical07 held, no attempt. Broad development descriptions lack exact cohort/site criteria, independent Yamaguchi CD20 primary separately reviewed; no identity assumed for iCAT program.",
+      "next_action": "Find distinct independent iCAT study primary recruitment, compare intervention and participating site vs Yamaguchi and JSAMC canonical; do not request held clinical07.",
       "unperformed_steps": [
-        "Read and reconcile https://www.cure-cancer.jp/ and configured permitted fallbacks."
+        "Find distinct independent iCAT study primary recruitment, compare intervention and participating site vs Yamaguchi and JSAMC canonical; do not request held clinical07."
       ],
       "evidence": {
         "source_id": "japan-icat-translational-cancer-research",
-        "attempted_urls": [],
-        "withheld_urls": [],
-        "evidence_refs": []
+        "attempted_urls": [
+          "https://www.cure-cancer.jp/",
+          "https://www.cure-cancer.jp/research/",
+          "https://cure-cancer.jp/research/"
+        ],
+        "withheld_urls": [
+          "https://www.jsamc.jp/dr_info/clinical/clinical07.html"
+        ],
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-0-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-1-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-1-1.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-icat-translational-cancer-research-1-1.json"
+        ]
       }
     },
     {
@@ -3108,19 +3233,23 @@
     },
     {
       "source_id": "france-envt-companion-clinical-research",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for École nationale vétérinaire de Toulouse — recherche clinique",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://envt.fr/recherche/recherche-clinique/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Official research list four-month crawl includes feline mammary retrospective observational sterilization-age association (cats born before 2020), not antitumor intervention. No named active experimental oncology treatment in read content. Older capture and linked study/FAQ require current reconciliation.",
+      "next_action": "Check current ENVT study-specific postings and any current oncology clinical intake, not general care.",
       "unperformed_steps": [
-        "Read and reconcile https://envt.fr/recherche/recherche-clinique/ and configured permitted fallbacks."
+        "Check current ENVT study-specific postings and any current oncology clinical intake, not general care."
       ],
       "evidence": {
         "source_id": "france-envt-companion-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://envt.fr/recherche/recherche-clinique/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/france-envt-companion-clinical-research-0-web.txt"
+        ]
       }
     },
     {
@@ -3370,19 +3499,26 @@
     },
     {
       "source_id": "japan-gifu-vmc-neurology-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Gifu University veterinary neurology clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual Gifu older planned intracranial carmustine BCNU canine glioma project links NVLU. Actual exact NVLU clinical protocol explicitly research period 2023-09-01 to 2026-03-31, MRI glioma untreated surgery/RT/chemo, implant during surgical resection, crowdfunding covers drug; no current extension documented. Other Gifu neurology trial epilepsy, nononcology. No new active therapy record.",
+      "next_action": "Check new official 2026 extension/reopening after March31, current NVLU roster and participating sites.",
       "unperformed_steps": [
-        "Read and reconcile https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html and configured permitted fallbacks."
+        "Check new official 2026 extension/reopening after March31, current NVLU roster and participating sites."
       ],
       "evidence": {
         "source_id": "japan-gifu-vmc-neurology-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.animalhospital.gifu-u.ac.jp/neurology/clinicaltrial/index.html",
+          "https://www.nvlu.ac.jp/amedical/clinical-research/03.html"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-gifu-vmc-neurology-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nvlu-bcnu-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b5-search-gifu-bcnu.txt"
+        ]
       }
     },
     {
@@ -3530,19 +3666,37 @@
     },
     {
       "source_id": "japan-nagai-clinical-announcements",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Nagai Animal Hospital — dated trial recruitment notices",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.nagai-animal-hospital.com/news/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual native master and 2023 recruitment PDF retrieved: high-molecular P-THP pirarubicin clinical protocol, brain tumors except meningioma, metastatic mammary/anal sac, unresectable HCC, refractory lymphoma, four IV doses q14d, drug treatment free but diagnostic visits/testing billed. Current 2026 glioma guidance, gastric cancer multi-drug care, FeLV lymphoma and canine T-cell off-label discussion directly read; no named current study intake in those posts, paid consultation only. Tokyo macromolecular pirarubicin canonical exists but same compound alone does not prove Nagai protocol identity; 2023 news detail direct error.",
+      "next_action": "Locate independent current Nagai P-THP recruitment/update and compare exact Tokyo cohort/site identity, review remaining dated posts if treatment trial.",
       "unperformed_steps": [
-        "Read and reconcile https://www.nagai-animal-hospital.com/news/ and configured permitted fallbacks."
+        "Locate independent current Nagai P-THP recruitment/update and compare exact Tokyo cohort/site identity, review remaining dated posts if treatment trial."
       ],
       "evidence": {
         "source_id": "japan-nagai-clinical-announcements",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.nagai-animal-hospital.com/news/",
+          "https://www.nagai-animal-hospital.com/asset/chiken_2023.pdf",
+          "https://www.nagai-animal-hospital.com/news/detail-880534.html",
+          "https://www.nagai-animal-hospital.com/blog/2026/08/post-61-878928.html",
+          "https://www.nagai-animal-hospital.com/blog/2026/07/post-58-877851.html",
+          "https://www.nagai-animal-hospital.com/blog/2026/07/t-877849.html",
+          "https://www.nagai-animal-hospital.com/news/detail-824021.html"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nagai-clinical-announcements-0-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nagai-clinical-announcements-1-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nagai-clinical-announcements-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nagai-clinical-announcements-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nagai-glioma-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nagai-gastric-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nagai-feline-lymphoma-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nagai-tcell-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/nagai-2023-web.txt"
+        ]
       }
     },
     {
