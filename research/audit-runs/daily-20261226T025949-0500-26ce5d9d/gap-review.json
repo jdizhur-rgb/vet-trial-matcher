@@ -3,36 +3,33 @@
   "rows": [
     {
       "source_id": "registry-avma-veterinary-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for AVMA Veterinary Clinical Trials Registry",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://veterinaryclinicaltrials.org/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual native home and filtered SPA HTML HTTP200 without usable roster; JSON skip500 HTTP400, skip0 timeout. Web direct home sparse and three routes error. Registry not current complete; individual protocols still required.",
+      "next_action": "Obtain legitimate current registry data via supported browser/endpoint or independent named protocols; no roster completeness.",
       "unperformed_steps": [
-        "Read and reconcile https://veterinaryclinicaltrials.org/ and configured permitted fallbacks."
+        "Obtain legitimate current registry data via supported browser/endpoint or independent named protocols; no roster completeness."
       ],
       "evidence": {
         "source_id": "registry-avma-veterinary-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://veterinaryclinicaltrials.org/",
+          "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
+          "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+          "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
-      }
-    },
-    {
-      "source_id": "registry-uk-vcsr",
-      "category": "roster_unestablished",
-      "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for UK Veterinary Clinical Studies Registry",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.veterinarystudiesregistry.co.uk/studies and configured permitted fallbacks.",
-      "unperformed_steps": [
-        "Read and reconcile https://www.veterinarystudiesregistry.co.uk/studies and configured permitted fallbacks."
-      ],
-      "evidence": {
-        "source_id": "registry-uk-vcsr",
-        "attempted_urls": [],
-        "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-0-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-1-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-2-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-3-0.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/registry-avma-veterinary-clinical-trials-3-web.txt"
+        ]
       }
     },
     {
@@ -1211,19 +1208,23 @@
     },
     {
       "source_id": "spain-puchol-reachglio",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Hospital Veterinario Puchol oncology clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual hospital ReachGlio study article: high-grade canine glioma targeted therapy combination with oral medication and repeated MRI, research procedures financed, recruitment began 2026-09-01; same existing SNGR-TNF plus temozolomide cohort. Separate linked owner article still to check.",
+      "next_action": "Read linked owner study invitation for any cutoff and check exact costs/criteria.",
       "unperformed_steps": [
-        "Read and reconcile https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/ and configured permitted fallbacks."
+        "Read linked owner study invitation for any cutoff and check exact costs/criteria."
       ],
       "evidence": {
         "source_id": "spain-puchol-reachglio",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://veterinarios.hospitalveterinariopuchol.com/blog/reachglio-ensayo-clinico-glioma-perros/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-puchol-reachglio-0-web.txt"
+        ]
       }
     },
     {
@@ -1245,19 +1246,29 @@
     },
     {
       "source_id": "japan-university-of-tokyo-vmc-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for University of Tokyo Veterinary Medical Center clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual today roster six oncology sections: HS PD1 q2wk after biopsy, organoid targeted, feline lapatinib closed 2026-10-31, dog bladder/urethra/prostate expressly ended 2021-12-01 (paid drug separate), bladder IDO1 BID, polymer P-THP. The July2017 dog TCC poster inspected visually confirms once daily, q4wk checks, partial free testing/drug, unnamed agent; historical only. Independent Maeda lab text old. Linked flyers still remain.",
+      "next_action": "Read distinct Tokyo PDFs for currently ongoing HS, organoid, IDO1 and P-THP; check exact costs/cutoff.",
       "unperformed_steps": [
-        "Read and reconcile https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/ and configured permitted fallbacks."
+        "Read distinct Tokyo PDFs for currently ongoing HS, organoid, IDO1 and P-THP; check exact costs/cutoff."
       ],
       "evidence": {
         "source_id": "japan-university-of-tokyo-vmc-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+          "https://www.maedalab.com/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-university-of-tokyo-vmc-clinical-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/tokyo-roster-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-tokyo-maeda-clinical-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-maeda-tcc.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-maeda-tcc-en.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/tokyo-tcc-poster-visual.json"
+        ]
       }
     },
     {
@@ -1729,36 +1740,46 @@
     },
     {
       "source_id": "japan-gifu-oncology-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Gifu University oncology clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Direct index 2.1y snapshot dog nasal 2024; exact Aug18 2025 feline OSCC page current today specifies 5 days RT plus SQAP/Lavurchin drug free, routine RT costs billed, follow-up months 1,3,6. Same canonical; latest index and exact canine nasal 2024 study require separate read.",
+      "next_action": "Read separate canine nasal tumor study and obtain current roster; no duplicate inference.",
       "unperformed_steps": [
-        "Read and reconcile https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html and configured permitted fallbacks."
+        "Read separate canine nasal tumor study and obtain current roster; no duplicate inference."
       ],
       "evidence": {
         "source_id": "japan-gifu-oncology-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/index.html",
+          "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-gifu-oncology-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-gifu-oncology-clinical-trials-1-web.txt"
+        ]
       }
     },
     {
       "source_id": "japan-hokkaido-vmth-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Hokkaido University veterinary hospital clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual today primary Hokkaido anti-PD-L1 canine malignancy, expressly invites oral melanoma with lung mets and regular hospital visits/tests; costs, full tumor-specific restrictions not stated. Other osteoarthritis sample study and research grants non-treatment. No broadened matching scope.",
+      "next_action": "Search separated official participant protocol/flyer for fees and tumor-specific eligibility.",
       "unperformed_steps": [
-        "Read and reconcile https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/ and configured permitted fallbacks."
+        "Search separated official participant protocol/flyer for fees and tumor-specific eligibility."
       ],
       "evidence": {
         "source_id": "japan-hokkaido-vmth-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-hokkaido-vmth-clinical-research-0-web.txt"
+        ]
       }
     },
     {
@@ -2025,19 +2046,31 @@
     },
     {
       "source_id": "japan-nihon-anmec-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Nihon University Animal Medical Center clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427 and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual master five: B-cell lymphoid proteasome inhibitor dog/cat (PCR/histology, no treatment change 1 week); lung cancer mutation-positive ≥4kg non-surgical, oral targeted 3 weeks; alternating magnetic field small-medium dog head/oral/neck malignancy, 6 sessions, free treatment/testing; canine glioma CBD-IL12 IV twice initial or relapse, MRI q3mo 18mo; cognition non-oncology. All four oncology exact pages read; some old crawl, dates of notices preserved; need fresh update and drug/cost details not stated.",
+      "next_action": "Check current undated roster freshness and distinct recruitment updates for four exact cohorts, full funding where missing.",
       "unperformed_steps": [
-        "Read and reconcile https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427 and configured permitted fallbacks."
+        "Check current undated roster freshness and distinct recruitment updates for four exact cohorts, full funding where missing."
       ],
       "evidence": {
         "source_id": "japan-nihon-anmec-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=1427",
+          "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4502",
+          "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4526",
+          "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=4035",
+          "https://hp.brs.nihon-u.ac.jp/~nuanmec/?page_id=5145"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nihon-anmec-clinical-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nihon-anmec-clinical-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nihon-anmec-clinical-research-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nihon-anmec-clinical-research-3-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-nihon-anmec-clinical-research-4-web.txt"
+        ]
       }
     },
     {
@@ -2517,36 +2550,48 @@
     },
     {
       "source_id": "spain-auna-oncology-clinical-studies",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Aúna — oncology clinical studies",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual Auna oncology clinical-study page general description of trial benefits/referral/possible fees and no named protocol or owner trial list. Older capture. Distinct institution clinical trial announcement needed.",
+      "next_action": "Search named Auna investigator clinical protocol in Spanish, not routine oncology care.",
       "unperformed_steps": [
-        "Read and reconcile https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/ and configured permitted fallbacks."
+        "Search named Auna investigator clinical protocol in Spanish, not routine oncology care."
       ],
       "evidence": {
         "source_id": "spain-auna-oncology-clinical-studies",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://aunaespecialidadesveterinarias.es/servicios-de-areas/estudios-clinicos-oncologia/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-auna-oncology-clinical-studies-0-web.txt"
+        ]
       }
     },
     {
       "source_id": "spain-ucm-mammary-oncology-studies",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Complutense veterinary hospital — mammary oncology study invitations",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-mamario and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual two older UCM dog mammary/inflammatory mammary notices unnamed new treatment; May22 2025 separate actual dog/cat advanced or metastatic/inflammatory mammary immunotherapy, no serious comorbidity, no additional drug cost; same current existing canonical, no clear end date. First two notices may be a distinct intervention; do not merge by tumor.",
+      "next_action": "Check date and drug identity of the two unnamed mammary notices and current enrollment of 2025 immunotherapy.",
       "unperformed_steps": [
-        "Read and reconcile https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-mamario and configured permitted fallbacks."
+        "Check date and drug identity of the two unnamed mammary notices and current enrollment of 2025 immunotherapy."
       ],
       "evidence": {
         "source_id": "spain-ucm-mammary-oncology-studies",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-mamario",
+          "https://www.ucm.es/hcv/noticias/ensayo-clinico-en-perras-con-cancer-inflamatorio-de-mama",
+          "https://www.ucm.es/hcv/noticias/inmunoterapia-para-tratar-el-cancer-de-mama-en-perras-y-gatas"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-ucm-mammary-oncology-studies-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-ucm-mammary-oncology-studies-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-ucm-mammary-oncology-studies-2-web.txt"
+        ]
       }
     },
     {
@@ -2643,10 +2688,10 @@
       "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
       "question": "Establish exact current treatment-protocol roster",
-      "reason": "Lab page says canine TCC/prostate new drug trial. Official Tokyo roster today has six oncology protocols: canine bladder/urethral/prostate target, no prior chemo/RT/resection except NSAIDs, oral once daily with q4-week visits; agent not named. Poster returned unreadable one-page PDF. Distinct from IDO1 BID and feline lapatinib closed Oct31. Other sections: PD1 histiocytic, organoid targeted, IDO1, polymer pirarubicin.",
-      "next_action": "Obtain readable TCC poster and identify drug, exact record identity and cutoff; check linked Tokyo flyers.",
+      "reason": "Current actual Tokyo roster line119 explicitly closed dog TCC/prostate 2021-12-01 target reached, paid access separate. Visual poster confirms July2017 ethics approval, once daily drug, partial test/drug fees, no prior chemo/RT/excision except NSAID. Agent unnamed. Other current Tokyo protocols separate.",
+      "next_action": "Read separate current Tokyo oncology flyers and current paid-treatment identity if research scope applies.",
       "unperformed_steps": [
-        "Obtain readable TCC poster and identify drug, exact record identity and cutoff; check linked Tokyo flyers."
+        "Read separate current Tokyo oncology flyers and current paid-treatment identity if research scope applies."
       ],
       "evidence": {
         "source_id": "japan-tokyo-maeda-clinical-research",
@@ -2659,7 +2704,10 @@
         "evidence_refs": [
           "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-tokyo-maeda-clinical-research-0-web.txt",
           "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-tokyo-maeda-clinical-research-1-web.txt",
-          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/tokyo-roster-web.txt"
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/tokyo-roster-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/tokyo-tcc-poster-visual.json",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-maeda-tcc.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-maeda-tcc-en.txt"
         ]
       }
     },
@@ -2997,19 +3045,29 @@
     },
     {
       "source_id": "south-africa-saaca-research-foundation",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for SA-Animal Cancer Association research and funding discovery",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.saaca.org.za/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Exact SAACA home held, permitted partners page returned challenge not content. Separate English/Afrikaans South Africa, Kenya search found association support/education and foreign trials, no current exact enrollment.",
+      "next_action": "Find distinct University Pretoria research invitation or named current sponsor; no NGO challenge retry.",
       "unperformed_steps": [
-        "Read and reconcile https://www.saaca.org.za/ and configured permitted fallbacks."
+        "Find distinct University Pretoria research invitation or named current sponsor; no NGO challenge retry."
       ],
       "evidence": {
         "source_id": "south-africa-saaca-research-foundation",
-        "attempted_urls": [],
-        "withheld_urls": [],
-        "evidence_refs": []
+        "attempted_urls": [
+          "https://www.saaca.org.za/our-partners/"
+        ],
+        "withheld_urls": [
+          "https://www.saaca.org.za/"
+        ],
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/south-africa-saaca-research-foundation-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-za-en.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-za-af.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-za-recent.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-ke-en.txt"
+        ]
       }
     },
     {
@@ -3233,19 +3291,27 @@
     },
     {
       "source_id": "pl-sggw-nanooncology-research",
-      "category": "roster_unestablished",
+      "category": "discovery_source_not_trial_roster",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for SGGW — experimental and clinical nanooncology research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual English laboratory, archival main and Polish lab pages describe Au nanoparticle/doxorubicin feline post-injection sarcoma preclinical, in vitro/in ovo work, publications and projects; no named current owner enrollment. Research focus not a clinical roster.",
+      "next_action": "Search current Polish institution participant invitation or independent sponsor trial, distinguish preclinical.",
       "unperformed_steps": [
-        "Read and reconcile https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en and configured permitted fallbacks."
+        "Search current Polish institution participant invitation or independent sponsor trial, distinguish preclinical."
       ],
       "evidence": {
         "source_id": "pl-sggw-nanooncology-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://imw.sggw.edu.pl/laboratory-of-experimental-and-clinical-nanooncology/?lang=en",
+          "https://archiwumimw.sggw.edu.pl/",
+          "https://archiwumimw.sggw.edu.pl/laboratorium-nanoonkologii-doswiadczalnej-i-klinicznej/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/pl-sggw-nanooncology-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/pl-sggw-nanooncology-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/pl-sggw-nanooncology-research-2-web.txt"
+        ]
       }
     },
     {
@@ -3284,53 +3350,76 @@
     },
     {
       "source_id": "japan-tottori-vmc-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Tottori University Veterinary Medical Center clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://vth-tottori-u.jp/clinical-research/3571/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual current Tottori PDT novel photosensitizer dogs/cats, mainly superficial, nasal and bladder tumors, repeated hospital travel, case-by-case feasibility. Exact existing canonical; no public cutoff on page; other eligibility/costs require separate source.",
+      "next_action": "Seek independent exact protocol eligibility, costs and date.",
       "unperformed_steps": [
-        "Read and reconcile https://vth-tottori-u.jp/clinical-research/3571/ and configured permitted fallbacks."
+        "Seek independent exact protocol eligibility, costs and date."
       ],
       "evidence": {
         "source_id": "japan-tottori-vmc-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://vth-tottori-u.jp/clinical-research/3571/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-tottori-vmc-clinical-research-0-web.txt"
+        ]
       }
     },
     {
       "source_id": "japan-vsec-clinical-research",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for VSEC Animal Medical Center clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://vsec.jp/hospital/clinical-research/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual VSEC clinical-research page includes cancer-specific dog urothelial carcinoma RT + mogamulizumab anti-CCR4 with University Tokyo, 12-week trial follow-up, separate nononcology IBD probiotic and kidney diet. Exact existing canonical; old crawl and scope require current confirmation.",
+      "next_action": "Find current VSEC exact recruitment update and full owner cost/criteria.",
       "unperformed_steps": [
-        "Read and reconcile https://vsec.jp/hospital/clinical-research/ and configured permitted fallbacks."
+        "Find current VSEC exact recruitment update and full owner cost/criteria."
       ],
       "evidence": {
         "source_id": "japan-vsec-clinical-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://vsec.jp/hospital/clinical-research/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/japan-vsec-clinical-research-0-web.txt"
+        ]
       }
     },
     {
       "source_id": "spain-instituto-voc-clinical-trials",
-      "category": "roster_unestablished",
+      "category": "protocol_uncertainty",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Instituto VOC open clinical trials",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://www.institutovoc.com/seccion/ensayos-clinicos/abiertos/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual open master lists five individual pages: inflammatory mammary Palladia+NSAID title only; AB07008 canine MCT masitinib placebo phase III 2:1 24 weeks, nonresectable/measurable; feline mammary Palladia measurable primary/metastatic; phase II mevacoxib COX2 tumors; bone cancer multimodal analgesia supportive. Undated or old captures, current intake not independently established. Search dated outcomes not definitive.",
+      "next_action": "Locate dated primary results or renewed intake for each of four antitumor protocols including title-only inflammatory mammary; do not infer from Abiertos label.",
       "unperformed_steps": [
-        "Read and reconcile https://www.institutovoc.com/seccion/ensayos-clinicos/abiertos/ and configured permitted fallbacks."
+        "Locate dated primary results or renewed intake for each of four antitumor protocols including title-only inflammatory mammary; do not infer from Abiertos label."
       ],
       "evidence": {
         "source_id": "spain-instituto-voc-clinical-trials",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://www.institutovoc.com/seccion/ensayos-clinicos/abiertos/",
+          "https://www.institutovoc.com/estudio-con-palladia-y-aine-en-carcinomas-inflamatorios-de-mama/",
+          "https://www.institutovoc.com/estudio-internacional-para-el-tratamiento-de-mastocitomas-con-terapias-dirigidas-masitinib/",
+          "https://www.institutovoc.com/estudio-clinico-en-tumores-mamarios-felinos-con-terapias-dirigidas-palladia/",
+          "https://www.institutovoc.com/estudio-clinico-fase-ii-sobre-la-administracion-de-trocoxil-mevacoxib-en-pacientes-con-neoplasias-malignas/",
+          "https://www.institutovoc.com/estudio-sobre-la-analgesia-multimodal-en-pacientes-con-tumores-oseos/"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-2-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-3-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-4-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/spain-instituto-voc-clinical-trials-5-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-voc-dated.txt"
+        ]
       }
     },
     {
@@ -3457,19 +3546,25 @@
     },
     {
       "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
-      "category": "roster_unestablished",
+      "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for NUS engineered MSC/5-flucytosine canine cancer study report",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Exact NUS historical 2023 article withheld; distinct searched official PDF also exact held; current Singapore/Thai searches point to results of stem-cell cytosine-deaminase 5FC and unrelated clinic care, not current enrollment. No direct visit counted.",
+      "next_action": "Find independent current sponsor or clinical investigator owner invitation/clinical site; no retry of either held NUS URL.",
       "unperformed_steps": [
-        "Read and reconcile https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/ and configured permitted fallbacks."
+        "Find independent current sponsor or clinical investigator owner invitation/clinical site; no retry of either held NUS URL."
       ],
       "evidence": {
         "source_id": "singapore-nus-msc-5fc-chemoimmunotherapy",
         "attempted_urls": [],
-        "withheld_urls": [],
-        "evidence_refs": []
+        "withheld_urls": [
+          "https://medicine.nus.edu.sg/news/novel-cancer-therapy-extends-lives-of-terminally-ill-dogs/"
+        ],
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-sg-nus.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-th-th.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-th-recent.txt"
+        ]
       }
     },
     {
@@ -3983,19 +4078,26 @@
     },
     {
       "source_id": "se-evidensia-helsingborg-research",
-      "category": "roster_unestablished",
+      "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "Establish current roster for Evidensia Specialistdjursjukhuset Helsingborg – clinical research",
-      "reason": "No individual current clinical decision yet.",
-      "next_action": "Read and reconcile https://evidensia.se/klinik/evidensia-specialistdjursjukhuset-helsingborg/forskning/ and configured permitted fallbacks.",
+      "question": "Establish exact current treatment-protocol roster",
+      "reason": "Actual current clinic ongoing-projects section P28R subcutaneous immunotherapy up to 30 dogs with solid malignancies not treatable conventionally, biopsies and repeated checks. Separate sponsor announcement dated Nov28 2018 describes historical 2019 subcutaneous phase 1/2a planned. No recent named intake; no exact canonical found.",
+      "next_action": "Seek current P28R recruitment or dated trial result distinct from 2018 release.",
       "unperformed_steps": [
-        "Read and reconcile https://evidensia.se/klinik/evidensia-specialistdjursjukhuset-helsingborg/forskning/ and configured permitted fallbacks."
+        "Seek current P28R recruitment or dated trial result distinct from 2018 release."
       ],
       "evidence": {
         "source_id": "se-evidensia-helsingborg-research",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://evidensia.se/klinik/evidensia-specialistdjursjukhuset-helsingborg/forskning/",
+          "https://news.cision.com/canimguide-therapeutics/r/new-discoveries-in-cancer-related-immunosuppression-are-paving-the-way-for-an-entirely-new-immunothe%2Cc2684775"
+        ],
         "withheld_urls": [],
-        "evidence_refs": []
+        "evidence_refs": [
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/se-evidensia-helsingborg-research-0-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/se-evidensia-helsingborg-research-1-web.txt",
+          "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/b7-search-p28r.txt"
+        ]
       }
     },
     {
