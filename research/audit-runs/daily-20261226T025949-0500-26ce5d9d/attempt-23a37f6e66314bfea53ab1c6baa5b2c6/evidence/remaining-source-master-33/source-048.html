@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Find Veterinary Clinical Trials | PetTrials Australia</title>
+<meta name="description" content="Search and browse active veterinary clinical trials at Australian universities. Filter by condition, state, species, and recruitment status. Free to search.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#e53946">
+<link rel="canonical" href="https://pettrials.com.au/trials/">
+<link rel="icon" type="image/png" href="../pet-trials-logo.png">
+<link rel="apple-touch-icon" href="../pet-trials-logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+
+<style>
+  /* hero stats */
+  .hero-stats{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap}
+  .hero-stat .val{
+    font-family:'Instrument Serif',serif;font-style:italic;
+    font-size:2.2rem;color:var(--red-deep);line-height:1;font-weight:400;
+  }
+  .hero-stat .lbl{font-size:12px;color:var(--ink-3);margin-top:4px;text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+
+  /* search bar */
+  .search-bar{
+    background:var(--cream);border-bottom:1px solid var(--line);
+    padding:24px 0;position:sticky;top:71px;z-index:30;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    background:rgba(255,255,255,0.92);
+  }
+  .search-row{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr 1fr;gap:10px}
+  @media(max-width:980px){.search-row{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.search-row{grid-template-columns:1fr}}
+  .search-input, .filter-select{
+    padding:12px 16px;
+    border:1px solid var(--line);border-radius:12px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+    color:var(--ink);background:var(--cream);
+    transition:border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-input:focus, .filter-select:focus{
+    outline:none;border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(229,57,70,0.12);
+  }
+  .result-count{margin-top:14px;font-size:13px;color:var(--ink-3)}
+  .result-count strong{color:var(--ink);font-weight:700}
+
+  /* trials grid */
+  .trials-section{padding:48px 0 64px}
+  .trials-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media(max-width:980px){.trials-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.trials-grid{grid-template-columns:1fr}}
+
+  .trial-card{
+    background:var(--cream);border:1px solid var(--line);
+    border-radius:20px;overflow:hidden;
+    transition:transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    display:flex;flex-direction:column;
+  }
+  .trial-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(26,26,26,0.06);border-color:rgba(26,26,26,0.12)}
+
+  .trial-card .status-bar{
+    padding:6px 20px;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.12em;
+  }
+  .trial-card .status-bar.recruiting{background:var(--teal);color:#fff}
+  .trial-card .status-bar.coming-soon{background:var(--orange);color:var(--ink)}
+  .trial-card .status-bar.closed{background:var(--ink-3);color:#fff}
+
+  .trial-card .card-body{padding:24px 24px 22px;flex:1;display:flex;flex-direction:column}
+  .trial-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em;color:var(--ink);line-height:1.3}
+  .trial-card .institution{font-size:12.5px;color:var(--ink-3);margin-bottom:14px;line-height:1.45}
+  .trial-card .institution .ic{display:inline-block;margin-right:5px;color:var(--red-deep)}
+  .trial-card .description{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:16px;flex:1}
+
+  .trial-card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tag-condition, .tag-species, .tag-location{
+    font-size:11.5px;font-weight:600;
+    padding:4px 10px;border-radius:999px;
+  }
+  .tag-condition{background:var(--teal-soft);color:var(--teal)}
+  .tag-species{background:var(--red-soft);color:var(--red-deep)}
+  .tag-location{background:var(--cream-2);color:var(--ink-3)}
+
+  .trial-card .meta{
+    font-size:12px;color:var(--ink-3);
+    padding-top:14px;border-top:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .trial-card .meta i{font-style:normal;color:var(--red-deep);margin-right:4px}
+
+  .trial-card .card-actions{
+    padding:14px 24px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:var(--cream-2);
+  }
+  .trial-card .card-actions a{
+    font-size:12.5px;font-weight:700;color:var(--red-deep);
+    text-decoration:none;letter-spacing:0.02em;
+  }
+  .trial-card .card-actions a:hover{color:var(--red)}
+  .trial-card .card-actions .source{font-size:11px;color:var(--ink-3)}
+
+  /* no results */
+  .no-results{text-align:center;padding:64px 24px;grid-column:1/-1}
+  .no-results .ic{
+    width:64px;height:64px;margin:0 auto 16px;
+    border-radius:50%;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .no-results .ic svg{width:28px;height:28px;stroke:var(--ink-3);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .no-results h3{font-size:1.2rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.015em}
+  .no-results p{font-size:14px;color:var(--ink-2);max-width:420px;margin:0 auto 18px;line-height:1.55}
+
+  /* international registries */
+  .intl-section{padding:80px 0;background:var(--cream-2);border-top:1px solid var(--line)}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 40px}
+  .section-head .label{
+    display:inline-block;background:var(--red-soft);color:var(--red-deep);
+    padding:6px 14px;border-radius:999px;
+    font-size:12px;font-weight:600;margin-bottom:18px;letter-spacing:0.02em;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,3.5vw,2.4rem);
+    font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:14px;
+  }
+  .section-head h2 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red-deep)}
+  .section-head p{font-size:15px;color:var(--ink-2);line-height:1.6}
+
+  .intl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto}
+  @media(max-width:900px){.intl-grid{grid-template-columns:1fr}}
+  .intl-card{
+    background:var(--cream);border:1px solid var(--line);
+    border-radius:20px;padding:28px 26px;
+    transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .intl-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(26,26,26,0.05);border-color:rgba(26,26,26,0.12)}
+  .intl-card h4{font-size:1rem;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em}
+  .intl-card .org{font-size:12px;color:var(--red-deep);font-weight:600;margin-bottom:12px}
+  .intl-card p{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:14px}
+  .intl-card a{
+    font-size:13px;font-weight:700;color:var(--red-deep);
+    text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  }
+  .intl-card a:hover{color:var(--red)}
+
+  /* CTA */
+  .cta-section{padding:64px 24px 96px}
+  .cta-card{
+    background:var(--ink);color:var(--cream);
+    border-radius:36px;padding:64px 48px;
+    text-align:center;position:relative;overflow:hidden;
+    max-width:1000px;margin:0 auto;
+  }
+  .cta-card::before{
+    content:"";position:absolute;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle, rgba(229,57,70,0.28), transparent 60%);
+    top:-100px;right:-100px;
+  }
+  .cta-card h2{font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:16px;position:relative}
+  .cta-card h2 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red)}
+  .cta-card p{font-size:1.02rem;color:rgba(253,249,243,0.75);max-width:520px;margin:0 auto 28px;position:relative}
+  .cta-card .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+  .cta-card .btn-red{background:var(--red);color:#fff}
+  .cta-card .btn-red:hover{background:var(--red-deep)}
+  .cta-card .btn-ghost{color:var(--cream);border-color:rgba(255,255,255,0.25)}
+  .cta-card .btn-ghost:hover{background:rgba(255,255,255,0.08)}
+  .cta-card .researcher-line{font-size:13px;color:rgba(253,249,243,0.55);margin-top:18px;position:relative}
+  .cta-card .researcher-line a{color:var(--red);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../" class="nav-logo">
+        <img src="../pet-trials-logo.png" alt="PetTrials">
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" type="button">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#how">How it works</a>
+        <a href="./" class="active">Find trials</a>
+        <a href="../index.html#areas">Research areas</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="../account.html#login" class="btn-pill btn-pill-light">Sign in</a>
+        <a href="../account.html" class="btn-pill">Upload vet history</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="label">Find trials</div>
+    <h1>Search veterinary clinical <span class="serif">trials</span> in Australia.</h1>
+    <p class="lede">Browse active and upcoming clinical trials for dogs and cats across Australian universities and research institutions. PetTrials aggregates trial opportunities from veterinary schools nationwide, so you can find the right study for your pet in one place. Searching is always free.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val" id="stat-total">7</div>
+        <div class="lbl">Trials listed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">7</div>
+        <div class="lbl">Institutions tracked</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">Free</div>
+        <div class="lbl">To search and register</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="search-bar">
+  <div class="container">
+    <div class="search-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search by condition, treatment, or keyword...">
+      <select class="filter-select" id="filterSpecies">
+        <option value="">All species</option>
+        <option value="dog">Dogs</option>
+        <option value="cat">Cats</option>
+      </select>
+      <select class="filter-select" id="filterCondition">
+        <option value="">All conditions</option>
+        <option value="cancer">Cancer / Oncology</option>
+        <option value="arthritis">Arthritis / Joint disease</option>
+        <option value="skin">Skin / Dermatology</option>
+        <option value="neurology">Neurology / Cognitive</option>
+        <option value="gi">Gastrointestinal</option>
+        <option value="endocrine">Endocrine / Diabetes</option>
+        <option value="infectious">Infectious disease</option>
+        <option value="ageing">Ageing / Longevity</option>
+      </select>
+      <select class="filter-select" id="filterState">
+        <option value="">All states</option>
+        <option value="QLD">Queensland</option>
+        <option value="NSW">New South Wales</option>
+        <option value="VIC">Victoria</option>
+        <option value="WA">Western Australia</option>
+        <option value="SA">South Australia</option>
+        <option value="National">National</option>
+      </select>
+      <select class="filter-select" id="filterStatus">
+        <option value="">All status</option>
+        <option value="recruiting">Recruiting now</option>
+        <option value="coming-soon">Coming soon</option>
+      </select>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+</div>
+
+<section class="trials-section">
+  <div class="container">
+    <div class="trials-grid" id="trialsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+      <h3>No trials match your search</h3>
+      <p>Try adjusting your filters or search terms. New trials are added regularly, so check back often or register for alerts.</p>
+      <a href="../account.html" class="btn-red">Register for trial alerts</a>
+    </div>
+  </div>
+</section>
+
+<section class="intl-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="label">International registries</div>
+      <h2>Explore trials <span class="serif">worldwide</span>.</h2>
+      <p>While PetTrials focuses on Australian trials, these international registries list hundreds of veterinary studies. Some may accept remote participation or international enrolment.</p>
+    </div>
+    <div class="intl-grid">
+      <div class="intl-card">
+        <h4>AVMA Veterinary Clinical Trials Registry</h4>
+        <div class="org">American Veterinary Medical Association</div>
+        <p>The largest registry of veterinary clinical trials, with 300+ active studies across US universities. Searchable by species, condition, and location. Free to search, no account required.</p>
+        <a href="https://veterinaryclinicaltrials.org/studies/" target="_blank" rel="noopener">Search AVMA registry →</a>
+      </div>
+      <div class="intl-card">
+        <h4>Dog Aging Project (TRIAD)</h4>
+        <div class="org">Texas A&amp;M / University of Washington</div>
+        <p>Landmark longitudinal study of ageing in companion dogs. Includes the TRIAD rapamycin trial testing whether the drug can extend healthy lifespan. Open to dogs across the United States.</p>
+        <a href="https://dogagingproject.org/" target="_blank" rel="noopener">Learn more →</a>
+      </div>
+      <div class="intl-card">
+        <h4>VIN Clinical Trials</h4>
+        <div class="org">Veterinary Information Network</div>
+        <p>Repository of veterinary clinical trials maintained by the world's largest online veterinary community. Primarily US-based studies. Requires VIN membership for full access.</p>
+        <a href="https://www.vin.com/clinicaltrials" target="_blank" rel="noopener">Visit VIN →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Cannot find a trial for <span class="serif">your pet?</span></h2>
+    <p>Upload your pet's vet history for free. When a new trial opens that matches your pet's condition, breed, or age, you will be notified automatically.</p>
+    <div class="actions">
+      <a href="../account.html" class="btn-red">Upload vet history, free</a>
+      <a href="../index.html#contact" class="btn-ghost">Contact us</a>
+    </div>
+    <div class="researcher-line">Are you a researcher? <a href="../index.html#contact">List your trial on PetTrials for free.</a></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <a href="../" class="foot-logo"><img src="../pet-trials-logo.png" alt="PetTrials"></a>
+      <p>Australia's first platform connecting pet owners with veterinary clinical trials. Free for owners. Free for researchers.</p>
+      <p style="font-size:13px;color:var(--ink-3);margin-top:4px">A division of <a href="https://alteredcarbon.life" style="color:var(--ink-2);font-weight:600;text-decoration:none">Altered Carbon Synthetic Biology Pty Ltd</a></p>
+    </div>
+    <div class="foot-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="../index.html#how">How it works</a></li>
+        <li><a href="./">Find trials</a></li>
+        <li><a href="../index.html#areas">Research areas</a></li>
+        <li><a href="../account.html">Upload vet history</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="../index.html#about">About PetTrials</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="https://baark.com.au" target="_blank" rel="noopener">BAARK (sibling brand)</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="../terms.html">Terms of Service</a></li>
+        <li><a href="../privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 Altered Carbon Synthetic Biology Pty Ltd. All rights reserved.</div>
+    <div class="tm">PetTrials is operated by Altered Carbon Synthetic Biology Pty Ltd (ACN 649 555 993). PetTrials and the PetTrials logo are trade marks of Altered Carbon Synthetic Biology Pty Ltd.</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav drawer
+  (function(){
+    var t = document.querySelector('.nav-toggle');
+    var n = document.getElementById('navLinks');
+    if(!t || !n) return;
+    function setOpen(open){
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if(open){ n.setAttribute('data-open','true'); } else { n.removeAttribute('data-open'); }
+    }
+    t.addEventListener('click', function(){
+      var open = t.getAttribute('aria-expanded') === 'true';
+      setOpen(!open);
+    });
+    n.addEventListener('click', function(e){ if(e.target.tagName === 'A'){ setOpen(false); } });
+    document.addEventListener('click', function(e){
+      if(t.getAttribute('aria-expanded') !== 'true') return;
+      if(t.contains(e.target) || n.contains(e.target)) return;
+      setOpen(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && t.getAttribute('aria-expanded') === 'true'){ setOpen(false); }
+    });
+  })();
+
+  // Update header CTA if logged in
+  (function(){
+    try{
+      var s = JSON.parse(localStorage.getItem('pettrials_session'));
+      var btn = document.querySelector('.nav-cta .btn-pill:not(.btn-pill-light)');
+      if(s && s.email && btn){
+        btn.textContent = 'My account';
+        btn.href = '../account.html';
+      }
+    }catch(e){}
+  })();
+</script>
+
+<!-- TRIALS DATA & SEARCH ENGINE -->
+<script>
+(function(){
+  var trials = [
+    {
+      id: 'uq-osteosarcoma',
+      title: 'Canine Osteosarcoma Vaccine Trial',
+      institution: 'University of Queensland, School of Veterinary Science',
+      description: 'Experimental vaccine trial for dogs recently diagnosed with appendicular osteosarcoma. Two vaccine formulations being assessed. Dogs must be proceeding to surgery with no evidence of metastasis. All breeds eligible.',
+      condition: 'cancer',
+      conditionLabel: 'Cancer',
+      species: 'dog',
+      speciesLabel: 'All dogs',
+      state: 'QLD',
+      status: 'recruiting',
+      statusLabel: 'Recruiting',
+      timeline: 'Open now',
+      participants: 'Ongoing enrolment',
+      contact: 'Dr José Granados Soler',
+      contactEmail: 'j.granados@uq.edu.au',
+      source: 'UQ Vet School',
+      sourceUrl: 'https://veterinary-science.uq.edu.au/community/clinical-trials',
+      keywords: 'osteosarcoma bone cancer vaccine immunotherapy surgery tumour tumor UQ Queensland Gatton'
+    },
+    {
+      id: 'uq-diabetes-cat',
+      title: 'Feline Diabetes Treatment and Monitoring Studies',
+      institution: 'University of Queensland, School of Veterinary Science',
+      description: 'Three concurrent studies for diabetic cats and cats in diabetic remission. Two studies investigate exenatide (Bydureon), a long-acting synthetic drug. A third evaluates continuous glucose monitors that provide readings without needles. No cost to owners for diagnostics, study drugs, or monitoring.',
+      condition: 'endocrine',
+      conditionLabel: 'Endocrine / Diabetes',
+      species: 'cat',
+      speciesLabel: 'Cats',
+      state: 'QLD',
+      status: 'recruiting',
+      statusLabel: 'Recruiting',
+      timeline: 'Open now',
+      participants: 'Diabetic cats needed',
+      contact: 'Dr Aaron M.',
+      contactEmail: '',
+      source: 'UQ Vet School',
+      sourceUrl: 'https://veterinary-science.uq.edu.au/community/clinical-trials',
+      keywords: 'diabetes diabetic cat feline exenatide Bydureon glucose monitor insulin remission UQ Queensland Gatton endocrine'
+    },
+    {
+      id: 'usyd-osteoarthritis',
+      title: 'Canine Osteoarthritis Pain Management Study',
+      institution: 'University of Sydney, Veterinary Teaching Hospital',
+      description: 'Evaluating a novel anti-inflammatory compound for management of chronic osteoarthritis pain in dogs aged 5 years and older. Multi-site, placebo-controlled study design.',
+      condition: 'arthritis',
+      conditionLabel: 'Arthritis',
+      species: 'dog',
+      speciesLabel: 'Dogs 5+ yrs',
+      state: 'NSW',
+      status: 'coming-soon',
+      statusLabel: 'Coming soon',
+      timeline: 'Expected Q3 2026',
+      participants: '60 dogs needed',
+      contact: 'PetTrials',
+      contactEmail: '',
+      source: 'PetTrials',
+      sourceUrl: '',
+      keywords: 'osteoarthritis arthritis joint pain NSAID anti-inflammatory Sydney Camden NSW orthopaedic'
+    },
+    {
+      id: 'umelb-cognitive',
+      title: 'Canine Cognitive Decline and Gut Microbiome Study',
+      institution: 'University of Melbourne, Veterinary School',
+      description: 'Longitudinal observational study examining the relationship between gut microbiome composition and cognitive function in ageing dogs. Involves stool collection and cognitive assessments over 12 months.',
+      condition: 'neurology',
+      conditionLabel: 'Neurology',
+      species: 'dog',
+      speciesLabel: 'Dogs 8+ yrs',
+      state: 'VIC',
+      status: 'coming-soon',
+      statusLabel: 'Coming soon',
+      timeline: 'Expected Q2 2026',
+      participants: '100 dogs needed',
+      contact: 'PetTrials',
+      contactEmail: '',
+      source: 'PetTrials',
+      sourceUrl: '',
+      keywords: 'cognitive decline dementia ageing aging microbiome gut brain Melbourne Werribee VIC neurology senior elderly'
+    },
+    {
+      id: 'umelb-amr-uti',
+      title: 'Antimicrobial Prescribing in Companion Animal UTI',
+      institution: 'University of Melbourne, Asia-Pacific Centre for Animal Health',
+      description: 'Prospective intervention study examining antimicrobial prescribing behaviour for urinary tract disease in dogs and cats. Evaluating the impact of free culture and susceptibility testing and decision support tools on antibiotic use in general practice clinics across metropolitan Melbourne.',
+      condition: 'infectious',
+      conditionLabel: 'Infectious disease',
+      species: 'dog',
+      speciesLabel: 'Dogs & cats',
+      state: 'VIC',
+      status: 'recruiting',
+      statusLabel: 'Recruiting',
+      timeline: 'Active 2024-2026',
+      participants: '21 clinics enrolled',
+      contact: 'Amy W. Hii',
+      contactEmail: 'amy.hii@unimelb.edu.au',
+      source: 'Published study (JVIM 2026)',
+      sourceUrl: 'https://academic.oup.com/jvim/article/40/1/aalaf054/8429710',
+      keywords: 'antimicrobial antibiotic resistance UTI urinary tract infection culture susceptibility prescribing stewardship Melbourne VIC cat'
+    },
+    {
+      id: 'murdoch-immunotherapy',
+      title: 'Immunotherapy for Solid Tumours in Dogs',
+      institution: 'Murdoch University, The Animal Hospital',
+      description: 'Clinical research into immunotherapeutic approaches for solid tumours in companion animals. Led by the oncology service at The Animal Hospital at Murdoch University, with particular focus on novel checkpoint inhibitor combinations.',
+      condition: 'cancer',
+      conditionLabel: 'Cancer / Oncology',
+      species: 'dog',
+      speciesLabel: 'Dogs',
+      state: 'WA',
+      status: 'coming-soon',
+      statusLabel: 'Coming soon',
+      timeline: 'Anticipated 2026',
+      participants: 'TBC',
+      contact: 'Murdoch Vet Oncology',
+      contactEmail: '',
+      source: 'Murdoch University',
+      sourceUrl: 'https://www.murdoch.edu.au/theanimalhospital/services/small-animal-services/small-animal-medicine',
+      keywords: 'immunotherapy cancer tumour tumor oncology Murdoch Perth WA checkpoint inhibitor solid'
+    },
+    {
+      id: 'generic-rapamycin',
+      title: 'Rapamycin and Canine Ageing, Expression of Interest',
+      institution: 'Australian universities (multi-site TBC)',
+      description: 'PetTrials is tracking interest in Australian participation for rapamycin-based longevity studies in dogs, following the success of the US Dog Aging Project TRIAD trial. Register your interest to help demonstrate demand for Australian-based lifespan extension research.',
+      condition: 'ageing',
+      conditionLabel: 'Ageing / Longevity',
+      species: 'dog',
+      speciesLabel: 'Dogs 7+ yrs',
+      state: 'National',
+      status: 'coming-soon',
+      statusLabel: 'Expression of interest',
+      timeline: 'Gauging interest',
+      participants: 'Register interest',
+      contact: 'PetTrials',
+      contactEmail: '',
+      source: 'PetTrials',
+      sourceUrl: '',
+      keywords: 'rapamycin ageing aging longevity lifespan extension Dog Aging Project mTOR senior elderly'
+    }
+  ];
+
+  var grid = document.getElementById('trialsGrid');
+  var noResults = document.getElementById('noResults');
+  var resultCount = document.getElementById('resultCount');
+  var searchInput = document.getElementById('searchInput');
+  var filterSpecies = document.getElementById('filterSpecies');
+  var filterCondition = document.getElementById('filterCondition');
+  var filterState = document.getElementById('filterState');
+  var filterStatus = document.getElementById('filterStatus');
+  var statTotal = document.getElementById('stat-total');
+
+  if (statTotal) statTotal.textContent = trials.length;
+
+  function renderTrials(filtered) {
+    grid.innerHTML = '';
+    if (filtered.length === 0) {
+      grid.style.display = 'none';
+      noResults.style.display = 'block';
+      resultCount.innerHTML = 'No trials match your current filters.';
+      return;
+    }
+    grid.style.display = '';
+    noResults.style.display = 'none';
+    resultCount.innerHTML = 'Showing <strong>' + filtered.length + '</strong> of ' + trials.length + ' trials';
+
+    filtered.forEach(function(t) {
+      var card = document.createElement('article');
+      card.className = 'trial-card';
+      var statusClass = t.status === 'recruiting' ? 'recruiting' : (t.status === 'closed' ? 'closed' : 'coming-soon');
+      card.innerHTML =
+        '<div class="status-bar ' + statusClass + '">' + t.statusLabel + '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + t.title + '</h3>' +
+          '<div class="institution"><span class="ic">●</span> ' + t.institution + '</div>' +
+          '<p class="description">' + t.description + '</p>' +
+          '<div class="tags">' +
+            '<span class="tag-condition">' + t.conditionLabel + '</span>' +
+            '<span class="tag-species">' + t.speciesLabel + '</span>' +
+            '<span class="tag-location">' + t.state + '</span>' +
+          '</div>' +
+          '<div class="meta">' +
+            '<i>📅</i>' + t.timeline +
+            (t.participants ? ' &nbsp;·&nbsp; <i>🐾</i>' + t.participants : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="card-actions">' +
+          (t.sourceUrl ? '<a href="' + t.sourceUrl + '" target="_blank" rel="noopener">View source →</a>' : '<a href="../account.html">Register for alerts →</a>') +
+          '<span class="source">' + t.source + '</span>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function applyFilters() {
+    var q = searchInput.value.toLowerCase().trim();
+    var sp = filterSpecies.value;
+    var cond = filterCondition.value;
+    var st = filterState.value;
+    var stat = filterStatus.value;
+
+    var filtered = trials.filter(function(t) {
+      if (sp && t.species !== sp && t.speciesLabel.toLowerCase().indexOf(sp) === -1) return false;
+      if (cond && t.condition !== cond) return false;
+      if (st && t.state !== st) return false;
+      if (stat && t.status !== stat) return false;
+      if (q) {
+        var searchable = (t.title + ' ' + t.institution + ' ' + t.description + ' ' + t.conditionLabel + ' ' + t.keywords).toLowerCase();
+        return searchable.indexOf(q) !== -1;
+      }
+      return true;
+    });
+
+    renderTrials(filtered);
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  filterSpecies.addEventListener('change', applyFilters);
+  filterCondition.addEventListener('change', applyFilters);
+  filterState.addEventListener('change', applyFilters);
+  filterStatus.addEventListener('change', applyFilters);
+
+  renderTrials(trials);
+})();
+</script>
+
+</body>
+</html>
