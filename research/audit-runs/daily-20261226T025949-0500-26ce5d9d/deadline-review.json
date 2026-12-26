@@ -4274,7 +4274,7 @@
     },
     {
       "record_id": "case-cosmyc-it",
-      "evaluated_at": "2026-12-26T04:25:00.865571-05:00",
+      "evaluated_at": "2026-12-26T05:40:34.519756-05:00",
       "study": {
         "evidence_status": "current_checked_no_published_date",
         "recruitment_end": null,
@@ -4285,7 +4285,15 @@
         "evidence_refs": [
           "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/case-cosmyc-web.txt"
         ],
-        "finding": "Exact today CASE Omo103 protocol current enrollment, four weeks infusions, no calendar cutoff."
+        "finding": "Current CASE protocol and registry identity reconciled; registry study-end August 1 2027, no site-specific enrollment end. Nonmatching research history.",
+        "current_observed_study_end_labels": [
+          {
+            "source": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+            "published_study_end": "Aug. 1, 2027",
+            "evidence_ref": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/VCT25005887-exact.json",
+            "captured_at": "2026-12-26T10:37:44.403964+00:00"
+          }
+        ]
       },
       "current_attempts": [
         {
@@ -4294,6 +4302,13 @@
           "observed_at": "2026-12-26T04:25:00.865571-05:00",
           "usable": true,
           "result": "Actual direct Web response (reuse same actual observation if already captured); see source date and full capture."
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/cosmyc-it-trial-canine-oncology-study-for-myc-inhibition-tolerability-trial-215169/?ref=gallery",
+          "evidence_file": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/VCT25005887-exact.json",
+          "observed_at": "2026-12-26T10:37:44.403964+00:00",
+          "usable": true,
+          "result": "exact public StudyPages capture HTTP 200"
         }
       ],
       "matching_before": false,
@@ -8043,7 +8058,7 @@
     },
     {
       "record_id": "csu-aml-trametinib",
-      "evaluated_at": "2026-12-26T03:06:10.402700-05:00",
+      "evaluated_at": "2026-12-26T05:40:34.519756-05:00",
       "study": {
         "evidence_status": "known_canonical_cutoff_clock_compared",
         "recruitment_end": "2028-03-31",
@@ -8064,13 +8079,44 @@
         },
         "timezone": "America/Denver",
         "comparison": "future",
-        "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/"
+        "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
+        "current_observed_study_end_labels": [
+          {
+            "source": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+            "published_study_end": "Dec. 31, 2027",
+            "evidence_ref": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/VCT26005964-exact.json",
+            "captured_at": "2026-12-26T10:37:44.396146+00:00"
+          },
+          {
+            "source": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
+            "published_study_end": "March 31, 2028",
+            "evidence_ref": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/csu-aml-html-exact.json",
+            "captured_at": "2026-12-26T10:38:27.523904+00:00"
+          }
+        ],
+        "finding": "Both exact source dates future under actual local date; disagreement in study-end labels, not a confirmed earlier enrollment cutoff. Original adopted CSU date preserved pending owner decision."
       },
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/clinical-trial-of-trametinib-in-dogs-with-acute-myeloid-leukemia-aml-742779/?ref=gallery",
+          "evidence_file": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/VCT26005964-exact.json",
+          "observed_at": "2026-12-26T10:37:44.396146+00:00",
+          "usable": true,
+          "result": "exact public StudyPages capture HTTP 200"
+        },
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/s/pilot-clinical-trial-of-anti-cancer-therapy-with-trametinib-in-naturally-occurring-acute-myeloid-leukemia-860722/",
+          "evidence_file": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/avma-late/csu-aml-html-exact.json",
+          "observed_at": "2026-12-26T10:38:27.523904+00:00",
+          "usable": true,
+          "result": "exact CSU public StudyPages capture HTTP 200, publicId 860722 and IACUC 7867"
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
       "processing_assessment": "clock_compared",
-      "unperformed_steps": []
+      "unperformed_steps": [],
+      "question": "Which study-end label governs this exact local-oncologist cohort? Both currently future."
     },
     {
       "record_id": "csu-ucc-icg-surgery",
