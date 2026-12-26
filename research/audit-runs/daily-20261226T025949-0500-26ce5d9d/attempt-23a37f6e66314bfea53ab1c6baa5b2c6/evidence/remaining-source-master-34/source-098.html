@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Veterinary Oncology Services, PLLC | Dr. Joseph A. Impellizeri, DVM, DACVIM (Oncology), MRCVS</title>
+  <meta name="description" content="Board-certified veterinary oncology led by Dr. Joseph A. Impellizeri offering gentle chemotherapy, Targeted Electrochemotherapy (ECT), and cancer immunotherapies." />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Clinical UI), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            ui: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0b223b',
+              secondary: '#102a47',
+              dark: '#071729',
+              tint: '#eef3f8'
+            },
+            forest: {
+              DEFAULT: '#14533c',
+              hover: '#1b6b4d',
+              tint: '#edf7f2'
+            },
+            surface: {
+              border: '#dce5ee'
+            }
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(5, 18, 34, 0.30), 0 4px 12px -2px rgba(7, 23, 41, 0.16)',
+            elevated: '0 20px 44px -10px rgba(5, 18, 34, 0.42), 0 8px 20px -4px rgba(10, 40, 30, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: clip;
+    }
+    body.brand-gradient-canvas {
+      background-color: #0b223b;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(27, 107, 77, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(16, 42, 71, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(24, 92, 67, 0.42) 0%, transparent 52%),
+        linear-gradient(135deg, #091e36 0%, #0e2d4c 38%, #11463c 72%, #185c43 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    
+  </style>
+</head><body class="brand-gradient-canvas text-slate-700 font-sans antialiased selection:bg-forest/20 selection:text-navy flex flex-col">
+  <!-- ===================================================================== -->
+  <!-- SOLID-WHITE TWO-TIER STICKY HEADER & NAVIGATION                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-surface-border shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tier 1: Enlarged Transparent Logo + Green Timeline Banner + Stacked Phone/CTA -->
+      <div class="py-2.5 sm:py-3 flex items-center justify-between gap-5">
+        <div class="flex items-center gap-5 lg:gap-7 min-w-0">
+          <a href="index.html" class="flex items-center group focus:outline-none shrink-0">
+            <img
+              src="VeterinaryOncologyServices.png"
+              alt="Veterinary Oncology Services, PLLC Logo"
+              class="h-20 sm:h-24 md:h-28 lg:h-32 w-auto object-contain"
+            />
+          </a>
+
+          <!-- Green < 24hr Intake · Treatment < 2 Weeks Banner Next to Logo -->
+          <div class="hidden md:inline-flex items-center gap-2.5 px-4 lg:px-5 py-2.5 rounded-xl bg-forest text-white shadow-sm shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 shrink-0"></span>
+            <span class="font-ui font-extrabold text-xs lg:text-sm tracking-wide whitespace-nowrap">
+              &lt; 24hr Intake &nbsp;·&nbsp; Treatment &lt; 2 Weeks
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Phone Stacked Directly on Top of Request a Consultation Button -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex flex-col items-end gap-1.5">
+            <a
+              href="tel:8452052768"
+              class="inline-flex items-center gap-1.5 text-base font-ui font-extrabold text-navy hover:text-forest transition whitespace-nowrap"
+            >
+              <svg class="w-4 h-4 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>(845) 205-2768</span>
+            </a>
+
+            <a
+              href="https://form.jotform.com/oncologyvetcoordinator/intake"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap"
+            >
+              <span>Request a Consultation ↗</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleMobileDrawer()"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-surface-border text-navy hover:bg-navy-tint transition"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Green Banner Strip (< md) -->
+      <div class="md:hidden pb-2.5">
+        <div class="w-full inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-ui font-extrabold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 shrink-0"></span>
+          <span>&lt; 24hr Intake · Treatment &lt; 2 Weeks</span>
+        </div>
+      </div>
+
+      <!-- Tier 2: Spacious Centered Navigation Bar (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center justify-center flex-wrap gap-x-9 gap-y-2 py-2.5 border-t border-slate-100">
+        <a href="index.html" aria-current="page" class="text-base font-ui font-extrabold text-forest border-b-2 border-forest pb-1 whitespace-nowrap transition">Home</a><a href="our-philosophy.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Our Philosophy</a><a href="treatments.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Treatments & Conditions</a><a href="our-process.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Our Process</a><a href="locations.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Locations</a><a href="media-library.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Media Library</a>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-t border-surface-border shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-5 space-y-2">
+        <a href="index.html" aria-current="page" class="block px-4 py-3 rounded-xl bg-forest-tint text-forest font-ui font-extrabold text-base">Home</a><a href="our-philosophy.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Our Philosophy</a><a href="treatments.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Treatments & Conditions</a><a href="our-process.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Our Process</a><a href="locations.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Locations</a><a href="media-library.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Media Library</a>
+        <div class="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
+          <a href="tel:8452052768" class="block w-full text-center text-navy font-ui font-extrabold text-base py-2">
+            Call (845) 205-2768
+          </a>
+          <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm py-3 px-4 rounded-xl transition">
+            Request a Consultation ↗
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ================================================================= -->
+      <!-- LEFT MAIN STREAM (8 COLS)                                         -->
+      <!-- ================================================================= -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- 1. HERO / ABOUT VETERINARY ONCOLOGY SERVICES CARD WITH FAMILY BANNER -->
+        <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card overflow-hidden">
+          <!-- Warm Family Hero Banner -->
+          <div class="relative aspect-[16/8] sm:aspect-[16/7] w-full bg-navy-dark overflow-hidden">
+            <img
+              src="ryan_darby.jpg"
+              alt="Smiling boy lying in autumn leaves with his fluffy black dog"
+              class="w-full h-full object-cover object-[50%_28%]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/75 via-navy-dark/15 to-transparent"></div>
+            <div class="absolute bottom-3 left-5 right-5 flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-ui font-bold bg-white/95 text-navy shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-forest"></span>
+                More Happy Days Together · Quality-of-Life Focused Care
+              </span>
+            </div>
+          </div>
+
+          <div class="p-7 sm:p-9 lg:p-9">
+            <div class="mb-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-ui font-bold bg-navy-tint text-navy border border-navy/10">
+                <span class="w-2 h-2 rounded-full bg-forest"></span>
+                Board-Certified Veterinary Medical Oncology · DACVIM · MRCVS
+              </span>
+            </div>
+
+            <h1 class="font-serif font-bold text-4xl sm:text-5xl text-navy leading-tight mb-4">
+              Advanced, Personalized Cancer Care for Pets
+            </h1>
+
+            <p class="text-base sm:text-[17px] text-slate-600 leading-relaxed mb-5">
+              Veterinary Oncology Services offers individualized, multi-modality cancer care combining gentle chemotherapy, Targeted Electrochemotherapy (ECT), and cancer immunotherapies. Every protocol is designed around your pet's comfort, preserving quality of life while fighting cancer on multiple fronts.
+            </p>
+
+
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="https://form.jotform.com/oncologyvetcoordinator/intake"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm hover:shadow transition"
+              >
+                <span>Request a Consultation</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="our-philosophy.html"
+                class="inline-flex items-center justify-center gap-2 bg-navy-tint hover:bg-navy hover:text-white text-navy font-ui font-bold text-sm px-5 py-3.5 rounded-xl border border-navy/15 transition"
+              >
+                <span>Read Our Full Philosophy</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Simple Media Library Link Strip -->
+          <div class="bg-slate-50 border-t border-surface-border px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <span class="text-slate-600 font-medium">
+              Watch educational interviews, clinical demonstrations &amp; featured appearances.
+            </span>
+            <a
+              href="media-library.html"
+              class="inline-flex items-center gap-1.5 font-ui font-bold text-forest hover:text-navy underline transition shrink-0"
+            >
+              <span>Visit Our Media Library →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. OUR PHILOSOPHY SNAPSHOT CARD WITH SUNLIT PORCH FAMILY PHOTO -->
+        <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7 items-center mb-6">
+            <div class="md:col-span-7">
+              <div class="text-xs font-ui font-extrabold uppercase tracking-widest text-forest mb-1.5">
+                OUR CLINICAL PHILOSOPHY
+              </div>
+              <h2 class="font-serif font-bold text-2xl sm:text-[26px] text-navy leading-snug mb-2.5">
+                Battling Cancer on All Fronts While Protecting Quality of Life
+              </h2>
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                Rather than relying on a single therapy alone, Dr. Impellizeri stacks targeted local tumor control with systemic immune support to target multiple vulnerabilities of cancer at the same time.
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden border border-surface-border shadow-sm">
+                <img
+                  src="IMG_0350.JPG"
+                  alt="Peaceful family afternoon resting with a white Labrador on a sunny porch"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="p-5 rounded-xl bg-forest-tint border-l-4 border-forest mb-5">
+            <p class="font-serif italic text-base sm:text-lg text-navy leading-relaxed">
+              “The game is won by killing cancer while sparing the normal cells. Selective killing is key. We will communicate with your referring veterinarian after each treatment, and we promise to treat your pet—as if they were our own.”
+            </p>
+            <footer class="mt-2 text-xs font-ui font-bold text-forest">
+              — Dr. Joseph A. Impellizeri
+            </footer>
+          </blockquote>
+
+          <a href="our-philosophy.html" class="inline-flex items-center gap-2 text-sm font-ui font-bold text-navy hover:text-forest transition">
+            <span>Read Full Philosophy &amp; Dr. Impellizeri's Biography</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <!-- 4. LARGE TIMELINE PROMISE BANNER (< 24HR INTAKE · < 2 WEEK TREATMENT) -->
+        <section class="rounded-2xl border border-white/25 shadow-elevated overflow-hidden bg-gradient-to-br from-navy via-navy-secondary to-forest text-white">
+          <div class="p-7 sm:p-9 lg:p-10 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-ui font-extrabold uppercase tracking-widest text-emerald-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+                <span>RESPONSIVE, CONCIERGE ONCOLOGY CARE</span>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-ui font-bold text-emerald-100">
+                No Months-Long Waitlists
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-6 space-y-2 backdrop-blur-sm">
+                <div class="font-serif font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                  &lt; 24hr Intake
+                </div>
+                <div class="text-xs sm:text-sm font-ui font-extrabold uppercase tracking-wider text-emerald-300">
+                  Direct Oncology Coordinator Response
+                </div>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-1">
+                  Submit your pet’s history online and hear directly from our oncology coordination team within 24 hours.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-6 space-y-2 backdrop-blur-sm">
+                <div class="font-serif font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                  &lt; 2 Week Treatment
+                </div>
+                <div class="text-xs sm:text-sm font-ui font-extrabold uppercase tracking-wider text-emerald-300">
+                  Personalized Outpatient Care Launch
+                </div>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-1">
+                  Move promptly from initial specialist consultation to your pet’s individualized treatment plan within two weeks.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/15">
+              <p class="text-sm text-slate-200">
+                Every case is personally reviewed by Dr. Impellizeri’s oncology team.
+              </p>
+              <a
+                href="https://form.jotform.com/oncologyvetcoordinator/intake"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-navy font-ui font-extrabold text-sm px-6 py-3 rounded-xl shadow transition shrink-0"
+              >
+                <span>Request a Consultation ↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. TREATING EVERY PET AS FAMILY PHOTO CARD -->
+        <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-4">
+          <div>
+            <div class="text-xs font-ui font-extrabold uppercase tracking-widest text-forest mb-1">
+              TREATING EVERY PET AS FAMILY
+            </div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">
+              Protecting the Bond That Matters Most
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed mt-1">
+              Whether it’s quiet evenings curled up with a beloved cat or sunlit walks outdoors with your dog, every care plan is built around keeping your companion feeling like themselves at home.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <div class="flex flex-col gap-4">
+              <div class="aspect-square rounded-xl overflow-hidden border border-surface-border shadow-sm">
+                <img
+                  src="amanda_cat.jpg"
+                  alt="Smiling girl gently hugging her fluffy tabby cat"
+                  class="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
+              <div class="aspect-square rounded-xl overflow-hidden border border-surface-border shadow-sm">
+                <img
+                  src="1000004132.jpg"
+                  alt="Smiling young man in lacrosse jersey kneeling beside his fluffy white dog"
+                  class="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
+            </div>
+            <div class="relative aspect-[3/4] sm:aspect-auto sm:h-full rounded-xl overflow-hidden border border-surface-border shadow-sm">
+              <img
+                src="IMG_9516.jpg"
+                alt="Smiling pet parent outdoors holding her black and tan dog"
+                class="w-full h-full sm:absolute sm:inset-0 object-cover object-[50%_25%]"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. VERIFIED GOOGLE REVIEWS (100% VERBATIM) -->
+        <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-ui font-extrabold uppercase tracking-widest text-forest mb-1">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span>VERIFIED GOOGLE REVIEWS</span>
+              </div>
+              <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">
+                What Pet Families Say on Google
+              </h2>
+            </div>
+
+            <a
+              href="https://www.google.com/search?sca_esv=eaf5d82a5c8d6869&rlz=1C5AJCO_enUS1191US1198&sxsrf=ANbL-n7ImcEmvjWRiQyViMfpMCkkUdpIIg:1779829154396&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOeV4dHRL_pV0kOlw5o3YY_AEn9qnUyk_m1Wjvc-3JEZjodZgY58H4AGnXeGq-vqwG0kkoXHm8s6s42SMD8ix5q-W4AwDSsEx1aK4AKeKnM443MZEcA%3D%3D&q=Veterinary+Oncology+Services+Reviews&sa=X&ved=2ahUKEwjdzYik7NeUAxWtv4kEHbJhHwwQ0bkNegQIKxAH&biw=1470&bih=801&dpr=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-tint hover:bg-navy hover:text-white text-navy border border-navy/15 transition text-xs font-ui font-bold"
+            >
+              <span class="text-amber-500 tracking-tight" aria-label="4.5 out of 5 stars">★★★★★</span>
+              <span>4.5 / 5.0 · 49 Google Reviews ↗</span>
+            </a>
+          </div>
+
+          <!-- Featured Top Review (Full Width Verbatim) -->
+          <article class="p-5 rounded-xl bg-forest-tint/70 border border-forest/20 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-amber-500 font-bold tracking-tight" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="font-ui font-semibold text-forest">Verified 5-Star Google Review</span>
+            </div>
+            <p class="text-base text-navy leading-relaxed italic">
+              “Compassionate care and leading edge pet cancer treatment, Dr. Impellizeri and his team have gone above and beyond to take care of my fur baby's needs. If your'e looking for someone who can address your pet's cancer issues, I suggest you get a consultation with VOS.”
+            </p>
+            <div class="text-xs font-ui font-bold text-navy">— Verified Pet Parent · Google Review</div>
+          </article>
+
+          <!-- 2x2 Grid of Verbatim 5-Star Google Reviews -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Review 1: Elvis's Family -->
+            <article class="p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-amber-500 font-bold">★★★★★</span>
+                  <span class="text-[11px] font-ui font-semibold text-slate-500">Google Review</span>
+                </div>
+                <p class="text-base text-slate-600 leading-relaxed italic">
+                  “I cannot say enough good things about Dr. Impellizeri and his team including Elisa and Deirdre. They are the best of the best. My dog Elvis was diagnosed with an aggressive T-cell lymphoma in August, and from the minute I called for a consultation, Deirdre was so warm and empathetic and got me in as soon as possible...”
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs">
+                <span class="font-ui font-bold text-navy">Elvis’s Family · Lymphoma</span>
+                <button type="button" onclick="openFullReviewModal('elvis')" class="font-ui font-bold text-forest hover:text-navy underline shrink-0">
+                  Read full review →
+                </button>
+              </div>
+            </article>
+
+            <!-- Review 2: Lymphoma Dog Family -->
+            <article class="p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-amber-500 font-bold">★★★★★</span>
+                  <span class="text-[11px] font-ui font-semibold text-slate-500">Google Review</span>
+                </div>
+                <p class="text-base text-slate-600 leading-relaxed italic">
+                  “I am extremely grateful to this veterinary team for the care, honesty, and compassion they have showed my dog during her cancer treatment. From the beginning, they took the time to explain every option clearly, answered all my questions, and truly listened to my concerns...”
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs">
+                <span class="font-ui font-bold text-navy">Verified Canine Family</span>
+                <button type="button" onclick="openFullReviewModal('canine_empathy')" class="font-ui font-bold text-forest hover:text-navy underline shrink-0">
+                  Read full review →
+                </button>
+              </div>
+            </article>
+
+            <!-- Review 3: Feline Oral Cancer Family -->
+            <article class="p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-amber-500 font-bold">★★★★★</span>
+                  <span class="text-[11px] font-ui font-semibold text-slate-500">Google Review</span>
+                </div>
+                <p class="text-base text-slate-600 leading-relaxed italic">
+                  “Dr. Impellizeri and team have been an absolute pleasure to work with! Our cat was diagnosed with an aggressive form of oral cancer and this team has given us some hope in his prognosis. They have treated us (and our cat) with complete respect, care and honesty which has made maneuvering this cancer journey easier. We are so thankful for Dr. Impellizeri and his approach!”
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 text-xs font-ui font-bold text-navy">
+                Verified Feline Oncology Family · Oral Cancer
+              </div>
+            </article>
+
+            <!-- Review 4: Saved My Dog's Life -->
+            <article class="p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-amber-500 font-bold">★★★★★</span>
+                  <span class="text-[11px] font-ui font-semibold text-slate-500">Google Review</span>
+                </div>
+                <p class="text-base text-slate-600 leading-relaxed italic">
+                  “Simply amazing! They saved my dogs life and I am forever grateful to Dr Impellizeri and his staff. I would not hesitate to recommend him to anyone whose pets needs oncology care.”
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 text-xs font-ui font-bold text-navy">
+                Verified Canine Family · Google Review
+              </div>
+            </article>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 text-sm border-t border-slate-100">
+            <a href="https://www.google.com/search?sca_esv=eaf5d82a5c8d6869&rlz=1C5AJCO_enUS1191US1198&sxsrf=ANbL-n7ImcEmvjWRiQyViMfpMCkkUdpIIg:1779829154396&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOeV4dHRL_pV0kOlw5o3YY_AEn9qnUyk_m1Wjvc-3JEZjodZgY58H4AGnXeGq-vqwG0kkoXHm8s6s42SMD8ix5q-W4AwDSsEx1aK4AKeKnM443MZEcA%3D%3D&q=Veterinary+Oncology+Services+Reviews&sa=X&ved=2ahUKEwjdzYik7NeUAxWtv4kEHbJhHwwQ0bkNegQIKxAH&biw=1470&bih=801&dpr=2" target="_blank" rel="noopener noreferrer" class="font-ui font-bold text-navy hover:text-forest underline">
+              Read all 49 verified reviews on Google ↗
+            </a>
+            <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="font-ui font-bold text-forest hover:text-navy">
+              Request a Consultation ↗
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- STICKY RIGHT SIDEBAR (4 COLS) — ABOUT DR. IMPELLIZERI             -->
+      <!-- ================================================================= -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-48">
+        <div class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-elevated overflow-hidden">
+          <!-- Permanent Forest Portrait of Dr. Impellizeri -->
+          <div class="aspect-[4/3] w-full bg-navy-dark relative overflow-hidden">
+            <img
+              src="2026-05-1310_53_57023118-JoeImpellizeri.jpg"
+              alt="Dr. Joseph A. Impellizeri, DVM, DACVIM (Oncology), MRCVS"
+              class="w-full h-full object-cover object-[50%_18%]"
+            />
+            <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-navy-dark/65 to-transparent"></div>
+          </div>
+
+          <div class="p-6 lg:p-7 space-y-5">
+            <div>
+              <div class="text-xs font-ui font-extrabold uppercase tracking-widest text-forest mb-1">
+                ABOUT DR. IMPELLIZERI
+              </div>
+              <h2 class="font-serif font-bold text-2xl text-navy leading-tight">
+                Dr. Joseph A. Impellizeri
+              </h2>
+              <div class="text-xs sm:text-sm font-ui font-bold text-forest mt-1.5">
+                DVM · DACVIM (Oncology) · MRCVS
+              </div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Chief Medical Officer, Veterinary Oncology Services, PLLC
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-700 pt-4 border-t border-slate-100 leading-snug">
+              <li class="flex items-start gap-2.5">
+                <span class="text-forest font-bold">•</span>
+                <span>Cornell University DVM ('94) · Board-Certified Specialist</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-forest font-bold">•</span>
+                <span>Editor, <em>Electroporation in Veterinary Oncology Practice</em></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-forest font-bold">•</span>
+                <span>30+ years advancing combination pet cancer therapies</span>
+              </li>
+            </ul>
+
+            <div class="flex flex-col gap-2 pt-4 border-t border-slate-100 text-sm">
+              <a href="our-philosophy.html" class="inline-flex items-center gap-1.5 font-ui font-bold text-navy hover:text-forest transition">
+                <span>Read Full Bio &amp; Publications →</span>
+              </a>
+              <a href="media-library.html" class="inline-flex items-center gap-1.5 font-ui font-bold text-forest hover:text-navy transition">
+                <span>Watch Podcasts &amp; Media Library →</span>
+              </a>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <a
+                href="tel:8452052768"
+                class="w-full py-2.5 px-5 rounded-xl border-2 border-navy text-navy hover:bg-navy hover:text-white font-ui font-bold text-sm transition flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+                <span>Call (845) 205-2768</span>
+              </a>
+
+              <a
+                href="https://form.jotform.com/oncologyvetcoordinator/intake"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-5 rounded-xl bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2"
+              >
+                <span>Request a Consultation</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+  <!-- ===================================================================== -->
+  <!-- 3-COLUMN BREATHABLE FOOTER (ONLY PLACE WITH REFER A PATIENT SITE-WIDE)-->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-dark/95 backdrop-blur-md text-slate-300 border-t border-white/15 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- Top Brand & CTA Banner Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-12 mb-12 border-b border-white/10">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 max-w-2xl">
+          <a href="index.html" class="inline-block shrink-0 focus:outline-none">
+            <img
+              src="VeterinaryOncologyServices.png"
+              alt="Veterinary Oncology Services, PLLC Logo"
+              class="h-20 sm:h-24 w-auto object-contain bg-white px-4 py-2.5 rounded-xl shadow-md"
+            />
+          </a>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Individualized, multi-modality pet cancer care led by Dr. Joseph A. Impellizeri, DVM, DACVIM (Oncology), MRCVS. Direct intake response within 24 hours and personalized treatment starting within 2 weeks.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+          <a
+            href="https://form.jotform.com/oncologyvetcoordinator/intake"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-5 py-3 rounded-xl shadow transition"
+          >
+            <span>Request a Consultation ↗</span>
+          </a>
+          <a
+            href="https://form.jotform.com/263334768107057"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-ui font-bold text-sm px-5 py-3 rounded-xl border border-white/20 transition"
+          >
+            <span>Refer a Patient ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Balanced Columns: Explore (Left) | Clinic Locations (Centered) | Legal (Right) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+        <!-- Col 1: Explore -->
+        <div class="md:col-span-3">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Explore</div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="our-philosophy.html" class="hover:text-white transition">Our Philosophy &amp; Dr. Impellizeri</a></li>
+            <li><a href="treatments.html" class="hover:text-white transition">Treatments &amp; Conditions</a></li>
+            <li><a href="our-process.html" class="hover:text-white transition">Our Process</a></li>
+            <li><a href="locations.html" class="hover:text-white transition">Locations</a></li>
+            <li><a href="media-library.html" class="hover:text-white transition">Media Library</a></li>
+            <li><a href="refer-a-patient.html" class="hover:text-white transition">Referring Vet Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Clinic Locations (Centered) -->
+        <div class="md:col-span-6 md:justify-self-center">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Clinic Locations</div>
+          <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <li><strong class="text-white">Upper West Side:</strong> 700 Columbus Ave (94th–95th St), NY</li>
+            <li><strong class="text-white">Long Island City:</strong> 44-16 23rd St, NY</li>
+            <li><strong class="text-white">South Florida:</strong> Boca Raton, FL</li>
+            <li><strong class="text-white">Alaska:</strong> Anchorage, AK</li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Legal -->
+        <div class="md:col-span-3 md:justify-self-end">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Legal</div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li><a href="privacy-policy.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Privacy Policy</a></li>
+            <li><a href="terms.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Terms of Service</a></li>
+            <li><a href="medical-disclaimer.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Medical Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Direct Phone / Consultation Form Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
+        <div>&copy; 2026 Veterinary Oncology Services, PLLC. All rights reserved.</div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-ui font-semibold">
+          <a href="tel:8452052768" class="text-white hover:text-emerald-300 transition">(845) 205-2768</a>
+          <span class="text-slate-500">·</span>
+          <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-white underline transition">Request a Consultation ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Full Google Reviews Modal -->
+  <div
+    id="modalOverlay"
+    onclick="closeModal(event)"
+    class="hidden fixed inset-0 z-50 bg-navy-dark/80 backdrop-blur-sm p-4 overflow-y-auto items-center justify-center"
+  >
+    <div
+      id="modalContent"
+      onclick="event.stopPropagation()"
+      class="bg-white rounded-2xl border border-surface-border shadow-2xl max-w-3xl w-full mx-auto my-8 overflow-hidden"
+    ></div>
+  </div>
+  <script>
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobileNavDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function openModal(innerHtml) {
+      var overlay = document.getElementById('modalOverlay');
+      var box = document.getElementById('modalContent');
+      if (!overlay || !box) return;
+      box.innerHTML = innerHtml;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      var overlay = document.getElementById('modalOverlay');
+      var box = document.getElementById('modalContent');
+      if (!overlay || !box) return;
+      if (e && e.target !== overlay) return;
+      box.innerHTML = '';
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+  <script>
+    var FULL_REVIEWS = {
+      elvis: {
+        title: "Elvis’s Family · Aggressive T-Cell Lymphoma",
+        subtitle: "Verified 5-Star Google Review",
+        paragraphs: [
+          "I cannot say enough good things about Dr. Impellizeri and his team including Elisa and Deirdre. They are the best of the best. My dog Elvis was diagnosed with an aggressive T-cell lymphoma in August, and from the minute I called for a consultation, Deirdre was so warm and empathetic and got me in as soon as possible. The whole team are all so compassionate and knowledgeable and I knew Elvis was in the best possible hands.",
+          "Dr. Impellizeri and Elisa truly bent over backwards to give Elvis the absolute best medical care they could provide, and I felt that they cared about him just as much as I did. They would follow up with me between treatments to see how Elvis was doing, and I always felt any of my concerns were being heard.",
+          "Dr. Impellizeri and Elisa tried every treatment possible and never gave up on Elvis until it was truly time and we were confident that nothing else would work. Unfortunately, Elvis passed away in late November, but I whole-heartedly believe we would not have gotten those extra four months of quality time with him if I had gone to anyone else. I highly highly recommend Veterinary Oncology Services."
+        ]
+      },
+      canine_empathy: {
+        title: "Verified Canine Oncology Family",
+        subtitle: "Verified 5-Star Google Review",
+        paragraphs: [
+          "I am extremely grateful to this veterinary team for the care, honesty, and compassion they have showed my dog during her cancer treatment. From the beginning, they took the time to explain every option clearly, answered all my questions, and truly listened to my concerns.",
+          "After treatment, my dog’s lymph nodes reduced significantly and she started feeling like herself again, more comfortable, breathing better, and with improved energy. The staff closely monitored her response, adjusted care thoughtfully, and never pushed treatment without explaining risks and benefits.",
+          "What stood out the most was their empathy. They have treated my dog as if she were their own and treated me with respect and understanding during a very stressful time. I felt supported, informed, and never alone in making difficult decisions.",
+          "I highly recommend this clinic to anyone looking for knowledgeable, compassionate, and truly dedicated veterinary care."
+        ]
+      }
+    };
+
+    function openFullReviewModal(key) {
+      var rev = FULL_REVIEWS[key];
+      if (!rev) return;
+      var bodyHtml = rev.paragraphs.map(function (p) {
+        return '<p class="text-base text-slate-700 leading-relaxed">' + p + '</p>';
+      }).join('');
+      openModal(`
+        <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-ui font-bold uppercase tracking-wider text-emerald-300">
+              ★★★★★ · ` + rev.subtitle + `
+            </div>
+            <h3 class="font-serif font-bold text-lg">` + rev.title + `</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-2xl leading-none text-white/80 hover:text-white" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="p-6 space-y-3.5 bg-white">
+          ` + bodyHtml + `
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <a href="https://www.google.com/search?sca_esv=eaf5d82a5c8d6869&rlz=1C5AJCO_enUS1191US1198&sxsrf=ANbL-n7ImcEmvjWRiQyViMfpMCkkUdpIIg:1779829154396&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOeV4dHRL_pV0kOlw5o3YY_AEn9qnUyk_m1Wjvc-3JEZjodZgY58H4AGnXeGq-vqwG0kkoXHm8s6s42SMD8ix5q-W4AwDSsEx1aK4AKeKnM443MZEcA%3D%3D&q=Veterinary+Oncology+Services+Reviews&sa=X&ved=2ahUKEwjdzYik7NeUAxWtv4kEHbJhHwwQ0bkNegQIKxAH&biw=1470&bih=801&dpr=2" target="_blank" rel="noopener noreferrer" class="text-xs font-ui font-bold text-forest hover:text-navy underline">
+              View on Google Reviews ↗
+            </a>
+            <button type="button" onclick="closeModal()" class="px-5 py-2 rounded-xl bg-navy text-white text-xs font-ui font-bold">
+              Close
+            </button>
+          </div>
+        </div>
+      `);
+    }
+  </script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl504823'},{'dcenter':'p3'},{'cp_id':'11086192'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAH Labs — LifEngine Animal Health Laboratories</title>
+  <meta name="description" content="Designer cell therapies for pets first and their people next." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a090c'/%3E%3Cpath d='M14 4 C14 4 20 10 20 20 C20 30 26 36 26 36' stroke='%23e8919a' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M26 4 C26 4 20 10 20 20 C20 30 14 36 14 36' stroke='%23a09aa8' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cline x1='12.5' y1='12' x2='27.5' y2='12' stroke='%23e8919a' stroke-width='1.5' stroke-linecap='round' opacity='0.6'/%3E%3Cline x1='10.5' y1='20' x2='29.5' y2='20' stroke='%23e8919a' stroke-width='1.5' stroke-linecap='round' opacity='0.6'/%3E%3Cline x1='12.5' y1='28' x2='27.5' y2='28' stroke='%23e8919a' stroke-width='1.5' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a090c;
+      --surface:   #131116;
+      --surface2:  #1b191f;
+      --pink:      #e8919a;
+      --pink-lt:   #f0b0b8;
+      --pink-dim:  rgba(232,145,154,0.14);
+      --charcoal:  #4a4a4a;
+      --text:      #ffffff;
+      --muted:     rgba(242,239,245,0.72);
+      --muted2:    rgba(242,239,245,0.14);
+      --sage:      #598F81;
+      --sage-lt:   #7ab5a7;
+      --sage-dim:  rgba(89,143,129,0.14);
+      --nav-h:     68px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ───────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h); z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(8,7,10,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: rgba(242,239,245,0.07);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none;
+    }
+    .logo-dna {
+      width: 32px; height: 32px;
+    }
+    .logo-wordmark {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px; font-weight: 800; letter-spacing: 0.12em;
+      color: var(--text);
+    }
+    .logo-sub {
+      display: block;
+      font-size: 7px; font-weight: 500; letter-spacing: 0.2em;
+      color: var(--muted); line-height: 1;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sage-lt); }
+
+    /* ── HERO ──────────────────────────────── */
+    #hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; overflow: hidden;
+    }
+    #hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-left {
+      position: relative; z-index: 2;
+      padding: 0 52px 0 52px;
+    }
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      height: 100%;
+    }
+    #dna-canvas {
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--pink-lt);
+      margin-bottom: 28px;
+      opacity: 0; animation: riseIn 1s cubic-bezier(0.22,1,0.36,1) 0.2s forwards;
+    }
+    .hero-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(38px, 5vw, 72px);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      opacity: 0; animation: riseIn 1s cubic-bezier(0.22,1,0.36,1) 0.38s forwards;
+    }
+    .hero-headline em {
+      font-style: normal;
+      background: linear-gradient(110deg, var(--pink), var(--pink-lt));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 18px; font-weight: 300; line-height: 1.78;
+      color: var(--muted); margin-bottom: 40px; max-width: 460px;
+      opacity: 0; animation: riseIn 1s cubic-bezier(0.22,1,0.36,1) 0.54s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: riseIn 1s cubic-bezier(0.22,1,0.36,1) 0.7s forwards;
+    }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px; border-radius: 100px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s, color 0.2s, border-color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-pill:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--pink); color: #fff; }
+    .btn-primary:hover { background: var(--pink-lt); }
+    .btn-ghost {
+      background: transparent; color: var(--sage-lt);
+      border: 1px solid var(--sage);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--sage-lt); background: var(--sage-dim); }
+    .btn-pill svg {
+      width: 13px; height: 13px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 52px;
+      z-index: 3; display: flex; align-items: center; gap: 12px;
+      opacity: 0; animation: riseIn 1s 1.3s forwards;
+    }
+    .hero-scroll span {
+      font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(242,239,245,0.22);
+    }
+    .scroll-line {
+      width: 36px; height: 1px;
+      background: linear-gradient(to right, rgba(232,145,154,0.5), transparent);
+      animation: lineBreath 2.2s ease-in-out infinite;
+    }
+    @keyframes lineBreath {
+      0%,100% { transform: scaleX(1); opacity:.5; }
+      50%      { transform: scaleX(1.4); opacity:1; }
+    }
+    @keyframes riseIn {
+      from { opacity:0; transform: translateY(22px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ── STAT BELT ─────────────────────────── */
+    .stat-belt {
+      background: linear-gradient(135deg, #c07080 0%, #e8919a 60%, #d08090 100%);
+      padding: 20px 52px;
+      display: flex; align-items: stretch; justify-content: center;
+      overflow: hidden;
+    }
+    .sb-item {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 6px 52px;
+    }
+    .sb-item + .sb-item { border-left: 1px solid rgba(255,255,255,0.22); }
+    .sb-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(30px, 3.8vw, 48px); font-weight: 800;
+      color: #fff; letter-spacing: -0.02em; line-height: 1; margin-bottom: 5px;
+    }
+    .sb-label {
+      font-size: 15px; font-weight: 400;
+      color: rgba(255,255,255,0.85); line-height: 1.5; max-width: 220px;
+    }
+
+    /* ── SHARED ────────────────────────────── */
+    .sec { padding: 96px 52px; }
+    .sec-inner { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--pink-lt); margin-bottom: 14px;
+    }
+    .sec-h {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(30px, 3.5vw, 48px); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.015em;
+    }
+
+    /* ── MISSION ───────────────────────────── */
+    #mission { background: var(--bg); }
+    .mission-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .mission-body {
+      font-size: 16px; font-weight: 300; line-height: 1.85;
+      color: var(--muted); margin-top: 18px;
+    }
+    .mission-tagline {
+      margin-top: 28px; padding: 18px 24px;
+      border-left: 3px solid var(--pink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px; font-weight: 600; line-height: 1.5;
+      color: var(--text);
+    }
+    .mstats {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--muted2); border-radius: 22px; overflow: hidden;
+    }
+    .mstat {
+      padding: 26px 30px; border-bottom: 1px solid var(--muted2);
+      transition: background 0.25s;
+    }
+    .mstat:last-child { border-bottom: none; }
+    .mstat:hover { background: var(--pink-dim); }
+    .mstat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 3vw, 40px); font-weight: 800;
+      color: var(--pink-lt); line-height: 1; margin-bottom: 6px;
+    }
+    .mstat-label {
+      font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.55;
+    }
+
+    /* ── SCIENCE ───────────────────────────── */
+    #science { background: var(--surface); }
+    .sci-header { margin-bottom: 52px; }
+    .sci-tagline {
+      font-size: 13px; font-weight: 300; color: var(--muted);
+      margin-top: 10px;
+    }
+    .sci-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .sci-card {
+      background: var(--surface2); border-radius: 18px;
+      padding: 40px 34px;
+      transition: background 0.25s, transform 0.28s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.28s;
+      cursor: default;
+    }
+    .sci-card:hover {
+      background: #201e26;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(232,145,154,0.08);
+    }
+    .sci-num {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.22em; color: var(--pink); margin-bottom: 22px;
+    }
+    .sci-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700;
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .sci-body {
+      font-size: 15px; font-weight: 300; line-height: 1.82; color: var(--muted);
+    }
+    .sci-card-full { grid-column: 1 / -1; }
+
+    /* ── TRIAL ─────────────────────────────── */
+    #trial { background: var(--bg); }
+    .trial-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .trial-body {
+      font-size: 16px; font-weight: 300; line-height: 1.82;
+      color: var(--muted); margin: 16px 0 30px;
+    }
+    .enrolling-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px 6px 10px;
+      background: rgba(232,145,154,0.12); border-radius: 100px;
+      border: 1px solid rgba(232,145,154,0.25);
+      margin-bottom: 28px;
+      font-size: 12px; font-weight: 500; color: var(--pink-lt);
+    }
+    .enrolling-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--pink);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(232,145,154,0.5); }
+      50%      { box-shadow: 0 0 0 5px rgba(232,145,154,0); }
+    }
+    .locs { display: flex; flex-direction: column; gap: 14px; }
+    .loc {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 22px 24px;
+      border: 1px solid var(--muted2); border-radius: 14px;
+      transition: border-color 0.25s, background 0.25s,
+                  transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s;
+    }
+    .loc:hover {
+      border-color: rgba(232,145,154,0.35);
+      background: rgba(232,145,154,0.04);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(232,145,154,0.07);
+    }
+    .loc-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pink); flex-shrink: 0; margin-top: 5px;
+    }
+    .loc-name { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+    .loc-detail { font-size: 14px; font-weight: 300; color: var(--muted); }
+
+    /* ── TEAM ──────────────────────────────── */
+    #team { background: var(--surface); }
+    .team-section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted);
+      margin: 52px 0 24px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--muted2);
+    }
+    .team-section-label:first-child { margin-top: 0; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .person {
+      padding: 30px 26px;
+      border: 1px solid var(--muted2); border-radius: 18px;
+      transition: border-color 0.25s, transform 0.28s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.28s, background 0.25s;
+      cursor: default;
+    }
+    .person:hover {
+      border-color: rgba(232,145,154,0.3);
+      background: rgba(232,145,154,0.03);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(232,145,154,0.08);
+    }
+    .p-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(232,145,154,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800;
+      color: var(--pink); margin-bottom: 16px;
+    }
+    .p-name { font-size: 16px; font-weight: 700; margin-bottom: 3px; color: var(--pink); }
+    .p-role {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--sage-lt); margin-bottom: 10px;
+    }
+    .p-bio { font-size: 14px; font-weight: 400; line-height: 1.72; color: var(--text); }
+
+    /* ── CONTACT ───────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-body {
+      font-size: 16px; font-weight: 300; line-height: 1.82;
+      color: var(--muted); margin: 16px 0 24px;
+    }
+    .contact-email {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 15px; color: var(--pink-lt); text-decoration: none;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .contact-email:hover { color: #fff; }
+    .cform { display: flex; flex-direction: column; gap: 16px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ffield { display: flex; flex-direction: column; gap: 6px; }
+    .ffield label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .ffield input, .ffield textarea, .ffield select {
+      background: var(--surface);
+      border: 1px solid var(--muted2); border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 300;
+      color: var(--text); outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      appearance: none; resize: none;
+    }
+    .ffield input:focus, .ffield textarea:focus, .ffield select:focus {
+      border-color: rgba(232,145,154,0.5); background: var(--surface2);
+    }
+    .ffield textarea { height: 110px; }
+    .ffield select option { background: var(--surface2); }
+
+    /* ── FOOTER ────────────────────────────── */
+    footer {
+      background: #050407;
+      padding: 28px 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(242,239,245,0.05);
+    }
+    .foot-logo {
+      font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.12em; color: rgba(242,239,245,0.35);
+    }
+    .foot-links { display: flex; gap: 28px; list-style: none; }
+    .foot-links a {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(242,239,245,0.25); text-decoration: none; transition: color 0.2s;
+    }
+    .foot-links a:hover { color: var(--pink-lt); }
+    footer small {
+      font-size: 11px; color: rgba(242,239,245,0.18); letter-spacing: 0.04em;
+    }
+
+    /* ── REVEAL ────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity 0.72s ease, transform 0.72s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; } .d4 { transition-delay: 0.32s; }
+
+    /* ── RESPONSIVE ────────────────────────── */
+    @media (max-width: 1100px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 0 52px; text-align: center; max-width: 720px; margin: 0 auto; }
+      .hero-btns { justify-content: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-scroll { left: 50%; transform: translateX(-50%); }
+    }
+    @media (max-width: 960px) {
+      .mission-grid, .trial-grid, .contact-grid { grid-template-columns: 1fr; gap: 52px; }
+      .sci-grid { grid-template-columns: 1fr; }
+      .sci-card-full { grid-column: auto; }
+      .hero-left { padding: 0 32px; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; }
+      .nav-links { gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
+      .nav-links a { font-size: 10px; white-space: nowrap; }
+      .sec { padding: 68px 20px; }
+      .stat-belt { padding: 16px 20px; flex-direction: column; }
+      .sb-item { padding: 10px 0; border-left: none !important;
+                 border-top: 1px solid rgba(255,255,255,0.18); }
+      .sb-item:first-child { border-top: none; }
+      footer { flex-direction: column; gap: 18px; padding: 24px 20px; text-align: center; }
+      .frow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">
+    <!-- Inline SVG DNA mark -->
+    <svg class="logo-dna" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 4 C14 4 20 10 20 20 C20 30 26 36 26 36" stroke="#e8919a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M26 4 C26 4 20 10 20 20 C20 30 14 36 14 36" stroke="#a09aa8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <line x1="12.5" y1="12" x2="27.5" y2="12" stroke="#e8919a" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <line x1="10.5" y1="20" x2="29.5" y2="20" stroke="#e8919a" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      <line x1="12.5" y1="28" x2="27.5" y2="28" stroke="#e8919a" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    </svg>
+    <div>
+      <span class="logo-wordmark">LEAH</span>
+      <span class="logo-sub">LABORATORIES</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#trial">Clinical Trial</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-bg"></canvas>
+  <div class="hero-left">
+    <p class="hero-eyebrow">LifEngine Animal Health Laboratories</p>
+    <h1 class="hero-headline">Fighting cancer<br>at both ends of<br><em>the leash</em></h1>
+    <p class="hero-sub">We engineer living immune cells to fight cancer in pet dogs — and our discoveries are already reshaping the future of human cancer therapy.</p>
+    <div class="hero-btns">
+      <a href="#trial" class="btn-pill btn-primary">
+        Clinical Trial Info
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#science" class="btn-pill btn-ghost">Our Science</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <canvas id="dna-canvas"></canvas>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STAT BELT -->
+<div class="stat-belt">
+  <div class="sb-item">
+    <div class="sb-num"><span id="counter-dogs">0</span></div>
+    <div class="sb-label">dogs diagnosed with cancer every year</div>
+  </div>
+  <div class="sb-item">
+    <div class="sb-num">1<sup style="font-size:0.55em;">st</sup></div>
+    <div class="sb-label">team in the world to achieve canine CAR-T remissions</div>
+  </div>
+  <div class="sb-item">
+    <div class="sb-num">3</div>
+    <div class="sb-label">clinical trial sites actively enrolling</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section id="mission" class="sec">
+  <div class="sec-inner">
+    <div class="mission-grid">
+      <div>
+        <p class="eyebrow reveal">Mission</p>
+        <h2 class="sec-h reveal d1">Designer cell therapies for pets first — and their people next.</h2>
+        <p class="mission-body reveal d2">When a pet gets sick, families face limited options. LEAH Labs is changing that. We combine world-class gene editing with novel protein engineering to revolutionize companion animal oncology — while generating the insights that will power the next generation of human CAR-T therapies.</p>
+        <blockquote class="mission-tagline reveal d3">Translational medicine is in our DNA.</blockquote>
+      </div>
+      <div class="mstats reveal d2">
+        <div class="mstat">
+          <div class="mstat-num">1st ever</div>
+          <div class="mstat-label">We're the first, and only, in the world to put pets in remissions using CAR-T cell therapy in dogs with cancer.</div>
+        </div>
+        <div class="mstat">
+          <div class="mstat-num">The only CAR-T cell therapy company for dogs</div>
+          <div class="mstat-label">World leading vets are testing CAR-T cells in pets, but we're the only ones doing this commercially.</div>
+        </div>
+        <div class="mstat">
+          <div class="mstat-num">Our trials are fully funded</div>
+          <div class="mstat-label">We cover 100% of the costs for pet parents who enroll in our trials</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science" class="sec">
+  <div class="sec-inner">
+    <div class="sci-header reveal">
+      <p class="eyebrow">Science</p>
+      <h2 class="sec-h">Purpose built for pets.<br>Advanced enough for humans.</h2>
+      <p class="sci-tagline">Four pillars. One platform.</p>
+    </div>
+    <div class="sci-grid">
+      <div class="sci-card reveal">
+        <p class="sci-num">01</p>
+        <h3 class="sci-title">Generative Biology &amp; De Novo Protein Engineering</h3>
+        <p class="sci-body">Leveraging breakthroughs in AI and protein design, LEAH Labs designs, builds, and tests novel therapeutic assets that didn't evolve in nature. We're not iterating on legacy biology — we're inventing new biology from first principles.</p>
+      </div>
+      <div class="sci-card reveal d1">
+        <p class="sci-num">02</p>
+        <h3 class="sci-title">Precision Gene Editing — GeneWeld</h3>
+        <p class="sci-body">Our founder invented our gene editing platform during their PhD. This platform is a critical enabling technology that allows us to build CAR-T cell therapies at costs affordable to pet parents.</p>
+      </div>
+      <div class="sci-card reveal d2">
+        <p class="sci-num">03</p>
+        <h3 class="sci-title">Harnessing Immune Cells to Fight Cancer</h3>
+        <p class="sci-body">The immune system can detect and destroy cancer — but cancer evades it. Gene editing lets us reprogram T cells to become professional cancer-fighting assassins. CAR-T cell therapy is already curative in human blood cancers. We're bringing it their furry family members.</p>
+      </div>
+      <div class="sci-card reveal d3">
+        <p class="sci-num">04</p>
+        <h3 class="sci-title">Canine Translational Oncology</h3>
+        <p class="sci-body">Dogs develop the same spontaneous cancers as humans, in a shared environment, with a fully intact immune system. Disease in dogs mirrors disease in people. Every remission in a dog is a data point that accelerates human medicine — compressing timelines that would otherwise take a decade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL -->
+<section id="trial" class="sec">
+  <div class="sec-inner">
+    <div class="trial-grid">
+      <div class="reveal">
+        <p class="eyebrow">Clinical Trial</p>
+        <h2 class="sec-h">Our next clinical trial launches in May 2026</h2>
+        <p class="trial-body">Our fully-funded clinical trial will be enrolling dogs diagnosed with B cell lymphoma. If you can travel to one of our three partner institutions, we want to hear from you. Treatment is provided at no cost to enrolled families.</p>
+        <div class="enrolling-badge">Trial open — actively enrolling</div><br>
+        <a href="mailto:info@leahlabs.com" class="btn-pill btn-primary">
+          Request enrollment info
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="locs reveal d1">
+        <div class="loc">
+          <div class="loc-dot"></div>
+          <div>
+            <p class="loc-name">University of Minnesota</p>
+            <p class="loc-detail">College of Veterinary Medicine · Minneapolis, MN</p>
+          </div>
+        </div>
+        <div class="loc">
+          <div class="loc-dot"></div>
+          <div>
+            <p class="loc-name">Ohio State University</p>
+            <p class="loc-detail">College of Veterinary Medicine · Columbus, OH</p>
+          </div>
+        </div>
+        <div class="loc">
+          <div class="loc-dot"></div>
+          <div>
+            <p class="loc-name">University of Missouri</p>
+            <p class="loc-detail">Veterinary Health Center · Columbia, MO</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="sec">
+  <div class="sec-inner">
+    <p class="eyebrow reveal">Team</p>
+    <h2 class="sec-h reveal d1">The scientists behind the breakthrough</h2>
+
+    <p class="team-section-label reveal d2">Founders</p>
+    <div class="team-grid">
+      <div class="person reveal">
+        <div class="p-avatar">W</div>
+        <p class="p-name">Wesley A. Wierson, PhD</p>
+        <p class="p-role">Founder &amp; CEO</p>
+        <p class="p-bio">Invented GeneWeld during his PhD. 3x biotech founder, Y Combinator alum. Led the team that achieved the first-ever remissions using CAR-T cell therapy in dogs with cancer.</p>
+      </div>
+      <div class="person reveal d1">
+        <div class="p-avatar">A</div>
+        <p class="p-name">Alex M. Abel, PhD</p>
+        <p class="p-role">Chief Scientific Officer</p>
+        <p class="p-bio">Immunologist and gene editor. Built GeneWeld in T cells. Designed and built the CAR-T cells that achieved the first-ever remissions in dogs with cancer.</p>
+      </div>
+      <div class="person reveal d2">
+        <div class="p-avatar">A</div>
+        <p class="p-name">Amanda Cifuentes-Rieffer, PhD</p>
+        <p class="p-role">Research Scientist</p>
+        <p class="p-bio">Molecular biology and bioinformatics. Built our library-scale plasmid screening and analysis platform powering the discovery engine.</p>
+      </div>
+      <div class="person reveal d3">
+        <div class="p-avatar">M</div>
+        <p class="p-name">Mekhla Singhania, PhD</p>
+        <p class="p-role">Research Scientist</p>
+        <p class="p-bio">Solid tumor biology. Built our workflow for 3D tumor assays enabling high-throughput evaluation of novel CAR designs.</p>
+      </div>
+    </div>
+
+    <p class="team-section-label reveal">Scientific Founders</p>
+    <div class="team-grid">
+      <div class="person reveal">
+        <div class="p-avatar">S</div>
+        <p class="p-name">Stephen C. Ekker, PhD</p>
+        <p class="p-role">Scientific Founder &amp; Board Director</p>
+        <p class="p-bio">Serial entrepreneur and visionary scientist. Futurist in translational medicine and gene editing. Accelerating solutions for the health of people and planet.</p>
+      </div>
+      <div class="person reveal d1">
+        <div class="p-avatar">S</div>
+        <p class="p-name">Saad S. Kenderian, MB/ChB</p>
+        <p class="p-role">Scientific Founder</p>
+        <p class="p-bio">Hematologist at Mayo Clinic. World-leading human CAR-T innovator and clinical translator. Bridges bench-to-bedside across CAR-T development.</p>
+      </div>
+      <div class="person reveal d2">
+        <div class="p-avatar">J</div>
+        <p class="p-name">Jonathan P. Mochel, PhD/DECVPT</p>
+        <p class="p-role">Scientific Founder</p>
+        <p class="p-bio">Pharmacologist and veterinary applications expert. Deep expertise in veterinary clinical pharmacology and translational medicine.</p>
+      </div>
+    </div>
+
+    <p class="team-section-label reveal">Veterinary Oncology Advisors</p>
+    <div class="team-grid">
+      <div class="person reveal">
+        <div class="p-avatar">S</div>
+        <p class="p-name">Sarah Gillings, DVM, MS, DACVIM</p>
+        <p class="p-role">Veterinary Oncology Advisor</p>
+        <p class="p-bio">Board-certified veterinary oncologist. Specialist in hematologic malignancies in dogs and translational oncology.</p>
+      </div>
+      <div class="person reveal d1">
+        <div class="p-avatar">C</div>
+        <p class="p-name">Craig Clifford, DVM, MS, DACVIM</p>
+        <p class="p-role">Veterinary Oncology Advisor</p>
+        <p class="p-bio">Board-certified veterinary oncologist with deep expertise in canine lymphoma and clinical trial design in companion animals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="sec-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="sec-h">Get in touch</h2>
+        <p class="contact-body">Whether you're a pet owner whose dog has been diagnosed, a veterinarian, an investor, or a potential partner — we'd love to hear from you.</p>
+        <a href="mailto:info@leahlabs.com" class="contact-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          info@leahlabs.com
+        </a>
+      </div>
+      <form class='cform reveal d1' method='POST' name='contact' onsubmit='handleFormSubmit(event)'>
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="bot-field" />
+        <div class="frow">
+          <div class="ffield">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Your name" required />
+          </div>
+          <div class="ffield">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" type="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="ffield">
+          <label for="contact-type">I am a</label>
+          <select id="contact-type" name="type">
+            <option value="">Select one…</option>
+            <option>Pet owner</option>
+            <option>Veterinarian</option>
+            <option>Investor</option>
+            <option>Potential partner</option>
+            <option>Researcher / Scientist</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="ffield">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" placeholder="Tell us about your dog, your question, or your interest…"></textarea>
+        </div>
+        <button type="submit" class="btn-pill btn-primary" style="border:none;cursor:pointer;align-self:flex-start;">
+          Send Message
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p id="form-success" style="display:none; color:var(--pink-lt); font-size:14px; margin-top:8px;">
+          ✓ Message sent — we'll be in touch soon.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-logo">LEAH LABORATORIES</span>
+  <ul class="foot-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#trial">Clinical Trial</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <small>© 2026 LifEngine Animal Health Laboratories. All rights reserved.</small>
+</footer>
+
+<script>
+// ── Hero bg: subtle dark blobs ───────────────────────────────────────────────
+(function() {
+  const c = document.getElementById('hero-bg');
+  const ctx = c.getContext('2d');
+  let W, H;
+  const blobs = [];
+  function resize() { W = c.width = window.innerWidth; H = c.height = document.getElementById('hero').offsetHeight; }
+  function mkBlob() {
+    return { x: (0.1+Math.random()*0.8)*W, y: (0.1+Math.random()*0.8)*H,
+             vx: (Math.random()-0.5)*0.12, vy: (Math.random()-0.5)*0.1,
+             r: 180+Math.random()*280, alpha: 0.03+Math.random()*0.07, hue: 348+Math.random()*10 };
+  }
+  function init() { resize(); blobs.length=0; for(let i=0;i<6;i++) blobs.push(mkBlob()); }
+  let mx=-9999, my=-9999;
+  window.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; });
+  window.addEventListener('resize', init);
+  (function loop() {
+    ctx.clearRect(0,0,W,H);
+    blobs.forEach(b => {
+      b.vx += (mx-b.x)*0.000018; b.vy += (my-b.y)*0.000018;
+      b.vx *= 0.996; b.vy *= 0.996;
+      b.x += b.vx; b.y += b.vy;
+      if(b.x<-b.r) b.x=W+b.r; if(b.x>W+b.r) b.x=-b.r;
+      if(b.y<-b.r) b.y=H+b.r; if(b.y>H+b.r) b.y=-b.r;
+      const g = ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+      g.addColorStop(0,`hsla(${b.hue},72%,55%,${b.alpha})`);
+      g.addColorStop(1,`hsla(${b.hue},72%,55%,0)`);
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+      ctx.fillStyle=g; ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+  init();
+})();
+
+// ── DNA double helix ─────────────────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('dna-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+
+  function resize() {
+    const parent = canvas.parentElement;
+    W = canvas.width  = parent.offsetWidth;
+    H = canvas.height = parent.offsetHeight;
+  }
+
+  const SEGS = 80;
+  const TURNS = 4.5;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    if (W === 0 || H === 0) return;
+
+    const cx = W * 0.5;
+    const amp = Math.min(W * 0.22, 90);
+    const topY = H * 0.08, botY = H * 0.92;
+
+    // Build strand arrays
+    const s1 = [], s2 = [];
+    for (let i = 0; i <= SEGS; i++) {
+      const frac = i / SEGS;
+      const y = topY + frac * (botY - topY);
+      const angle = frac * TURNS * Math.PI * 2 + t;
+      const cosA = Math.cos(angle), sinA = Math.sin(angle);
+      s1.push({ x: cx + cosA * amp, y, z: sinA });
+      s2.push({ x: cx - cosA * amp, y, z: -sinA });
+    }
+
+    // Draw strands — pink (#e8919a) + charcoal (#4a4a4a lifted for dark bg)
+    function drawStrand(pts, r, g, b) {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p = pts[i], n = pts[i + 1];
+        const alpha = ((p.z + 1) / 2) * 0.65 + 0.15;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(n.x, n.y);
+        ctx.strokeStyle = `rgba(${r},${g},${b},${alpha})`;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+      }
+    }
+    drawStrand(s1, 232, 145, 154);   // logo pink #e8919a
+    drawStrand(s2, 160, 155, 165);   // lifted charcoal — visible on dark bg
+
+    // Draw rungs (base pairs)
+    const RUNG_EVERY = 4;
+    for (let i = 0; i <= SEGS; i += RUNG_EVERY) {
+      const p1 = s1[i], p2 = s2[i];
+      const avgZ = (p1.z + p2.z) / 2;
+      const alpha = Math.max(0.05, ((avgZ + 1) / 2) * 0.3 + 0.05);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.strokeStyle = `rgba(232,145,154,${alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // Draw nodes
+    function drawNodes(pts, r, g, b) {
+      pts.forEach(p => {
+        const alpha = ((p.z + 1) / 2) * 0.9 + 0.1;
+        const sz = ((p.z + 1) / 2) * 3.5 + 1.8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+        ctx.fill();
+      });
+    }
+    drawNodes(s1, 232, 145, 154);   // pink
+    drawNodes(s2, 175, 170, 180);   // visible charcoal-gray
+
+    t += 0.007;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// ── Nav ──────────────────────────────────────────────────────────────────────
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Scroll reveal ─────────────────────────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ── Counter ────────────────────────────────────────────────────────────────
+function countUp(el, target, duration) {
+  const start = performance.now();
+  (function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(ease * target).toLocaleString();
+    if (t < 1) requestAnimationFrame(step);
+  })(performance.now());
+}
+const dogEl = document.getElementById('counter-dogs');
+let fired = false;
+new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !fired) { fired = true; countUp(dogEl, 6000000, 2000); }
+}).observe(dogEl);
+
+// ── Contact form (Netlify) ────────────────────────────────────────────────────
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  })
+  .then(() => {
+    form.reset();
+    document.getElementById('form-success').style.display = 'block';
+  })
+  .catch(() => alert('Something went wrong — please email info@leahlabs.com directly.'));
+}
+</script>
+</body>
+</html>
