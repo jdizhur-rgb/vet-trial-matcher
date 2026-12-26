@@ -1,0 +1,58 @@
+{
+  "catalog": {
+    "command": [
+      "python",
+      "scripts/validate_trials_catalog.py"
+    ],
+    "start": "2026-12-26T10:35:42.134063+00:00",
+    "end": "2026-12-26T10:35:42.190937+00:00",
+    "exit": 0,
+    "log": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/final-catalog.txt",
+    "tail": "TRIAL_CATALOG_VALIDATION_OK records=360 unique_ids=360 active=178 required_active_fields=11\n"
+  },
+  "sanitation": {
+    "command": [
+      "python",
+      "scripts/validate_catalog_sanitation.py"
+    ],
+    "start": "2026-12-26T10:35:42.134688+00:00",
+    "end": "2026-12-26T10:35:42.196406+00:00",
+    "exit": 0,
+    "log": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/final-sanitation.txt",
+    "tail": "{\n  \"records\": 360,\n  \"partial_records\": 5,\n  \"known_unresolved\": 5,\n  \"new_partial_records\": [],\n  \"resolved_but_still_queued\": [\n    \"au-uq-enzistat-solid-tumors-2026\",\n    \"eu-ch-sinonasal-heterogeneous-rt\",\n    \"fr-fregis-chemodectoma-thermoablation\",\n    \"fr-fregis-hepatic-embolization\",\n    \"fr-fregis-hepatic-tumor-thermoablation\",\n    \"nl-utrecht-osteosarcoma-oncolytic-virus-access\",\n    \"uk-rvc-insulinoma-toceranib\"\n  ]\n}\n"
+  },
+  "inventory": {
+    "command": [
+      "python",
+      "scripts/validate_source_inventory.py"
+    ],
+    "start": "2026-12-26T10:35:42.135290+00:00",
+    "end": "2026-12-26T10:35:42.225017+00:00",
+    "exit": 0,
+    "log": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/final-inventory.txt",
+    "tail": "SOURCE_INVENTORY_VALIDATION_OK sources=202 digest=9b7411888710\n"
+  },
+  "semantic-dedupe": {
+    "command": [
+      "python",
+      "scripts/semantic_dedupe_catalog.py"
+    ],
+    "start": "2026-12-26T10:35:42.191006+00:00",
+    "end": "2026-12-26T10:35:45.337639+00:00",
+    "exit": 0,
+    "log": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/final-semantic-dedupe.txt",
+    "tail": "{\n  \"mode\": \"audit\",\n  \"effective_matchable_treatments\": 170,\n  \"probable_duplicates\": 0,\n  \"pairs\": []\n}\n"
+  },
+  "evidence-keys": {
+    "command": [
+      "python",
+      "scripts/check_evidence_keys.py",
+      "research/audit-runs/daily-20261226T025949-0500-26ce5d9d"
+    ],
+    "start": "2026-12-26T10:35:42.196488+00:00",
+    "end": "2026-12-26T10:35:42.614029+00:00",
+    "exit": 0,
+    "log": "research/audit-runs/daily-20261226T025949-0500-26ce5d9d/evidence/final-evidence-keys.txt",
+    "tail": "PASS: no unredacted Google API keys.\n"
+  }
+}
