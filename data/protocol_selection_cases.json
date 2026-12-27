@@ -13059,8 +13059,8 @@
     {
       "trial_id": "korea-vaxleukin15-mammary-2026",
       "source_url": "https://www.vaxcell-bio.com/en/animal01.php",
-      "reviewed_at": "2026-11-17T14:36:50.243Z",
-      "criteria": "Current Vaxcell label: dogs only, mammary adjuvant alongside surgical standard care; lymphoma alongside chemotherapy. Commercial access through Yuhan; one product, not two options.",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Actual current manufacturer product confirms canine mammary adjuvant after surgery, lymphoma adjunct chemotherapy, approval expansion Sept 2025. Feline planned only. Commercial access, not a recruiting/funded trial; exact local prices not published.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -13217,14 +13217,55 @@
             ]
           },
           "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine mammary carcinoma after surgery",
+          "patient": {
+            "species": "Dog",
+            "country": "South Korea",
+            "cancer": "Mammary carcinoma",
+            "surgery": "Yes",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Cat mammary not approved canine product",
+          "patient": {
+            "species": "Cat",
+            "country": "South Korea",
+            "cancer": "Mammary carcinoma",
+            "surgery": "Yes",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Mammary surgery unknown requires screening",
+          "patient": {
+            "species": "Dog",
+            "country": "South Korea",
+            "cancer": "Mammary carcinoma",
+            "surgery": "I don't know",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "screen"
         }
       ],
       "selection_sha256": "133c5f595d77b0893846574f13985341622b0cafb08bdf57d748bbf63307f068",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "continue-20261109T075757-0500",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
-      "current_evidence": "research/audit-runs/resume-20261117T073957-0500/complete-protocol-reviews-0938.json"
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "current_evidence": "research/audit-runs/resume-20261117T073957-0500/complete-protocol-reviews-0938.json",
+      "previous_reviewed_at": "2026-11-17T14:36:50.243Z",
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "korea-vaxleukin15-lymphoma-2026",
@@ -16841,8 +16882,8 @@
     {
       "trial_id": "au-gamgee-personalized-mrna-vaccine",
       "source_url": "https://www.gamgee.io/trial/",
-      "reviewed_at": "2026-11-02T04:19:30.260730-05:00",
-      "criteria": "Gamgee current trial page specifically recruits Australian dogs with mast-cell cancer;other countries are waitlist only.",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Actual current sponsor Australian MCT vaccine invitation; tumor and blood sample, no public enrollment cutoff or exact site. Non-MCT and noncanine excluded; unknown path confirmation remains prescreen. No OSA cohort inferred.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -16870,11 +16911,50 @@
             "cancer": "Mast cell tumor"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Australian confirmed MCT with residual lesion",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Australian canine osteosarcoma is not published cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Australian MCT with unknown confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "Australia",
+            "cancer": "Mast cell tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "e93af5bb38c36fb439f9b8cc7f135ab59bb2a07c5a49b51b3b66e60c22fc2c4e",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "daily-20261102T030506-0500"
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "previous_reviewed_at": "2026-11-02T04:19:30.260730-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web38-03.json",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web38-03.json",
+      "full_protocol_reverified": false,
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "spain-puchol-reachglio-2026",
@@ -23595,9 +23675,9 @@
     },
     {
       "trial_id": "usa-vos-vct24005857-nasal-ect",
-      "source_url": "https://veterinaryclinicaltrials.org/s/electrochemotherapy-for-nasal-cancer-126469/",
-      "reviewed_at": "2026-11-29T03:33:00-05:00",
-      "criteria": "AVMA VCT24005857 names canine and feline nasal cancer; detailed eligibility and branch assignment remain prescreen questions.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Current exact rendered VCT24005857 canine/feline nasal malignancy, pathology and CT, no cribriform plate involvement. Registry survival exclusion contradictory; no correction or hard code, clinical screening retained. Bleomycin ECT, no funding, active end Jan 10 2029.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23631,20 +23711,57 @@
           "unknown_contains": [
             "diagnosis"
           ]
+        },
+        {
+          "name": "27 Dec 2026 independent: Feline nasal tumor candidate for prescreen",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Nasal tumor / nasal cancer",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine oral melanoma not nasal cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Feline nasal unknown diagnosis prescreen",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Nasal tumor / nasal cancer",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "20bb35e1e7f0101e37d5b5f1d8bbf167cad31a14336184706ab47f5f1bed22d6",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261129T030429-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json",
-      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json",
+      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
+      "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "usa-vos-vct24005858-bone-ect",
-      "source_url": "https://veterinaryclinicaltrials.org/s/electrochemotherapy-for-bone-cancer-419848/",
-      "reviewed_at": "2026-11-29T03:33:00-05:00",
-      "criteria": "AVMA VCT24005858 names canine and feline osteosarcoma or other bone tumor; lesion suitability requires prescreening.",
+      "source_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Current exact rendered VCT24005858 canine/feline primary/secondary bone cancer, ECT-B, active end Jan10 2029; no funding. Ambiguous QOL wording remains clinician screening; no invented hard criterion.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23678,20 +23795,57 @@
           "unknown_contains": [
             "diagnosis"
           ]
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine other bone tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other bone tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Feline lymphoma not documented bone cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine OSA unknown confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "4e628f255a8a6710fe720d8fe88937ecfddbd5a80cad3ce3ddce68983bbaa8d0",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261129T030429-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json",
-      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json",
+      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
+      "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "usa-vos-vct26005963-osa-ect-cementoplasty",
       "source_url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/",
-      "reviewed_at": "2026-11-29T03:33:00-05:00",
-      "criteria": "AVMA VCT26005963 names dogs with appendicular osteosarcoma for a limb-preserving alternative; candidacy requires prescreening.",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Current exact VCT26005963 canine appendicular OSA, ECT-B plus cementoplasty, active end Aug1 2028; projected survival >1 month, no concurrent disease; no funding, local slots not established. Registry observational classification remains cautious; test represented disease/species/anatomical eligibility only.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23736,20 +23890,60 @@
             "osa_location": "Axial — skull, spine, rib, or pelvis"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Dog appendicular OSA",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Dog axial OSA excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Dog OSA unknown anatomy and confirmation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "5b577d1deacb3121d1ba602bb2054324fd8e9116880c94dafad2fbcde67c44cf",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261129T030429-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json",
-      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json",
+      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
+      "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "usa-vos-vct25005915-pd1-get",
       "source_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/",
-      "reviewed_at": "2026-11-29T03:33:00-05:00",
-      "criteria": "AVMA VCT25005915 names dogs with metastatic cancer; tumor-specific dTERT/dHER2 allocation and eligibility remain prescreen questions.",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Current exact rendered VCT25005915 canine metastatic cancer with primary diagnosis, PD1 infusion plus dTERT/dHER2 GET, no funding; active end Jan10 2029. Inverted survival exclusion ambiguous, not encoded or silently corrected. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23794,20 +23988,60 @@
             "metastasis": "No known metastases"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine metastatic generic solid tumor potential",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "metastasis": "Confirmed metastases",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine localized generic solid tumor no metastases",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "metastasis": "No known metastases",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine generic solid tumor metastatic status unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "metastasis": "I don't know",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "fa2b3e7327bb14e547f3f9201a23639cbab9996c09398b0590b4cb3771e1d7d0",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261129T030429-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json",
-      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json",
+      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
+      "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "usa-vos-vct18004609-ect-il12",
       "source_url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/",
-      "reviewed_at": "2026-11-29T03:33:00-05:00",
-      "criteria": "AVMA VCT18004609 names dogs with primary or metastatic tumors treated by ECT plus intralesional IL-12; eligibility remains prescreened.",
+      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "criteria": "Current exact rendered VCT18004609 active through Nov 1 2027, biopsy-confirmed canine accessible primary/recurrent tumor or metastatic disease. ECT and intralesional IL12 GET; estimated survival >3 months; severe renal/cardiac disease/pregnancy excluded, details for investigator assessment; no funding. Test only represented unambiguous criteria. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23841,14 +24075,51 @@
           "unknown_contains": [
             "diagnosis"
           ]
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine generic solid tumor accessible lesion candidate for review",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "27 Dec 2026 independent: Feline generic solid tumor not canine cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "27 Dec 2026 independent: Canine generic solid tumor unknown confirmation still prescreen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review"
         }
       ],
       "selection_sha256": "2d87654097c45cea29c33328c5a493188c29a172b9520630efd9f992691b603f",
-      "full_protocol_reverified": true,
-      "primary_evidence_review_run": "daily-20261129T030429-0500",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261129T030429-0500/vos-ect-current-access.json",
-      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json"
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json",
+      "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
+      "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
+      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json",
+      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
     },
     {
       "trial_id": "csu-osa-expedited-carboplatin",
