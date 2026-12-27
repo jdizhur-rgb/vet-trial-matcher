@@ -22715,9 +22715,9 @@
     },
     {
       "trial_id": "penn-atherton-steap1-car-t-hs",
-      "source_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
-      "reviewed_at": "2026-11-23T03:26:18.251226-05:00",
-      "criteria": "Independent cases derived from current canonical source fields for penn-atherton-steap1-car-t-hs: species=Dog, disease=Histiocytic sarcoma, requires={\"confirmed\": true, \"measurable\": true}, excludes={\"current_chemo\": true}. Today's exact protocol URL decision is saved in the current protocol evidence.",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "reviewed_at": "2026-12-27T11:58:25.975944+00:00",
+      "criteria": "Independent expectations from current Penn Vet Cancer Center exact CAR-T HS listing (confirmed canine localized or disseminated HS, untreated or following failure of other therapies; STEAP1 positivity and no hemophagocytic subtype or prohibitive comorbidity; study team screening); separate retained investigator evidence requires measurable disease and no concurrent chemotherapy. Published source does not establish new consent, availability of slots or revised complication coverage; owner-prescreen remains essential. No current medical criterion changed.",
       "cases": [
         {
           "name": "23 Nov source-derived candidate",
@@ -22746,13 +22746,98 @@
             "diagnosis_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "Dec 27 newly diagnosed localized HS with measurable lesion; target expression must be screened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "localized": "Yes"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "STEAP1"
+          ]
+        },
+        {
+          "name": "Dec 27 recurrent disseminated HS following prior chemotherapy; no current chemo",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Local recurrence",
+            "chemo": "Previously received",
+            "metastasis": "Yes"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "STEAP1"
+          ]
+        },
+        {
+          "name": "Dec 27 concurrent systemic chemotherapy contradicts retained investigator eligibility",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Currently receiving"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 27 no measurable target contradicts retained investigator eligibility",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "No evidence of disease (NED)",
+            "chemo": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 27 unrelated soft tissue sarcoma not eligible for HS cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Soft tissue sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Dec 27 unknown pathology, tumor status and treatment history remain screened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "chemo": "I don't know"
+          },
+          "expected": "screen",
+          "unknown_contains": [
+            "STEAP1",
+            "measurable",
+            "current chemotherapy"
+          ]
         }
       ],
       "selection_sha256": "c589d4880af50d453d9fc69178ffde9002371ab7b345e2aadab48e742c5cdde2",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261123T030529-0500",
-      "source_visit_refreshed_this_run": false,
-      "primary_evidence_ref": "research/audit-runs/daily-20261123T030529-0500/current-protocol-web-summary.json"
+      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "source_visit_refreshed_this_run": true,
+      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/penn-cancer-center-roster.body"
     },
     {
       "trial_id": "ch-zurich-heart-base-sbrt-monitoring-2026",

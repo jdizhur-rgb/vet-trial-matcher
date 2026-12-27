@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261227T030726-0500-9b660364",
   "baseline_catalog_sha256": "704988a3b3e376a7684dd049f92c3ba199a427d7fcdf798d55f1ca65432e9200",
-  "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+  "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -724,7 +724,7 @@
     },
     {
       "record_id": "ill-osa-immuno",
-      "evaluated_at": "2026-12-27T08:14:33.463650+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -732,16 +732,35 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/research/clinical-trials/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Historical umbrella superseded by named exact OSA trials in current official roster, no separate enrollment/calendar cutoff; keep nonmatching."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.565680+00:00",
+          "completed_at": "2026-12-27T11:54:18.930316+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-master.body",
+          "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+          "bytes": 69642,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ill-osa-immuno; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "vt-osa-standard",
@@ -1136,7 +1155,7 @@
     },
     {
       "record_id": "ncsu-mammary-inspire",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": "2027-07-01",
@@ -1152,8 +1171,8 @@
         },
         "primary_url": "https://cvm.ncsu.edu/clinical-trial/inspire-therapy-for-canine-mammary-carcinoma/",
         "comparison": "future",
-        "evidence_status": "canonical_date_clock_compared_current_primary_review_pending",
-        "current_finding": "Current roster confirms INSPIRE mammary; search-only exact page suggests retained 2027-07-01, individual route held (held-routes.json); no current direct exact date read."
+        "evidence_status": "canonical_date_clock_compared_current_primary_unavailable",
+        "current_finding": "Current species roster names the exact cohort, but exact protocol/clinical flyer is held, and additional distinct AVMA targeted searches did not find independent exact cohort or date. Retain previously validated future cutoff; current exact date is a visible external gap, not renewed."
       },
       "sites": [],
       "current_attempts": [
@@ -1173,9 +1192,12 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Find separate permitted official registry/organizer exact date; preserve existing future cutoff without resetting evidence date."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/held-routes.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/targeted-search-2.txt",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/registry-alternatives-search.txt"
       ]
     },
     {
@@ -2777,7 +2799,7 @@
     },
     {
       "record_id": "ill-osa-car-t-current",
-      "evaluated_at": "2026-12-27T08:14:33.466573+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -2785,16 +2807,54 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/2026/07/30/microscopic-metastatic-disease-appendicular-osteosarcoma-dogs/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Actual historical July 2026 article describes microscopic metastatic OSA CAR-T plus oral immune activation; current exact master no longer lists that cohort. No calendar cutoff in old article; retain nonmatching, not confirmed closure."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/2026/07/30/microscopic-metastatic-disease-appendicular-osteosarcoma-dogs/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:55:52.424259+00:00",
+          "completed_at": "2026-12-27T11:55:56.244282+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-car-t-old.body",
+          "sha256": "5deb4690f7af53d3fd50712af0e40a38c77cb3691341998e3aefbbc0548c71d7",
+          "bytes": 77919,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "5deb4690f7af53d3fd50712af0e40a38c77cb3691341998e3aefbbc0548c71d7",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.565680+00:00",
+          "completed_at": "2026-12-27T11:54:18.930316+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-master.body",
+          "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+          "bytes": 69642,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ill-osa-car-t-current; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ill-osa-il12-rt-current",
@@ -3403,7 +3463,7 @@
     },
     {
       "record_id": "amc-hsa-doxo-losartan",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3411,8 +3471,8 @@
         "basis": null,
         "primary_url": "https://www.amcny.org/current-clinical-trials/combination-chemotherapy-and-immunotherapy-for-dogs-with-splenic-hemangiosarcoma/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete",
-        "current_finding": "Exact direct access challenge; no date/status inferred; new exact route hold recorded."
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Actual exact challenge, and separate AVMA query returned other distinct HSA protocols only. No exact independent recruiting date; retained status."
       },
       "sites": [],
       "current_attempts": [
@@ -3432,9 +3492,11 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Find distinct permitted official registry/organizer exact protocol; retain current matching decision."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/block2-3.txt",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/registry-alternatives-search.txt"
       ]
     },
     {
@@ -6225,7 +6287,7 @@
     },
     {
       "record_id": "ncsu-canine-sts-xcsgel",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": "2027-08-31",
@@ -6241,8 +6303,8 @@
         },
         "primary_url": "https://cvm.ncsu.edu/clinical-trial/now-recruiting-dogs-with-soft-tissue-sarcoma/",
         "comparison": "future",
-        "evidence_status": "canonical_date_clock_compared_current_primary_review_pending",
-        "current_finding": "Current roster confirms XCSgel; search-only exact page suggests retained 2027-08-31, individual route held (held-routes.json); no current direct exact date read."
+        "evidence_status": "canonical_date_clock_compared_current_primary_unavailable",
+        "current_finding": "Current species roster names the exact cohort, but exact protocol/clinical flyer is held, and additional distinct AVMA targeted searches did not find independent exact cohort or date. Retain previously validated future cutoff; current exact date is a visible external gap, not renewed."
       },
       "sites": [],
       "current_attempts": [
@@ -6262,14 +6324,17 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Find separate permitted official registry/organizer exact date; preserve existing future cutoff without resetting evidence date."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/held-routes.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/targeted-search-2.txt",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/registry-alternatives-search.txt"
       ]
     },
     {
       "record_id": "ncsu-feline-oral-pivot-c",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": "2027-12-31",
@@ -6285,8 +6350,8 @@
         },
         "primary_url": "https://cvm.ncsu.edu/clinical-trial/pivot-c-pilot-intratumoral-vaccine-therapy-for-oral-tumors-in-cats/",
         "comparison": "future",
-        "evidence_status": "canonical_date_clock_compared_current_primary_review_pending",
-        "current_finding": "Current roster confirms PIVOT-C; search-only exact page suggests retained 2027-12-31, individual route held (held-routes.json); no current direct exact date read."
+        "evidence_status": "canonical_date_clock_compared_current_primary_unavailable",
+        "current_finding": "Current species roster names the exact cohort, but exact protocol/clinical flyer is held, and additional distinct AVMA targeted searches did not find independent exact cohort or date. Retain previously validated future cutoff; current exact date is a visible external gap, not renewed."
       },
       "sites": [],
       "current_attempts": [
@@ -6306,9 +6371,12 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Find separate permitted official registry/organizer exact date; preserve existing future cutoff without resetting evidence date."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/held-routes.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/targeted-search-2.txt",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/registry-alternatives-search.txt"
       ]
     },
     {
@@ -6631,7 +6699,7 @@
     },
     {
       "record_id": "tufts-sts-fap-car-t",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6639,8 +6707,8 @@
         "basis": null,
         "primary_url": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete",
-        "current_finding": "Current Tufts exact FAP CAR-T roster title; no calendar printed; individual protocol not established."
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Current roster exact FAP CAR-T; direct prior Web unusable and native timeout. Further search did not yield a distinct exact Tufts enrollment/dated consent; UC Davis closure does not extend to Tufts."
       },
       "sites": [],
       "current_attempts": [
@@ -6656,13 +6724,28 @@
           "error": null,
           "paraphrased_finding": "Current Tufts roster lists primary lung SBRT and FAP CAR-T; no cutoff shown.",
           "digest_basis": "Saved direct Web response text, not origin HTML"
+        },
+        {
+          "url": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.374056+00:00",
+          "completed_at": "2026-12-27T11:52:34.421749+00:00",
+          "http_status": 0,
+          "stderr": "curl: (28) Connection timed out after 5001 milliseconds\n",
+          "returncode": 28,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/tufts-fap-attempt.json",
+          "sha256": "3a2c0e7b8c0d0143f4c90dc3e15575f54e403a5772227b12cf61975931921f60",
+          "error": "curl: (28) Connection timed out after 5001 milliseconds\n"
         }
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Seek distinct Tufts exact current source or permitted independent registry; do not apply completed UC Davis cohort."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/tufts-fap-attempt.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/china-tufts-search.txt"
       ]
     },
     {
@@ -6815,7 +6898,7 @@
     },
     {
       "record_id": "illinois-osa-radiation",
-      "evaluated_at": "2026-12-27T08:14:33.468076+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6823,20 +6906,77 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "October PDF now HTTP404; current exact December JEN101 has no calendar end, superseded historical row remains nonmatching. No reinterpretation of dates."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/10/JEN-101-OSA-with-RT-10-2026.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:55:56.622604+00:00",
+          "completed_at": "2026-12-27T11:56:00.517868+00:00",
+          "http_status": 404,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-osa-old.body",
+          "sha256": "ed793ef09b0011ea938671a731ec56c49549cb668b820e8c3dadf020c52a0f25",
+          "bytes": 62243,
+          "envelope": {
+            "http_status": 404,
+            "sha256": "ed793ef09b0011ea938671a731ec56c49549cb668b820e8c3dadf020c52a0f25",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/JEN-101-OSA-with-RT-10-2026xxx.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:43:14.361704+00:00",
+          "completed_at": "2026-12-27T11:43:17.184788+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/ill-osa-jen.body",
+          "sha256": "f54eba7835776ab7e92e8c8dde8381c7d74355202b479dd2506272cd5edb0596",
+          "bytes": 270792,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "f54eba7835776ab7e92e8c8dde8381c7d74355202b479dd2506272cd5edb0596",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.565680+00:00",
+          "completed_at": "2026-12-27T11:54:18.930316+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-master.body",
+          "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+          "bytes": 69642,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-osa-radiation; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "illinois-sts-surgery",
-      "evaluated_at": "2026-12-27T08:14:33.468079+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6844,20 +6984,39 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-Jen-101-alone-or-with-Hyla-for-STSxx-1.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current JEN101 surgical STS PDF: 1–5cm, confirmed, resectable, no prior RT, chemotherapy washout 3 weeks, up to $2500 toward surgery at Illinois; 14 days is participation duration, no cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-Jen-101-alone-or-with-Hyla-for-STSxx-1.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.321252+00:00",
+          "completed_at": "2026-12-27T11:52:33.314084+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-sts-surg.body",
+          "sha256": "ca7fe5fc9784a262bff1d3c6fbe20d41da7eacb072e869aad32373f16f77d205",
+          "bytes": 290574,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ca7fe5fc9784a262bff1d3c6fbe20d41da7eacb072e869aad32373f16f77d205",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-sts-surgery; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "illinois-sts-treatment",
-      "evaluated_at": "2026-12-27T08:14:33.468097+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6865,20 +7024,39 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-JEN-101-STSx.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact recurrent STS JEN101 PDF: prior excision/confirmed recurrence, >2cm, 6-week RT/chemo washout, no previous immunotherapy/steroids/Apoquel, adequate organ function; funded after eligibility; no cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-JEN-101-STSx.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.224603+00:00",
+          "completed_at": "2026-12-27T11:52:33.330557+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-sts-treat.body",
+          "sha256": "7f4e31f80305ca914440b2080fc2b810617c0eeb389e2a6f76afc4609c0db555",
+          "bytes": 290423,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7f4e31f80305ca914440b2080fc2b810617c0eeb389e2a6f76afc4609c0db555",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-sts-treatment; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "illinois-ucc-gilvetmab-epacadostat",
-      "evaluated_at": "2026-12-27T08:14:33.468101+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6886,16 +7064,35 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-Gilvetmab-Epacadostatx.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact bladder UCC PDF: cytology or BRAF+visible bladder mass, no prior chemo/RT/immunotherapy, randomized Gilvetmab ± epacadostat, covered once eligible and up to $500 Illinois protocol toxicity support. 12-month follow-up not a cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-Gilvetmab-Epacadostatx.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.667035+00:00",
+          "completed_at": "2026-12-27T11:52:39.202153+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-ucc.body",
+          "sha256": "834378df98751355b37531e37d1fef52500f1badd67cdf6f44bee0a532e3a7c2",
+          "bytes": 270605,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "834378df98751355b37531e37d1fef52500f1badd67cdf6f44bee0a532e3a7c2",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-ucc-gilvetmab-epacadostat; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "auburn-palbociclib-solid-cancers",
@@ -6989,7 +7186,7 @@
     },
     {
       "record_id": "lsu-scc-intratumoral-chemo",
-      "evaluated_at": "2026-12-27T10:37:51.269618+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6997,7 +7194,8 @@
         "basis": null,
         "primary_url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "current_finding": "Canonical SCC listing absent from actual current official roster and independently linked CCI current roster (identical raw digest); older search snippets still show protocol. Not explicit closure, do not silently reactivate/close or infer cutoff."
       },
       "sites": [],
       "current_attempts": [
@@ -7013,13 +7211,70 @@
           "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web62-03.json",
           "paraphrased_finding": "Actual LSU current master lists other cohorts but no named exact SCC; no exact recruitment or date established.",
           "digest_basis": "Digest of actual Web reader response; paraphrased observation."
+        },
+        {
+          "url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.246887+00:00",
+          "completed_at": "2026-12-27T11:52:33.932513+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/lsu-roster.body",
+          "sha256": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58",
+          "bytes": 59055,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://discover.lsu.edu/vetmed/clinical_innovation/index.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.472532+00:00",
+          "completed_at": "2026-12-27T11:54:19.113253+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/lsu-cci.body",
+          "sha256": "413c24e692c87fb32888f6d1011060fc1db173d2814443962f2116e86a27324f",
+          "bytes": 68291,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "413c24e692c87fb32888f6d1011060fc1db173d2814443962f2116e86a27324f",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://discover.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:56.124604+00:00",
+          "completed_at": "2026-12-27T11:55:00.288649+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/lsu-cci-linked-roster.body",
+          "sha256": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58",
+          "bytes": 59055,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
         }
       ],
       "matching_before": true,
       "matching_after": true,
       "processing_assessment": "executor_unfinished",
       "unperformed_steps": [
-        "Read current exact primary or permitted fallback of lsu-scc-intratumoral-chemo; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+        "Owner/clinical status discrepancy: verify if archived/paused or separate current protocol; preserve existing selection pending decision."
       ]
     },
     {
@@ -7463,7 +7718,7 @@
     },
     {
       "record_id": "utsw-vroc-melanoma-carboplatin-hifu",
-      "evaluated_at": "2026-12-27T08:14:33.468552+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7471,20 +7726,39 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact one-page Study 4 PDF image reviewed by OCR: canine naturally occurring melanoma, intratumoral vs IV carboplatin ± HIFU, owner-paid possible subsidy, no calendar cutoff; current institutional roster names master combination not Study 4 separately, do not infer slot availability."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%204.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.279543+00:00",
+          "completed_at": "2026-12-27T11:52:34.238797+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-study4.body",
+          "sha256": "203f6e5a9a913f89b202c90aa3feef83031ddc60c23502940dd2522806fba7e7",
+          "bytes": 864993,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "203f6e5a9a913f89b202c90aa3feef83031ddc60c23502940dd2522806fba7e7",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-vroc-melanoma-carboplatin-hifu; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-compassionate-advanced-unresectable",
-      "evaluated_at": "2026-12-27T08:14:33.468556+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7492,16 +7766,35 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%205.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current-linked Study 5 PDF image OCR: advanced inoperable/recurrent solid tumors outside other listed protocols, >2.5 kg, expected survival >3 weeks, owner declines SOC surgery, physician board tailoring, owner-paid possible subsidy; no published cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%205.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:29.219269+00:00",
+          "completed_at": "2026-12-27T11:52:34.211935+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-study5.body",
+          "sha256": "3ed339da8dbb0f089a5d722c32681635cdf22fcb03a79af93b937a70f93770aa",
+          "bytes": 856478,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "3ed339da8dbb0f089a5d722c32681635cdf22fcb03a79af93b937a70f93770aa",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-vroc-compassionate-advanced-unresectable; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ch-zurich-canine-meningioma-genomic-rt",
@@ -7757,7 +8050,7 @@
     },
     {
       "record_id": "fr-fregis-hepatic-dissectron-surgery-2026",
-      "evaluated_at": "2026-12-27T08:14:33.468631+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7765,16 +8058,35 @@
         "basis": null,
         "primary_url": "https://www.fregis.com/services/oncologie/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Official Frégis service currently offers Dissectron surgical treatment for canine liver tumors including hepatocellular carcinoma. Clinical treatment access not enrollment trial; no recruitment date applies."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.fregis.com/services/oncologie/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.243550+00:00",
+          "completed_at": "2026-12-27T11:52:44.258440+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/fregis-onc.body",
+          "sha256": "642ed5614d8948dddc2e50449ed71853cf123fbfb7f514e59ede696c7ca5ddd0",
+          "bytes": 279932,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "642ed5614d8948dddc2e50449ed71853cf123fbfb7f514e59ede696c7ca5ddd0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of fr-fregis-hepatic-dissectron-surgery-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ch-zurich-canine-high-grade-glioma-chemoradiation",
@@ -8383,7 +8695,7 @@
     },
     {
       "record_id": "china-dongjun-mct-new-drug-2026",
-      "evaluated_at": "2026-12-27T08:14:33.468707+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -8391,20 +8703,83 @@
         "basis": null,
         "primary_url": "https://www.caudjlab.com/newdetail.aspx?id=73",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact lab notice redirects to separately held WeChat article, not opened. Official current index available but no separate current exact cohort/date; Chinese targeted searches found same redirected announcement and institution profiles only. Keep prior cohort details and separate current evidence gap."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.232695+00:00",
+          "completed_at": "2026-12-27T11:52:45.415524+00:00",
+          "http_status": 302,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun.body",
+          "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+          "bytes": 166,
+          "envelope": {
+            "http_status": 302,
+            "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:56:40.840939+00:00",
+          "completed_at": "2026-12-27T11:56:45.215489+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-root.body",
+          "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+          "bytes": 116,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/index.aspx",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:58:48.503719+00:00",
+          "completed_at": "2026-12-27T11:58:55.161572+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-index.body",
+          "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+          "bytes": 43889,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of china-dongjun-mct-new-drug-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-redirect-hold.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/china-tufts-search.txt"
       ]
     },
     {
       "record_id": "china-dongjun-osa-new-drug-2026",
-      "evaluated_at": "2026-12-27T08:14:33.468710+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -8412,20 +8787,83 @@
         "basis": null,
         "primary_url": "https://www.caudjlab.com/newdetail.aspx?id=73",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact lab notice redirects to separately held WeChat article, not opened. Official current index available but no separate current exact cohort/date; Chinese targeted searches found same redirected announcement and institution profiles only. Keep prior cohort details and separate current evidence gap."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.232695+00:00",
+          "completed_at": "2026-12-27T11:52:45.415524+00:00",
+          "http_status": 302,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun.body",
+          "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+          "bytes": 166,
+          "envelope": {
+            "http_status": 302,
+            "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:56:40.840939+00:00",
+          "completed_at": "2026-12-27T11:56:45.215489+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-root.body",
+          "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+          "bytes": 116,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/index.aspx",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:58:48.503719+00:00",
+          "completed_at": "2026-12-27T11:58:55.161572+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-index.body",
+          "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+          "bytes": 43889,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of china-dongjun-osa-new-drug-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-redirect-hold.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/china-tufts-search.txt"
       ]
     },
     {
       "record_id": "china-dongjun-oral-scc-new-drug-2026",
-      "evaluated_at": "2026-12-27T08:14:33.468729+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -8433,15 +8871,78 @@
         "basis": null,
         "primary_url": "https://www.caudjlab.com/newdetail.aspx?id=73",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact lab notice redirects to separately held WeChat article, not opened. Official current index available but no separate current exact cohort/date; Chinese targeted searches found same redirected announcement and institution profiles only. Keep prior cohort details and separate current evidence gap."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.caudjlab.com/newdetail.aspx?id=73",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.232695+00:00",
+          "completed_at": "2026-12-27T11:52:45.415524+00:00",
+          "http_status": 302,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun.body",
+          "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+          "bytes": 166,
+          "envelope": {
+            "http_status": 302,
+            "sha256": "7fbb2b0460bcd32437579cd6738a7a0181660c060edfc68135c3fc1464724bb0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:56:40.840939+00:00",
+          "completed_at": "2026-12-27T11:56:45.215489+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-root.body",
+          "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+          "bytes": 116,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e47a615396c5fa24bf1899371db366ee22d5cb1a545cae6dfb7cfec0ab6b0036",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://www.caudjlab.com/index.aspx",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:58:48.503719+00:00",
+          "completed_at": "2026-12-27T11:58:55.161572+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-index.body",
+          "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+          "bytes": 43889,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ce637ddf2cf381a77dba516c5e4ec12cc6b00e260b9badc8f14ca481a7266db4",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of china-dongjun-oral-scc-new-drug-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/dongjun-redirect-hold.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/china-tufts-search.txt"
       ]
     },
     {
@@ -9494,7 +9995,7 @@
     },
     {
       "record_id": "illinois-sts-chlorambucil",
-      "evaluated_at": "2026-12-27T08:14:33.468915+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -9502,20 +10003,58 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Actual historical 2024 named metronomic chlorambucil STS; absent current master and no article calendar cutoff. Retain nonmatching; no reopening."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:55:52.415693+00:00",
+          "completed_at": "2026-12-27T11:55:56.284989+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-sts-old.body",
+          "sha256": "a1deb1e8110dc6086767afc0806205e78209d55032459f2f4a2e0dc2e536ef4d",
+          "bytes": 82374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "a1deb1e8110dc6086767afc0806205e78209d55032459f2f4a2e0dc2e536ef4d",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.565680+00:00",
+          "completed_at": "2026-12-27T11:54:18.930316+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-master.body",
+          "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+          "bytes": 69642,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-sts-chlorambucil; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "illinois-sts-alhydrogel",
-      "evaluated_at": "2026-12-27T08:14:33.468918+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -9523,16 +10062,54 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Actual historical 2024 named alhydrogel biodistribution STS; absent current master and no article calendar cutoff. Retain nonmatching; no reopening."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/2024/07/31/clinical-trials-for-canine-soft-tissue-sarcomas/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:55:52.415693+00:00",
+          "completed_at": "2026-12-27T11:55:56.284989+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-sts-old.body",
+          "sha256": "a1deb1e8110dc6086767afc0806205e78209d55032459f2f4a2e0dc2e536ef4d",
+          "bytes": 82374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "a1deb1e8110dc6086767afc0806205e78209d55032459f2f4a2e0dc2e536ef4d",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.illinois.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.565680+00:00",
+          "completed_at": "2026-12-27T11:54:18.930316+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-master.body",
+          "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+          "bytes": 69642,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "4840414cad2a34b44b22544d73e4a17e7678a2c668ac76116ab481481e75d550",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-sts-alhydrogel; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "umn-coed-osa-part1",
@@ -9898,7 +10475,7 @@
     },
     {
       "record_id": "ucd-liver-tae-tace",
-      "evaluated_at": "2026-12-27T08:14:33.469099+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -9906,16 +10483,35 @@
         "basis": null,
         "primary_url": "https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact StudyPages 468706 VCCT-22-005 Arm 2, TACE paid by owner, research exams/CT paid by study; published start April 1 2022 only; one-month visits not cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://studypages.com/s/assessing-a-new-technique-to-shrink-liver-tumors-in-dogs-468706/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.726965+00:00",
+          "completed_at": "2026-12-27T11:52:39.645168+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ucd-liver.body",
+          "sha256": "ce45079a0f5c32a796d78e6e8866229161825c73f6a23ba8ebae1889646433d4",
+          "bytes": 35750,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ce45079a0f5c32a796d78e6e8866229161825c73f6a23ba8ebae1889646433d4",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ucd-liver-tae-tace; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "au-uq-appendicular-osteosarcoma-vaccine",
@@ -10074,7 +10670,7 @@
     },
     {
       "record_id": "ch-zurich-oral-vinorelbine-phase1-2026",
-      "evaluated_at": "2026-12-27T08:14:33.469128+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -10082,16 +10678,35 @@
         "basis": null,
         "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact UZH current Phase I oral vinorelbine tolerability/dose-finding page, participation possible when standard therapy not possible, no calendar cutoff; maintain nonmatching safety-only scope."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/vertraeglichkeit-einer-oralen-chemotherapie-mit-vinorelbin-bei-hunden-mit-tumorerkrankung/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.250159+00:00",
+          "completed_at": "2026-12-27T11:52:45.956174+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/uzh-vinorelbine.body",
+          "sha256": "3439c92ea3d0fe586733411e036e6cc1167847f37a557d039b265fd9f112b1c0",
+          "bytes": 174604,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "3439c92ea3d0fe586733411e036e6cc1167847f37a557d039b265fd9f112b1c0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ch-zurich-oral-vinorelbine-phase1-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "tamu-feline-small-cell-gi-lymphoma-wart",
@@ -10168,7 +10783,7 @@
     },
     {
       "record_id": "csu-glioma-verdinexor-only-2026",
-      "evaluated_at": "2026-12-27T08:14:33.469139+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -10176,16 +10791,35 @@
         "basis": null,
         "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/non-surgical-chemotherapy-treatment-for-canine-brain-tumors-836628/?ref=gallery",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact CSU StudyPages 836628 IACUC6276, nonsurgical verdinexor, $700 one-time chemotherapy fee, protocol exams/labs/MRIs covered; six months follow-up not cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/s/non-surgical-chemotherapy-treatment-for-canine-brain-tumors-836628/?ref=gallery",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.203863+00:00",
+          "completed_at": "2026-12-27T11:52:43.781708+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/csu-glioma.body",
+          "sha256": "da6a3e0b24868a23661afee4c3268443217572a8e1d216661f81becf25b3e6ea",
+          "bytes": 35238,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "da6a3e0b24868a23661afee4c3268443217572a8e1d216661f81becf25b3e6ea",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-glioma-verdinexor-only-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-tvt-single-radiation-2026",
@@ -10921,7 +11555,7 @@
     },
     {
       "record_id": "mvh-hifu-doxorubicin-lymphoma",
-      "evaluated_at": "2026-12-27T08:14:33.470742+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -10929,16 +11563,35 @@
         "basis": null,
         "primary_url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact StudyPages 140763 CT-0033: HIFU target lymph node followed by five covered doxorubicin treatments, 3-4 visits in 30 days; no calendar cutoff published. Portal flags not proof of spare slots."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://studypages.com/s/advancing-non-invasive-care-for-dogs-with-lymphoma-140763/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.754004+00:00",
+          "completed_at": "2026-12-27T11:52:39.714311+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/mvh-hifu.body",
+          "sha256": "d8f32dff867a1bcb42cac2db6ea5d71a3612cecc166a451ddb0ea99b028733bc",
+          "bytes": 34441,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "d8f32dff867a1bcb42cac2db6ea5d71a3612cecc166a451ddb0ea99b028733bc",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of mvh-hifu-doxorubicin-lymphoma; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
@@ -11107,7 +11760,7 @@
     },
     {
       "record_id": "tufts-primary-pulmonary-carcinoma-sbrt",
-      "evaluated_at": "2026-12-27T11:50:26.022048+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -11115,8 +11768,8 @@
         "basis": null,
         "primary_url": "https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete",
-        "current_finding": "Institution current roster exact primary lung SBRT, individual route held; no posted end on roster; targeted VRTOG search only returned held exact protocol."
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Current roster exact primary lung carcinoma SBRT; held protocol; VRTOG and independent AVMA searches return no distinguishable exact current alternative. No direct calendar read; retain last supported status."
       },
       "sites": [],
       "current_attempts": [
@@ -11136,14 +11789,17 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Seek distinct permitted primary registry/participating site and confirm exact calendar."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/held-routes.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/targeted-search-2.txt",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/registry-alternatives-search.txt"
       ]
     },
     {
       "record_id": "illinois-osa-sbrt-dc-homing-hydrogel",
-      "evaluated_at": "2026-12-27T08:14:33.470819+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -11151,16 +11807,35 @@
         "basis": null,
         "primary_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Canine-Osteosarcoma-SBRT_trialx.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact appendicular OSA SBRT/DC hydrogel PDF: >1 year, ≥5kg, no mets/previous chemo/RT/immunotherapy, 14-day steroid/immune-modulator washout; funded study phase, owner pays pain meds/eligibility; 5-week follow-up not cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Canine-Osteosarcoma-SBRT_trialx.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.693661+00:00",
+          "completed_at": "2026-12-27T11:52:39.113724+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/ill-osa-dc.body",
+          "sha256": "a5190699a6daec2a54119004b12529c9a1e7bc3abeed287a7b2217a8675e1238",
+          "bytes": 97688,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "a5190699a6daec2a54119004b12529c9a1e7bc3abeed287a7b2217a8675e1238",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of illinois-osa-sbrt-dc-homing-hydrogel; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "nz-kvs-kv9-solid-tumor-pilot",
@@ -11683,7 +12358,7 @@
     },
     {
       "record_id": "ch-zurich-heart-base-sbrt-monitoring-2026",
-      "evaluated_at": "2026-12-27T08:14:33.470932+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -11691,16 +12366,35 @@
         "basis": null,
         "primary_url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact UZH cardiac monitoring after SBRT of heart-base tumors/chemodectoma; participation possible, prospective cardiac exams, not funded experimental tumor treatment; no calendar cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.tierspital.uzh.ch/forschungsprojekte/bestrahlung-von-herzbasistumoren/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:40.220178+00:00",
+          "completed_at": "2026-12-27T11:52:46.019242+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/uzh-heart.body",
+          "sha256": "749a6f81fe83ea92feb934c76dabc8ee004022235a2ba503039e4bdaf67a1e8c",
+          "bytes": 180203,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "749a6f81fe83ea92feb934c76dabc8ee004022235a2ba503039e4bdaf67a1e8c",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ch-zurich-heart-base-sbrt-monitoring-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "tufts-cotc034-osa-funded-amputation-2026",
@@ -12114,7 +12808,7 @@
     },
     {
       "record_id": "purdue-osa-functional-imaging-treatment-access",
-      "evaluated_at": "2026-12-27T08:14:33.470991+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -12122,20 +12816,39 @@
         "basis": null,
         "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current Purdue functional imaging cohort explicitly Actively Recruiting: long-bone confirmed OSA, no metastasis/prior therapy, anesthesia/amputation fit, exclude current immune-modifying drugs; $2000 hospital credit, no date."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.713276+00:00",
+          "completed_at": "2026-12-27T11:52:39.441451+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/purdue-osa.body",
+          "sha256": "d607fb655161f6a131aff22c36fb4860f1175d3f7efdc97e6934add4145c4e77",
+          "bytes": 63464,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "d607fb655161f6a131aff22c36fb4860f1175d3f7efdc97e6934add4145c4e77",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of purdue-osa-functional-imaging-treatment-access; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "purdue-osa-biodynamic-imaging-treatment-access",
-      "evaluated_at": "2026-12-27T08:14:33.470995+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -12143,16 +12856,35 @@
         "basis": null,
         "primary_url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current Purdue biodynamic imaging cohort explicitly Actively Recruiting: long-bone OSA (conditional nondiagnostic biopsy allowed), no metastasis/prior therapy, SOC carboplatin, $1000 hospital credit; no date."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vet.purdue.edu/wcorc/clinical-trials/canine-osteosarcoma.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.713276+00:00",
+          "completed_at": "2026-12-27T11:52:39.441451+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/purdue-osa.body",
+          "sha256": "d607fb655161f6a131aff22c36fb4860f1175d3f7efdc97e6934add4145c4e77",
+          "bytes": 63464,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "d607fb655161f6a131aff22c36fb4860f1175d3f7efdc97e6934add4145c4e77",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of purdue-osa-biodynamic-imaging-treatment-access; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ca-ovc-canine-oral-porphysome-pdt",
@@ -12623,7 +13355,7 @@
     },
     {
       "record_id": "wisc-mct-preoperative-vinblastine-2026",
-      "evaluated_at": "2026-12-27T08:14:33.471082+00:00",
+      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -12631,16 +13363,35 @@
         "basis": null,
         "primary_url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/MCT-Flyer.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact official flyer dated 10/30/2026: FNA-confirmed MCT, five visits, one chemotherapy dose/biopsy/labs/post-chemo CT/histopathology funded; no published cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2026/11/MCT-Flyer.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:52:34.737595+00:00",
+          "completed_at": "2026-12-27T11:52:39.333409+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/wisc-mct.body",
+          "sha256": "a09e1d95dfc629d541d456494f04de90230c3c24d839d0092ced66b943277f86",
+          "bytes": 367781,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "a09e1d95dfc629d541d456494f04de90230c3c24d839d0092ced66b943277f86",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-mct-preoperative-vinblastine-2026; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "purdue-melanoma-gene-electrotransfer-2026",
