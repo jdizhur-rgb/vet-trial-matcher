@@ -3719,11 +3719,11 @@
           "error": "curl: (28) Connection timed out after 5001 milliseconds\n"
         }
       ],
-      "last_route_used": "https://vet.tufts.edu/clinical-trials",
+      "last_route_used": "https://vet.tufts.edu/clinical-trials/treatment-canine-soft-tissue-sarcoma-fap-car-t-cells",
       "notes": "Read 12 discrete Tufts cards and eight exact oncology protocols. BG34 is explicitly Suspended despite live prescreen footer. Current Recruiting statuses confirmed for COTC034 funded standard amputation, SABR for lung metastases, actionable osteosarcoma, Z-007, FAP CAR-T, metastatic vaccine and observational/early detection HSA. Exact local primary pulmonary tumor SBRT held and tracked separately from SABR lung metastases. The remaining three index studies are feline chronic enteropathy, renal pathology, dermatologic RNA — out of scope.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Tufts Cummings School of Veterinary Medicine: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials | Cummings School of Veterinary Medicine Skip to main content Skip to search Cummings School of Veterinary Medicine Apply Events Faculty Give Information for Alumni Faculty Staff Students Referring Veteri 9 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vet.tufts.edu/clinical-trials": "ab7c63518cd43cf6ea04fd941d3dfeec31bc00d6b19cc2189ec7ccd4d731367a",
@@ -3736,7 +3736,7 @@
         "https://vet.tufts.edu/clinical-trials/clinical-molecular-and-immune-characterization-naturally-occurring-osteosarcoma-dogs-cotc034": "059f81cc63dace6c6c8f8dbaea2b373de3a59ee1ec4108309fc252ec36f9d7bf",
         "https://vet.tufts.edu/clinical-trials/orbit-clinical-trial-dogs-lymphoma": "3f52cc619c365aa7e176297bf7472d9e04bd285aaf21774fb742202e7eb5a10b"
       },
-      "last_run_source_finding": "Current master and eight directly readable named cancer protocols plus ORBIT read. BG34 and HSA suspended; FAP CAR-T page unavailable, SBRT lung primary exact route withheld. Other cancer cohorts match existing IDs; non-oncology enteropathy/skin excluded. Recovery revisited permitted current roster, confirms exact primary pulmonary SBRT and FAP CAR-T names; individual calendar and terms remain incomplete. Exact FAP failed native connect; distinct alternate search no current exact source; date gap external.",
+      "last_run_source_finding": "Actual earlier master and eight readable individual cancer protocols; exact lung primary SBRT held dated November18, FAP CAR-T direct Web and native failed, current targeted search gives only earlier roster and unrelated practices, not distinct current source. No independent recruitment/funding proof. Existing distinct pulmonary metastasis SABR not conflated.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web23-00.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web26-05.json",
@@ -3749,7 +3749,8 @@
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web26-12.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web26-13.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24/block2-2.txt",
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/tufts-fap-attempt.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/tufts-fap-attempt.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/tufts-sbrt-held.json"
       ],
       "last_sufficient_audit_at": "2026-12-25T11:41:00.636017+00:00",
       "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
@@ -3758,7 +3759,14 @@
         "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma"
       ],
       "prior_audit_date_at_start": "2026-12-26",
-      "last_withheld_routes": [],
+      "last_withheld_routes": [
+        {
+          "url": "https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study",
+          "restriction_url": "https://vet.tufts.edu/clinical-trials/sbrt-canine-lung-tumor-study",
+          "origin": "research/audit-runs/daily-20261118T030402-0500/public-evidence.json",
+          "observed_at": "2026-11-18T08:32:35.467984+00:00"
+        }
+      ],
       "prior_audit_timestamp_at_start": "2026-12-26T12:47:26.747631+00:00"
     },
     {
@@ -5909,10 +5917,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T12:29:47.629843+00:00",
+      "last_checked_at": "2026-12-27T14:15:04.968Z",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:e5d79c4af0372210c6bebc30ef86ff85dbbae82a9ac6a0fb9b52a54e00f42f19",
+      "content_fingerprint": "sha256:0b822b2964d3b761fa671d482649aef6b45a1793827811329bf88aec8793cb36",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
@@ -6028,22 +6036,33 @@
             "barrier": null
           },
           "barrier": null
+        },
+        {
+          "url": "https://www.ethosvet.com/news-article/leading-the-way-in-science-based-medicine-with-clinical-study-participation/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.616Z",
+          "completed_at": "2026-12-27T14:15:04.968Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ethos-news-web.json",
+          "sha256": "5b2c7e8f5fa76ba75f24446e51ce322c0a2a00cd658409dac7b3f4c102497951"
         }
       ],
-      "last_route_used": "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/",
+      "last_route_used": "https://www.ethosvet.com/news-article/leading-the-way-in-science-based-medicine-with-clinical-study-participation/",
       "notes": "Ethos Veterinary Health Clinical Studies: reviewed 3 configured current routes; readable=0, exact restrictions preserved=3. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "fingerprint_routes": {
         "https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/": "78d9f551cc62885c0819c03b18d316f90a1fdde547f7d9bc6104cc2ad96e7882",
         "https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/": "d3268a4c584ef9e314bcf6faad4926509157c767981390e5b14f2cb2648413a9",
         "https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/": "5362f5549f6d3b9b2177cc8deb9398a44f2ec24d0dd9d56618b6ae1bf960ed89",
         "https://www.coloradoanimalspecialty.com/clinical-studies": "eb9e82e12a107824b09a7ff190100f0681f3a4a0f5fb66c81e08214e6ec00bf7",
         "https://www.ethosvet.com/clinical-study/feline-large-cell-lymphoma-biomarker-sample-study/": "ef7e36e1eeeb2e7d0a6c7292c9312b198d1eac217a025369c8c173b079dfea83",
-        "https://www.ethosvet.com/clinical-study/fine-needle-aspirate-sample-study-wave-2/": "56295c7f46931f77ffea97f8e6f8c85258f15e7f09aeafaf9dab830c5c393b59"
+        "https://www.ethosvet.com/clinical-study/fine-needle-aspirate-sample-study-wave-2/": "56295c7f46931f77ffea97f8e6f8c85258f15e7f09aeafaf9dab830c5c393b59",
+        "https://www.ethosvet.com/news-article/leading-the-way-in-science-based-medicine-with-clinical-study-participation/": "5b2c7e8f5fa76ba75f24446e51ce322c0a2a00cd658409dac7b3f4c102497951"
       },
-      "last_run_source_finding": "Exact Ethos master withheld. Three exact current sample/supportive cohorts read; two held active trial exact sponsor pages absent independent named-site consent. CASE current BI705564 is not assumed same oral study; retain separate ID. Direct non-treatment sample studies confirmed no cutoff; not full roster.",
+      "last_run_source_finding": "Actual SEVO clinic announcement specifically IDEXX early detection study, not cancer-directed treatment. Prior direct exact canine and feline sample cohorts, Canalevia supportive care, and CASE source allow distinction. Master and FAQs held, no complete site roster or independent exact oral study consent.",
       "last_audit_decision_evidence": [
         "data/source_access_restrictions.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-oncology-sample.body",
@@ -6051,7 +6070,8 @@
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-canalevia.body",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/case-roster.body",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block27/ethos-feline-large-cell-lymphoma-biomarker.body",
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block27/ethos-feline-fna-mass-wave2.body"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block27/ethos-feline-fna-mass-wave2.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ethos-news-web.json"
       ],
       "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
       "last_withheld_routes": [
@@ -8341,10 +8361,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:14:17+00:00",
+      "last_checked_at": "2026-12-27T14:18:21.925Z",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:6476378cbdc07f5a8eb5babd6b2ea68c4bf4f3e65af4be9e1b505b8aa6dc6188",
+      "content_fingerprint": "sha256:a275cd5132f37615fe4e825ba42ff072ea1ec68f6cff70f4d1646ac31d390d3c",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
@@ -8385,22 +8405,55 @@
           "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-06.json",
           "paraphrased_finding": "Tool Internal Error; no substantive announcement.",
           "digest_basis": "Current Web reader result digest; observations paraphrased."
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/clinical-care-2/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.614Z",
+          "completed_at": "2026-12-27T14:15:05.185Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-care-web.json",
+          "sha256": "66848875fcec9cb1cc247f36ac8563a1d8720e3b5031eb87f275062a67a4a676"
+        },
+        {
+          "url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf#page=10",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:18:06.421Z",
+          "completed_at": "2026-12-27T14:18:06.702Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-web.json",
+          "sha256": "d5360ed10c90d34c9fec8a056d87284a0329f0736911ba6f7cae12df668ea0ad"
+        },
+        {
+          "url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:18:21.634Z",
+          "completed_at": "2026-12-27T14:18:21.925Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-dec-web.json",
+          "sha256": "ed359994b7ce3be9764bd386b5a63c6fce05a1928910fa3667397e6ae6679c3e"
         }
       ],
-      "last_route_used": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/",
+      "last_route_used": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5",
       "notes": "Penn Vet Comparative Immunotherapy Program Clinical Trials: reviewed 3 configured current routes; readable=0, exact restrictions preserved=3. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "Exact trial routes held; program overview readable; two alternate program routes returned errors. Exact Penn registry study dates read separately.",
+      "processing_complete": true,
+      "last_run_source_finding": "Actual Mason clinical care describes generic immunotherapy screening, no new specific protocol. Separate historic biosafety registrations and current Cancer Center exact patient protocol reconciled; current other comparative trial exact URLs held, no separately accessible consent.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-04.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-05.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-06.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-penn-glioma-flash-gilvetmab-2026.json",
-        "data/source_access_restrictions.json"
+        "data/source_access_restrictions.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-care-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-dec-web.json"
       ],
-      "last_check_time_basis": "actual current permitted independent Web open",
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
       "last_withheld_routes": [
         {
           "url": "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/clinical-trials/",
@@ -8422,7 +8475,13 @@
         }
       ],
       "prior_audit_date_at_start": "2026-12-26",
-      "prior_audit_timestamp_at_start": "2026-12-26T04:37:40.954986-05:00"
+      "prior_audit_timestamp_at_start": "2026-12-26T04:37:40.954986-05:00",
+      "fingerprint_routes": {
+        "https://www.vet.upenn.edu/research/research-programs/comparative-immunotherapy-program/": "0712938c1bbdb6538757efdea9d3c8ed0069e66635ce6ab365cdd9043e39107f",
+        "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/clinical-care-2/": "66848875fcec9cb1cc247f36ac8563a1d8720e3b5031eb87f275062a67a4a676",
+        "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf#page=10": "d5360ed10c90d34c9fec8a056d87284a0329f0736911ba6f7cae12df668ea0ad",
+        "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5": "ed359994b7ce3be9764bd386b5a63c6fce05a1928910fa3667397e6ae6679c3e"
+      }
     },
     {
       "id": "australia-uq-school-veterinary-clinical-trials",
@@ -9431,10 +9490,10 @@
       "master_url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
       "required_cadence": "daily",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:11:22+00:00",
+      "last_checked_at": "2026-12-27T14:18:21.925Z",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:87d5f97459f1df14728fbfb4270585273f5f76d0ea16915b49ab622154be4d6d",
+      "content_fingerprint": "sha256:b244f90e33fdecb0178ea52309d185b2d8408326c0f310f8e65d7597603fd992",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
@@ -9449,18 +9508,40 @@
           "error": null,
           "source_ref": "turn132807881view0",
           "crawl_age": "yesterday"
+        },
+        {
+          "url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf#page=10",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:18:06.421Z",
+          "completed_at": "2026-12-27T14:18:06.702Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-web.json",
+          "sha256": "d5360ed10c90d34c9fec8a056d87284a0329f0736911ba6f7cae12df668ea0ad"
+        },
+        {
+          "url": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:18:21.634Z",
+          "completed_at": "2026-12-27T14:18:21.925Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-dec-web.json",
+          "sha256": "ed359994b7ce3be9764bd386b5a63c6fce05a1928910fa3667397e6ae6679c3e"
         }
       ],
-      "last_route_used": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf#page=10",
+      "last_route_used": "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5",
       "notes": "Penn Vet Atherton Laboratory clinical trials: reviewed 1 configured current routes; readable=0, exact restrictions preserved=1. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "Exact Atherton route held; distinct 2025 IBC minutes actual but not proof of current canine anti-STEAP1 intake.",
+      "processing_complete": true,
+      "last_run_source_finding": "Actual IBC minutes Nov24 2025 registration 22-287/25-312 exact anti-STEAP1 CAR-T HS plan: cap 15, first five monotherapy and subsequent ten proposed STEAP1 mRNA-LNP addition; 22-287 initially tabled, December15 2025 approved after updated consent. Approval and historical cohort plan are not actual 2026 available slots, revised terms or current vaccine regimen. Separate current Cancer Center protocol previously read; canonical unchanged. Exact lab and investigator story held.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web59-05.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web59-05.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-ibc-dec-web.json"
       ],
-      "last_check_time_basis": "actual current Web open receipt; see crawl age and individual current review",
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
       "last_withheld_routes": [
         {
           "url": "https://www.vet.upenn.edu/research/research-laboratories/atherton-laboratory/",
@@ -9470,7 +9551,11 @@
         }
       ],
       "prior_audit_date_at_start": "2026-12-26",
-      "prior_audit_timestamp_at_start": "2026-12-26T04:37:41.278984-05:00"
+      "prior_audit_timestamp_at_start": "2026-12-26T04:37:41.278984-05:00",
+      "fingerprint_routes": {
+        "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20November%2024%2C%202025_0.pdf#page=10": "d5360ed10c90d34c9fec8a056d87284a0329f0736911ba6f7cae12df668ea0ad",
+        "https://ehrs.upenn.edu/sites/default/files/University%20of%20Pennsylvania%20IBC%20Minutes_%20December%2016%2C%202025.pdf#page=5": "ed359994b7ce3be9764bd386b5a63c6fce05a1928910fa3667397e6ae6679c3e"
+      }
     },
     {
       "id": "usa-canine-cancer-alliance-research",
@@ -9484,10 +9569,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:04:21+00:00",
+      "last_checked_at": "2026-12-27T14:16:19.335Z",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:538f6777f8d02dde2ad646c84ae11bef4aedf93ced53faffd4d1206905e79e86",
+      "content_fingerprint": "sha256:85888d9214b2d27c8be28b192058d2da8aa72ba80979badc8158dba63361397b",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
@@ -9515,24 +9600,119 @@
           "error": null,
           "source_ref": "turn435599539view0",
           "crawl_age": "yesterday"
+        },
+        {
+          "url": "https://www.ccralliance.org/new-research",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.437Z",
+          "completed_at": "2026-12-27T14:15:04.763Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-new-web.json",
+          "sha256": "f0d9e7f25aa74d0e80facc69203f51aba19c3b90d7f79dc384be5bed05488c26"
+        },
+        {
+          "url": "https://www.ccralliance.org/post/ketogenic-diet-fasting-to-help-dogs-with-cancer",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.583Z",
+          "completed_at": "2026-12-27T14:15:05.037Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-diet-web.json",
+          "sha256": "48f48e6dd003ffd17f794025dcdf3255bc68a2788fee45f7e03ed8f9b818a646"
+        },
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2023/05/Oncology-B7H3-CAR-Tcells-Study.pdf#page=1",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:17.433Z",
+          "completed_at": "2026-12-27T14:16:18.994Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-b7h3-web.json",
+          "sha256": "d947a6c0de62d564ad99c57c5193377a840e2f93586983eb6193db3800ca7354"
+        },
+        {
+          "url": "https://www.ccralliance.org/post/il-12-based-immunotherapy-for-dogs-with-soft-tissue-sarcoma",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:16.993Z",
+          "completed_at": "2026-12-27T14:16:17.435Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-il12-web.json",
+          "sha256": "9478289a8a02d313a33f1989393f3b86e9903d734bc947234cf13139ab2f3ec6"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/sites/default/files/documents/bracha_fasting_11.21.2024_as.pdf#page=2",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:17.374Z",
+          "completed_at": "2026-12-27T14:16:19.335Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-fasting-web.json",
+          "sha256": "7ad66d1035f75fac8bd673bb5429f443a10dc47db4d8169eb6737e9af4ea01e9"
+        },
+        {
+          "url": "https://vet.osu.edu/news/department-round-ups-winter-2026",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:16.594Z",
+          "completed_at": "2026-12-27T14:16:16.876Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-osu-web.json",
+          "sha256": "7ffdce1cc950d92ed00aef18adfdf22db47501aadc9c26ddacf3d80c5f0dbd0f"
+        },
+        {
+          "url": "https://vet.osu.edu/people/shay-bracha",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:16.689Z",
+          "completed_at": "2026-12-27T14:16:16.965Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-pi-web.json",
+          "sha256": "2a0144c05662aceb89ee71953eeddc0b35148263e67ec0c67b3a758cc3d244f8"
+        },
+        {
+          "url": "https://vetmed.illinois.edu/wp-content/uploads/2025/01/CARt-1-Clinical-Trial.pdf#page=1",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:16.791Z",
+          "completed_at": "2026-12-27T14:16:17.064Z",
+          "web_result": "unusable_response",
+          "error": "Internal Error on exact January 2025 PDF",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-cart-web.json",
+          "sha256": "bc0c0fc8cd737598846e702a64f5dc1864136ad39bfaee3759c2649aee6d6b95"
         }
       ],
-      "last_route_used": "https://www.ccralliance.org/research-projects",
+      "last_route_used": "https://vmc.vet.osu.edu/sites/default/files/documents/bracha_fasting_11.21.2024_as.pdf#page=2",
       "notes": "Current Canine Cancer Alliance independently records ten sites, same owner clinical pathway and EGFR/HER2, all site-specific details already associated with medvet-egfr-her2-vaccine-2026. Contemporary Santa Fe exact route is a held CAPTCHA, prior negative retained, no new addition. Fairfax city vs MedVet Cincinnati branding retained. Bellevue not listed. Current projects index also carries historical 2022 Illinois CAR-T owner flyer, date-ended 2022–2024 Missouri STS, sponsor case study and uncorroborated NCSU-pilot references. Individual primary current study cover for last cases not published. Reviewed sponsor as secondary.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Canine Cancer Alliance research and study-status pages: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Research | Canine Cancer Alliance top of page Give in Honor & Memorial Donate Projects Canine Cancer Alliance accelerates the discovery of safer and much more effective treatments for dogs with cancer. ​ By funding resea 10 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
-        "https://www.ccralliance.org/research-projects": "e1490b2227c240ecc96258908d53808a528c54dea8de76196f87029d4abfcbe0",
-        "https://www.ccralliance.org/yale-status": "32116e82f9f8246dae97dff54373d709a1d599ab38104beea057a528887d6b6c"
+        "https://www.ccralliance.org/research-projects": "ab831a94dca39e6bbaa494802bad72b5f65cb5c18fa69bb8c4fad0f98cfb85dc",
+        "https://www.ccralliance.org/yale-status": "9be075acbcb788ad0e94e393a7ce676e6067cfc2aaa681050342c3111c733522",
+        "https://www.ccralliance.org/new-research": "f0d9e7f25aa74d0e80facc69203f51aba19c3b90d7f79dc384be5bed05488c26",
+        "https://www.ccralliance.org/post/ketogenic-diet-fasting-to-help-dogs-with-cancer": "48f48e6dd003ffd17f794025dcdf3255bc68a2788fee45f7e03ed8f9b818a646",
+        "https://vetmed.illinois.edu/wp-content/uploads/2023/05/Oncology-B7H3-CAR-Tcells-Study.pdf#page=1": "d947a6c0de62d564ad99c57c5193377a840e2f93586983eb6193db3800ca7354",
+        "https://www.ccralliance.org/post/il-12-based-immunotherapy-for-dogs-with-soft-tissue-sarcoma": "9478289a8a02d313a33f1989393f3b86e9903d734bc947234cf13139ab2f3ec6",
+        "https://vmc.vet.osu.edu/sites/default/files/documents/bracha_fasting_11.21.2024_as.pdf#page=2": "7ad66d1035f75fac8bd673bb5429f443a10dc47db4d8169eb6737e9af4ea01e9",
+        "https://vet.osu.edu/news/department-round-ups-winter-2026": "7ffdce1cc950d92ed00aef18adfdf22db47501aadc9c26ddacf3d80c5f0dbd0f",
+        "https://vet.osu.edu/people/shay-bracha": "2a0144c05662aceb89ee71953eeddc0b35148263e67ec0c67b3a758cc3d244f8"
       },
-      "last_run_source_finding": "Named EGFR/HER2 trial already canonical; B7H3, MCWF, IL12 and fasting are distinct leads requiring individual primary protocol identity.",
+      "last_run_source_finding": "Actual CCA current portfolio: EGFR/HER2 previously canonical, unnamed new TLR agonist development not intake. Exact Illinois B7H3 historical 2023 PDF, current Illinois roster earlier lacks it; 2025 PDF unavailable. Missouri IL-12 source dated 2023 study period Jan2022-Jan2024, not current Illinois JEN101. Current OSU exact dated historic fasting immune-tissue endpoint PDF Aug2024, not current treatment cohort; OSU Apr2026 NK/MIC and melanoma r3LCMV match existing separate active trials. MCWF targeted search historical literature, no distinct current consent.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web55-17.json",
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web55-18.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web55-18.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-new-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-diet-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-b7h3-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-il12-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-fasting-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-osu-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-pi-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/cca-cart-web.json"
       ],
-      "last_check_time_basis": "actual current Web open receipt; see crawl age and individual current review",
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
       "prior_audit_date_at_start": "2026-12-26",
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-26T13:22:41.343745+00:00",
@@ -11910,10 +12090,10 @@
         "https://www.unleashtx.com/"
       ],
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:02:40+00:00",
+      "last_checked_at": "2026-12-27T14:15:04.918Z",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:a1c6cc7f0deb342945a07628db74f5644efceab3fc6116850f38edffd0a0532c",
+      "content_fingerprint": "sha256:d4f49ba30c63fd79a0e581d0adc383ecbfc3803d984dc1f2f63fd97f29da2a3e",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
@@ -11954,27 +12134,62 @@
           "error": null,
           "source_ref": "turn798685746view0",
           "crawl_age": "yesterday"
+        },
+        {
+          "url": "https://ardentanimalhealth.com/onco/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.583Z",
+          "completed_at": "2026-12-27T14:15:04.899Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ardent-onco-web.json",
+          "sha256": "7a0ea0be49304c7b52d716119903d8f9899deb5d75689a79d9f9fe0dad94c90a"
+        },
+        {
+          "url": "https://www.carevet.com/clinical-outcomes-showcase/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.615Z",
+          "completed_at": "2026-12-27T14:15:04.918Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ardent-carevet-web.json",
+          "sha256": "29635dcc5b993f120798924e4e228e5b2755001e4ecdbe97918b6bb331fe51c8"
+        },
+        {
+          "url": "https://www.fcvets.com/clinical-studies",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.269Z",
+          "completed_at": "2026-12-27T14:15:04.609Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-fcvets-web.json",
+          "sha256": "430703e7cfb4ac505853a8648cee26b006180eae99692be586b5c0dba4e06b08"
         }
       ],
-      "last_route_used": "https://ardentanimalhealth.com/k9-acv-checkpoint-inhibitor-trial/",
+      "last_route_used": "https://www.carevet.com/clinical-outcomes-showcase/",
       "notes": "Ardent/Unleash sponsor research page “Ongoing Clinical Trial” and old clinic card still visible after current exact AVMA says Completed and previous sponsor confirmation that recruitment ended. Same exact post-amputation Stage IIB CARBOPLATIN comparison to autologous K9-ACV/CD200AR-L, StudyPages 565406 and Confirmed VCT25005864. Preserve completed, no inference on any commercial product or other vaccine.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Ardent Animal Health K9-ACV checkpoint trial: 4 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: Clinical Trial | Ardent Animal Health Who We Are ArdentOnco Resources Events Sit. Stay. Learn. Pawsitive Tails Find a Vet Contact Us For Vets Select Page Ongoing Clinical Trial Autologous Cancer Vaccine with Checkpoint I 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
-        "https://ardentanimalhealth.com/k9-acv-checkpoint-inhibitor-trial/": "1f9559893a9dd62cdfc91635605ae84c21cd14679057cc45b0ff8c74376a1667",
-        "https://studypages.com/s/autologous-cancer-vaccine-with-checkpoint-inhibitor-for-treatment-of-canine-osteosarcoma-565406/": "3075bb19ff02baedfd876a3d0ac30fe53e45fa6ce8572e4ebdda08e09cdcde72",
-        "https://www.unleashtx.com/": "86d65feb72db79965bfec15759549357358b65b4ea5b79c1f9e26d29f485a732"
+        "https://ardentanimalhealth.com/k9-acv-checkpoint-inhibitor-trial/": "bd1616c9e8ba8151e6d63ebaa612d34e1986b1cc88164bc1f002d753c4f79db8",
+        "https://www.unleashtx.com/": "65b0b6fa7336fbf87089d46a903671054079f4539e0c386246c3f9ba65d78d6e",
+        "https://ardentanimalhealth.com/onco/": "7a0ea0be49304c7b52d716119903d8f9899deb5d75689a79d9f9fe0dad94c90a",
+        "https://www.carevet.com/clinical-outcomes-showcase/": "29635dcc5b993f120798924e4e228e5b2755001e4ecdbe97918b6bb331fe51c8",
+        "https://www.fcvets.com/clinical-studies": "430703e7cfb4ac505853a8648cee26b006180eae99692be586b5c0dba4e06b08"
       },
-      "last_run_source_finding": "K9-ACV/CD200AR-L exact partner confirms recruitment complete, concordant current canonical closed record; direct study reader shell.",
+      "last_run_source_finding": "Actual Ardent master calls K9-ACV/CD200AR-L current study but no new recruitment; actual CareVet 2026 showcase reports completed USDA enrollment; actual First Coast exact study appears under closed, matches coordinating sponsor and AVMA exact VCT25005864. No status change or reopening; actual current partner list supports prior closure.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web54-11.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web54-12.json",
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web54-13.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web54-13.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ardent-onco-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ardent-carevet-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-fcvets-web.json"
       ],
       "last_sufficient_audit_at": "2026-12-24T05:25:09.876391-05:00",
-      "last_check_time_basis": "actual current Web open receipt; see crawl age and individual current review",
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
       "prior_audit_date_at_start": "2026-12-26",
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-26T13:24:21.321009+00:00"
@@ -21582,10 +21797,10 @@
       "master_url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:14:17+00:00",
+      "last_checked_at": "2026-12-27T14:16:17.338Z",
       "last_result": "partial",
-      "content_fingerprint": "sha256:aaff04da30cfc20d92f317ed78624a9a3a94183bb9e7292139d2bb3af2ff8153",
-      "last_route_used": "https://www.vetmed.ucdavis.edu/es/node/46076",
+      "content_fingerprint": "sha256:41c93d588a0e45b89092e58a145d76027e386c20035a2d357be72f3cead7d3fd",
+      "last_route_used": "https://integrativepath.vetmed.ucdavis.edu/people/christine-toedebusch",
       "last_http_status": null,
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "notes": "Official investigator clinical-trials page found independently, exact initial request returns 403. The restriction applies to this route, not UC Davis VCCT or unrelated official trial pages.",
@@ -21615,25 +21830,60 @@
           "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-08.json",
           "paraphrased_finding": "UC Davis magazine research update, not distinct recruitment.",
           "digest_basis": "Current Web reader result digest; observations paraphrased."
+        },
+        {
+          "url": "https://behavior.vetmed.ucdavis.edu/faculty/christine-toedebusch",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.615Z",
+          "completed_at": "2026-12-27T14:15:05.011Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-pi-web.json",
+          "sha256": "9577615cf7e94de1a366306ee1793e6912310db7827d1aea65c870c6dfb0d2f2"
+        },
+        {
+          "url": "https://integrativepath.vetmed.ucdavis.edu/people/christine-toedebusch",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:17.042Z",
+          "completed_at": "2026-12-27T14:16:17.338Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-other-pi-web.json",
+          "sha256": "5e9e5afc98ca90a21954e12a6dda8d9f9addfe6c13b3d61471b1a9b209054118"
+        },
+        {
+          "url": "https://immunology.compmed.ucdavis.edu/people/christine-toedebusch",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:16.826Z",
+          "completed_at": "2026-12-27T14:16:17.123Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-immunology-web.json",
+          "sha256": "fbb4311a81423871e9e57711220589968fa8f35236dae33844c9a68a121ce1d8"
         }
       ],
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "Exact lab page held; separate official stories and CARE/PRISM cards confirm glioma work, no complete lab roster.",
+      "processing_complete": true,
+      "last_run_source_finding": "Actual PI research profiles describe comparative glioma research, genome atlas/biobanking and technology, not new named participant invitation. Distinct held lab and brain centre cannot substantiate separate intake. Existing CARE/PRISM exact cards read; separate liver RNA provenance corrected earlier, not automatically same lab intervention.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-07.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-08.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-ucd-care-canine-glioma.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-ucd-prism-canine-glioma.json",
-        "data/source_access_restrictions.json"
+        "data/source_access_restrictions.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-pi-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-other-pi-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/davis-immunology-web.json"
       ],
-      "last_check_time_basis": "actual current permitted independent Web open",
-      "fingerprint_method": "sha256 of sorted current-run direct response digests by actual URL; not proof of clinical coverage",
-      "fingerprint_routes": [
-        "https://health.ucdavis.edu/medical-school-research/news/headlines/new-uc-davis-center-seeks-better-brain-tumor-treatments-for-people-and-pets/2026/09",
-        "https://studypages.com/s/care-trial-combined-autophagy-inhibition-and-radiation-therapy-to-improve-efficacy-in-canine-glioma-353022/",
-        "https://studypages.com/s/prism-trial-precision-research-integrating-symptoms-and-molecular-biology-in-canine-glioma-788706/"
-      ],
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
+      "fingerprint_method": "sha256-current-successful-route-extraction-digests",
+      "fingerprint_routes": {
+        "https://www.vetmed.ucdavis.edu/es/node/46076": "c4cb430eb95de304ad64aeefa1f72ff3bc1134828edded72ca4b34a044a85be6",
+        "https://magazine.vetmed.ucdavis.edu/news-article-fall-2026/translating-veterinary-medicine": "e93f3d41767ff6f2205d6b92b87c963659acb9fa3ce05965b955c80e674ef0c2",
+        "https://behavior.vetmed.ucdavis.edu/faculty/christine-toedebusch": "9577615cf7e94de1a366306ee1793e6912310db7827d1aea65c870c6dfb0d2f2",
+        "https://integrativepath.vetmed.ucdavis.edu/people/christine-toedebusch": "5e9e5afc98ca90a21954e12a6dda8d9f9addfe6c13b3d61471b1a9b209054118",
+        "https://immunology.compmed.ucdavis.edu/people/christine-toedebusch": "fbb4311a81423871e9e57711220589968fa8f35236dae33844c9a68a121ce1d8"
+      },
       "last_withheld_routes": [
         {
           "url": "https://toedebuschlab.vetmed.ucdavis.edu/clinical-trials",
@@ -21864,12 +22114,12 @@
       "master_url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
       "required_cadence": "daily",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:11:23+00:00",
+      "last_checked_at": "2026-12-27T14:15:05.185Z",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
       "last_result": "partial",
       "last_http_status": null,
-      "last_route_used": "https://www.morrisanimalfoundation.org/article/new-canine-cancer-health-studies-2026",
-      "content_fingerprint": null,
+      "last_route_used": "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/clinical-care-2/",
+      "content_fingerprint": "sha256:19f34f858d5c67fca420fa568b73d2a172d755e7ae836a44525f0b2071979452",
       "last_attempts": [
         {
           "url": "https://www.morrisanimalfoundation.org/article/new-canine-cancer-health-studies-2026",
@@ -21883,18 +22133,32 @@
           "error": null,
           "source_ref": "turn812329712view0",
           "crawl_age": "2 days ago"
+        },
+        {
+          "url": "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/clinical-care-2/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.614Z",
+          "completed_at": "2026-12-27T14:15:05.185Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-care-web.json",
+          "sha256": "66848875fcec9cb1cc247f36ac8563a1d8720e3b5031eb87f275062a67a4a676"
         }
       ],
       "notes": "Morris Animal Foundation lists the funded Penn Vet project of Han-Yun Cheng starting on December 1 2026: hypofractionated radiotherapy plus gilvetmab for canine urothelial carcinoma. The foundation designates the grant active and the text proposes a study; neither is open enrollment. Two official Penn permitted rosters and two exact investigator searches have no indexed public matching owner application. Current AVMA titles were compared: no matching code discovered. Distinct from Penn completed VGS-002/anti-PD-1 monoclonal antibody alone, Illinois gilvetmab + epacadostat, CSU lapatinib + RT, Purdue systemic combination, and VSEC mogamulizumab + RT.",
       "content_sufficient": false,
-      "processing_complete": false,
-      "last_run_source_finding": "Exact grant funding confirmed, direct study route held. Prior Penn roster not evidence of enrollment in grant-defined cohort.",
+      "processing_complete": true,
+      "last_run_source_finding": "Morris current funded grant previously directly reviewed, exact study held. Actual Penn Mason clinical-care patient pathway generic, distinct Purdue and Illinois urothelial protocols not this grant. No dated Penn recruitment or exact consent for radiation+gilvetmab cohort.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web59-00.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web59-00.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/penn-care-web.json"
       ],
-      "last_check_time_basis": "actual current Web open receipt; see crawl age and individual current review",
-      "fingerprint_method": "SHA-256 of sorted exact successful source URLs and captured payload digests; transport only.",
-      "fingerprint_routes": [],
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
+      "fingerprint_method": "sha256-current-successful-route-extraction-digests",
+      "fingerprint_routes": {
+        "https://www.morrisanimalfoundation.org/article/new-canine-cancer-health-studies-2026": "c19e1cc6d354936f9f911747f76aa3c5d821fa29897227466ab028dc11dde9f8",
+        "https://www.vet.upenn.edu/research/research-laboratories/mason-immunotherapy-research-laboratory/clinical-care-2/": "66848875fcec9cb1cc247f36ac8563a1d8720e3b5031eb87f275062a67a4a676"
+      },
       "last_withheld_routes": [
         {
           "url": "https://www.morrisanimalfoundation.org/study/safety-efficacy-and-immune-response-evaluation-hypofractionated-radiation-therapy-combined",
@@ -23571,21 +23835,24 @@
       "access_restrictions": [],
       "recheck_after": null,
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T10:09:50+00:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-27T14:16:19.421Z",
+      "last_result": "reachable",
       "notes": "Official clinical trial roster; ePUSH listed by central VSH elsewhere, no current local oncology trial shown here; omission does not determine enrollment.",
       "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
-      "last_run_source_finding": "No named tumor-directed study in current list. SOLACE all-cause epistaxis may include patients with cancer but does not treat malignancy; investigate specific endpoint if necessary.",
+      "last_run_source_finding": "Actual current Premier full list and individual SOLACE sponsor/local protocol: observational hemostatic gel for all-cause nasal bleeding, including malignancy-associated epistaxis; no tumor-directed endpoint; other local studies closed or not oncology intervention. First Coast exact same non-treatment SOLACE, K9-ACV separate closed, IDEXX sampling and PUSH closed.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web58-01.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web58-01.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-solace-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ethos-solace-web.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-fcvets-web.json"
       ],
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_withheld_routes": [],
       "prior_audit_date_at_start": "2026-12-26",
       "prior_audit_timestamp_at_start": "2026-12-26T14:26:53.802224+00:00",
-      "last_check_time_basis": "actual current Web open receipt; see crawl age and individual current review",
-      "last_http_status": null,
+      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
+      "last_http_status": 200,
       "last_attempts": [
         {
           "url": "https://www.premiervets.net/clinical-studies",
@@ -23599,16 +23866,48 @@
           "error": null,
           "source_ref": "turn275304573view0",
           "crawl_age": "yesterday"
+        },
+        {
+          "url": "https://www.premiervets.net/vetigel-for-canine-epistaxis",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:17.433Z",
+          "completed_at": "2026-12-27T14:16:19.421Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-solace-web.json",
+          "sha256": "11e4aef9c4226379f28f541e4bf2ee5c7a089ec51ec0a7b2e86560017bd57db2"
+        },
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/study-of-local-administration-of-vetigel-in-canine-epistaxis-solace/",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:16:17.374Z",
+          "completed_at": "2026-12-27T14:16:19.010Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/ethos-solace-web.json",
+          "sha256": "c02d48c5ba401b99a1c41350275a356958e82ae8dd303a093a4b5a8170a75984"
+        },
+        {
+          "url": "https://www.fcvets.com/clinical-studies",
+          "method": "web_open",
+          "started_at": "2026-12-27T14:15:04.269Z",
+          "completed_at": "2026-12-27T14:15:04.609Z",
+          "web_result": "usable_primary_content",
+          "error": null,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block36/premier-fcvets-web.json",
+          "sha256": "430703e7cfb4ac505853a8648cee26b006180eae99692be586b5c0dba4e06b08"
         }
       ],
-      "last_route_used": "https://www.premiervets.net/clinical-studies",
-      "content_fingerprint": "sha256:51532cdfa8d7e6d6f1a2d6f885a15e4c6442174495c19e3513ee96f5e44444d4",
+      "last_route_used": "https://www.premiervets.net/vetigel-for-canine-epistaxis",
+      "content_fingerprint": "sha256:e40ee784d21f1cf3f12b91dad60da460f5f8729b2d18154c64bfb0d78c67ae3e",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "fingerprint_routes": {
-        "https://www.premiervets.net/clinical-studies": "9822eb55beb7dc2eadaa3886012c6d8123a639a34b9eea5bd9c7a3ef04278358",
-        "https://www.premiervets.net/vetigel-for-canine-epistaxis": "49df998e8b13bca4f2a933d5ec1d708b1d74afb17d8adf1d835d653f11dd6eda"
+        "https://www.premiervets.net/clinical-studies": "a3a780dd72c4006713ee3e3f52bf17f472ae545878b002c7aeed32403a9efda4",
+        "https://www.premiervets.net/vetigel-for-canine-epistaxis": "11e4aef9c4226379f28f541e4bf2ee5c7a089ec51ec0a7b2e86560017bd57db2",
+        "https://www.ethosdiscovery.org/clinical-study/study-of-local-administration-of-vetigel-in-canine-epistaxis-solace/": "c02d48c5ba401b99a1c41350275a356958e82ae8dd303a093a4b5a8170a75984",
+        "https://www.fcvets.com/clinical-studies": "430703e7cfb4ac505853a8648cee26b006180eae99692be586b5c0dba4e06b08"
       },
-      "last_sufficient_audit_at": "2026-12-26T14:26:53.802224+00:00"
+      "last_sufficient_audit_at": "2026-12-27T14:19:35.366420+00:00"
     },
     {
       "id": "se-evidensia-helsingborg-research",
