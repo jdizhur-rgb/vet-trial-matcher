@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Treatments & Conditions | Veterinary Oncology Services, PLLC</title>
+  <meta name="description" content="Chemotherapy, Targeted Electrochemotherapy (ECT), Gene-Electrotransfer Immunotherapy, Adoptive T-Cell Therapy, and expandable oncology condition research guides with VIN links." />
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Clinical UI), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            ui: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0b223b',
+              secondary: '#102a47',
+              dark: '#071729',
+              tint: '#eef3f8'
+            },
+            forest: {
+              DEFAULT: '#14533c',
+              hover: '#1b6b4d',
+              tint: '#edf7f2'
+            },
+            surface: {
+              border: '#dce5ee'
+            }
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(5, 18, 34, 0.30), 0 4px 12px -2px rgba(7, 23, 41, 0.16)',
+            elevated: '0 20px 44px -10px rgba(5, 18, 34, 0.42), 0 8px 20px -4px rgba(10, 40, 30, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: clip;
+    }
+    body.brand-gradient-canvas {
+      background-color: #0b223b;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(27, 107, 77, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(16, 42, 71, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(24, 92, 67, 0.42) 0%, transparent 52%),
+        linear-gradient(135deg, #091e36 0%, #0e2d4c 38%, #11463c 72%, #185c43 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    
+  </style>
+</head><body class="brand-gradient-canvas text-slate-700 font-sans antialiased selection:bg-forest/20 selection:text-navy flex flex-col">
+  <!-- ===================================================================== -->
+  <!-- SOLID-WHITE TWO-TIER STICKY HEADER & NAVIGATION                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-surface-border shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Tier 1: Enlarged Transparent Logo + Green Timeline Banner + Stacked Phone/CTA -->
+      <div class="py-2.5 sm:py-3 flex items-center justify-between gap-5">
+        <div class="flex items-center gap-5 lg:gap-7 min-w-0">
+          <a href="index.html" class="flex items-center group focus:outline-none shrink-0">
+            <img
+              src="VeterinaryOncologyServices.png"
+              alt="Veterinary Oncology Services, PLLC Logo"
+              class="h-20 sm:h-24 md:h-28 lg:h-32 w-auto object-contain"
+            />
+          </a>
+
+          <!-- Green < 24hr Intake · Treatment < 2 Weeks Banner Next to Logo -->
+          <div class="hidden md:inline-flex items-center gap-2.5 px-4 lg:px-5 py-2.5 rounded-xl bg-forest text-white shadow-sm shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 shrink-0"></span>
+            <span class="font-ui font-extrabold text-xs lg:text-sm tracking-wide whitespace-nowrap">
+              &lt; 24hr Intake &nbsp;·&nbsp; Treatment &lt; 2 Weeks
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Phone Stacked Directly on Top of Request a Consultation Button -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden sm:flex flex-col items-end gap-1.5">
+            <a
+              href="tel:8452052768"
+              class="inline-flex items-center gap-1.5 text-base font-ui font-extrabold text-navy hover:text-forest transition whitespace-nowrap"
+            >
+              <svg class="w-4 h-4 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <span>(845) 205-2768</span>
+            </a>
+
+            <a
+              href="https://form.jotform.com/oncologyvetcoordinator/intake"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition whitespace-nowrap"
+            >
+              <span>Request a Consultation ↗</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleMobileDrawer()"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-surface-border text-navy hover:bg-navy-tint transition"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Green Banner Strip (< md) -->
+      <div class="md:hidden pb-2.5">
+        <div class="w-full inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-ui font-extrabold tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-emerald-300 shrink-0"></span>
+          <span>&lt; 24hr Intake · Treatment &lt; 2 Weeks</span>
+        </div>
+      </div>
+
+      <!-- Tier 2: Spacious Centered Navigation Bar (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center justify-center flex-wrap gap-x-9 gap-y-2 py-2.5 border-t border-slate-100">
+        <a href="index.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Home</a><a href="our-philosophy.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Our Philosophy</a><a href="treatments.html" aria-current="page" class="text-base font-ui font-extrabold text-forest border-b-2 border-forest pb-1 whitespace-nowrap transition">Treatments & Conditions</a><a href="our-process.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Our Process</a><a href="locations.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Locations</a><a href="media-library.html" class="text-base font-ui font-bold text-navy hover:text-forest pb-1 border-b-2 border-transparent hover:border-forest/40 whitespace-nowrap transition">Media Library</a>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-t border-surface-border shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-5 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Home</a><a href="our-philosophy.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Our Philosophy</a><a href="treatments.html" aria-current="page" class="block px-4 py-3 rounded-xl bg-forest-tint text-forest font-ui font-extrabold text-base">Treatments & Conditions</a><a href="our-process.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Our Process</a><a href="locations.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Locations</a><a href="media-library.html" class="block px-4 py-3 rounded-xl text-navy hover:bg-navy-tint font-ui font-bold text-base transition">Media Library</a>
+        <div class="pt-3 mt-3 border-t border-slate-100 space-y-2.5">
+          <a href="tel:8452052768" class="block w-full text-center text-navy font-ui font-extrabold text-base py-2">
+            Call (845) 205-2768
+          </a>
+          <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm py-3 px-4 rounded-xl transition">
+            Request a Consultation ↗
+          </a>
+        </div>
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-ui font-bold">
+          <a href="https://www.disneyplus.com/browse/entity-618f478c-ea78-4080-9101-d8ecd8c5ef3e" target="_blank" rel="noopener noreferrer" class="text-forest hover:underline">Disney+ Animal ER Episode ↗</a>
+          <a href="https://www.youtube.com/shorts/_tzt-i9qcWg" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">Animal ER Clip (YouTube) ↗</a>
+          <a href="https://www.youtube.com/watch?v=XwAtDotH-78" target="_blank" rel="noopener noreferrer" class="text-navy hover:underline">ECT Podcast Interview (YouTube) ↗</a>
+          <a href="https://www.youtube.com/watch?v=JmF632to4HU" target="_blank" rel="noopener noreferrer" class="text-forest hover:underline">GET Clinical Demo (YouTube) ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-8 space-y-6 w-full">
+    <!-- Compact Top Intro Module -->
+    <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-5 sm:p-6 lg:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+        <div class="lg:col-span-9 space-y-2.5">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-widest text-forest">
+            MULTI-MODALITY CANCER THERAPEUTICS &amp; RESEARCH GUIDES
+          </div>
+          <h1 class="font-serif font-bold text-3xl sm:text-4xl text-navy leading-tight">
+            Treatments &amp; Conditions
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            Veterinary Oncology Services pairs localized tumor control with gentle systemic and immune-based therapies tailored around your pet’s comfort and quality of life. Review our core treatment modalities below or expand any condition category to access trusted VIN Veterinary Partner guides for preemptive research.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="#conditions-research" class="inline-flex items-center gap-1.5 border-2 border-forest text-forest hover:bg-forest hover:text-white font-ui font-bold text-sm px-4 py-2 rounded-xl transition">
+              <span>Research Conditions &amp; VIN Guides ↓</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-3">
+          <div class="aspect-[4/3] max-w-[260px] lg:max-w-none mx-auto rounded-xl overflow-hidden border border-surface-border shadow-sm">
+            <img
+              src="IMG_2044.jpg"
+              alt="Fluffy silver and cream kitten reaching out playfully on a warm wood floor"
+              class="w-full h-full object-cover object-[50%_42%]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1: OUR 4 TREATMENTS -->
+    <section id="our-treatments" class="space-y-6 scroll-mt-48">
+      <div class="px-1">
+        <div class="text-xs sm:text-sm font-ui font-extrabold uppercase tracking-widest text-emerald-300 mb-1">
+          INDIVIDUALIZED THERAPEUTIC MODALITIES
+        </div>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl text-white">
+          Our Treatments
+        </h2>
+      </div>
+
+      <!-- 1. Chemotherapy -->
+    <article class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-ui font-bold bg-navy-tint text-navy border border-navy/10">
+          Modality 01 · Gentle Systemic Protocols
+        </span>
+      </div>
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Chemotherapy</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-xl bg-navy-tint/60 border border-navy/10">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-navy mb-1.5">How it works</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Uses gentle, targeted drug protocols tailored to the specific cancer type and the pet's overall condition.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-forest-tint/75 border border-forest/15">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1.5">Key advantage</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Veterinary chemotherapy is dosed much more conservatively than human chemotherapy to preserve day-to-day comfort-fewer than 5% of pets experience any side effects under these protocols.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Targeted Electrochemotherapy (ECT) -->
+    <article class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-ui font-bold bg-forest-tint text-forest border border-forest/15">
+          Modality 02 · Non-Thermal Outpatient Procedure
+        </span>
+      </div>
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Targeted Electrochemotherapy (ECT)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-xl bg-navy-tint/60 border border-navy/10">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-navy mb-1.5">How it works</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Combines low-dose chemotherapy with localized, controlled electrical pulses delivered via proprietary probes. The electrical pulses temporarily open pores in tumor cell membranes (electroporation), allowing the chemotherapy drug to enter the cancer cells directly.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-forest-tint/75 border border-forest/15">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1.5">Key advantage</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Increases localized drug uptake inside the tumor by up to 1,000 times while sparing healthy surrounding tissue. It is an outpatient procedure particularly effective for solid tumors, oral cancers, nasal tumors, and masses in difficult-to-reach anatomical locations.
+          </p>
+        </div>
+      </div>
+
+      <!-- Podcast Discussion Callout -->
+      <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-ui font-extrabold text-navy">
+            Podcast Discussion: Targeted Electrochemotherapy in Practice
+          </div>
+          <div class="text-sm text-slate-600 mt-1">
+            Watch Dr. Impellizeri review clinical ECT probes, vascular lock, and immunotherapy combinations on the Veterinary Cancer Pioneers Podcast.
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openPodcastVideoModal()" class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-secondary text-white font-ui font-bold text-sm transition">
+            Play ECT Podcast
+          </button>
+          <a href="https://www.youtube.com/watch?v=XwAtDotH-78" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white border border-surface-border text-navy hover:text-forest font-ui font-bold text-sm transition">
+            Watch on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Gene-Electrotransfer Immunotherapy (Cancer Vaccines) -->
+    <article class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-ui font-bold bg-navy-tint text-navy border border-navy/10">
+          Modality 03 · Systemic Immune Surveillance
+        </span>
+      </div>
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Gene-Electrotransfer Immunotherapy (Cancer Vaccines)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-xl bg-navy-tint/60 border border-navy/10">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-navy mb-1.5">How it works</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Uses specialized cancer vaccines-targeting markers such as HER2, IL-12, and Telomerase-delivered via gene-electrotransfer to stimulate and train the pet's own immune system to recognize and attack cancer cells.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-forest-tint/75 border border-forest/15">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1.5">Key advantage</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Helps build systemic immune surveillance against cancer cells, making it especially valuable for preventing recurrence or managing microscopic residual disease alongside local therapies.
+          </p>
+        </div>
+      </div>
+
+      <!-- GET Demonstration Video Callout -->
+      <div class="p-5 sm:p-6 rounded-xl bg-slate-50 border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-ui font-extrabold text-navy">
+            Demonstration Video: Gene-Electrotransfer (GET) in Practice
+          </div>
+          <div class="text-sm text-slate-600 mt-0.5">
+            Watch how targeted plasmid DNA cancer vaccines are delivered gently via gene-electrotransfer in an outpatient setting.
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openGetDemoVideoModal()" class="px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm transition">
+            Play GET Demo
+          </button>
+          <a href="https://www.youtube.com/watch?v=JmF632to4HU" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white border border-surface-border text-navy hover:text-forest font-ui font-bold text-sm transition">
+            GET Clinical Demo (YouTube) ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. Adoptive T-Cell Therapy -->
+    <article class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-ui font-bold bg-forest-tint text-forest border border-forest/15">
+          Modality 04 · Personalized Cellular Therapy
+        </span>
+      </div>
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">Adoptive T-Cell Therapy</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-6 rounded-xl bg-navy-tint/60 border border-navy/10">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-navy mb-1.5">How it works</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            A personalized "living therapy" in which the patient's own T-cells (immune cells) are harvested, expanded and "supercharged" outside the body, and reinfused-sometimes paired with checkpoint inhibitors-to target and destroy cancer.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-forest-tint/75 border border-forest/15">
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1.5">Key advantage</div>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Because it utilizes the patient's own cells, there is no risk of tissue rejection, and it equips the immune system with a concentrated, targeted cellular response against the tumor.
+          </p>
+        </div>
+      </div>
+    </article>
+    </section>
+
+    <!-- PART 2: CONDITIONS TREATED — 5 EXPANDABLE DROPDOWN MENUS FOR PREEMPTIVE RESEARCH -->
+    <section id="conditions-research" class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 lg:p-10 space-y-6 scroll-mt-48">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-surface-border">
+        <div class="max-w-3xl space-y-2">
+          <div class="text-xs sm:text-sm font-ui font-extrabold uppercase tracking-widest text-forest">
+            CANINE, FELINE &amp; EXOTIC ONCOLOGY · VIN VETERINARY PARTNER GUIDES
+          </div>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-navy leading-tight">
+            Conditions Treated
+          </h2>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Open any category below to read how Dr. Impellizeri approaches each cancer type and explore veterinarian-written VIN Veterinary Partner guides for preemptive research ahead of your consultation.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="toggleAllCategoriesBtn"
+          onclick="toggleAllConditionDropdowns()"
+          class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-surface-border hover:border-navy text-navy hover:bg-navy-tint font-ui font-bold text-sm transition"
+        >
+          Expand All Categories
+        </button>
+      </div>
+
+      <!-- 5 Category Dropdown Accordions -->
+      <div id="conditionsDropdownList" class="space-y-4"></div>
+    </section>
+
+    <!-- Bottom Consultation CTA Card (Form-First, No Email / No Referral Links) -->
+    <section class="bg-white/[0.98] rounded-2xl border border-white/40 shadow-card p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:block w-20 h-20 rounded-xl overflow-hidden border border-surface-border shrink-0 shadow-sm">
+          <img
+            src="IMG_9516.jpg"
+            alt="Smiling pet parent outdoors holding her black and tan dog"
+            class="w-full h-full object-cover object-[50%_22%]"
+          />
+        </div>
+        <div>
+          <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1">
+            BEGIN YOUR PET'S CARE
+          </div>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy">
+            Ready to Discuss Your Pet's Treatment?
+          </h2>
+          <p class="text-base text-slate-600 mt-1.5 leading-relaxed">
+            Start by submitting our online consultation request form with your pet’s history so our oncology coordination team can review your case right away.
+          </p>
+        </div>
+      </div>
+      <a
+        href="https://form.jotform.com/oncologyvetcoordinator/intake"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition"
+      >
+        <span>Request a Consultation ↗</span>
+      </a>
+    </section>
+  </main>
+  <!-- ===================================================================== -->
+  <!-- 3-COLUMN BREATHABLE FOOTER (ONLY PLACE WITH REFER A PATIENT SITE-WIDE)-->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-dark/95 backdrop-blur-md text-slate-300 border-t border-white/15 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- Top Brand & CTA Banner Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-12 mb-12 border-b border-white/10">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 max-w-2xl">
+          <a href="index.html" class="inline-block shrink-0 focus:outline-none">
+            <img
+              src="VeterinaryOncologyServices.png"
+              alt="Veterinary Oncology Services, PLLC Logo"
+              class="h-20 sm:h-24 w-auto object-contain bg-white px-4 py-2.5 rounded-xl shadow-md"
+            />
+          </a>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Individualized, multi-modality pet cancer care led by Dr. Joseph A. Impellizeri, DVM, DACVIM (Oncology), MRCVS. Direct intake response within 24 hours and personalized treatment starting within 2 weeks.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+          <a
+            href="https://form.jotform.com/oncologyvetcoordinator/intake"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-forest hover:bg-forest-hover text-white font-ui font-bold text-sm px-5 py-3 rounded-xl shadow transition"
+          >
+            <span>Request a Consultation ↗</span>
+          </a>
+          <a
+            href="https://form.jotform.com/263334768107057"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-ui font-bold text-sm px-5 py-3 rounded-xl border border-white/20 transition"
+          >
+            <span>Refer a Patient ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Balanced Columns: Explore (Left) | Clinic Locations (Centered) | Legal (Right) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+        <!-- Col 1: Explore -->
+        <div class="md:col-span-3">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Explore</div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="our-philosophy.html" class="hover:text-white transition">Our Philosophy &amp; Dr. Impellizeri</a></li>
+            <li><a href="treatments.html" class="hover:text-white transition">Treatments &amp; Conditions</a></li>
+            <li><a href="our-process.html" class="hover:text-white transition">Our Process</a></li>
+            <li><a href="locations.html" class="hover:text-white transition">Locations</a></li>
+            <li><a href="media-library.html" class="hover:text-white transition">Media Library</a></li>
+            <li><a href="refer-a-patient.html" class="hover:text-white transition">Referring Vet Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Clinic Locations (Centered) -->
+        <div class="md:col-span-6 md:justify-self-center">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Clinic Locations</div>
+          <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
+            <li><strong class="text-white">Upper West Side:</strong> 700 Columbus Ave (94th–95th St), NY</li>
+            <li><strong class="text-white">Long Island City:</strong> 44-16 23rd St, NY</li>
+            <li><strong class="text-white">South Florida:</strong> Boca Raton, FL</li>
+            <li><strong class="text-white">Alaska:</strong> Anchorage, AK</li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Legal -->
+        <div class="md:col-span-3 md:justify-self-end">
+          <div class="font-ui font-extrabold text-white text-sm uppercase tracking-wider mb-5">Legal</div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li><a href="privacy-policy.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Privacy Policy</a></li>
+            <li><a href="terms.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Terms of Service</a></li>
+            <li><a href="medical-disclaimer.html" class="hover:text-white underline decoration-white/30 underline-offset-4 transition">Medical Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Direct Phone / Consultation Form Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
+        <div>&copy; 2026 Veterinary Oncology Services, PLLC. All rights reserved.</div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-ui font-semibold">
+          <a href="tel:8452052768" class="text-white hover:text-emerald-300 transition">(845) 205-2768</a>
+          <span class="text-slate-500">·</span>
+          <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-white underline transition">Request a Consultation ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Universal Modal (YouTube Players & Full Google Reviews) -->
+  <div
+    id="modalOverlay"
+    onclick="closeModal(event)"
+    class="hidden fixed inset-0 z-50 bg-navy-dark/80 backdrop-blur-sm p-4 overflow-y-auto items-center justify-center"
+  >
+    <div
+      id="modalContent"
+      onclick="event.stopPropagation()"
+      class="bg-white rounded-2xl border border-surface-border shadow-2xl max-w-3xl w-full mx-auto my-8 overflow-hidden"
+    ></div>
+  </div>
+  <script>
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobileNavDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function openYouTubeModal(videoId, eyebrow, title, watchUrl) {
+      openModal(`
+        <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-ui font-bold uppercase tracking-wider text-emerald-300">${eyebrow}</div>
+            <h3 class="font-serif font-bold text-lg sm:text-xl">${title}</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="text-2xl leading-none text-white/80 hover:text-white" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="bg-black aspect-video w-full">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/${videoId}?rel=0"
+            title="${title}"
+            frameborder="0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="p-5 bg-white flex flex-wrap items-center justify-between gap-3">
+          <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="text-sm font-ui font-bold text-navy hover:text-forest underline">
+            Open on YouTube ↗
+          </a>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-surface-border text-sm font-ui font-bold text-slate-700">
+              Close
+            </button>
+            <a href="https://form.jotform.com/oncologyvetcoordinator/intake" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-forest hover:bg-forest-hover text-white text-sm font-ui font-bold">
+              Request a Consultation ↗
+            </a>
+          </div>
+        </div>
+      `);
+    }
+
+    function openPodcastVideoModal() {
+      openYouTubeModal(
+        'XwAtDotH-78',
+        'Veterinary Cancer Pioneers Podcast · ImpriMed',
+        'Dr. Joseph Impellizeri | Targeted Electrochemotherapy in Practice',
+        'https://www.youtube.com/watch?v=XwAtDotH-78'
+      );
+    }
+
+    function openGetDemoVideoModal() {
+      openYouTubeModal(
+        'JmF632to4HU',
+        'Clinical Demonstration Video · Gene-Electrotransfer (GET)',
+        'Gene-Electrotransfer (GET) Immunotherapy in Veterinary Oncology',
+        'https://www.youtube.com/watch?v=JmF632to4HU'
+      );
+    }
+
+    function openModal(innerHtml) {
+      var overlay = document.getElementById('modalOverlay');
+      var box = document.getElementById('modalContent');
+      if (!overlay || !box) return;
+      box.innerHTML = innerHtml;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+      var overlay = document.getElementById('modalOverlay');
+      var box = document.getElementById('modalContent');
+      if (!overlay || !box) return;
+      if (e && e.target !== overlay) return;
+      box.innerHTML = '';
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+  <script>
+    var CONDITION_CATEGORIES = [
+      {
+        id: 'systemic-urothelial',
+        title: 'Systemic & Urothelial',
+        subtitle: 'Bladder Cancer (TCC) · Canine & Feline Lymphoma',
+        items: [
+          {
+            name: 'Bladder Cancer (Transitional Cell Carcinoma)',
+            badge: 'Urothelial Oncology',
+            summary: 'Urothelial / transitional cell carcinomas typically arise in the bladder trigone or urethra where complete surgical resection is anatomically impossible.',
+            approach: 'Gentle multi-agent medical regimens combining COX-2 inhibition, targeted systemic or metronomic chemotherapy, and personalized immunotherapeutic strategies to maintain urinary comfort.',
+            links: [
+              { label: 'Read VIN Guide: Transitional Cell Carcinoma (Bladder Cancer)', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951982&f5=1', style: 'vin' }
+            ]
+          },
+          {
+            name: 'Canine & Feline Lymphoma',
+            badge: 'Systemic Hematologic Care',
+            summary: 'Multicentric, gastrointestinal, and cutaneous lymphomas respond rapidly to induction therapy and benefit from immunotherapeutic consolidation.',
+            approach: 'Quality-of-life multi-agent induction or rescue protocols integrated with Telomerase (TERT) Gene-Electrotransfer DNA vaccines, PD-1 checkpoint inhibitors, and Adoptive T-Cell support.',
+            links: [
+              { label: 'Read VIN Guide: Lymphoma in Dogs', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951455', style: 'vin' },
+              { label: 'Read VIN Guide: Lymphoma in Cats', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951906', style: 'vin' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cutaneous-scar-lines',
+        title: 'Cutaneous & Scar Lines',
+        subtitle: 'Mast Cell Tumors (MCT) · Soft Tissue Sarcomas & Incomplete Surgical Scar Lines',
+        items: [
+          {
+            name: 'Mast Cell Tumors (MCT)',
+            badge: 'Cutaneous & Scar Lines',
+            summary: 'High- or low-grade mast cell tumors on distal limbs, paws, faces, or perianal sites frequently cannot be excised with wide surgical margins without risking amputation.',
+            approach: 'Outpatient Targeted Electrochemotherapy applied directly to measurable masses or post-operative narrow scar beds, paired with receptor-targeted biologics or gentle systemic protocols guided by grade and c-KIT status.',
+            links: [
+              { label: 'Read VIN Guide: Mast Cell Tumors in Dogs and Cats', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4952018', style: 'vin' }
+            ]
+          },
+          {
+            name: 'Soft Tissue Sarcomas & Incomplete Surgical Scar Lines',
+            badge: 'Scar-Line & Limb-Sparing',
+            summary: 'Canine soft tissue sarcomas and feline injection-site sarcomas extend microscopic tendrils along fascial planes, causing frequent recurrence when treated by conservative surgery alone.',
+            approach: 'Targeted Electrochemotherapy sterilizes microscopic residual tumor cells across the surgical scar bed while sparing tendons, nerves, and limb function—often paired with metronomic therapy and IL-12/TERT immunotherapy.',
+            links: [
+              { label: 'Read VIN Guide: Soft Tissue Sarcomas in Dogs', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951962', style: 'vin' },
+              { label: 'Read VIN Guide: Feline Injection-Site Sarcomas', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951408', style: 'vin' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'oral-nasal',
+        title: 'Oral & Nasal',
+        subtitle: 'Canine Oral Melanoma · Feline Oral SCC · Nasal Cavity Tumors',
+        items: [
+          {
+            name: 'Canine Oral Melanoma & Oral Masses',
+            badge: 'Jaw-Sparing Oral Oncology',
+            summary: 'Oral melanoma and gingival/labial tumors are locally aggressive and carry metastatic risk, yet disfiguring jaw resection is not the only path to local control.',
+            approach: 'Precision intra-oral Targeted Electrochemotherapy (providing immediate vascular lock to stop oral bleeding and preserve jaw anatomy) combined with Gene-Electrotransfer DNA vaccines and PD-1 checkpoint blockade.',
+            links: [
+              { label: 'Read VIN Guide: Malignant Melanoma in Dogs and Cats', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4952854&f5=1', style: 'vin' }
+            ]
+          },
+          {
+            name: 'Feline Oral Squamous Cell Carcinoma (FOSCC)',
+            badge: 'Feline Oral Oncology',
+            summary: 'Feline sublingual, gingival, and tonsillar squamous cell carcinomas require gentle, targeted intervention focused squarely on comfortable grooming and eating.',
+            approach: 'Specialized intra-oral Targeted Electrochemotherapy probes paired with anti-angiogenic medical management, multimodal comfort support, and targeted immunotherapies.',
+            links: [
+              { label: 'Read VIN Guide: Oral Squamous Cell Carcinoma in Dogs and Cats', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4952673', style: 'vin' }
+            ]
+          },
+          {
+            name: 'Nasal Cavity Tumors',
+            badge: 'Intranasal Probe Access',
+            summary: 'Intranasal carcinomas, chondrosarcomas, and lymphomas cause epistaxis and airflow obstruction inside delicate nasal passages.',
+            approach: 'Custom intranasal Targeted Electrochemotherapy electrodes deliver non-thermal localized tumor control to restore nasal airflow and reduce bleeding without weeks of daily radiation anesthesia.',
+            links: [
+              { label: 'Read VIN Guide: Nasal Cavity Tumors', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4952685&sx=333196494&n=2', style: 'vin' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bone-sarcoma',
+        title: 'Bone & Sarcoma',
+        subtitle: 'Osteosarcoma & Bone Lesions · Soft Tissue Sarcomas',
+        items: [
+          {
+            name: 'Osteosarcoma & Bone Lesions',
+            badge: 'Bone & Systemic Immunotherapy',
+            summary: 'Appendicular and axial osteosarcomas demand both localized bone pain/tumor control and proactive systemic defense against micrometastases.',
+            approach: 'Specialized bone-penetrating Targeted ECT probes (where limb-sparing or axial palliation is indicated) integrated with gentle chemotherapy, HER2/Telomerase Gene-Electrotransfer vaccines, and Adoptive T-Cell Therapy.',
+            links: [
+              { label: 'Read VIN Guide: Osteosarcoma (Bone Cancer)', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951687', style: 'vin' }
+            ]
+          },
+          {
+            name: 'Soft Tissue Sarcomas & Incomplete Surgical Scar Lines',
+            badge: 'Scar-Line & Limb-Sparing',
+            summary: 'Canine soft tissue sarcomas and feline injection-site sarcomas extend microscopic tendrils along fascial planes, causing frequent recurrence when treated by conservative surgery alone.',
+            approach: 'Targeted Electrochemotherapy sterilizes microscopic residual tumor cells across the surgical scar bed while sparing tendons, nerves, and limb function—often paired with metronomic therapy and IL-12/TERT immunotherapy.',
+            links: [
+              { label: 'Read VIN Guide: Soft Tissue Sarcomas in Dogs', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951962', style: 'vin' },
+              { label: 'Read VIN Guide: Feline Injection-Site Sarcomas', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=4951408', style: 'vin' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'avian-exotics',
+        title: 'Avian & Exotics',
+        subtitle: 'Avian, Small Mammal & Zoo/Exotic Oncology',
+        items: [
+          {
+            name: 'Avian, Small Mammal & Zoo/Exotic Oncology',
+            badge: 'Avian, Small Mammal & Zoo Species',
+            summary: 'Rabbits, ferrets, avian companions, reptiles, and zoological megavertebrates require tailored anesthesia and miniature or custom-calibrated oncology probes.',
+            approach: 'Species-adapted Targeted Electrochemotherapy and gentle medical oncology—exemplified by Dr. Impellizeri’s treatment of an Asian elephant featured on Disney+ Animal ER.',
+            links: [
+              { label: 'Read VIN Guide: Avian & Exotic Oncology Resource', url: 'https://veterinarypartner.vin.com/default.aspx?pid=19239&id=8017166&sx=333196867&n=2', style: 'vin' },
+              { label: 'Disney+ Animal ER Episode', url: 'https://www.disneyplus.com/browse/entity-618f478c-ea78-4080-9101-d8ecd8c5ef3e', style: 'forest' },
+              { label: 'Animal ER Clip (YouTube)', url: 'https://www.youtube.com/shorts/_tzt-i9qcWg', style: 'navy' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    var openConditionCategories = {};
+
+    function toggleConditionCategory(catId) {
+      openConditionCategories[catId] = !openConditionCategories[catId];
+      renderConditionDropdowns();
+    }
+
+    function toggleAllConditionDropdowns() {
+      var allOpen = CONDITION_CATEGORIES.every(function (cat) { return !!openConditionCategories[cat.id]; });
+      CONDITION_CATEGORIES.forEach(function (cat) {
+        openConditionCategories[cat.id] = !allOpen;
+      });
+      renderConditionDropdowns();
+    }
+
+    function renderConditionDropdowns() {
+      var container = document.getElementById('conditionsDropdownList');
+      if (!container) return;
+
+      var allOpen = CONDITION_CATEGORIES.every(function (cat) { return !!openConditionCategories[cat.id]; });
+      var toggleAllBtn = document.getElementById('toggleAllCategoriesBtn');
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = allOpen ? 'Collapse All Categories' : 'Expand All Categories';
+      }
+
+      container.innerHTML = CONDITION_CATEGORIES.map(function (cat) {
+        var isOpen = !!openConditionCategories[cat.id];
+        var itemsHtml = cat.items.map(function (item) {
+          var linksHtml = item.links.map(function (lnk) {
+            var cls = 'bg-white hover:bg-navy hover:text-white text-navy border border-navy/25';
+            if (lnk.style === 'forest') {
+              cls = 'bg-forest hover:bg-forest-hover text-white';
+            } else if (lnk.style === 'navy') {
+              cls = 'bg-navy hover:bg-navy-secondary text-white';
+            }
+            return `
+              <a
+                href="${lnk.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl ${cls} font-ui font-bold text-xs sm:text-sm shadow-sm transition"
+              >
+                <span>${lnk.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border border-surface-border space-y-3.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-ui font-bold bg-forest-tint text-forest border border-forest/15">
+                  ${item.badge}
+                </span>
+              </div>
+              <h4 class="font-serif font-bold text-xl sm:text-2xl text-navy leading-snug">
+                ${item.name}
+              </h4>
+              <p class="text-base text-slate-600 leading-relaxed">
+                ${item.summary}
+              </p>
+              <div class="p-4 rounded-xl bg-navy-tint/65 border border-navy/10">
+                <div class="text-xs font-ui font-extrabold uppercase tracking-wider text-forest mb-1">
+                  Veterinary Oncology Services Multi-Modality Approach
+                </div>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  ${item.approach}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                ${linksHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-2xl border ${isOpen ? 'border-forest/45 bg-forest-tint/30 shadow-sm' : 'border-surface-border bg-slate-50/75'} overflow-hidden transition">
+            <button
+              type="button"
+              onclick="toggleConditionCategory('${cat.id}')"
+              aria-expanded="${isOpen}"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/60 transition"
+            >
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-serif font-bold text-xl sm:text-2xl text-navy">${cat.title}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-ui font-bold ${isOpen ? 'bg-forest text-white' : 'bg-navy-tint text-navy'}">
+                    ${cat.items.length} ${cat.items.length === 1 ? 'Condition' : 'Conditions'}
+                  </span>
+                </div>
+                <div class="text-sm text-slate-600 font-medium">${cat.subtitle}</div>
+              </div>
+              <span class="w-10 h-10 rounded-full ${isOpen ? 'bg-forest text-white' : 'bg-white text-navy border border-surface-border'} flex items-center justify-center shrink-0 transition">
+                <svg class="w-5 h-5 transform transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-5 sm:px-6 pb-6 pt-2 space-y-4 border-t border-surface-border/70">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderConditionDropdowns);
+  </script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl504823'},{'dcenter':'p3'},{'cp_id':'11086192'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
