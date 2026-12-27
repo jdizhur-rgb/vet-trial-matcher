@@ -17,7 +17,7 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T08:13:24+00:00",
+      "last_checked_at": "2026-12-27T08:29:27.277Z",
       "last_result": "partial",
       "last_http_status": null,
       "content_fingerprint": "sha256:71a0acf68dcd29a0e5c63f427af9ceeb33619f0b48d3cb72c72e56c173318445",
@@ -101,6 +101,42 @@
           "error": "curl: (28) Connection timed out after 5002 milliseconds",
           "http_status": null,
           "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-native-01-2.json"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/",
+          "method": "direct_public_web_open",
+          "access_method": "live_browser_UI",
+          "started_at": "2026-12-27T08:27:22.790Z",
+          "completed_at": "2026-12-27T08:27:40.553Z",
+          "http_status": null,
+          "sha256": "d2e0ed55080fe9d73fc87b76646a238757bf98c23f9df51ad099f85e707a3d5f",
+          "web_result": "usable_primary_content",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-master.json",
+          "digest_basis": "structured transcription of observed rendered browser content, not origin response bytes"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1",
+          "method": "direct_public_web_open",
+          "access_method": "live_browser_UI",
+          "started_at": "2026-12-27T08:27:40.553Z",
+          "completed_at": "2026-12-27T08:28:08.844Z",
+          "http_status": null,
+          "sha256": "37ba12d403815efdb2afd454ca0207064e87492f25e39bf16f8d8bbc5f9ed1d2",
+          "web_result": "usable_primary_content",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-all-first.json",
+          "digest_basis": "structured transcription of observed rendered browser content, not origin response bytes"
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R",
+          "method": "direct_public_web_open",
+          "access_method": "live_browser_UI",
+          "started_at": "2026-12-27T08:28:09.327Z",
+          "completed_at": "2026-12-27T08:29:27.277Z",
+          "http_status": null,
+          "sha256": "091d147a4a8afb848a6066015964812cf2be5570c6575eeb25b24a27c562b4a1",
+          "web_result": "usable_primary_content",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-recruiting.json",
+          "digest_basis": "structured transcription of observed rendered browser content, not origin response bytes"
         }
       ],
       "last_route_used": "https://veterinaryclinicaltrials.org/",
@@ -139,7 +175,7 @@
         "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=40&take=20&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths&skip_similar_studies=true&search_filters%5B1%5D%5Bfilter_kind%5D=term&search_filters%5B1%5D%5Bfilter_value%5D=R&search_filters%5B1%5D%5Bfield_name%5D=studypage_status": "bfe7e02e64857803aeee6834863b9b6d9af693a2b9ed68de8440ffa53abdbdce",
         "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=0&take=20&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths&skip_similar_studies=true&search_filters%5B1%5D%5Bfilter_kind%5D=term&search_filters%5B1%5D%5Bfilter_value%5D=R&search_filters%5B1%5D%5Bfield_name%5D=studypage_status": "064dfa639c0ba6c8ec53556da45d2b9bfe63ea6dbb3f5501fa7dd96f3a56d919"
       },
-      "last_run_source_finding": "Native master and both configured feeds timed out; Web master returns iframe only; dedicated Recruiting and both feed routes inaccessible in Web. No roster, no unique VCT set or actual comparison established today.",
+      "last_run_source_finding": "Live browser access recovered. Master shows 451 oncology, 58 in dedicated Recruiting view, all 58 uniquely loaded via actual scrolling and map to exact canonical VCT codes. Four matching canonical IDs with VCT codes absent from this oncology-filtered Recruiting list; require individual exact status and field verification. First 10 all-status cards actually read; complete roster remaining. Current exact active status for ePUSH and MIMIC confirmed at registry list level; local site, date and protocol details still need individual study pages.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web-01-10.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web-01-11.json",
@@ -147,10 +183,13 @@
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web-01-13.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-native-01-0.json",
         "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-native-01-1.json",
-        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-native-01-2.json"
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-native-01-2.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-master.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-all-first.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/avma-browser-recruiting.json"
       ],
       "last_sufficient_audit_at": "2026-12-25T11:13:14.604267+00:00",
-      "last_check_time_basis": "actual current Web open or timed native request receipt; partial review, not current roster sufficiency",
+      "last_check_time_basis": "Actual timestamped live browser UI and previous direct requests; partial until all-status roster and individual protocols checked.",
       "prior_audit_date_at_start": "2026-12-26",
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-26T12:36:27.211764+00:00"
