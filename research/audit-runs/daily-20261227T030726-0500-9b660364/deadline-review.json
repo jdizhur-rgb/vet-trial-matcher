@@ -1,7 +1,7 @@
 {
   "run_id": "daily-20261227T030726-0500-9b660364",
   "baseline_catalog_sha256": "704988a3b3e376a7684dd049f92c3ba199a427d7fcdf798d55f1ca65432e9200",
-  "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
+  "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
   "rows": [
     {
       "record_id": "eu-fr-hifu-urothelial",
@@ -1359,7 +1359,7 @@
     },
     {
       "record_id": "csu-bcell-immunomod",
-      "evaluated_at": "2026-12-27T08:14:33.465204+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1367,20 +1367,63 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/safety-and-biologic-effects-of-intranodal-injection-of-a-nonspecific-immunomodulator-in-canine-b-cell-lymphoma/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact archived individual URL HTTP301 to generic current master, historical post date is not recruitment cutoff; no independent exact current enrollment found. Retain nonmatching."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/safety-and-biologic-effects-of-intranodal-injection-of-a-nonspecific-immunomodulator-in-canine-b-cell-lymphoma/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.875615+00:00",
+          "completed_at": "2026-12-27T12:05:45.603039+00:00",
+          "http_status": 301,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-bcell-immunomod-attempt.json",
+          "sha256": "a7234c583877616b1705a5df6872d4bff784b60bfe1667189ff2352f7bd82435",
+          "bytes": 0,
+          "envelope": {
+            "http_status": 301,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.852264+00:00",
+          "completed_at": "2026-12-27T12:05:46.651431+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+          "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+          "bytes": 717533,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-bcell-immunomod; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-bcell-immunomod.body.headers",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-lymphoma-appl",
-      "evaluated_at": "2026-12-27T08:14:33.465209+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1388,20 +1431,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-lymphoma-appl with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.852264+00:00",
+          "completed_at": "2026-12-27T12:05:46.651431+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+          "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+          "bytes": 717533,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/asparaginase-procarbazine-prednisone-and-lomustine-appl-for-canine-multicentric-lymphoma-2/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:56.739Z",
+          "completed_at": "2026-12-27T12:06:57.375Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+          "sha256": "92299a62aa8bbf43d817fbb7deb8cc036a36bcf2d8b1d9b7e354f2abc28225ed"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-lymphoma-appl; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-bcell-study",
-      "evaluated_at": "2026-12-27T08:14:33.465212+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1409,20 +1486,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-bcell-study with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.852264+00:00",
+          "completed_at": "2026-12-27T12:05:46.651431+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+          "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+          "bytes": 717533,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/clinical-study-for-b-cell-lymphoma-in-dogs/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:56.739Z",
+          "completed_at": "2026-12-27T12:06:57.375Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+          "sha256": "92299a62aa8bbf43d817fbb7deb8cc036a36bcf2d8b1d9b7e354f2abc28225ed"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-bcell-study; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-brain-chemo",
-      "evaluated_at": "2026-12-27T08:14:33.465240+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1430,16 +1541,35 @@
         "basis": null,
         "primary_url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact Brain Research Center verdinexor nonsurgical page, current exact IACUC6276 already reviewed separately. One-time $700, 6-month follow-up not cutoff; historic duplicate stays nonmatching."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://labs.vetmedbiosci.colostate.edu/brain-research-center/clinical-trials/canine-glioma-brain-tumor-chemotherapy-verdinexor-trial/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.866889+00:00",
+          "completed_at": "2026-12-27T12:05:47.098156+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-brain-chemo.body",
+          "sha256": "ca60ee2d3fd3021c442a4c160d48c7e6c7f870d100d5bc18709218abbe46bcae",
+          "bytes": 679024,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "ca60ee2d3fd3021c442a4c160d48c7e6c7f870d100d5bc18709218abbe46bcae",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-brain-chemo; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "oregon-lymphoma-microbiome",
@@ -1479,7 +1609,7 @@
     },
     {
       "record_id": "csu-soch-hsa",
-      "evaluated_at": "2026-12-27T08:14:33.465248+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1487,15 +1617,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-soch-hsa with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.852264+00:00",
+          "completed_at": "2026-12-27T12:05:46.651431+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+          "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+          "bytes": 717533,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/soch-scout-out-hemangiosarcoma-study/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:56.739Z",
+          "completed_at": "2026-12-27T12:06:57.375Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+          "sha256": "92299a62aa8bbf43d817fbb7deb8cc036a36bcf2d8b1d9b7e354f2abc28225ed"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-soch-hsa; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -1550,7 +1714,7 @@
     },
     {
       "record_id": "csu-mct-cryo",
-      "evaluated_at": "2026-12-27T08:14:33.465902+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1558,20 +1722,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-mct-cryo with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/cryotherapy-for-canine-mast-cell-tumors/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:57.717Z",
+          "completed_at": "2026-12-27T12:06:58.182Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+          "sha256": "0af02820da5b5d36694d1af1c0a367acbf79c49823a94cf69d312d93b9f44406"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-mct-cryo; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-mct-rt-gilvetmab",
-      "evaluated_at": "2026-12-27T08:14:33.465906+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1579,20 +1777,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-mct-rt-gilvetmab with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-radiation-therapy-and-gilvetmab-for-the-treatment-of-mast-cell-tumors-in-dogs/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:57.717Z",
+          "completed_at": "2026-12-27T12:06:58.182Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+          "sha256": "0af02820da5b5d36694d1af1c0a367acbf79c49823a94cf69d312d93b9f44406"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-mct-rt-gilvetmab; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-mct-gilvetmab-toceranib",
-      "evaluated_at": "2026-12-27T08:14:33.465910+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1600,20 +1832,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-mct-gilvetmab-toceranib with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-therapy-with-gilvetmab-and-toceranib-in-dogs-with-mast-cell-tumors/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:57.717Z",
+          "completed_at": "2026-12-27T12:06:58.182Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+          "sha256": "0af02820da5b5d36694d1af1c0a367acbf79c49823a94cf69d312d93b9f44406"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-mct-gilvetmab-toceranib; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-cotc031-solid",
-      "evaluated_at": "2026-12-27T08:14:33.465913+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1621,20 +1887,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-cotc031-solid with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/cotc031-novel-immune-therapy-for-dogs-with-lymphoma-or-solid-tumors/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:58.542Z",
+          "completed_at": "2026-12-27T12:06:59.522Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+          "sha256": "9d7f8cdc2ae1c2349bd3b44b71e28cbfdd97eba76634111a3c8fb26f02efc75e"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-cotc031-solid; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-feline-oscc-lsd1",
-      "evaluated_at": "2026-12-27T08:14:33.465917+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1642,20 +1942,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-feline-oscc-lsd1 with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:46.954261+00:00",
+          "completed_at": "2026-12-27T12:05:49.741588+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+          "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+          "bytes": 717503,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/novel-therapy-with-lsd-1-inhibitor-for-cats-with-oral-squamous-cell-carcinoma/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:58.542Z",
+          "completed_at": "2026-12-27T12:06:59.522Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+          "sha256": "9d7f8cdc2ae1c2349bd3b44b71e28cbfdd97eba76634111a3c8fb26f02efc75e"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-feline-oscc-lsd1; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "csu-sinonasal-lattice",
-      "evaluated_at": "2026-12-27T08:14:33.465920+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1663,15 +1997,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-sinonasal-lattice with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:46.954261+00:00",
+          "completed_at": "2026-12-27T12:05:49.741588+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+          "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+          "bytes": 717503,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/lattice-radiation-therapys-effect-on-the-immune-response-in-canine-sinonasal-carcinoma/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:58.542Z",
+          "completed_at": "2026-12-27T12:06:59.522Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+          "sha256": "9d7f8cdc2ae1c2349bd3b44b71e28cbfdd97eba76634111a3c8fb26f02efc75e"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-sinonasal-lattice; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -1741,7 +2109,7 @@
     },
     {
       "record_id": "csu-malignant-tram-sapan",
-      "evaluated_at": "2026-12-27T08:14:33.465929+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1749,20 +2117,54 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-malignant-tram-sapan with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/3/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:46.954261+00:00",
+          "completed_at": "2026-12-27T12:05:49.741588+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+          "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+          "bytes": 717503,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96575380f8f05965018eb6521e9cd2c71589dcb67982c067593b85e4dc155645",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/combination-trametinib-and-sapanisertib-clinical-trial-pilot-study-for-canine-mucosal-melanoma/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:59.759Z",
+          "completed_at": "2026-12-27T12:07:00.324Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+          "sha256": "3fdaa570e59a04fd9dc37373c5bc122b63c6b49009b944b20e046a91c3ea19aa"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-malignant-tram-sapan; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-feline-oscc-lsd1.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
       "record_id": "wisc-rpt-metastatic",
-      "evaluated_at": "2026-12-27T08:14:33.465933+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1770,20 +2172,39 @@
         "basis": null,
         "primary_url": "https://veterinaryclinicaltrials.org/s/combination-radiation-and-immunotherapy-for-advanced-cancer-522456/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact VCT24005789 native published study end 2027-10-30 (study start 2021-10-28), flags active/NYR but canonical AVMA Suspended. Date is not an enrollment cutoff for suspended trial; no reopen or field change."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/combination-radiation-and-immunotherapy-for-advanced-cancer-522456/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:47.423062+00:00",
+          "completed_at": "2026-12-27T12:05:52.356174+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-rpt-metastatic.body",
+          "sha256": "aead1aad5242a6896e4371c83c1dde9cd4ea08726db1de99678122c0836b8e8d",
+          "bytes": 42119,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "aead1aad5242a6896e4371c83c1dde9cd4ea08726db1de99678122c0836b8e8d",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-rpt-metastatic; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "wisc-lymphoma-half-body-rt-chop",
-      "evaluated_at": "2026-12-27T08:14:33.465937+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1791,15 +2212,19 @@
         "basis": null,
         "primary_url": "https://uwveterinarycare.wisc.edu/veterinary-clinical-studies/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact official master held; additional named CHOP and investigator searches did not yield a distinct current enrollment announcement, only already known historical/current record. Retain last supported status, current cutoff unavailable."
       },
       "sites": [],
       "current_attempts": [],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-lymphoma-half-body-rt-chop; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-lymphoma-half-body-rt-chop-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/lsu-wisc-ethos-search.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-mimic-extra-search.json"
       ]
     },
     {
@@ -1855,7 +2280,7 @@
     },
     {
       "record_id": "wisc-osa-flash-radiotherapy",
-      "evaluated_at": "2026-12-27T08:14:33.466445+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1863,20 +2288,64 @@
         "basis": null,
         "primary_url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/10/FLASH-flyer-editable.docx",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact consent held. Independent research news route HTTP404; sponsor grant 03400-A active through 2027-01-31 is a research grant, not an enrollment cutoff; no current exact alternative consent found. Keep documented prior status."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://medphysics.wisc.edu/news/first-of-its-kind-flash-radiation-therapy-trial-begins-at-uw-madison/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:08:34.954967+00:00",
+          "completed_at": "2026-12-27T12:08:38.804542+00:00",
+          "http_status": 404,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-physics-flash.body",
+          "sha256": "072dfb6680c5443e57fc34c11f6fcd16846f68168f68cf963bdc71d23f238310",
+          "bytes": 221484,
+          "envelope": {
+            "http_status": 404,
+            "sha256": "072dfb6680c5443e57fc34c11f6fcd16846f68168f68cf963bdc71d23f238310",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://www.akcchf.org/grant-directory/03400-a/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:12:31.899538+00:00",
+          "completed_at": "2026-12-27T12:12:37.405165+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-flash-grant.body",
+          "sha256": "3abc2ad85af4e11aa812343fe483259d5ac5e1c6144922d551cc3c2045e73452",
+          "bytes": 308602,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "3abc2ad85af4e11aa812343fe483259d5ac5e1c6144922d551cc3c2045e73452",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-osa-flash-radiotherapy; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-osa-flash-radiotherapy-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-physics-flash-attempt.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-flash-grant.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-participant-wisc-search.json"
       ]
     },
     {
       "record_id": "wisc-ctla4",
-      "evaluated_at": "2026-12-27T08:14:33.466450+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1884,20 +2353,44 @@
         "basis": null,
         "primary_url": "https://www.vetmed.wisc.edu/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical 2024 independent university newsletter route HTTP404, search returned historical study but no current exact trial or cutoff; keep nonmatching."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.vetmed.wisc.edu/wp-content/uploads/2024/08/Alumni-E-News-MayJune-2024.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:59.067886+00:00",
+          "completed_at": "2026-12-27T12:06:03.806081+00:00",
+          "http_status": 404,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-ctla4-old.body",
+          "sha256": "69ca9fc9c513f11f190e00d24052bdb456dd9105cb229f4d1579e65a2192e874",
+          "bytes": 769032,
+          "envelope": {
+            "http_status": 404,
+            "sha256": "69ca9fc9c513f11f190e00d24052bdb456dd9105cb229f4d1579e65a2192e874",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-ctla4; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-ctla4-old-attempt.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/search-specific.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-mimic-extra-search.json"
       ]
     },
     {
       "record_id": "ethos-gilvetmab-melanoma",
-      "evaluated_at": "2026-12-27T08:14:33.466454+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1905,20 +2398,23 @@
         "basis": null,
         "primary_url": "https://www.ethosvet.com/clinical-study/melanoma-treatment-study/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact sponsor route held; separate named Metropolitan, Summit, VSH searches yielded same held invitation, no distinct current exact site consent or date. Retain prior support, no refreshed clinical date."
       },
       "sites": [],
       "current_attempts": [],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-gilvetmab-melanoma; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-gilvetmab-melanoma-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-participant-wisc-search.json"
       ]
     },
     {
       "record_id": "ethos-bcell-oral",
-      "evaluated_at": "2026-12-27T08:14:33.466458+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1926,15 +2422,39 @@
         "basis": null,
         "primary_url": "https://www.ethosvet.com/clinical-study/canine-b-cell-lymphoma-study/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact held Ethos protocol. Distinct CASE roster names BI705564 but does not identify same Ethos oral study (separate protocol/weight and site scope); other named participant searches no distinct exact consent. No current date, no merge."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.coloradoanimalspecialty.com/clinical-studies",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:08:34.913739+00:00",
+          "completed_at": "2026-12-27T12:08:38.368577+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/case-roster.body",
+          "sha256": "eb9e82e12a107824b09a7ff190100f0681f3a4a0f5fb66c81e08214e6ec00bf7",
+          "bytes": 298353,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "eb9e82e12a107824b09a7ff190100f0681f3a4a0f5fb66c81e08214e6ec00bf7",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-bcell-oral; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-bcell-oral-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/case-roster.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-participant-wisc-search.json"
       ]
     },
     {
@@ -1990,7 +2510,7 @@
     },
     {
       "record_id": "ethos-oncology-sample",
-      "evaluated_at": "2026-12-27T08:14:33.466466+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -1998,20 +2518,39 @@
         "basis": null,
         "primary_url": "https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current direct sample collection for diagnostic testing (healthy/nononcologic plus cancer cases), no anticancer treatment and no date."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosvet.com/clinical-study/canine-oncology-sample-study/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.863150+00:00",
+          "completed_at": "2026-12-27T12:05:54.151760+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-oncology-sample.body",
+          "sha256": "78d9f551cc62885c0819c03b18d316f90a1fdde547f7d9bc6104cc2ad96e7882",
+          "bytes": 47688,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "78d9f551cc62885c0819c03b18d316f90a1fdde547f7d9bc6104cc2ad96e7882",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-oncology-sample; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ethos-epi-lymphoma-sample",
-      "evaluated_at": "2026-12-27T08:14:33.466469+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -2019,20 +2558,39 @@
         "basis": null,
         "primary_url": "https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current blood and punch biopsy sampling for genetic basis; no treatment and no cutoff."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosvet.com/clinical-study/canine-epitheliotropic-lymphosarcoma-sample-collection-study/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:52.172029+00:00",
+          "completed_at": "2026-12-27T12:05:54.189196+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-epi-lymphoma-sample.body",
+          "sha256": "d3268a4c584ef9e314bcf6faad4926509157c767981390e5b14f2cb2648413a9",
+          "bytes": 45944,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "d3268a4c584ef9e314bcf6faad4926509157c767981390e5b14f2cb2648413a9",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-epi-lymphoma-sample; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ethos-canalevia",
-      "evaluated_at": "2026-12-27T08:14:33.466473+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -2040,16 +2598,35 @@
         "basis": null,
         "primary_url": "https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current supportive chemo-associated diarrhea study, one visit/daily monitoring, no anticancer intervention/date."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosvet.com/clinical-study/canalevia-real-world-data-study/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:54.854465+00:00",
+          "completed_at": "2026-12-27T12:05:57.392623+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-canalevia.body",
+          "sha256": "5362f5549f6d3b9b2177cc8deb9398a44f2ec24d0dd9d56618b6ae1bf960ed89",
+          "bytes": 46174,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "5362f5549f6d3b9b2177cc8deb9398a44f2ec24d0dd9d56618b6ae1bf960ed89",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-canalevia; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "bluepearl-hsa-paccal",
@@ -2778,7 +3355,7 @@
     },
     {
       "record_id": "ut-thyroid-function-carcinoma",
-      "evaluated_at": "2026-12-27T08:14:33.466570+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -2786,16 +3363,54 @@
         "basis": null,
         "primary_url": "https://vetmed.tennessee.edu/research/clinical-trials/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Current March 30 2026 official PDF: single hormone blood draw, sampling/shipping/analysis covered, no tumor treatment, no cutoff. Current university roster marks Recruiting."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.tennessee.edu/wp-content/uploads/sites/4/UTCVM_ONC-CLINICAL-TRIAL_Thyroid-in-Dogs4.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:59.054442+00:00",
+          "completed_at": "2026-12-27T12:06:02.479290+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/tenn-thyroid-pdf.body",
+          "sha256": "8383a1b7226e2f8bec662a4b795db20e4e73b62d7c7f468e637f2c456abe5e02",
+          "bytes": 307138,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "8383a1b7226e2f8bec662a4b795db20e4e73b62d7c7f468e637f2c456abe5e02",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmed.tennessee.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:09:40.589417+00:00",
+          "completed_at": "2026-12-27T12:09:45.435064+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/tenn-roster.body",
+          "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+          "bytes": 348090,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ut-thyroid-function-carcinoma; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ill-osa-car-t-current",
@@ -3022,7 +3637,7 @@
     },
     {
       "record_id": "csu-glioma-spi",
-      "evaluated_at": "2026-12-27T08:14:33.466593+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3030,15 +3645,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/glioma-tumor/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-glioma-spi with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_condition/glioma-tumor/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.269836+00:00",
+          "completed_at": "2026-12-27T12:05:53.879165+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-glioma-spi.body",
+          "sha256": "d9746ada5f2abccc9209e4cddceea60e06ca52116015f850f8e6fc200bdef835",
+          "bytes": 701224,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "d9746ada5f2abccc9209e4cddceea60e06ca52116015f850f8e6fc200bdef835",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/stress-protein-inhibitor-spi-for-glioma-treatment/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:59.759Z",
+          "completed_at": "2026-12-27T12:07:00.324Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+          "sha256": "3fdaa570e59a04fd9dc37373c5bc122b63c6b49009b944b20e046a91c3ea19aa"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-glioma-spi; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-glioma-spi.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -3126,7 +3775,7 @@
     },
     {
       "record_id": "csu-brain-barc",
-      "evaluated_at": "2026-12-27T08:14:33.466616+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3134,15 +3783,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/neurology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-brain-barc with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/neurology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:45.822521+00:00",
+          "completed_at": "2026-12-27T12:05:49.938062+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-brain-barc.body",
+          "sha256": "c955ca0263581b923a367376d86590d472e29041813c2537c2b6525eb7b12234",
+          "bytes": 716692,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "c955ca0263581b923a367376d86590d472e29041813c2537c2b6525eb7b12234",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/biorepository-and-advanced-research-in-brain-cancer-barc/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:59.759Z",
+          "completed_at": "2026-12-27T12:07:00.324Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+          "sha256": "3fdaa570e59a04fd9dc37373c5bc122b63c6b49009b944b20e046a91c3ea19aa"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-brain-barc; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-12.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-brain-barc.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -3272,7 +3955,7 @@
     },
     {
       "record_id": "csu-doxorubicin-observational",
-      "evaluated_at": "2026-12-27T08:14:33.466629+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3280,15 +3963,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-doxorubicin-observational with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/dogs-scheduled-to-receive-doxorubicin-chemotherapy/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:57.717Z",
+          "completed_at": "2026-12-27T12:06:58.182Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+          "sha256": "0af02820da5b5d36694d1af1c0a367acbf79c49823a94cf69d312d93b9f44406"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-doxorubicin-observational; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-4.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -3358,7 +4075,7 @@
     },
     {
       "record_id": "ut-aml-genetics",
-      "evaluated_at": "2026-12-27T08:14:33.466635+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3366,20 +4083,39 @@
         "basis": null,
         "primary_url": "https://vetmed.tennessee.edu/research/clinical-trials/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Current exact named AML genomics entry lists Not Recruiting; no calendar cutoff or completion date, historical non-treatment retained."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.tennessee.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:09:40.589417+00:00",
+          "completed_at": "2026-12-27T12:09:45.435064+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/tenn-roster.body",
+          "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+          "bytes": 348090,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ut-aml-genetics; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ut-fluorocoxib-bladder",
-      "evaluated_at": "2026-12-27T08:14:33.466638+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3387,16 +4123,35 @@
         "basis": null,
         "primary_url": "https://vetmed.tennessee.edu/research/clinical-trials/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Current roster optical imaging agent for naturally occurring tumors is Not Recruiting; prior bladder evidence remains historical, no new calendar date or inferred scope."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmed.tennessee.edu/research/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:09:40.589417+00:00",
+          "completed_at": "2026-12-27T12:09:45.435064+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/tenn-roster.body",
+          "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+          "bytes": 348090,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "96a1848f1233574321c74cbf86a0b3440d6680ba6d36ec2aad7d3c7a47b55d97",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ut-fluorocoxib-bladder; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "mizzou-osa-carboplatin-timing",
@@ -3849,7 +4604,7 @@
     },
     {
       "record_id": "utsw-feline-brain-cancer-current",
-      "evaluated_at": "2026-12-27T08:14:33.466747+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -3857,16 +4612,73 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Current brochure exact Study 6 and 7 cancer intervention explicitly dogs, confirmed primary/recurrent glioma; other brain tumors possible screening; generic companion animal heading does not establish feline cohort. No feline cutoff or reactivation."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.350768+00:00",
+          "completed_at": "2026-12-27T11:54:19.153249+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-master.body",
+          "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+          "bytes": 32374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%206.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.585986+00:00",
+          "completed_at": "2026-12-27T11:54:19.451089+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-study6.body",
+          "sha256": "01ab4d5db138008fad3c50d97901958fc4663faafbb993d68193c81bb0759945",
+          "bytes": 821450,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "01ab4d5db138008fad3c50d97901958fc4663faafbb993d68193c81bb0759945",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%207.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:56.159038+00:00",
+          "completed_at": "2026-12-27T11:55:00.119636+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-study7.body",
+          "sha256": "0e9ecb700e277b0d4a5893d88b1cd27f60859f6c1c0b39b180d259e781eb5129",
+          "bytes": 862131,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "0e9ecb700e277b0d4a5893d88b1cd27f60859f6c1c0b39b180d259e781eb5129",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-feline-brain-cancer-current; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "csu-barc-feline-brain",
@@ -4276,7 +5088,7 @@
     },
     {
       "record_id": "wisc-feline-pevonedistat",
-      "evaluated_at": "2026-12-27T08:14:33.466825+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4284,15 +5096,60 @@
         "basis": null,
         "primary_url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2025/08/Sept-2025-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Both old brochure and exact independent poster redirect to separately held current routes. Targeted search only copies preserved historical safety study, no distinct current cutoff; no reactivation."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2025/08/Sept-2025-Small-Animal-Patients-Needed-for-Clinical-Studies.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.669277+00:00",
+          "completed_at": "2026-12-27T12:05:54.354538+00:00",
+          "http_status": 301,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-feline-pevonedistat-attempt.json",
+          "sha256": "8892b23910f4d24c65c96981c2e9cd6959c0b121f3cbb9450a98a9a933742c8a",
+          "bytes": 0,
+          "envelope": {
+            "http_status": 301,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        },
+        {
+          "url": "https://uwveterinarycare.wisc.edu/wp-content/uploads/2024/01/Pevonedistat-feline-lymphoma-Study-poster-011624.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:12:31.952711+00:00",
+          "completed_at": "2026-12-27T12:12:35.528294+00:00",
+          "http_status": 301,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-pevo-poster-attempt.json",
+          "sha256": "331df5e7f0af6fc771177ab1ec2aa4c40a18bc00b4afed9959900fb6daa4705f",
+          "bytes": 0,
+          "envelope": {
+            "http_status": 301,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null,
+          "error": "Redirect only; no protocol content. See saved redirect target and preflight."
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of wisc-feline-pevonedistat; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-feline-pevo-redirect-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-pevo-poster-redirect-preflight.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-mimic-extra-search.json"
       ]
     },
     {
@@ -4333,7 +5190,7 @@
     },
     {
       "record_id": "csu-cancer-diet-observational",
-      "evaluated_at": "2026-12-27T08:14:33.466846+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4341,15 +5198,49 @@
         "basis": null,
         "primary_url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Historical CSU index names csu-cancer-diet-observational with publication date only; exact archived detail redirects to current generic master; independent registry search found no exact current date or renewed recruitment. Prior historical classification preserved."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:40.852264+00:00",
+          "completed_at": "2026-12-27T12:05:46.651431+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+          "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+          "bytes": 717533,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "7b058e629236702f56cf2faca6c2cca96d4bfb7a774793bd7364c892199b6774",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/observational-study-of-a-novel-canine-cancer-diet/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:56.739Z",
+          "completed_at": "2026-12-27T12:06:57.375Z",
+          "web_result": "unusable_response",
+          "error": "Actual archived individual URL redirects to generic current CSU master; no exact protocol or date.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+          "sha256": "92299a62aa8bbf43d817fbb7deb8cc036a36bcf2d8b1d9b7e354f2abc28225ed"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-cancer-diet-observational; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-0.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-lymphoma-appl.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-archive-registry-search.json"
       ]
     },
     {
@@ -4624,7 +5515,7 @@
     },
     {
       "record_id": "ethos-solid-relapse",
-      "evaluated_at": "2026-12-27T08:14:33.466979+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4632,15 +5523,19 @@
         "basis": null,
         "primary_url": "https://www.ethosdiscovery.org/clinical-study/stratification-of-outcomes-for-lymphoma-in-dogs-with-relapsed-lymphoma-solid-relapse/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact sponsor route held; current CASE SOLID first-line is a distinct untreated cohort, not relapse. Additional search same held relapse listing; no alternative exact date. Retain previously verified status."
       },
       "sites": [],
       "current_attempts": [],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-solid-relapse; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-solid-relapse-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/case-solid.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/search-specific.json"
       ]
     },
     {
@@ -4784,7 +5679,7 @@
     },
     {
       "record_id": "ethos-mimic-osa-lung",
-      "evaluated_at": "2026-12-27T08:14:33.466999+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4792,7 +5687,8 @@
         "basis": null,
         "primary_url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic-2/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Exact MIMIC-2 sponsor held. Distinct original MIMIC page currently says Open, broader malignancies and fully funded; MIMIC-2 cached search says subsidized OSA. No independent Gulf Coast current exact MIMIC-2 protocol/slot/cutoff. Do not conflate cohorts or broaden eligibility."
       },
       "sites": [
         {
@@ -4816,17 +5712,40 @@
           "comparison": "future"
         }
       ],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/minimally-invasive-metastasectomy-in-canines-mimic/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:59.049733+00:00",
+          "completed_at": "2026-12-27T12:06:02.202423+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-mimic-original.body",
+          "sha256": "70597aebb62a8962fe50bde982d667955bf8071b7861aacecef4f88f5f0d8a7c",
+          "bytes": 75975,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "70597aebb62a8962fe50bde982d667955bf8071b7861aacecef4f88f5f0d8a7c",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-mimic-osa-lung; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-mimic-osa-lung-held.json",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-mimic-original.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/wisc-mimic-extra-search.json"
       ]
     },
     {
       "record_id": "ethos-rapamycin-cancer",
-      "evaluated_at": "2026-12-27T08:14:33.467017+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4834,20 +5753,39 @@
         "basis": null,
         "primary_url": "https://www.ethosdiscovery.org/clinical-study/rapamycin-for-the-treatment-of-cancer-in-dogs/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current Open PK/dose-absorption study, >5 and <45kg, oncology cases, exam/drug/labs and up to $3000 study toxicity covered; no efficacy treatment enrollment cutoff; keep PK-only nonmatching."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/rapamycin-for-the-treatment-of-cancer-in-dogs/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:54.885444+00:00",
+          "completed_at": "2026-12-27T12:05:58.489963+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-rapamycin-cancer.body",
+          "sha256": "201fac3c4677ee7632110127eaa3a6a3550978a5d2d00588b925d38cb03f6944",
+          "bytes": 77474,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "201fac3c4677ee7632110127eaa3a6a3550978a5d2d00588b925d38cb03f6944",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-rapamycin-cancer; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "ethos-del-hsa",
-      "evaluated_at": "2026-12-27T08:14:33.467021+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -4855,16 +5793,35 @@
         "basis": null,
         "primary_url": "https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact current DEL-HSA observational/dysbiosis companion ePUSH cohort; no separate anticancer intervention/date."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.ethosdiscovery.org/clinical-study/dysbiosis-enhancing-linkage-towards-association-with-canine-hemangiosarcoma-del-hsa/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:54.935460+00:00",
+          "completed_at": "2026-12-27T12:05:58.341085+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/ethos-del-hsa.body",
+          "sha256": "364ee44b33913c67529fa1ee1e934ed72f02c008500bad70c430e24e905301b0",
+          "bytes": 77871,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "364ee44b33913c67529fa1ee1e934ed72f02c008500bad70c430e24e905301b0",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of ethos-del-hsa; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "elias-eci-novel-adjuvant-osa",
@@ -6636,7 +7593,7 @@
     },
     {
       "record_id": "csu-cotc033-vaccine-immunity",
-      "evaluated_at": "2026-12-27T08:14:33.468031+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6644,20 +7601,51 @@
         "basis": null,
         "primary_url": "https://www.csuanimalcancercenter.org/clinical-trial/cotc033-repurposing-vaccine-immunity-to-treat-cancers-validation-in-canine-patients/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "no_canonical_date_current_check_incomplete",
+        "current_finding": "Old archive title January 2024, exact site unavailable; separate NCI search snippet names open protocol but exact sponsor held, not a visit. Missouri/local enrollment conflict needs further independent site evidence."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical_trial_tag/oncology/page/2/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:50.650680+00:00",
+          "completed_at": "2026-12-27T12:05:53.964219+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-mct-cryo.body",
+          "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+          "bytes": 717534,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "2fcbfc6b4101ff0e2a3235a152e8a0bb76fdc9e749a65ba10078228507ea49ab",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://vetmedbiosci.colostate.edu/vth/clinical-trials/cotc033-repurposing-vaccine-immunity-to-treat-cancers-validation-in-canine-patients/",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:06:58.542Z",
+          "completed_at": "2026-12-27T12:06:59.522Z",
+          "web_result": "unusable_response",
+          "error": "Archived COTC033 link returned unusable or generic master; distinct current NCI exact route held.",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-exact-web-8.json",
+          "sha256": "9d7f8cdc2ae1c2349bd3b44b71e28cbfdd97eba76634111a3c8fb26f02efc75e"
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
       "processing_assessment": "executor_unfinished",
       "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-cotc033-vaccine-immunity; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
+        "Seek distinct current COTC033 site-level consent and enrollment; no exact held route."
       ]
     },
     {
       "record_id": "csu-osa-carboplatin-pain",
-      "evaluated_at": "2026-12-27T08:14:33.468034+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -6665,16 +7653,35 @@
         "basis": null,
         "primary_url": "https://clinicaltrials.csuveterinaryhealth.org/s/effect-of-intravenous-carboplatin-on-pain-control-in-dogs-with-appendicular-osteosarcoma-571539/",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact prior CSU StudyPages IACUC3645 obtained native; pain-control single IV carboplatin and three-week follow-up, no enrollment date. Prior registry completed/hold retained, no inferred reactivation from old card."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/s/effect-of-intravenous-carboplatin-on-pain-control-in-dogs-with-appendicular-osteosarcoma-571539/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:05:47.155026+00:00",
+          "completed_at": "2026-12-27T12:05:52.018774+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/csu-osa-carboplatin-pain.body",
+          "sha256": "dcf46a94ffd74592208cefc9b3275c27605ab633b73ce766868b4c45ac78e346",
+          "bytes": 35796,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "dcf46a94ffd74592208cefc9b3275c27605ab633b73ce766868b4c45ac78e346",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of csu-osa-carboplatin-pain; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "umn-feline-mammary-olaparib-meloxicam",
@@ -7186,7 +8193,7 @@
     },
     {
       "record_id": "lsu-scc-intratumoral-chemo",
-      "evaluated_at": "2026-12-27T12:01:43.623629+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7194,8 +8201,8 @@
         "basis": null,
         "primary_url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete",
-        "current_finding": "Canonical SCC listing absent from actual current official roster and independently linked CCI current roster (identical raw digest); older search snippets still show protocol. Not explicit closure, do not silently reactivate/close or infer cutoff."
+        "evidence_status": "no_canonical_date_current_primary_unavailable",
+        "current_finding": "Two actual current hospital rosters omit exact SCC invitation, prior 2026 official story describes ongoing research (not current intake); additional search only older copies, no distinct invitation/explicit closure or calendar cutoff. Status decision referred to Yulia."
       },
       "sites": [],
       "current_attempts": [
@@ -7272,9 +8279,12 @@
       ],
       "matching_before": true,
       "matching_after": true,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Owner/clinical status discrepancy: verify if archived/paused or separate current protocol; preserve existing selection pending decision."
+      "processing_assessment": "external_blocker",
+      "unperformed_steps": [],
+      "external_evidence_refs": [
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/lsu-roster.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/lsu-cci-linked-roster.body",
+        "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/lsu-wisc-ethos-search.json"
       ]
     },
     {
@@ -7315,7 +8325,7 @@
     },
     {
       "record_id": "utsw-solid-cpmv",
-      "evaluated_at": "2026-12-27T08:14:33.468116+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7323,16 +8333,45 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact separately published Study 1 image read; active confirmed injectable tumor, no simultaneous other chemo/immunotherapy, list melanoma/STS/MCT/thyroid/mammary. No specific date; old AVMA owner-confirmed completed disposition retained; new mammary CPMV-polymer is distinct."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%201.pdf",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:10:40.395Z",
+          "completed_at": "2026-12-27T12:11:15.480137+00:00",
+          "web_result": "usable_primary_content",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/utsw-study1-web.jpg",
+          "sha256": "2f399a74038941b3462c8a9aecfccfbc72c5bb26bf273ef9c0a7f5266a3a3a85",
+          "capture_time_basis": "Actual direct PDF screenshot; completed_at is original saved image mtime."
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.350768+00:00",
+          "completed_at": "2026-12-27T11:54:19.153249+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-master.body",
+          "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+          "bytes": 32374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-solid-cpmv; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "purdue-ucc-aks701d",
@@ -7676,7 +8715,7 @@
     },
     {
       "record_id": "utsw-vroc-rt-histotripsy-solid-tumors",
-      "evaluated_at": "2026-12-27T08:14:33.468546+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7684,20 +8723,49 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact Study 2 canine STS only, weekly radiation and histotripsy for three weeks, owner-paid possible subsidy, no date; duplicate archival remains nonmatching and distinct from newer CD40 melanoma."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%202.pdf",
+          "method": "web_open",
+          "started_at": "2026-12-27T12:10:40.395Z",
+          "completed_at": "2026-12-27T12:11:17.469481+00:00",
+          "web_result": "usable_primary_content",
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/utsw-study2-web.jpg",
+          "sha256": "66e4248824010cc0611d8b511631bfa7ac31c40a5bc89445535e2f9542ce766c",
+          "capture_time_basis": "Actual direct PDF screenshot; completed_at is original saved image mtime."
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.350768+00:00",
+          "completed_at": "2026-12-27T11:54:19.153249+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-master.body",
+          "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+          "bytes": 32374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-vroc-rt-histotripsy-solid-tumors; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-melanoma-crtnp-hifu-pdl1",
-      "evaluated_at": "2026-12-27T08:14:33.468549+00:00",
+      "evaluated_at": "2026-12-27T12:15:19.783930+00:00",
       "study": {
         "scope": "study",
         "recruitment_end": null,
@@ -7705,16 +8773,73 @@
         "basis": null,
         "primary_url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
         "comparison": null,
-        "evidence_status": "no_canonical_date_current_check_incomplete"
+        "evidence_status": "current_primary_review_no_published_recruitment_cutoff",
+        "current_finding": "Exact Study 3 PDF OCR and VCT25005894 native exact AVMA end 2026-05-15, finished recruitment flag. No documented extension, current newer VCT26006002 different CD40 histotripsy cohort. Historical closed retained."
       },
       "sites": [],
-      "current_attempts": [],
+      "current_attempts": [
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%203.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:09:16.161889+00:00",
+          "completed_at": "2026-12-27T12:09:19.618147+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/utsw-archive-5.body",
+          "sha256": "cb96d481067f08e478ca6fd0673991f4ea56af5ce096227e209537b84d91114c",
+          "bytes": 896708,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "cb96d481067f08e478ca6fd0673991f4ea56af5ce096227e209537b84d91114c",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://veterinaryclinicaltrials.org/s/nanoparticle-crt-combined-with-high-frequency-ultrasound-with-or-without-immune-checkpoint-inhibitors-in-dogs-with-advanced-melanoma-203183/",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T12:09:16.062735+00:00",
+          "completed_at": "2026-12-27T12:09:16.898934+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block25/utsw-archive-2.body",
+          "sha256": "746e0491baf2342f24bc920b3e18d85a902315975ef18e27f5bbe13dacd62f85",
+          "bytes": 39410,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "746e0491baf2342f24bc920b3e18d85a902315975ef18e27f5bbe13dacd62f85",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        },
+        {
+          "url": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
+          "method": "shell_curl",
+          "started_at": "2026-12-27T11:54:14.350768+00:00",
+          "completed_at": "2026-12-27T11:54:19.153249+00:00",
+          "http_status": 200,
+          "stderr": "",
+          "returncode": 0,
+          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block24/utsw-master.body",
+          "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+          "bytes": 32374,
+          "envelope": {
+            "http_status": 200,
+            "sha256": "e29fae23ae85e8d9e1919661e8bc7c63e799fbf84ba2619f6c0f2765edde2e20",
+            "sha256_matches": true,
+            "barrier": null
+          },
+          "barrier": null
+        }
+      ],
       "matching_before": false,
       "matching_after": false,
-      "processing_assessment": "executor_unfinished",
-      "unperformed_steps": [
-        "Read current exact primary or permitted fallback of utsw-vroc-melanoma-crtnp-hifu-pdl1; reconcile published enrollment/study-end scope, and document extension for any elapsed cutoff."
-      ]
+      "processing_assessment": "current_primary_checked",
+      "unperformed_steps": []
     },
     {
       "record_id": "utsw-vroc-melanoma-carboplatin-hifu",
