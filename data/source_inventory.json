@@ -907,7 +907,7 @@
       "notes": "Current LSU clinical-trials page contains three non-oncology listings; current Center for Clinical Innovation points back to that roster. Previously exact SCC at LSU appears only in May institutional story and an older searchable mirror (native mirror 503); current enrollment still unconfirmed, not exact BARC identity. Keep canonical lsu-scc-intratumoral-chemo inactive; absence is not proof of closure.",
       "last_audit_run_id": "daily-20261228T031534-0500-11ebcbaf",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: LSU Veterinary Teaching Hospital: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials Skip to main content myLSU Apply Visit Give Search Menu Search LSU.edu Close Menu Veterinary Hospital myLSU Apply Visit Give Search Search LSU.edu Close Emergencies Pets Pets Anesthesiology Cardiology Com 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58",
@@ -915,11 +915,12 @@
         "https://discover.lsu.edu/vetmed/clinical_innovation/index.php": "413c24e692c87fb32888f6d1011060fc1db173d2814443962f2116e86a27324f",
         "https://discover.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php": "18a891adabe122836aea00c12e3ca4268399c006b3bf74e7b5c3a7fa6063bd58"
       },
-      "last_run_source_finding": "Both current LSU official hospital URLs (main and alternate subdomain) omit the SCC protocol. Actually read May 12 2026 LSU news explicitly identifies non-metastatic canine SCC intratumoral chemotherapy and CCI contact; this is dated evidence of study activity, not current intake. Exact identity lsu-scc-intratumoral-chemo; no new enrollment or funding evidence; do not close on omission.",
+      "last_run_source_finding": "Both current LSU official hospital URLs (main and alternate subdomain) omit the SCC protocol. Actually read May 12 2026 LSU news explicitly identifies non-metastatic canine SCC intratumoral chemotherapy and CCI contact; this is dated evidence of study activity, not current intake. Exact identity lsu-scc-intratumoral-chemo; no new enrollment or funding evidence; do not close on omission. Targeted contemporary search returned only the May 2026 story, same hospital roster mirrors and general oncology/CCI navigation; no new exact recruitment or completion document. The current official roster contains no oncology protocol and the older May result is dated. Distinct current routes and search addressed; current SCC intake/funding unpublished.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/native-01.json",
         "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/native-02.json",
-        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-lsu-uq.json"
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-lsu-uq.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/final-wsu-lsu-target-search.json"
       ],
       "last_sufficient_audit_at": "2026-12-26T13:22:12.978349+00:00",
       "fallback_urls": [
@@ -5185,89 +5186,44 @@
         }
       ],
       "recheck_after": "2026-10-21",
-      "last_checked": "2026-12-27",
-      "last_checked_at": "2026-12-27T13:46:53.830255+00:00",
-      "last_result": "partial",
-      "last_http_status": null,
+      "last_checked": "2026-12-28",
+      "last_checked_at": "2026-12-28T10:36:30.750764+00:00",
+      "last_result": "unreachable",
+      "last_http_status": 403,
       "content_fingerprint": "sha256:d835b8613d51061d66627c93b3fd5faa2247b45b7dfbfe3cf114f4a836f2e612",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
         {
-          "url": "https://news.wsu.edu/news/2026/02/23/canine-cancer-survivor-may-help-children-next/",
-          "method": "web_open",
-          "started_at": "2026-12-27T10:14:17+00:00",
-          "completed_at": "2026-12-27T10:14:17+00:00",
-          "http_status": null,
-          "sha256": "79b246acd590ec60aed6ed64c917e2fbdfd14dacffc39e43e3ca09eb8d71d60d",
-          "web_result": "unusable_or_unavailable",
-          "error": "WSU news Internal Error.",
-          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-11.json",
-          "paraphrased_finding": "WSU news Internal Error.",
-          "digest_basis": "Current Web reader result digest; observations paraphrased."
-        },
-        {
-          "url": "https://castr-wa.com/",
-          "method": "web_open",
-          "started_at": "2026-12-27T10:14:17+00:00",
-          "completed_at": "2026-12-27T10:14:17+00:00",
-          "http_status": null,
-          "sha256": "9b10bc9a6ed4e0f27a095f6572b7d3168acef81b4ad25c479e1e36d60839053e",
-          "web_result": "usable_primary_content",
+          "url": "https://vetmed.wsu.edu/for-veterinarians/",
+          "origin_url": "https://vetmed.wsu.edu/for-veterinarians/",
+          "started_at": "2026-12-28T10:36:26.056190+00:00",
+          "completed_at": "2026-12-28T10:36:30.750764+00:00",
+          "http_status": 403,
+          "method": "shell_curl",
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "bytes": 118,
+          "content_type": "text/html",
+          "redirect_url": null,
           "error": null,
-          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web61-10.json",
-          "paraphrased_finding": "CASTR sponsor roster names local TCE study; Paccal Vet cat solid tumors and dog HSA enrollment complete, gefitinib OSA separate entry; Bend VRCCO investigator testimonial. Exact TCE registry independently confirms Bend.",
-          "digest_basis": "Current Web reader result digest; observations paraphrased."
-        },
-        {
-          "url": "https://castr-wa.com/?p=2021",
-          "method": "shell_curl",
-          "started_at": "2026-12-27T13:44:28.965808+00:00",
-          "completed_at": "2026-12-27T13:44:33.165705+00:00",
-          "http_status": 200,
-          "stderr": "",
-          "returncode": 0,
-          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block33/castr-tce.body",
-          "sha256": "4470148a4a4e1aaa8c2b0abf82a1e2d724e203e7a18ffe918793f87f426c210f",
-          "bytes": 37559,
-          "envelope": {
-            "http_status": 200,
-            "sha256": "4470148a4a4e1aaa8c2b0abf82a1e2d724e203e7a18ffe918793f87f426c210f",
-            "sha256_matches": true,
-            "barrier": null
-          },
-          "barrier": null
-        },
-        {
-          "url": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
-          "method": "shell_curl",
-          "started_at": "2026-12-27T13:46:49.646782+00:00",
-          "completed_at": "2026-12-27T13:46:53.830255+00:00",
-          "http_status": 200,
-          "stderr": "",
-          "returncode": 0,
-          "evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block33/castr-tce-registry.body",
-          "sha256": "a437ed7794e2cf21a4bee9effbe3b26be7e3c53e76a7519126eafbd11fc3884d",
-          "bytes": 55464,
-          "envelope": {
-            "http_status": 200,
-            "sha256": "a437ed7794e2cf21a4bee9effbe3b26be7e3c53e76a7519126eafbd11fc3884d",
-            "sha256_matches": true,
-            "barrier": null
-          },
-          "barrier": null,
-          "error": "Actual native AVMA HTTP200 JavaScript shell, no individual clinical content; separately rendered earlier same logical run."
+          "barrier": "explicit_http_denial",
+          "extraction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-wsu-final.json"
         }
       ],
-      "last_route_used": "https://veterinaryclinicaltrials.org/s/feasibility-and-dose-optimization-clinical-trial-of-local-immunotherapy-for-solid-tumors-in-canine-cancer-patients-534230/?ref=gallery",
+      "last_route_used": "https://vetmed.wsu.edu/for-veterinarians/",
       "notes": "Washington State University Veterinary Teaching Hospital clinical studies: reviewed 2 configured current routes; readable=0, exact restrictions preserved=2. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
-      "last_audit_run_id": "daily-20261227T030726-0500-9b660364",
+      "last_audit_run_id": "daily-20261228T031534-0500-11ebcbaf",
       "content_sufficient": false,
-      "processing_complete": true,
-      "last_run_source_finding": "Two exact WSU configured appointment/oncology paths held; no new request.",
+      "processing_complete": false,
+      "last_run_source_finding": "Exact current CASTR TCE and AVMA VCT26005966 Recruiting, study end July 30 2027; actual registry shows only VRCCO Bend. WSU exact local protocol path retained in access restrictions from Oct 27. Separate WSU for-veterinarians clinical listing found in targeted search but actual direct visit HTTP403 on Dec 28; search snippet is not a verified local listing. LSU-style alternate aliases not attempted. No confirmation of local WSU current site cutoff, preserve original data date. Other WSU oncology trials still require separately permitted exact current sources.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-06.json"
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-06.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-wsu-final.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/final-wsu-lsu-target-search.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-castr-direct-1.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-castr-1.json"
       ],
-      "last_check_time_basis": "Actual current run direct Web/native response receipt; recovered exact original timestamps, saved-response mtime where dispatch was not recorded.",
+      "last_check_time_basis": "actual current attempt, receipt and saved evidence",
       "fingerprint_routes": {
         "https://castr-wa.com/": "9b10bc9a6ed4e0f27a095f6572b7d3168acef81b4ad25c479e1e36d60839053e",
         "https://castr-wa.com/?p=2021": "4470148a4a4e1aaa8c2b0abf82a1e2d724e203e7a18ffe918793f87f426c210f"
@@ -5286,8 +5242,8 @@
           "origin": "research/audit-runs/daily-20261017T025640-0400/inherited-gates.json"
         }
       ],
-      "prior_audit_date_at_start": "2026-12-26",
-      "prior_audit_timestamp_at_start": "2026-12-26T14:19:19.467206+00:00"
+      "prior_audit_date_at_start": "2026-12-27",
+      "prior_audit_timestamp_at_start": "2026-12-27T13:46:53.830255+00:00"
     },
     {
       "id": "usa-tamu-hayburn-oncology-studies",
@@ -5714,8 +5670,8 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-28",
-      "last_checked_at": "2026-12-28T08:36:25.054255+00:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-28T10:34:23.725618+00:00",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:b134d8d8fdda484a6c0b9968148979c9a6470d2dcea43685ea38b61f207cabb9",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
@@ -5751,13 +5707,29 @@
           "barrier": null,
           "extraction_sha256": "8731bca4f197b939fbcad56251490dd55ac6d40e51eac2c96a49f8e1e1f20348",
           "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json"
+        },
+        {
+          "url": "https://www.kamogawa-ac.jp/wp-content/uploads/2026/09/melanoma_2609.pdf",
+          "origin_url": "https://www.kamogawa-ac.jp/wp-content/uploads/2026/09/melanoma_2609.pdf",
+          "started_at": "2026-12-28T10:34:17.920133+00:00",
+          "completed_at": "2026-12-28T10:34:23.725618+00:00",
+          "http_status": 200,
+          "method": "shell_curl",
+          "sha256": "d10ff1255c72ea6799cbf8f12e5def56b3812848f8ae5b2ac79f4b64e77e5b90",
+          "bytes": 1247324,
+          "content_type": "application/pdf",
+          "redirect_url": null,
+          "error": null,
+          "barrier": null,
+          "extraction_sha256": "43e5e9fd05f7830ed62d873098d02a80f468941177e365a867de89983a92febc",
+          "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
         }
       ],
-      "last_route_used": "https://www.kamogawa-ac.jp/2026/09/30/24722/",
+      "last_route_used": "https://www.kamogawa-ac.jp/wp-content/uploads/2026/09/melanoma_2609.pdf",
       "notes": "Kamogawa exact Sept30 2026 owner/professional invitation: sponsor Nippon Zenyaku Kogyo caninized anti-PD-1 in canine oral malignant melanoma, three sites Tokorozawa (JSAMC), Yamaguchi University, Kyoto Kamogawa, baseline cytology/pathology, six visits; costs individualized, no end date. The 150-dog earlier publication is historic and is not a fourth cohort or enrollment evidence. Exact catalog identity unchanged.",
       "last_audit_run_id": "daily-20261228T031534-0500-11ebcbaf",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Kamogawa Animal Medical Center oncology notices: 2 current route decisions; HTTP statuses [200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: 腫瘍（ガン） - 京都市左京区の動物病院｜かもがわ動物医療センター｜腫瘍科・CT・年中無休 TEL 075-600-2552 ＜ 年中無休・時間帯予約優先制 ＞ 既存患者様専用 電話相談専用ダイアル 050-2018-6612 初めての方へ 初めての方へ 飼い始めた方 ワクチン ノミ・マダニ・フィラリア 避妊・去勢 健康診断 シニアケアと病気 よくある質問 病院案内 医療センター案内 クリニック案内 当院の特徴 院長インタビュー スタッ 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.kamogawa-ac.jp/2026/09/30/24722/": "33fa1a2980464ff1e6318f482b12b930d97855a4084b367d6ff753587f596700",
@@ -5765,11 +5737,12 @@
         "https://www.yamaguchi-u.ac.jp/weekly/52376/index.html": "3ab8005c75d617ac5f0de792199c709a2e675c601439c94ceb68bdd274db6145",
         "https://www.zenoaq.com/news/0002555.html": "b4f71c5e9fbb25b2ac3cb66a82137aa57362801b645b1fabff33d3f4167dd7e6"
       },
-      "last_run_source_finding": "Current oncology category links September30 corporate anti-canine-PD1 trial for oral malignant melanoma. Exact article explains distinction from 2017 investigator research and 2026 published 150-dog results; actual trial requires eligibility review and referred records. Current result article not automatically a current enrollment signal beyond its dated announcement.",
+      "last_run_source_finding": "Current actual category index contains one specific therapeutic invitation: September 30 anti-canine PD-1 corporate trial, six visits every two weeks, histology/cytology, tumor status and medication screening, individual cost explanation, no stated absolute deadline. Separately read actual linked three-institution PDF: corporate trial began August 2026, Zenoaq and JSAMC/Yamaguchi/Kamogawa, distinct from 2017 investigator work and completed 150-dog prospective results published January 23 2026. Reconciled exact jp-multicenter-oral-melanoma-anti-pd1-2026 currently public; no new canonical record. No separate current slot or end date guaranteed by corporate launch announcement. Other category items old clinic news/care.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json"
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
       ],
-      "last_sufficient_audit_at": "2026-12-26T14:09:32.861942+00:00",
+      "last_sufficient_audit_at": "2026-12-28T10:34:23.725618+00:00",
       "last_check_time_basis": "actual current attempt, receipt and saved evidence",
       "prior_audit_date_at_start": "2026-12-27",
       "last_withheld_routes": [],
@@ -5787,9 +5760,9 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-28",
-      "last_checked_at": "2026-12-28T08:36:28.250376+00:00",
+      "last_checked_at": "2026-12-28T10:34:23.579739+00:00",
       "last_result": "partial",
-      "last_http_status": 503,
+      "last_http_status": 200,
       "content_fingerprint": "sha256:acfa5ae8deea6fddeccec0a6217dd36784248723f28b45637dcb13a11bb0d13d",
       "fingerprint_method": "sha256-current-successful-route-extraction-digests",
       "last_attempts": [
@@ -5824,9 +5797,41 @@
           "barrier": null,
           "extraction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-09.json"
+        },
+        {
+          "url": "https://www.yamaguchi-u.ac.jp/weekly/46792/index.html",
+          "origin_url": "https://www.yamaguchi-u.ac.jp/weekly/46792/index.html",
+          "started_at": "2026-12-28T10:34:17.817764+00:00",
+          "completed_at": "2026-12-28T10:34:23.579739+00:00",
+          "http_status": 200,
+          "method": "shell_curl",
+          "sha256": "dc8d2687b863806cc7660af53ada943ee1e15731df8c8e433a98905bd5288172",
+          "bytes": 52936,
+          "content_type": "text/html",
+          "redirect_url": null,
+          "error": null,
+          "barrier": null,
+          "extraction_sha256": "3ecf96e3c434ceaa34d85edcd9e43878631e78bb8c159164e7e740bc7880997d",
+          "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
+        },
+        {
+          "url": "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/owner/exam/",
+          "origin_url": "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/owner/exam/",
+          "started_at": "2026-12-28T10:34:17.754396+00:00",
+          "completed_at": "2026-12-28T10:34:23.347831+00:00",
+          "http_status": 200,
+          "method": "shell_curl",
+          "sha256": "0ca659708fb19d7514adcd71cb8416db42e604531bd496101520477d76f324c6",
+          "bytes": 18347,
+          "content_type": "text/html",
+          "redirect_url": null,
+          "error": null,
+          "barrier": null,
+          "extraction_sha256": "745df4e77b19fa1f670b7422016d813d33c37a0bebcdd397432ab55ed2ffddb7",
+          "evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
         }
       ],
-      "last_route_used": "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/",
+      "last_route_used": "https://www.yamaguchi-u.ac.jp/weekly/46792/index.html",
       "notes": "Official named Yamaguchi hospital panels: canine lab anti-CD20 for lymphoma/leukemia same canonical; broad canine physician anti-PD-1 distinct from 2026 corporate multicenter oral melanoma by published cohort design and sponsor, yet only the associated lab roster update in 2024 explicitly supplies continuation. Two older canine studies shown finished (reovirus and unnamed antineoplastic); blood-only diagnostic and immune-disease stem cells out. Hospital does not disclose current broad anti-PD-1 cohort eligibility, enrollment cutoff or financing; the lab protocol article published 2020/updated 2024 is not current owner financing.",
       "last_audit_run_id": "daily-20261228T031534-0500-11ebcbaf",
       "content_sufficient": false,
@@ -5836,10 +5841,12 @@
         "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html": "923507bc27c1e73bebdea52e8dbfd7135dabf4df8d7999332869c6336e8d95bd",
         "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/": "20d6047b922766542f5b261c4ee306edba7021809188ae703f50375f49e00580"
       },
-      "last_run_source_finding": "Current formal trial list exposes canine anti-CD20 lymphoid cancer, early cancer blood detection, PD1 blockade, virus cancer therapy, novel anticancer drug; separate fallback home returned 503. Distinct actual protocol blocks must be reconciled.",
+      "last_run_source_finding": "Current official trial list has exact #four anti-CD20 antibody for canine lymphoid neoplasia incl lymphoma/leukemia (canonical jp-yamaguchi-canine-lymphoid-anti-cd20, contact Mizuno, unpublished detailed criteria, fees and endpoints); stem cells immune-mediated disease not oncology; blood-only early cancer detection non-treatment; #one investigator anti-PD1 in various canine tumors lacks dated intake and exact cohort identity, distinct from September corporate melanoma unless proven same; #two viral therapy and novel chemotherapy explicitly ended. Current owner information page general consent only. Actual January 23 2026 university news describes completed 150-dog oral melanoma prospective study results, not corporate enrollment.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
-        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-09.json"
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/yamaguchi-exact-anchors.json"
       ],
       "last_sufficient_audit_at": "2026-12-25T12:43:41.048169+00:00",
       "last_check_time_basis": "actual current attempt, receipt and saved evidence",
@@ -10836,9 +10843,11 @@
         "https://www.yamaguchi-u.ac.jp/vet/jukensei/labo/labo_mdt.html": "4fffcc4cef83f3d40d305b42fcff732bb271b7c16f6799fd676c45e8fa37ca5a",
         "https://mizutakuvet.com/service-2/": "82a0c3673b659bd0cfd138d15115571000cb4d96dd3219b2a56648e3f205712c"
       },
-      "last_run_source_finding": "Trial and laboratory home reached; current trial page lists canine cancer clinical research, anti-PD-1 pilot outputs and reovirus work since 2013.",
+      "last_run_source_finding": "Actual distinct investigator roster explicitly labels broad canine PD-1 and canine CD20 lymphoma ongoing as of 2024; oncolytic reovirus work begun 2013 marked ended. Current university #four CD20 identifies exact existing canonical and contact; January 2026 completed 150-dog melanoma study and September corporate three-center trial represent separate stages. No new investigator-specific 2026 nonmelanoma enrollment criteria or fee source found.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json"
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
       ],
       "last_check_time_basis": "actual current attempt, receipt and saved evidence",
       "last_sufficient_audit_at": "2026-12-21T11:59:20.998634+00:00",

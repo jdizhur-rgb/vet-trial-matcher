@@ -134,10 +134,10 @@
     {
       "source_id": "usa-lsu-vet-clinical-trials",
       "category": "freshness_uncertain",
-      "processing_assessment": "executor_unfinished",
-      "question": "What remains to establish for LSU Veterinary Teaching Hospital: Check PI-specific current participant invitation or current published completion report; unresolved present enrollment/funding and owner status decision.",
-      "reason": "Both current LSU official hospital URLs (main and alternate subdomain) omit the SCC protocol. Actually read May 12 2026 LSU news explicitly identifies non-metastatic canine SCC intratumoral chemotherapy and CCI contact; this is dated evidence of study activity, not current intake. Exact identity lsu-scc-intratumoral-chemo; no new enrollment or funding evidence; do not close on omission.",
-      "next_action": "Check PI-specific current participant invitation or current published completion report; unresolved present enrollment/funding and owner status decision.",
+      "processing_assessment": "external_blocker",
+      "question": "Is the LSU intratumoral SCC trial currently enrolling and under which current funding/deadline terms?",
+      "reason": "Both current LSU official hospital URLs (main and alternate subdomain) omit the SCC protocol. Actually read May 12 2026 LSU news explicitly identifies non-metastatic canine SCC intratumoral chemotherapy and CCI contact; this is dated evidence of study activity, not current intake. Exact identity lsu-scc-intratumoral-chemo; no new enrollment or funding evidence; do not close on omission. Targeted contemporary search returned only the May 2026 story, same hospital roster mirrors and general oncology/CCI navigation; no new exact recruitment or completion document. The current official roster contains no oncology protocol and the older May result is dated. Distinct current routes and search addressed; current SCC intake/funding unpublished.",
+      "next_action": "Owner matching-status decision; recheck when new dated official participant or completion evidence is published.",
       "evidence": {
         "source_id": "usa-lsu-vet-clinical-trials",
         "attempted_urls": [
@@ -150,12 +150,15 @@
         "decision_evidence_refs": [
           "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/native-01.json",
           "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/native-02.json",
-          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-lsu-uq.json"
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-lsu-uq.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/final-wsu-lsu-target-search.json"
         ]
       },
-      "unperformed_steps": [
-        "Check PI-specific current participant invitation or current published completion report; unresolved present enrollment/funding and owner status decision."
-      ]
+      "completion_decision": {
+        "remaining_fact": "Current enrollment, funding and cutoff of LSU nonmetastatic canine SCC intratumoral chemotherapy.",
+        "routes_exhausted_evidence": "Current hospital master and CCI, alternate official hospital roster, May 12 2026 official study-specific news, plus targeted Dec 28 exact searches returned only same/latest dated May story and general navigation; no participant invitation or explicit completion.",
+        "available_reconciliation_done_evidence": "Compared actual current roster and alternate mirror item by item (antibiotics/diet, dermatitis, osteopathic vaccination; no SCC), CCI links to same roster; separately read May news exact intervention, species and nonmetastatic SCC, canonical LSU record exact identity. Absence is not closure. Owner status choice and exact external deadline gap retained."
+      }
     },
     {
       "source_id": "usa-michigan-state-oncology-trials",
@@ -1079,22 +1082,28 @@
       "source_id": "usa-wsu-vth-clinical-studies",
       "category": "source_unavailable",
       "processing_assessment": "executor_unfinished",
-      "question": "What remains to establish for Washington State University Veterinary Teaching Hospital clinical studies: Check distinct permitted CASTR study links and StudyPages VCT26005966 or other WSU exact primary cohort.",
-      "reason": "Two exact WSU configured appointment/oncology paths held; no new request.",
-      "next_action": "Check distinct permitted CASTR study links and StudyPages VCT26005966 or other WSU exact primary cohort.",
+      "question": "What remains to establish for Washington State University Veterinary Teaching Hospital clinical studies: Seek exact permitted primary current WSU oncology protocols beyond TCE, with study-level and site reconciliation; do not retry either exact held WSU URL.",
+      "reason": "Exact current CASTR TCE and AVMA VCT26005966 Recruiting, study end July 30 2027; actual registry shows only VRCCO Bend. WSU exact local protocol path retained in access restrictions from Oct 27. Separate WSU for-veterinarians clinical listing found in targeted search but actual direct visit HTTP403 on Dec 28; search snippet is not a verified local listing. LSU-style alternate aliases not attempted. No confirmation of local WSU current site cutoff, preserve original data date. Other WSU oncology trials still require separately permitted exact current sources.",
+      "next_action": "Seek exact permitted primary current WSU oncology protocols beyond TCE, with study-level and site reconciliation; do not retry either exact held WSU URL.",
       "evidence": {
         "source_id": "usa-wsu-vth-clinical-studies",
-        "attempted_urls": [],
+        "attempted_urls": [
+          "https://vetmed.wsu.edu/for-veterinarians/"
+        ],
         "withheld_urls": [
           "https://hospital.vetmed.wsu.edu/appointments/",
           "https://hospital.vetmed.wsu.edu/small-animal/cats-and-dogs/oncology/"
         ],
         "decision_evidence_refs": [
-          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-06.json"
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-06.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-wsu-final.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/final-wsu-lsu-target-search.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-castr-direct-1.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-target-castr-1.json"
         ]
       },
       "unperformed_steps": [
-        "Check distinct permitted CASTR study links and StudyPages VCT26005966 or other WSU exact primary cohort."
+        "Seek exact permitted primary current WSU oncology protocols beyond TCE, with study-level and site reconciliation; do not retry either exact held WSU URL."
       ]
     },
     {
@@ -1188,48 +1197,30 @@
       ]
     },
     {
-      "source_id": "japan-kamogawa-oncology-news",
+      "source_id": "japan-yamaguchi-vmc-clinical-trials",
       "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "What remains to establish for Kamogawa Animal Medical Center oncology notices: Compare named corporate Zenoaq/Yamaguchi cohort and current local site/access, explicit age/extent/fees and new status/date evidence.",
-      "reason": "Current oncology category links September30 corporate anti-canine-PD1 trial for oral malignant melanoma. Exact article explains distinction from 2017 investigator research and 2026 published 150-dog results; actual trial requires eligibility review and referred records. Current result article not automatically a current enrollment signal beyond its dated announcement.",
-      "next_action": "Compare named corporate Zenoaq/Yamaguchi cohort and current local site/access, explicit age/extent/fees and new status/date evidence.",
-      "evidence": {
-        "source_id": "japan-kamogawa-oncology-news",
-        "attempted_urls": [
-          "https://www.kamogawa-ac.jp/category/%E7%97%85%E6%B0%97%E3%82%84%E4%BA%88%E9%98%B2/%E8%85%AB%E7%98%8D%EF%BC%88%E3%82%AC%E3%83%B3%EF%BC%89/",
-          "https://www.kamogawa-ac.jp/2026/09/30/24722/"
-        ],
-        "withheld_urls": [],
-        "decision_evidence_refs": [
-          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json"
-        ]
-      },
-      "unperformed_steps": [
-        "Compare named corporate Zenoaq/Yamaguchi cohort and current local site/access, explicit age/extent/fees and new status/date evidence."
-      ]
-    },
-    {
-      "source_id": "japan-yamaguchi-vmc-clinical-trials",
-      "category": "protocol_uncertainty",
-      "processing_assessment": "executor_unfinished",
-      "question": "What remains to establish for Yamaguchi University Veterinary Medical Center clinical trials: Open permitted Web for failed fallback; read each protocol block/status/criteria, compare exact canonical cohort and deadlines.",
-      "reason": "Current formal trial list exposes canine anti-CD20 lymphoid cancer, early cancer blood detection, PD1 blockade, virus cancer therapy, novel anticancer drug; separate fallback home returned 503. Distinct actual protocol blocks must be reconciled.",
-      "next_action": "Open permitted Web for failed fallback; read each protocol block/status/criteria, compare exact canonical cohort and deadlines.",
+      "question": "What remains to establish for Yamaguchi University Veterinary Medical Center clinical trials: Find a separate currently recruiting investigator anti-PD1 protocol with named cohorts and criteria, and current exact CD20 eligibility/fees; no inference from old 2024 lab context.",
+      "reason": "Current official trial list has exact #four anti-CD20 antibody for canine lymphoid neoplasia incl lymphoma/leukemia (canonical jp-yamaguchi-canine-lymphoid-anti-cd20, contact Mizuno, unpublished detailed criteria, fees and endpoints); stem cells immune-mediated disease not oncology; blood-only early cancer detection non-treatment; #one investigator anti-PD1 in various canine tumors lacks dated intake and exact cohort identity, distinct from September corporate melanoma unless proven same; #two viral therapy and novel chemotherapy explicitly ended. Current owner information page general consent only. Actual January 23 2026 university news describes completed 150-dog oral melanoma prospective study results, not corporate enrollment.",
+      "next_action": "Find a separate currently recruiting investigator anti-PD1 protocol with named cohorts and criteria, and current exact CD20 eligibility/fees; no inference from old 2024 lab context.",
       "evidence": {
         "source_id": "japan-yamaguchi-vmc-clinical-trials",
         "attempted_urls": [
           "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/exam/info.html",
-          "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/"
+          "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/",
+          "https://www.yamaguchi-u.ac.jp/weekly/46792/index.html",
+          "https://ds.cc.yamaguchi-u.ac.jp/~yuamec1/owner/exam/"
         ],
         "withheld_urls": [],
         "decision_evidence_refs": [
           "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
-          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-09.json"
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/yamaguchi-exact-anchors.json"
         ]
       },
       "unperformed_steps": [
-        "Open permitted Web for failed fallback; read each protocol block/status/criteria, compare exact canonical cohort and deadlines."
+        "Find a separate currently recruiting investigator anti-PD1 protocol with named cohorts and criteria, and current exact CD20 eligibility/fees; no inference from old 2024 lab context."
       ]
     },
     {
@@ -2484,9 +2475,9 @@
       "source_id": "japan-yamaguchi-mizuno-clinical-trials",
       "category": "freshness_uncertain",
       "processing_assessment": "executor_unfinished",
-      "question": "What remains to establish for Yamaguchi Mizuno laboratory — clinical trial index: Identify each current row and distinct links; separate active invitation from completed results, reconcile IDs.",
-      "reason": "Trial and laboratory home reached; current trial page lists canine cancer clinical research, anti-PD-1 pilot outputs and reovirus work since 2013.",
-      "next_action": "Identify each current row and distinct links; separate active invitation from completed results, reconcile IDs.",
+      "question": "What remains to establish for Yamaguchi Mizuno laboratory — clinical trial index: Find current exact nonmelanoma investigator anti-PD1 cohort and CD20 intake/fee evidence, compare with corporate and completed results; preserve original 2024 labels.",
+      "reason": "Actual distinct investigator roster explicitly labels broad canine PD-1 and canine CD20 lymphoma ongoing as of 2024; oncolytic reovirus work begun 2013 marked ended. Current university #four CD20 identifies exact existing canonical and contact; January 2026 completed 150-dog melanoma study and September corporate three-center trial represent separate stages. No new investigator-specific 2026 nonmelanoma enrollment criteria or fee source found.",
+      "next_action": "Find current exact nonmelanoma investigator anti-PD1 cohort and CD20 intake/fee evidence, compare with corporate and completed results; preserve original 2024 labels.",
       "evidence": {
         "source_id": "japan-yamaguchi-mizuno-clinical-trials",
         "attempted_urls": [
@@ -2495,11 +2486,13 @@
         ],
         "withheld_urls": [],
         "decision_evidence_refs": [
-          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json"
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-07.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
+          "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/last-japan-final.json"
         ]
       },
       "unperformed_steps": [
-        "Identify each current row and distinct links; separate active invitation from completed results, reconcile IDs."
+        "Find current exact nonmelanoma investigator anti-PD1 cohort and CD20 intake/fee evidence, compare with corporate and completed results; preserve original 2024 labels."
       ]
     },
     {
