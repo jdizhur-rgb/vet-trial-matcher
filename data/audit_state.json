@@ -3,43 +3,46 @@
   "purpose": "Persistent state for incremental discovery and deep-audit cost control. Source fingerprints live in source_inventory.json; this file tracks audit scheduling and unresolved work.",
   "last_full_deep_audit": null,
   "last_incremental_audit": {
-    "run_id": "daily-20261224T025952-0500-7f4d4637",
-    "started_at": "2026-12-24T03:00:37.458350-05:00",
+    "run_id": "daily-20261228T031534-0500-11ebcbaf",
+    "started_at": "2026-12-28T03:16:00.581343-05:00",
+    "ended_at": "2026-12-28T06:00:13.847961-05:00",
     "status": "INCOMPLETE",
     "phase": "stopped",
-    "sources_total": 195,
-    "sources_with_individual_decision": 195,
-    "sources_attempted": 162,
-    "content_sufficient": 51,
-    "available_remaining": 503,
-    "deadline_available_remaining": 97,
+    "sources_total": 202,
+    "sources_with_individual_decision": 202,
+    "sources_attempted": 170,
+    "content_sufficient": 33,
+    "available_remaining": 619,
+    "deadline_available_remaining": 164,
     "strict_receipt": "INCOMPLETE",
+    "strict_gap_total": 169,
     "accounting_validator": "PASS",
-    "receipt": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/receipt-final.json",
-    "execution_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json",
-    "deadline_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/deadline-review.json",
-    "production_readback": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/production-final-readback.json",
+    "receipt": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/receipt-final.json",
+    "execution_review": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/execution-review.json",
+    "deadline_review": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/deadline-review.json",
+    "production_readback": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/production-final-readback.json",
     "production_readback_status": "PASS",
-    "ended_at": "2026-12-24T06:00:00.187632-05:00",
     "stop_reason": "time_limit",
     "queue_processing": "INCOMPLETE",
     "clinical_reconciliation": "INCOMPLETE",
     "discovery": "INCOMPLETE",
-    "strict_gap_total": 151,
-    "execution_validation": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-7f4d46374dd7494089d0f94bbe3b8c4f/execution-validation-final.json",
-    "public_count": 179,
-    "new_canonical_trials": 1,
-    "new_canonical_ids": [
-      "ca-ovc-vct26005983-osa-blood-relapse"
-    ],
+    "execution_validation": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/attempt-11ebcbaf198642dea4cb0a92a9b6aa49/execution-validation-final.json",
+    "public_count": 178,
+    "new_canonical_trials": 0,
+    "new_canonical_ids": [],
     "catalog_change": "UPDATE",
-    "publication": "Confirmed catalog and inventory updates published and production verified; scheduled audit ended at actual deadline."
+    "publication": "Confirmed metadata, recruitment-source links, source inventory, independent case corrections published and live production verified.",
+    "report": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/attempt-11ebcbaf198642dea4cb0a92a9b6aa49/report.md",
+    "queue_updated": true
   },
   "last_source_discovery_attempt": {
-    "run_id": "daily-20261224T025952-0500-7f4d4637",
-    "date": "2026-12-24",
+    "run_id": "daily-20261228T031534-0500-11ebcbaf",
+    "date": "2026-12-28",
     "status": "INCOMPLETE",
-    "evidence": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json"
+    "evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/execution-review.json",
+    "intake": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/discovery-intake.json",
+    "queries": 64,
+    "pending_evidence": 366
   },
   "forced_full_reread_days": 28,
   "rules": {
@@ -147,14 +150,14 @@
     "status": "INCOMPLETE"
   },
   "publication_verification": {
-    "run_id": "daily-20261224T025952-0500-7f4d4637",
+    "run_id": "daily-20261228T031534-0500-11ebcbaf",
     "status": "PASS",
     "catalog_and_ui": "PASS",
     "direct_js_bytes": "PASS",
-    "checked_at": "2026-12-24T05:56:22.253323-05:00",
-    "evidence": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/segment-19-final-resumable/production-final-readback.json",
-    "post_checkpoint_readback": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/production-after-final-checkpoint.json",
-    "latest_readback_status": "PASS"
+    "checked_at": "2026-12-28T10:40:34.675101+00:00",
+    "evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/production-final-readback.json",
+    "latest_readback_status": "PASS",
+    "post_checkpoint_readback": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/production-after-last-checkpoint.json"
   },
   "last_owner_policy_application": {
     "run_id": "owner-rules-20261103T065741-0500",
@@ -163,63 +166,47 @@
     "rules": "data/audit_owner_policy.json",
     "scope": "One exact AVMA closure, known recruitment cutoffs and4owner-policy resolutions; not a repeated daily audit."
   },
-  "last_deadline_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/deadline-review.json",
-  "last_run_id": "daily-20261224T025952-0500-7f4d4637",
-  "last_audit_at": "2026-12-24T06:00:00.187632-05:00",
-  "last_receipt": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/receipt-final.json",
-  "last_execution_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json",
+  "last_deadline_review": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/deadline-review.json",
+  "last_run_id": "daily-20261228T031534-0500-11ebcbaf",
+  "last_audit_at": "2026-12-28T06:00:13.847961-05:00",
+  "last_receipt": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/receipt-final.json",
+  "last_execution_review": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/execution-review.json",
   "previous_incremental_audit": {
-    "run_id": "daily-20261214T030209-0500-a184f411",
-    "started_at": "2026-12-14T08:02:09.812735+00:00",
-    "ended_at": "2026-12-14T06:00:00.865924-05:00",
+    "run_id": "daily-20261224T025952-0500-7f4d4637",
+    "started_at": "2026-12-24T03:00:37.458350-05:00",
     "status": "INCOMPLETE",
-    "sources_total": 187,
-    "sources_processed": 44,
-    "sources_with_individual_decision": 187,
-    "sources_attempted": 155,
-    "content_sufficient": 25,
+    "phase": "stopped",
+    "sources_total": 195,
+    "sources_with_individual_decision": 195,
+    "sources_attempted": 162,
+    "content_sufficient": 51,
+    "available_remaining": 503,
+    "deadline_available_remaining": 97,
+    "strict_receipt": "INCOMPLETE",
+    "accounting_validator": "PASS",
+    "receipt": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/receipt-final.json",
+    "execution_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json",
+    "deadline_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/deadline-review.json",
+    "production_readback": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/production-final-readback.json",
+    "production_readback_status": "PASS",
+    "ended_at": "2026-12-24T06:00:00.187632-05:00",
+    "stop_reason": "time_limit",
     "queue_processing": "INCOMPLETE",
     "clinical_reconciliation": "INCOMPLETE",
     "discovery": "INCOMPLETE",
-    "strict_receipt": "INCOMPLETE",
-    "strict_gap_total": 170,
-    "accounting_validator": "PASS",
-    "available_remaining": 223,
-    "deadline_available_remaining": 101,
-    "public_count": 169,
+    "strict_gap_total": 151,
+    "execution_validation": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-7f4d46374dd7494089d0f94bbe3b8c4f/execution-validation-final.json",
+    "public_count": 179,
     "new_canonical_trials": 1,
     "new_canonical_ids": [
-      "purdue-melanoma-gene-electrotransfer-2026"
+      "ca-ovc-vct26005983-osa-blood-relapse"
     ],
-    "receipt": "research/audit-runs/daily-20261214T030209-0500-a184f411/receipt-final.json",
-    "execution_review": "research/audit-runs/daily-20261214T030209-0500-a184f411/execution-review.json",
-    "deadline_review": "research/audit-runs/daily-20261214T030209-0500-a184f411/deadline-review.json",
-    "publication": "confirmed main catalog changes and report for stopped attempt",
-    "production_readback": "research/audit-runs/daily-20261214T030209-0500-a184f411/production-final-browser-and-reference.json",
-    "production_readback_status": "CATALOG_AND_FUNCTION_PASS_JS_DIRECT_RECHECK_NOT_VERIFIED",
-    "catalog_change": "NEW+UPDATE"
+    "catalog_change": "UPDATE",
+    "publication": "Confirmed catalog and inventory updates published and production verified; scheduled audit ended at actual deadline."
   },
-  "previous_execution_review": {
-    "run_id": "daily-20261214T030209-0500-a184f411",
-    "evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/execution-review.json",
-    "status": "PASS",
-    "execution": "INCOMPLETE",
-    "clinical_reconciliation": "INCOMPLETE",
-    "validation": "research/audit-runs/daily-20261214T030209-0500-a184f411/execution-validation.json"
-  },
-  "previous_receipt": "research/audit-runs/daily-20261214T030209-0500-a184f411/receipt-final.json",
-  "previous_deadline_review": {
-    "run_id": "daily-20261214T030209-0500-a184f411",
-    "evidence": "research/audit-runs/daily-20261214T030209-0500-a184f411/deadline-review.json",
-    "status": "INCOMPLETE",
-    "summary": {
-      "rows": 345,
-      "executor_unfinished": 101,
-      "current_decision": 236,
-      "external_blocker": 4,
-      "owner_decision": 4
-    }
-  },
+  "previous_execution_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json",
+  "previous_receipt": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/receipt-final.json",
+  "previous_deadline_review": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/deadline-review.json",
   "last_incomplete_checkpoint": {
     "run_id": "daily-20261228T031534-0500-11ebcbaf",
     "status": "INCOMPLETE",
@@ -230,7 +217,8 @@
     "report": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/segment-19-report-correction/report.md",
     "execution_preview": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/segment-19-report-correction/execution-preview.json",
     "queue_updated": false,
-    "reason": "Verified resumable checkpoint with exact catalog-diff report correction. Actual scheduled deadline/final accounting not yet reached."
+    "reason": "Verified resumable checkpoint with exact catalog-diff report correction. Actual scheduled deadline/final accounting not yet reached.",
+    "actual_final_summary": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/terminal-published-source-summary.json"
   },
   "previous_incomplete_checkpoint": {
     "run_id": "daily-20261228T031534-0500-11ebcbaf",
@@ -245,12 +233,12 @@
     "reason": "Verified resumable final-ready snapshot; terminal deadline not yet reached; actual final gate remains pending."
   },
   "last_incremental_publication_handoff": {
-    "run_id": "daily-20261224T025952-0500-7f4d4637",
+    "run_id": "daily-20261228T031534-0500-11ebcbaf",
     "state": "INCOMPLETE",
-    "local_stopped_at": "2026-12-24T06:00:00.187632-05:00",
-    "latest_remote_snapshot": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/segment-20-recovery-ready/checkpoint.json",
-    "late_final_handoff": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/terminal-published-source-summary.json",
-    "report": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-7f4d46374dd7494089d0f94bbe3b8c4f/report.md",
+    "local_stopped_at": "2026-12-28T06:00:13.847961-05:00",
+    "latest_remote_snapshot": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/segment-19-report-correction/checkpoint.json",
+    "late_final_handoff": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/terminal-published-source-summary.json",
+    "report": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/attempt-11ebcbaf198642dea4cb0a92a9b6aa49/report.md",
     "queue_updated": true
   },
   "prior_incomplete_checkpoint": {
@@ -267,18 +255,18 @@
     "final_receipt": "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/attempt-a6d596a2f47d4ed59fbfa4bba79b4305/receipt-final.json"
   },
   "previous_source_discovery_attempt": {
-    "run_id": "daily-20261213T030009-0500-2fdabe80",
-    "date": "2026-12-13",
+    "run_id": "daily-20261224T025952-0500-7f4d4637",
+    "date": "2026-12-24",
     "status": "INCOMPLETE",
-    "evidence": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/discovery-intake.json"
+    "evidence": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/execution-review.json"
   },
   "previous_incremental_publication_handoff": {
-    "run_id": "daily-20261213T030009-0500-2fdabe80",
+    "run_id": "daily-20261224T025952-0500-7f4d4637",
     "state": "INCOMPLETE",
-    "local_stopped_at": "2026-12-13T06:00:02.322992-05:00",
-    "latest_remote_snapshot": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/segment-46-named-directory-final/checkpoint.json",
-    "late_final_handoff": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/terminal-published-source-summary.json",
-    "report": "research/audit-runs/daily-20261213T030009-0500-2fdabe80/attempt-2fdabe80020a41e188f48e4cfa3b7ea0/report.md",
+    "local_stopped_at": "2026-12-24T06:00:00.187632-05:00",
+    "latest_remote_snapshot": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/segment-20-recovery-ready/checkpoint.json",
+    "late_final_handoff": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/terminal-published-source-summary.json",
+    "report": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-7f4d46374dd7494089d0f94bbe3b8c4f/report.md",
     "queue_updated": true
   },
   "current_audit_checkpoint_progress": {
@@ -289,7 +277,7 @@
     "available_action_count": 619,
     "calendar_action_count": 164,
     "production_live": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/production-final-readback.json",
-    "exact_remaining_work": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/segment-19-report-correction/execution-preview.json",
+    "exact_remaining_work": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/execution-preview.json",
     "previous_checkpoint": {
       "run_id": "daily-20261228T031534-0500-11ebcbaf",
       "status": "INCOMPLETE",
@@ -301,9 +289,12 @@
       "execution_preview": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/segment-18-terminal-ready/execution-preview.json",
       "queue_updated": false,
       "reason": "Verified resumable final-ready snapshot; terminal deadline not yet reached; actual final gate remains pending."
-    }
+    },
+    "actual_end_at": "2026-12-28T06:00:13.847961-05:00",
+    "terminal_report": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/attempt-11ebcbaf198642dea4cb0a92a9b6aa49/report.md",
+    "terminal_accounting": "PASS"
   },
-  "last_report": "research/audit-runs/daily-20261224T025952-0500-7f4d4637/attempt-7f4d46374dd7494089d0f94bbe3b8c4f/report.md",
+  "last_report": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/attempt-11ebcbaf198642dea4cb0a92a9b6aa49/report.md",
   "last_completed_execution": {
     "run_id": "daily-20261216T030226-0500-670a3f22",
     "ended_at": "2026-12-16T11:58:07.037755+00:00",
@@ -311,5 +302,15 @@
     "execution_validation": "research/audit-runs/daily-20261216T030226-0500-670a3f22/attempt-cc1b4df1a0e44f4887e5d15a54b46bf8/execution-validation-final.json",
     "strict_coverage_status": "INCOMPLETE",
     "external_gap_total": 149
+  },
+  "current_daily_protocol_review": {
+    "run_id": "daily-20261228T031534-0500-11ebcbaf",
+    "status": "INCOMPLETE",
+    "public_total": 178,
+    "fully_fresh_protocol_reviewed": 0,
+    "fresh_independent_case_sets": 16,
+    "pending_full_fresh_protocol_review": 178,
+    "evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/clinical-review.json",
+    "test": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/final-validators.txt"
   }
 }
