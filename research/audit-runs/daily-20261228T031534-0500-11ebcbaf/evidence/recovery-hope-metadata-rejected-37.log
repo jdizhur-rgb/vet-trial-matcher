@@ -1,0 +1,38 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=178 treatment=170 access=8
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 116 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Changed/new public selection needs an independent source review: medvet-egfr-her2-vaccine-2026
++ actual - expected
+
++ '7b9bcc80fb92d5c355440fdf0cf40c345e7ce76fcb76fe45248888ea35f36b8e'
+- 'a50265a106692f915c0af3f9419eb647c2bb27dc4a09cb727270be6675544d57'
+
+    at Object.<anonymous> (/workspace/scratch/04bbd2562cc4/repo/scripts/test_matcher_protocol_sources.js:23:53)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/04bbd2562cc4/repo/scripts/test_matcher_selection.js:127:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '7b9bcc80fb92d5c355440fdf0cf40c345e7ce76fcb76fe45248888ea35f36b8e',
+  expected: 'a50265a106692f915c0af3f9419eb647c2bb27dc4a09cb727270be6675544d57',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+FAIL node scripts/test_matcher_selection.js: exit 1
