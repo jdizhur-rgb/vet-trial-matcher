@@ -3993,8 +3993,8 @@
     {
       "trial_id": "msu-tcell-lymphoma",
       "source_url": "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Current exact AVMA card explicitly first-line for treatment-naive peripheral T-cell lymphoma dogs. Indolent/cutaneous or prior treatment excluded in earlier individual protocol, local current cost and steroid details not refreshed.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current VCT23005625: cytologic/histologic confirmed naive peripheral T-cell lymphoma; indolent T-zone or cutaneous forms excluded, measurable nodal disease and 7-day anti-cancer washout; steroids permitted within 10 days with measurable disease. Exact trial compares CHOP vs LOPP; owner-cost conflict remains.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -4209,18 +4209,73 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Naive peripheral T-cell, active nodal disease",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Currently receiving chemotherapy, not naive first line",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Currently receiving",
+            "radiation": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Unknown histology and prior chemotherapy must be screened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "T-cell lymphoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "I don't know",
+            "radiation": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology",
+            "prior chemotherapy"
+          ]
         }
       ],
       "selection_sha256": "b34b3d0326d2eb65adba9ac8fb03b54832faa8d27d88348c1cd5cdfad2202562",
       "previous_reviewed_at": "2026-11-18T08:28:34.084843+00:00",
       "full_protocol_reverified": false,
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-tcell-lymphoma.json",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-004.json",
       "primary_evidence_key": "web-turn2471view0",
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-tcell-lymphoma.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-004.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-004.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
+        "criteria": "Current exact AVMA card explicitly first-line for treatment-naive peripheral T-cell lymphoma dogs. Indolent/cutaneous or prior treatment excluded in earlier individual protocol, local current cost and steroid details not refreshed.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-tcell-lymphoma.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-tcell-lymphoma.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-004.json"
     },
     {
       "trial_id": "msu-mct-steroids",
@@ -6224,9 +6279,9 @@
     },
     {
       "trial_id": "jp-tokyo-histiocytic-sarcoma-anti-pd1-2026",
-      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/wp2/wp-content/uploads/2026/10/poster1.pdf",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Exact ethical approval July 2026 poster: canine HS histology from center biopsy and residual visible lesion, no prior immunosuppression or immunotherapy, regular Tokyo follow-up q2w IV, additional screening and possible large-dog restriction; no numerical weight or funding.",
+      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current Tokyo exact anti-PD1 histiocytic sarcoma page: July 2026 ethics approval, required Tokyo biopsy confirmation and detectable lesion after biopsy, no immunosuppressants or prior immunotherapy, recurring visits, large dogs may not qualify. Cost/complete criteria unpublished.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -6394,18 +6449,73 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Canine biopsy-confirmed HS with detectable lesion, no immune treatment",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Dog has prior immunotherapy",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "immunotherapy_history": "Previously received",
+            "immunosuppressive": "No"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Immune suppression and biopsy status unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "immunosuppressive",
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "cfd9dedc7ace878815a75352cdf226830a8a883e442a53c4239a73955ec1d8a9",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
       "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/tokyo-hs-poster.body",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
       "primary_evidence_key": "c31ff6d792f65918b52c",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/tokyo-hs-poster.body",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/wp2/wp-content/uploads/2026/10/poster1.pdf",
+        "criteria": "Exact ethical approval July 2026 poster: canine HS histology from center biopsy and residual visible lesion, no prior immunosuppression or immunotherapy, regular Tokyo follow-up q2w IV, additional screening and possible large-dog restriction; no numerical weight or funding.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/tokyo-hs-poster.body",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/tokyo-hs-poster.body"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-08.json"
     },
     {
       "trial_id": "tufts-primary-pulmonary-carcinoma-sbrt",
@@ -13059,8 +13169,8 @@
     {
       "trial_id": "korea-vaxleukin15-mammary-2026",
       "source_url": "https://www.vaxcell-bio.com/en/animal01.php",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Actual current manufacturer product confirms canine mammary adjuvant after surgery, lymphoma adjunct chemotherapy, approval expansion Sept 2025. Feline planned only. Commercial access, not a recruiting/funded trial; exact local prices not published.",
+      "reviewed_at": "2026-12-28T09:25:36.032017+00:00",
+      "criteria": "Today’s exact manufacturer product page confirms canine immunoadjuvant commercial access, mammary indication with surgery and lymphoma indication with chemotherapy, no feline approval or clinical trial funding inferred. Individual access clinic and costs require confirmation.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -13254,18 +13364,76 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Canine lymphoma with chemotherapy backbone, no mammary surgery required",
+          "patient": {
+            "species": "Dog",
+            "country": "South Korea",
+            "cancer": "B-cell lymphoma",
+            "surgery": "No",
+            "chemo": "Currently receiving",
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Feline lymphoma outside canine approved product",
+          "patient": {
+            "species": "Cat",
+            "country": "South Korea",
+            "cancer": "B-cell lymphoma",
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Mammary surgical plan and confirmed diagnosis unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "South Korea",
+            "cancer": "Mammary carcinoma",
+            "diagnosis_status": "I don't know",
+            "surgery": "I don't know",
+            "prefs": [
+              "Immunotherapy",
+              "Surgery"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "surgical standard care"
+          ]
         }
       ],
       "selection_sha256": "133c5f595d77b0893846574f13985341622b0cafb08bdf57d748bbf63307f068",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "current_evidence": "research/audit-runs/resume-20261117T073957-0500/complete-protocol-reviews-0938.json",
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-12.json",
       "previous_reviewed_at": "2026-11-17T14:36:50.243Z",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-12.json",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-12.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-d-12.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://www.vaxcell-bio.com/en/animal01.php",
+        "criteria": "Actual current manufacturer product confirms canine mammary adjuvant after surgery, lymphoma adjunct chemotherapy, approval expansion Sept 2025. Feline planned only. Commercial access, not a recruiting/funded trial; exact local prices not published.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/web32-03.json",
+        "current_evidence": "research/audit-runs/resume-20261117T073957-0500/complete-protocol-reviews-0938.json"
+      }
     },
     {
       "trial_id": "korea-vaxleukin15-lymphoma-2026",
@@ -14220,8 +14388,8 @@
     {
       "trial_id": "msu-hs-quasiorganelle",
       "source_url": "https://veterinaryclinicaltrials.org/s/pilot-study-for-a-new-quasiorganelle-therapy-in-dogs-with-histiocytic-sarcoma-751925/?ref=gallery",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Current exact AVMA card confirms canine HS, 20kg threshold, measurable <=5 lesions total longest dimensions <15cm. Steroid details and costs remain separate current gap.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current VCT26005979 confirms histiocytic/hemophagocytic sarcoma, visible tumor, up to five lesions sum <15 cm, minimum 20 kg, VCOG <=2; other washouts and ambiguous seven/fourteen day immunosuppression require prescreen.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -14392,18 +14560,82 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Dog with visible confirmed histiocytic sarcoma, 24 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 53,
+            "chemo": "Never",
+            "steroids": "Never",
+            "radiation": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Visible tumor but 16 kg, below 20 kg",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": true,
+            "weight_lb": 35.3,
+            "chemo": "Never",
+            "steroids": "Never",
+            "radiation": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Weight and pathology unknown, screen rather than likely",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Histiocytic sarcoma",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "weight_known": false,
+            "weight_lb": 53,
+            "chemo": "Never",
+            "steroids": "Never",
+            "radiation": "Never"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "minimum weight",
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "a17e6c87ca6b451307d9667d9708de7fa3605ed8772d32ff5c61ee14a9379a92",
       "full_protocol_reverified": false,
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-hs-quasiorganelle.json",
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
       "previous_reviewed_at": "2026-11-18T08:28:34.084843+00:00",
       "primary_evidence_key": "web-turn2471view1",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-hs-quasiorganelle.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/pilot-study-for-a-new-quasiorganelle-therapy-in-dogs-with-histiocytic-sarcoma-751925/?ref=gallery",
+        "criteria": "Current exact AVMA card confirms canine HS, 20kg threshold, measurable <=5 lesions total longest dimensions <15cm. Steroid details and costs remain separate current gap.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-hs-quasiorganelle.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-msu-hs-quasiorganelle.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json"
     },
     {
       "trial_id": "msu-feline-mammary-met",
@@ -14760,8 +14992,8 @@
     {
       "trial_id": "barc-gold-nanoparticle-photothermal-2026",
       "source_url": "https://www.barcseattle.com/clinical-trials-index",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Current BARC four canine lesion groups (MCT >2cm, STS <2cm, oral melanoma 2–3cm, cutaneous/footpad melanoma <2cm) and two feline groups (oral SCC without bone invasion, selected cutaneous MCT/sarcoma/carcinoma); size/bone and other criteria require screening; funding absent.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current BARC active enrollment gross superficial tumors only: canine MCT >2 cm, STS <2 cm, oral melanoma 2–3 cm, cutaneous/footpad melanoma <2 cm; feline oral SCC without bone involvement and specified cutaneous tumors. Matcher cannot measure tumor dimension, depth or bone involvement; prescreen remains.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -14848,17 +15080,65 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Dog active oral melanoma, size 2–3 cm must be separately screened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Dog B-cell lymphoma outside named superficial cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Cat oral SCC but gross disease unknown",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Oral squamous cell carcinoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "measurable disease"
+          ]
         }
       ],
       "selection_sha256": "5df4ab82440cc368037ec6083e841ed327eea1ec7a9ae9b3d7a53c294d5269da",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
       "previous_reviewed_at": "2026-11-09T08:44:17.810218-05:00",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/barc-roster.body",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/barc-roster.body",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-05.json",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-05.json",
       "full_protocol_reverified": false,
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-05.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://www.barcseattle.com/clinical-trials-index",
+        "criteria": "Current BARC four canine lesion groups (MCT >2cm, STS <2cm, oral melanoma 2–3cm, cutaneous/footpad melanoma <2cm) and two feline groups (oral SCC without bone invasion, selected cutaneous MCT/sarcoma/carcinoma); size/bone and other criteria require screening; funding absent.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/barc-roster.body",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/barc-roster.body"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-b-05.json"
     },
     {
       "trial_id": "uf-oral-melanoma-vaccine-pd1",
@@ -18108,8 +18388,8 @@
     {
       "trial_id": "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
       "source_url": "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Actual current academic recruitment page canine oral melanoma with lung metastases, referrals, prescreening and repeated follow-up; other malignant tumors not individually defined, no funding.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current Hokkaido exact anti-PDL1 invitation explicitly recruits canine malignancies particularly oral malignant melanoma with lung metastases; regular visits and safety/efficacy evaluations. Conservatively scoped to named metastatic oral melanoma; lung location and full criteria require investigator screening.",
       "cases": [
         {
           "name": "fresh primary supported candidate",
@@ -18232,21 +18512,72 @@
             "tumor_status": "I don't know"
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Canine oral melanoma with confirmed metastases (lung site requires confirmation)",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: No known metastasis, outside named metastatic cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Uncertain metastasis staging",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "cancer": "Oral melanoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "metastasis is confirmed"
+          ]
         }
       ],
       "selection_sha256": "21a57eb409f249b3a6b7eebf7c16f82d0f58ca7a23e187fbbb7957c509621a39",
       "full_protocol_reverified": false,
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct.",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
       "evidence_refs": [
         "research/audit-runs/daily-20261103T030532-0500/evidence/1859648b8d6991789365.json"
       ],
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
       "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/hokkaido-current-research.body",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-c-04.json",
       "primary_evidence_key": "db66ee151e6de861acd7",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/hokkaido-current-research.body"
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-c-04.json",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-c-04.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/",
+        "criteria": "Actual current academic recruitment page canine oral melanoma with lung metastases, referrals, prescreening and repeated follow-up; other malignant tumors not individually defined, no funding.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/hokkaido-current-research.body",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/hokkaido-current-research.body"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/sweep-c-04.json"
     },
     {
       "trial_id": "jp-nihon-proteasome-inhibitor-b-cell-tumors",
@@ -21955,9 +22286,9 @@
     {
       "trial_id": "csu-feline-scgl-radiotherapy-iacuc8528",
       "source_url": "https://studypages.com/s/radiation-therapy-for-small-cell-gi-lymphoma-in-cats-710678/",
-      "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
-      "criteria": "Exact study IACUC8528 biopsy-confirmed untreated small-cell GI lymphoma cats, symptoms >=6 weeks, 6Gy/3 daily treatments, study RT and follow-up covered; detailed screening by team.",
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "Current exact IACUC8528 public 710678, start Nov 2 2026, SCGL feline GI symptoms >6 weeks, untreated, three daily 6 Gy total treatments and anesthesia. Current exact source covers RT/stool testing/rechecks post-enrollment; owner pays additional diagnostic costs. Biopsy, steroid washout and full exclusions require current primary consent check.",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
       "cases": [
         {
@@ -22116,16 +22447,77 @@
             ]
           },
           "expected": "screen"
+        },
+        {
+          "name": "2026-12-28 independent: Untreated cat with confirmed SCGL, radiation considered",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Never",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Previously chemotherapy-treated cat outside untreated cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "Previously received",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Unknown diagnosis confirmation and treatment history",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Lymphoma — other",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "chemo": "I don't know",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology",
+            "prior chemotherapy"
+          ]
         }
       ],
       "selection_sha256": "aeaa74af7f8d7b6d41e5e5c072978b4a1be2df6fc02373c31799b6dd1a4d5cc8",
       "full_protocol_reverified": false,
       "previous_reviewed_at": "2026-11-17T09:13:52.690Z",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/csu-scgl-exact.body",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/scgl-wart-current-structured.json",
       "primary_evidence_key": "850ac23904c390e0f4f0",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/csu-scgl-exact.body",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/scgl-wart-current-structured.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/scgl-wart-current-structured.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T12:49:37.271077+00:00",
+        "source_url": "https://studypages.com/s/radiation-therapy-for-small-cell-gi-lymphoma-in-cats-710678/",
+        "criteria": "Exact study IACUC8528 biopsy-confirmed untreated small-cell GI lymphoma cats, symptoms >=6 weeks, 6Gy/3 daily treatments, study RT and follow-up covered; detailed screening by team.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/csu-scgl-exact.body",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/recovery-13d74b24-block28/csu-scgl-exact.body"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/scgl-wart-current-structured.json"
     },
     {
       "trial_id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
@@ -23676,8 +24068,8 @@
     {
       "trial_id": "usa-vos-vct24005857-nasal-ect",
       "source_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Current exact rendered VCT24005857 canine/feline nasal malignancy, pathology and CT, no cribriform plate involvement. Registry survival exclusion contradictory; no correction or hard code, clinical screening retained. Bleomycin ECT, no funding, active end Jan 10 2029.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "VCT24005857 exact dog/cat nasal cancer ECT; confirmed nasal cancer and active target, unresolved survival exclusion wording; no invented reversal.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23744,24 +24136,72 @@
             "tumor_status": "I don't know"
           },
           "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Cat with confirmed nasal cancer and target",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Nasal tumor / nasal cancer",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Dog with lymphoma rather than nasal cancer",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "B-cell lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Nasal lesion not yet pathologically established",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Nasal tumor / nasal cancer",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "20bb35e1e7f0101e37d5b5f1d8bbf167cad31a14336184706ab47f5f1bed22d6",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json",
       "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
       "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/targeted-electrochemotherapy-for-nasal-cancer-126469/",
+        "criteria": "Current exact rendered VCT24005857 canine/feline nasal malignancy, pathology and CT, no cribriform plate involvement. Registry survival exclusion contradictory; no correction or hard code, clinical screening retained. Bleomycin ECT, no funding, active end Jan 10 2029.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005857-nasal-ect.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json"
     },
     {
       "trial_id": "usa-vos-vct24005858-bone-ect",
       "source_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Current exact rendered VCT24005858 canine/feline primary/secondary bone cancer, ECT-B, active end Jan10 2029; no funding. Ambiguous QOL wording remains clinician screening; no invented hard criterion.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "VCT24005858 currently specifies dog/cat confirmed primary or secondary bone cancer; ECT-B applied to lytic lesion. QoL/pain wording and owner/site access unresolved.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23828,24 +24268,72 @@
             "tumor_status": "I don't know"
           },
           "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Cat confirmed primary/secondary bone tumor with active lesion",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Other bone tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Cat with lymphoma rather than bone cancer",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Lymphoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Unknown pathology for bone lesion",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Other bone tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "4e628f255a8a6710fe720d8fe88937ecfddbd5a80cad3ce3ddce68983bbaa8d0",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json",
       "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
       "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/targeted-bone-electrochemotherapy-ect-b-for-primary-and-metastatic-bone-cancer-419848/",
+        "criteria": "Current exact rendered VCT24005858 canine/feline primary/secondary bone cancer, ECT-B, active end Jan10 2029; no funding. Ambiguous QOL wording remains clinician screening; no invented hard criterion.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct24005858-bone-ect.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-020.json"
     },
     {
       "trial_id": "usa-vos-vct26005963-osa-ect-cementoplasty",
       "source_url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Current exact VCT26005963 canine appendicular OSA, ECT-B plus cementoplasty, active end Aug1 2028; projected survival >1 month, no concurrent disease; no funding, local slots not established. Registry observational classification remains cautious; test represented disease/species/anatomical eligibility only.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "VCT26005963 specifies canine appendicular osteosarcoma diagnosis, predicted survival >1 month, no concurrent/mitigating diseases. Exact ECT-B plus cementoplasty; actual clinic intake unresolved.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -23926,24 +24414,75 @@
             "tumor_status": "I don't know"
           },
           "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Confirmed appendicular OSA, visible limb tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "Appendicular — limb bone"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Axial bone OSA rather than appendicular cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "Axial — skull, spine, rib, or pelvis"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Appendicular vs axial location unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Osteosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "osa_location": "I don't know"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "appendicular location"
+          ]
         }
       ],
       "selection_sha256": "5b577d1deacb3121d1ba602bb2054324fd8e9116880c94dafad2fbcde67c44cf",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json",
       "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
       "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/osteosarcoma-targeted-bone-electrochemotherapy-with-cementoplasty-alternative-to-amputation-334974/",
+        "criteria": "Current exact VCT26005963 canine appendicular OSA, ECT-B plus cementoplasty, active end Aug1 2028; projected survival >1 month, no concurrent disease; no funding, local slots not established. Registry observational classification remains cautious; test represented disease/species/anatomical eligibility only.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct26005963-osa-ect-cementoplasty.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-019.json"
     },
     {
       "trial_id": "usa-vos-vct25005915-pd1-get",
       "source_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Current exact rendered VCT25005915 canine metastatic cancer with primary diagnosis, PD1 infusion plus dTERT/dHER2 GET, no funding; active end Jan10 2029. Inverted survival exclusion ambiguous, not encoded or silently corrected. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "VCT25005915 specifies metastatic disease with confirmed primary cancer, PD-1 plus targeted immune treatment; published survival language unresolved.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -24024,24 +24563,75 @@
             "tumor_status": "I don't know"
           },
           "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Dog with confirmed primary solid cancer and metastases",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: No known metastasis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "No known metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Metastatic staging incomplete",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "metastasis": "Suspected / staging incomplete"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "metastasis is confirmed"
+          ]
         }
       ],
       "selection_sha256": "fa2b3e7327bb14e547f3f9201a23639cbab9996c09398b0590b4cb3771e1d7d0",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-021.json",
       "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
       "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-021.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-021.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/treating-metastatic-cancer-with-pd-1-inhibitor-and-targeted-immunotherapy-943925/",
+        "criteria": "Current exact rendered VCT25005915 canine metastatic cancer with primary diagnosis, PD1 infusion plus dTERT/dHER2 GET, no funding; active end Jan10 2029. Inverted survival exclusion ambiguous, not encoded or silently corrected. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct25005915-pd1-get.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-021.json"
     },
     {
       "trial_id": "usa-vos-vct18004609-ect-il12",
       "source_url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/",
-      "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
-      "criteria": "Current exact rendered VCT18004609 active through Nov 1 2027, biopsy-confirmed canine accessible primary/recurrent tumor or metastatic disease. ECT and intralesional IL12 GET; estimated survival >3 months; severe renal/cardiac disease/pregnancy excluded, details for investigator assessment; no funding. Test only represented unambiguous criteria. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
+      "reviewed_at": "2026-12-28T09:24:43.294613+00:00",
+      "criteria": "VCT18004609 biopsy-confirmed accessible primary tumor or recurrence, prognosis >3 months, dog receiving ECT/IL12; organ health/individual local owner terms remain for prescreen.",
       "cases": [
         {
           "name": "Current source-derived candidate",
@@ -24108,18 +24698,66 @@
             "tumor_status": "I don't know"
           },
           "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Dog with confirmed active accessible solid tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "2026-12-28 independent: Cat rather than canine IL12 cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "2026-12-28 independent: Unknown histological confirmation for active solid tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "cancer": "Other solid tumor",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
         }
       ],
       "selection_sha256": "2d87654097c45cea29c33328c5a493188c29a172b9520630efd9f992691b603f",
       "full_protocol_reverified": false,
-      "primary_evidence_review_run": "daily-20261227T030726-0500-9b660364",
+      "primary_evidence_review_run": "daily-20261228T031534-0500-11ebcbaf",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json",
+      "primary_evidence_ref": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-009.json",
       "current_scoped_criteria_evidence": "research/audit-runs/manual-20261205T143841-0500/vos-and-mvh-exact-protocol-reconciliation.json",
       "previous_reviewed_at": "2026-11-29T03:33:00-05:00",
-      "primary_evidence_source_run": "daily-20261227T030726-0500-9b660364",
-      "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json",
-      "evidence_scope": "Independent current published patient-selection criteria only; unpublished full terms remain distinct."
+      "primary_evidence_source_run": "daily-20261228T031534-0500-11ebcbaf",
+      "source_evidence_file": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-009.json",
+      "evidence_scope": "Current independent source-derived cases only; full protocol review remains separate.",
+      "retained_from_reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-009.json"
+      ],
+      "prior_source_review": {
+        "reviewed_at": "2026-12-27T13:20:19.680309+00:00",
+        "source_url": "https://veterinaryclinicaltrials.org/s/combination-of-electrochemotherapy-and-gene-therapy-with-canine-il-12-834784/",
+        "criteria": "Current exact rendered VCT18004609 active through Nov 1 2027, biopsy-confirmed canine accessible primary/recurrent tumor or metastatic disease. ECT and intralesional IL12 GET; estimated survival >3 months; severe renal/cardiac disease/pregnancy excluded, details for investigator assessment; no funding. Test only represented unambiguous criteria. Existing owner-approved exact_generic_label_only retained; named histology-specific mapping requires independent evidence and is not inferred.",
+        "primary_evidence_ref": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json",
+        "source_evidence_file": "research/audit-runs/daily-20261227T030726-0500-9b660364/evidence/browse-due-usa-vos-vct18004609-ect-il12.json"
+      },
+      "current_evidence": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/proto-avma-009.json"
     },
     {
       "trial_id": "csu-osa-expedited-carboplatin",
