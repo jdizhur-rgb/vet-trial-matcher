@@ -20236,9 +20236,9 @@
     },
     {
       "trial_id": "illinois-fam010-splenic-hemangiosarcoma",
-      "source_url": "https://familiartx.com/studies/fam-010",
-      "reviewed_at": "2026-12-05T16:27:49.969416-05:00",
-      "criteria": "The December 11 exact sponsor FAQ confirms that Familiar covers study-specific screening, treatment and follow-up; owners pay transportation. Coverage of earlier surgery is unspecified. Confirmed splenic pathology needed before joining, although inquiry may begin when pending. First dose within 21 days of splenectomy and cohort slot not guaranteed; no previous chemotherapy, radiation or investigational drug and no intended breeding. Exact AVMA 687539 same Urbana cohort, end February 28, 2027; retained. December 16 sponsor update accepts January inquiries only. Timing still requires team confirmation.",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Aldoxo-for-splenic-HSA-Trial-Dec-2026x.pdf",
+      "reviewed_at": "2026-12-28T23:17:02.928522+00:00",
+      "criteria": "The December 11 exact sponsor FAQ confirms that Familiar covers study-specific screening, treatment and follow-up; owners pay transportation. Coverage of earlier surgery is unspecified. Confirmed splenic pathology needed before joining, although inquiry may begin when pending. First dose within 21 days of splenectomy and cohort slot not guaranteed; no previous chemotherapy, radiation or investigational drug and no intended breeding. Exact AVMA 687539 same Urbana cohort, end February 28, 2027; retained. December 16 sponsor update accepts January inquiries only. Timing still requires team confirmation. December 28 Illinois flyer: at least 9 weeks expected survival, adequate organ function by hematology, chemistry and baseline echo; pregnancy/lactation excluded. Team prescreens; pending histopathology can still inquire.",
       "cases": [
         {
           "name": "post-splenectomy candidate, no previous systemic treatment",
@@ -20255,7 +20255,10 @@
           "expected": "review",
           "unknown_contains": [
             "January",
-            "21 days"
+            "21 days",
+            "min expected survival weeks: 9",
+            "adequate organ function",
+            "pregnant or lactating"
           ]
         },
         {
@@ -20459,24 +20462,59 @@
             "cancer": "Histiocytic sarcoma"
           },
           "expected": "exclude"
+        },
+        {
+          "name": "Intact dog, no information about prognosis or pregnancy: team must screen",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "surgery": "Yes",
+            "prior_procedure": "Splenectomy",
+            "sex": "Female",
+            "hsa_site": "Spleen"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "min expected survival weeks: 9",
+            "pregnant or lactating"
+          ]
+        },
+        {
+          "name": "Prior radiotherapy disallowed even after splenectomy",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "species": "Dog",
+            "country": "USA",
+            "surgery": "Yes",
+            "prior_procedure": "Splenectomy",
+            "hsa_site": "Spleen",
+            "radiation": "Previously received"
+          },
+          "expected": "exclude"
         }
       ],
-      "selection_sha256": "8a5805d2cffc73f4cfb11ce3d52ed9bf0ec1936d2a24ccd56e317064d0c115ea",
+      "selection_sha256": "791c9068c8a3333fc12c6cec75957f982d2e2bfce5434aa1b50545216aa41d51",
       "source_visit_refreshed_this_run": true,
-      "primary_evidence_review_run": "manual-20261205T143841-0500",
-      "full_protocol_reverified": true,
-      "previous_reviewed_at": "2026-11-24T13:05:00Z",
+      "primary_evidence_review_run": "manual-20261228T172840-0500-3f4f8ed7",
+      "full_protocol_reverified": false,
+      "previous_reviewed_at": "2026-12-05T16:27:49.969416-05:00",
       "recruitment_source_url": "https://familiartx.com/news/fam-010-hemangiosarcoma-study-enrollment",
-      "primary_evidence_source_run": "manual-20261205T143841-0500",
-      "current_primary_evidence": "research/audit-runs/manual-20261205T143841-0500/illinois-current-protocol-reconciliation.json",
-      "primary_evidence_ref": "research/audit-runs/manual-20261205T143841-0500/illinois-current-protocol-reconciliation.json",
-      "source_evidence_file": "research/audit-runs/manual-20261205T143841-0500/illinois-current-protocol-reconciliation.json",
-      "source_read_at": "2026-12-05T19:43:36.372020+00:00",
+      "primary_evidence_source_run": "manual-20261228T172840-0500-3f4f8ed7",
+      "current_primary_evidence": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-30.json",
+      "primary_evidence_ref": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-30.json",
+      "source_evidence_file": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-30.json",
+      "source_read_at": "2026-12-28T23:14:50.543398+00:00",
       "current_funding_evidence_ref": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/fam010-funding-correction.json",
       "scoped_change": {
-        "date": "2026-12-16",
-        "evidence": "research/audit-runs/owner-decisions-20261216/evidence.json",
-        "full_protocol_review_complete": false
+        "date": "2026-12-28",
+        "evidence": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-30.json",
+        "full_protocol_review_complete": false,
+        "previous": {
+          "date": "2026-12-16",
+          "evidence": "research/audit-runs/owner-decisions-20261216/evidence.json",
+          "full_protocol_review_complete": false
+        }
       }
     },
     {
