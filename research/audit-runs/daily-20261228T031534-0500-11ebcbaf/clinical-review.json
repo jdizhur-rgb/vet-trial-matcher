@@ -1,6 +1,6 @@
 {
   "run_id": "daily-20261228T031534-0500-11ebcbaf",
-  "reviewed_at": "2026-12-28T09:27:16.398027+00:00",
+  "reviewed_at": "2026-12-28T09:47:24.867601+00:00",
   "independent_current_cases": [
     {
       "source_url": "https://veterinaryclinicaltrials.org/s/chop-vs-lopp-chemotherapy-as-a-first-line-treatment-for-naive-peripheral-t-cell-lymphoma-in-dogs-171507/?ref=gallery",
@@ -651,10 +651,272 @@
           ]
         }
       ]
+    },
+    {
+      "trial_id": "purdue-hifu-lymphoma",
+      "source_url": "https://www.fusfoundation.org/posts/focused-ultrasound-for-canine-cancer-two-clinical-trials-launched-at-purdue-university/",
+      "reviewed_at": "2026-12-28T09:47:02.211773+00:00",
+      "criteria": "Actual current May 12 2026 trial funder page describes exact EchoPulse lymphoma treatment, dogs ≥1 year and >18 lb, confirmed intermediate/large-cell multicentric B/T lymphoma, single lymph node ablation then 25-week CHOP. $2000 CHOP and $2000 additional support. Tests avoid discrepant rounded 18 lb vs original >8kg boundary; direct protocol remains held; no new clinical eligibility expansion.",
+      "cases": [
+        {
+          "name": "Current funder case: adult 24lb confirmed B-cell lymphoma",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 4,
+            "weight_known": true,
+            "weight_lb": 24,
+            "chemo": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Current funder clear age contradiction: 6 months",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 0.5,
+            "weight_known": true,
+            "weight_lb": 24,
+            "chemo": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current funder unknown weight must be screened",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 4,
+            "weight_known": false,
+            "weight_lb": 24,
+            "chemo": "Never",
+            "lymphoma_response": "Newly diagnosed / untreated"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "weight"
+          ]
+        }
+      ],
+      "selection_sha256": "4bc6ccb871b312c12fb5441304d1f90a854821cd117bb4079f57079a229d4dc7",
+      "selection_reconciled_at": "2026-10-22T01:20:49.544983+00:00",
+      "source_visit_refreshed_this_run": false,
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "continue-20261109T075757-0500",
+      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
+      "retained_from_reviewed_at": "2026-11-09T09:21:12.869381-05:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/issue-deep-capture-1.json"
+      ]
+    },
+    {
+      "trial_id": "purdue-hifu-osteosarcoma",
+      "source_url": "https://www.fusfoundation.org/posts/focused-ultrasound-for-canine-cancer-two-clinical-trials-launched-at-purdue-university/",
+      "reviewed_at": "2026-12-28T09:47:02.211773+00:00",
+      "criteria": "Actual funder page May 12 2026 identifies newly diagnosed canine appendicular OSA, EchoPulse partial HIFU then amputation in around a week, adjuvant chemotherapy, ≥1 year and >18lb, $2600 toward amputation. Exact current eligibility beyond funder summary held. Test unequivocal range, no threshold reconciliation at 18lb.",
+      "cases": [
+        {
+          "name": "Current funder: adult appendicular OSA 30lb",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "age_known": true,
+            "age": 4,
+            "weight_known": true,
+            "weight_lb": 30,
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Current funder: axial OSA outside named limb cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "age_known": true,
+            "age": 4,
+            "weight_known": true,
+            "weight_lb": 30,
+            "osa_location": "Axial — skull, spine, rib, or pelvis",
+            "metastasis": "No known metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current funder: age and weight unspecified",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "age_known": false,
+            "age": 4,
+            "weight_known": false,
+            "weight_lb": 30,
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "age",
+            "weight"
+          ]
+        }
+      ],
+      "selection_sha256": "f0f38bf696cf5ecb4a2fd72615a1d53e24d5d7140c5e79ff820ed4c85e8818a2",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "continue-20261109T075757-0500",
+      "source_visit_refreshed_this_run": false,
+      "primary_evidence_source_run": "daily-20261109T071607-0500-run-now",
+      "retained_from_reviewed_at": "2026-11-09T09:21:12.869381-05:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/issue-deep-capture-1.json"
+      ]
+    },
+    {
+      "trial_id": "ncsu-canine-sts-xcsgel",
+      "source_url": "https://cvm.ncsu.edu/research/clinical-trials/dogs/",
+      "reviewed_at": "2026-12-28T09:47:02.211773+00:00",
+      "criteria": "Actual current NCSU dog roster names Dr Nolan exact canine STS XCSgel randomized blinded study, all dogs receive surgery and standard radiation. No inference of full eligibility/size/funding from card. Current independently exercised study-specific treatment preference and unknown diagnosis.",
+      "cases": [
+        {
+          "name": "Current roster: canine STS, surgery and RT considered",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "prefs": [
+              "Radiation",
+              "Surgery",
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Current roster: immunotherapy alone, refuses surgery and radiation",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current roster: unconfirmed STS diagnosis must screen",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "prefs": [
+              "Radiation",
+              "Surgery",
+              "Experimental drug",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "pathology/cytology"
+          ]
+        }
+      ],
+      "selection_sha256": "0e9770a0cf9e54f93df92d72157452633c46795b5d9da7da04102033bda2502e",
+      "retained_from_reviewed_at": "2026-10-12T22:58:36.518292-04:00",
+      "full_protocol_reverified": false,
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/issue-deep-capture-1.json"
+      ]
+    },
+    {
+      "trial_id": "ncsu-mammary-inspire",
+      "source_url": "https://cvm.ncsu.edu/research/clinical-trials/dogs/",
+      "reviewed_at": "2026-12-28T09:47:02.211773+00:00",
+      "criteria": "Actual NCSU dog current list: Dr Sano INSPIRE electrical pulses for dogs with 1–2 discrete mammary tumors 1–3cm. Matcher cannot establish number/size yet; prescreen required and previous direct page restriction persists. Current source-derived species and uncertain tumor status cases.",
+      "cases": [
+        {
+          "name": "Current roster: dog with active mammary carcinoma",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Current roster: cat is not canine cohort",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Current roster: tumor presence unknown",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "I don't know",
+            "cancer": "Mammary carcinoma"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "active"
+          ]
+        }
+      ],
+      "selection_sha256": "260ad559f7b94f5bbfc7387cf574c04ae05263b4866846abda095a09aee67026",
+      "full_protocol_reverified": false,
+      "primary_evidence_review_run": "daily-20261123T030529-0500",
+      "source_visit_refreshed_this_run": false,
+      "primary_evidence_ref": "research/audit-runs/daily-20261123T030529-0500/current-protocol-web-summary.json",
+      "retained_from_reviewed_at": "2026-11-23T03:26:18.251226-05:00",
+      "current_source_evidence_refs": [
+        "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/issue-deep-capture-1.json"
+      ]
     }
   ],
   "full_protocol_reverification_not_claimed": true,
-  "test_log": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/current-independent-cases-test.log",
+  "test_log": "research/audit-runs/daily-20261228T031534-0500-11ebcbaf/evidence/current-independent-cases-further.log",
   "selection_ids": [
     "msu-tcell-lymphoma",
     "msu-hs-quasiorganelle",
@@ -667,6 +929,10 @@
     "jp-hokkaido-canine-oral-melanoma-anti-pdl1",
     "barc-gold-nanoparticle-photothermal-2026",
     "csu-feline-scgl-radiotherapy-iacuc8528",
-    "korea-vaxleukin15-mammary-2026"
+    "korea-vaxleukin15-mammary-2026",
+    "purdue-hifu-lymphoma",
+    "purdue-hifu-osteosarcoma",
+    "ncsu-canine-sts-xcsgel",
+    "ncsu-mammary-inspire"
   ]
 }
