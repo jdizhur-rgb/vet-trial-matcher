@@ -18,7 +18,7 @@
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-29",
       "last_checked_at": "2026-12-29T05:35:17.054000-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": null,
       "content_fingerprint": "sha256:d2b17d9ca840540b8ed70bc5c89e02d9a9f8f31552d70bd8b5210e82b56b06e9",
       "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
@@ -126,11 +126,11 @@
           "evidence_file": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-74.json"
         }
       ],
-      "last_route_used": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R",
+      "last_route_used": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1",
       "notes": "AVMA Veterinary Clinical Trials Registry: reviewed 4 configured current routes; readable=4, exact restrictions preserved=0. The two live registry JSON pages contain 859 unique records and 54 Recruiting oncology records; every oncology row received an exact protocol disposition. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: AVMA Veterinary Clinical Trials Registry: 6 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: {\"studies\": [{\"id\": 15978, \"is_similar\": false, \"description\": \"The goal of oral cancer surgery is to remove all cancer cells to prevent local recurrence and distant spread to other organs. However, there is currently no 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://veterinaryclinicaltrials.org/": "605aedf8fd117af4d02796e02210feccea535eb8ba69abb4bac47cf197a5df7e",
@@ -138,16 +138,21 @@
         "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1": "8208592ca2708d57aa962a40f314e5057a7a7e7512a4ab07535031423d802612",
         "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R": "c57fab037de81bb4a491cb24a2129c3589a92b0a646134bfc7b8744b5eec58fe"
       },
-      "last_run_source_finding": "Прочитаны обе визуальные выдачи AVMA: 451 уникальный VCT и 58 в фильтре recruiting. В полном списке 59 recruiting, расхождение только VCT26005953 (UW PTCL); индивидуальный VCT26005998 FAM-010 активен, VCT26005953 не показывает active badge. Перечень индивидуальных протоколов и точное сопоставление со всем каталогом ещё не завершены. API не дал пригодного списка. Current recruiting roster: 58/58 literal exact canonical VCT ID matches; unresolved variants explicitly in mapping. This is roster identity evidence only. Today separate PTCL exact discrepancy already reconciled (do not re-request forbidden master); eleven more exact rendered cards individually read, date matches frozen record, separate site statuses not inferred. Other all-status candidate protocol and institutional work remains. Three additional exact individual cards ePUSH, MIMIC, COSMyc-IT read; local site scope remains partial. VCT16000005 and exact historically closed VCT22005459 individually reconciled with dates; roster evidence not promoted to other protocol decisions.",
+      "last_run_source_finding": "Full official rendered roster 451 unique codes: 377 Completed, 3 Completed with Results, 11 Suspended, 59 Recruiting, 1 Pending. Separate Recruiting 58, all exact canonical and individual current deadline evidence; extra UW PTCL VCT26005953 separately examined; sole pending VCT24005829 exact rendered NYR; Tufts and UC Davis local current sources conflict, no expansion. Four canonical text codes absent from all roster separately reviewed. Nonactive cards classified at roster level only, not independently revisited or reopened.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-34.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-35.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-36.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-37.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-6.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-74.json"
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/avma-views.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/avma-native-captures.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/registry-deadline-batch-m.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/registry-deadline-recruiting-id-reconciliation.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/registry-deadline-batch-n.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/registry-deadline-batch-o.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/recovery-source-avma-32-roster.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/recovery-source-avma-32-pending.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/recovery-source-studypage-32-cotc034.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/recovery-source-native-32-cotc-0.json"
       ],
-      "last_sufficient_audit_at": "2026-12-25T11:13:14.604267+00:00",
+      "last_sufficient_audit_at": "2026-12-29T05:35:17.054000-05:00",
       "last_check_time_basis": "latest actual direct request recorded in current source receipt, America/New_York",
       "prior_audit_date_at_start": "2026-12-28",
       "last_withheld_routes": [],
@@ -2227,7 +2232,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-29",
       "last_checked_at": "2026-12-29T03:20:58.217092-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:da9e3e2ada8d740c54d6b06d58953d2a5c47bc2e9ec3145d8bdd837ee6df6771",
       "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
@@ -2250,19 +2255,19 @@
       "last_route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/",
       "notes": "University of Florida named clinical oncology trials individually read. Seven source index rows, including explicitly closed cementoplasty and current UF HSA local/AVMA conflict. Feline SCC, oral melanoma anti-PD1 and Boxer glioma are separate directly read official specialty routes, not double counted from legacy aliases. No current identity makes the HSA exact VCT24005800 Completed record open without further decision.",
       "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Florida canine oncology clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Oncology » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida Skip to main content Skip to main menu UF Health University of Florida Veterinary Research and Graduate Studies 2 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/": "79b51a07abd2b3c39739e614f5f77dd7903fa65ef3be5401cc595a2270d83097"
       },
-      "last_run_source_finding": "UF current canine master lists comparative MCT, appendicular OSA vaccine, mRNA OSA vaccine, splenic HSA vaccine, melanoma vaccine and HS trametinib. Site status in individual pages is needed especially HSA and two distinct OSA vaccine cohorts.",
+      "last_run_source_finding": "Current institutional canine master comparative MCT sampling, distinct appendicular OSA vaccine and RNA vaccine, HSA vaccine, melanoma vaccine and HS trametinib. Exact protocol-level current calendar evidence inspected; HSA local and registry conflict remains nonmatchable, two OSA not merged. Cementoplasty is separate, contradictory closed list/individual recruiting remains nonmatchable; postoperative pain is supportive, not anticancer. No new matching cohort.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-42.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-53.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-8.json"
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/source-captures-001-01.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/source-captures-001-00.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/deadline-review.json"
       ],
-      "last_sufficient_audit_at": "2026-12-25T12:58:22.019453+00:00",
+      "last_sufficient_audit_at": "2026-12-29T03:20:58.217092-05:00",
       "last_check_time_basis": "latest actual direct request recorded in current source receipt, America/New_York",
       "prior_audit_date_at_start": "2026-12-28",
       "last_withheld_routes": [],
@@ -3025,7 +3030,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-29",
       "last_checked_at": "2026-12-29T03:08:04.696618-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:fc16684d707f49ba8470b537db08f967037c101be1325396ea2f071e5b9a958d",
       "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
@@ -3101,21 +3106,22 @@
           "capture_key": "vroc0"
         }
       ],
-      "last_route_used": "https://www.utsouthwestern.edu/departments/radiation-oncology/assets/VROC%20Trials%20Brochure%20Study%206.pdf",
+      "last_route_used": "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html",
       "notes": "UT Southwestern Veterinary Research and Oncology Clinic: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 7 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: UT Southwestern Veterinary Research and Oncology Clinic: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Veterinary Clinical Trials, Veterinary Research and Oncology Clinic: UT Southwestern Medical Center, Dallas, TX Skip to Main Faculty Resources Employee Resources Back to UT Southwestern Home Departments & Centers Back to 9 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.utsouthwestern.edu/departments/radiation-oncology/veterinary-research-oncology-clinic/clinical-trials.html": "a1481b72523e4cfad5d866bcc958a19a7158784872a921fe087ea66917cafb2c"
       },
-      "last_run_source_finding": "Current VROC master displays four named offerings: glioma CAR-neutrophils with RT and ferumoxytol with RT explicitly canine (feline heading alone not eligibility); broad combination therapeutics/device/data protocol; advanced unresectable dog/cat compassionate-use. Exact linked PDFs received 503 or empty extraction; old CPMV, CRT/HIFU and RT/histotripsy completed status unchanged by broad master; individual new VCT26006001/2/3 distinct AVMA protocol identities require exact registry deadline review.",
+      "last_run_source_finding": "Current institutional master #4 broad combination therapy/device/data, #5 advanced unresectable dog/cat compassion, #6 and #7 canine glioma CAR-neutrophils and ferumoxytol plus RT. Exact visually read #4/#5 PDFs and individually verified VCT26006001/2/3 distinct protocols (MCT sonodynamic, melanoma histotripsy/CD40, mammary CPMV polymer), existing HSA also verified; historic CPMV, CRT/HIFU, RT/histotripsy not reopened; canine #6/#7 not expanded to cats.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-29.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-8.json"
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/source-captures-001-05.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/protocol-native-batch-l-more.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/attempt-4cc7a4d535b344488afebed5ed685914/deadline-review.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:27:26.987885+00:00",
+      "last_sufficient_audit_at": "2026-12-29T03:08:04.696618-05:00",
       "last_check_time_basis": "latest actual direct request recorded in current source receipt, America/New_York",
       "prior_audit_date_at_start": "2026-12-28",
       "last_withheld_routes": [],
@@ -9188,7 +9194,7 @@
       ],
       "last_checked": "2026-12-29",
       "last_checked_at": "2026-12-29T03:08:59.023073-05:00",
-      "last_result": "partial",
+      "last_result": "changed",
       "last_http_status": 200,
       "content_fingerprint": "sha256:76924a27f2c4f514525a7c59ad9e4c818e30cd763a3114c39e2d5fbfbb54b4e2",
       "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
@@ -9236,23 +9242,23 @@
           "capture_key": "m70x2"
         }
       ],
-      "last_route_used": "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R",
+      "last_route_used": "https://studypages.com/marsveterinaryclinicaltrials/home/",
       "notes": "Native Mars StudyPages response has all 12 gallery rows and one oncology treatment row. Opened and compared exact numbered 140763 / VCSC-2026-A007: canine lymphoma nodal HIFU + doxorubicin, enabled intake, sponsor covers study imaging/labs/HIFU/five therapy treatments. Already represented by mvh-hifu-doxorubicin-lymphoma; broader BluePearl source remains separately insufficient. The separately linked 403 cannot establish network-wide coverage.",
       "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Mars Veterinary Health Clinical Trials Gallery: 4 current route decisions; HTTP statuses [200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: BluePearl Science Clinical Studies - BluePearl Pet Hospital Skip to the content Join the BluePearl Family! We're hiring. Find a Hospital Search the site Search Search the site Search Resources for Pet Owners Why BluePear 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://studypages.com/marsveterinaryclinicaltrials/studies/search/json/?search=&skip=0&take=20": "d334d761877c3878d841f8073685d1fc83310cfe73df9152e172517450566e45",
         "https://studypages.com/marsveterinaryclinicaltrials/home/": "c569814cd5d81fffea808d158a7b0ad3a861c66283dd9254c7c8dbfdb45f1447",
         "https://studypages.com/marsveterinaryclinicaltrials/clinical-trials/?term~studypage_status=R": "c569814cd5d81fffea808d158a7b0ad3a861c66283dd9254c7c8dbfdb45f1447"
       },
-      "last_run_source_finding": "Mars fallback JSON enumerates 12 studies, one oncology treatment named Advancing Non-Invasive Care for Dogs with Lymphoma, exact URL 140763 and canonical mvh-hifu-doxorubicin-lymphoma. Only description HTML markup differs, visible text and other fields identical. Biobank is samples, other ten studies non-oncology. Site direct route held; verify current protocol separately.",
+      "last_run_source_finding": "Actual Mars sponsor JSON roster 12: one treatment HIFU plus doxorubicin lymphoma exact 140763, directly reviewed; one sample biobank, other ten studies nononcology. Markup-only change and no added candidate. Separate BluePearl held and Dallas site availability unconfirmed.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-13.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-40.json"
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/source-captures-081-01.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/source-captures-081-00.json"
       ],
-      "last_sufficient_audit_at": "2026-12-25T03:11:37.090285-05:00",
+      "last_sufficient_audit_at": "2026-12-29T03:08:59.023073-05:00",
       "last_check_time_basis": "latest actual direct request recorded in current source receipt, America/New_York",
       "prior_audit_date_at_start": "2026-12-28",
       "last_withheld_routes": [
