@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "description": "Persistent discovery inventory for veterinary oncology treatment trials. Every source is checked daily. If master_url is inaccessible or incomplete, official fallback_urls must be tried before the source is marked NOT CHECKED. Newly discovered official source pages are added even when their current lead is a duplicate, closed, ineligible or unresolved.",
   "sources": [
     {
@@ -18435,6 +18435,111 @@
       "last_withheld_routes": [],
       "fingerprint_routes": {
         "https://produccioncientifica.ucm.es/grupos/5457/proyectos": "88982aa1d3c289f00ac035104b4970be6a47eec734795c23b2785dba97992cc5"
+      }
+    },
+    {
+      "id": "israel-huji-veterinary-clinical-trials-unit",
+      "name": "Hebrew University of Jerusalem — Veterinary Clinical Trials Unit",
+      "country": "Israel",
+      "source_type": "hospital_program",
+      "master_url": "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit",
+      "required_cadence": "daily",
+      "last_checked": "2026-12-29",
+      "last_checked_at": "2026-12-29T03:54:44.846986-05:00",
+      "last_result": "partial",
+      "content_fingerprint": "sha256:267a20d1f6b3f3748b195c40d64089bb2ac549f6db8f5f3d4eb9128cb1786fd7",
+      "notes": "Official clinical or investigational research discovery source, not care directory; no matching status inferred.",
+      "last_attempts": [
+        {
+          "url": "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit",
+          "started_at": "2026-12-29T08:49:56.242323+00:00",
+          "completed_at": "2026-12-29T08:50:02.052711+00:00",
+          "method": "shell_curl",
+          "http_status": 200,
+          "bytes": 78893,
+          "sha256": "b73503a1364f43016602577ccaef63191eba4ea7650a7aef9f8e6b50f45061e3",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-02.json"
+        },
+        {
+          "url": "https://vetschool.agri.huji.ac.il/research/clinic",
+          "started_at": "2026-12-29T08:54:38.141853+00:00",
+          "completed_at": "2026-12-29T08:54:44.846986+00:00",
+          "method": "shell_curl",
+          "http_status": 200,
+          "bytes": 71438,
+          "sha256": "f0ea028661656a42e826a79b4b2f3fd19619b8d581a7b2445a008a7fba6a85f1",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-02.json"
+        }
+      ],
+      "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
+      "content_sufficient": false,
+      "processing_complete": false,
+      "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
+      "last_http_status": 200,
+      "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-02.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-02.json"
+      ],
+      "last_run_source_finding": "Official current research unit and linked clinical-research page, named coordinator and newsletters. No individual current oncology cohort or owner intake on either institutional page. Newsletter contents not yet confirmed; do not infer no cancer trials.",
+      "last_route_used": "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit",
+      "last_check_time_basis": "latest recorded direct request in receipt, America/New_York",
+      "prior_audit_date_at_start": null,
+      "prior_audit_timestamp_at_start": null,
+      "last_withheld_routes": [],
+      "fingerprint_routes": {
+        "https://vetschool.agri.huji.ac.il/research/clinic/clinical-unit": "3bb0eae3ff832b20f4fa7be30d8a6a041ee7051ab841bde76d8f6c0bd7221235",
+        "https://vetschool.agri.huji.ac.il/research/clinic": "371e6dd284217d633af96e1e96fac91f49ea5f8b6e3c3f15f7543cb7711db002"
+      },
+      "fallback_urls": [
+        "https://vetschool.agri.huji.ac.il/research/clinic"
+      ]
+    },
+    {
+      "id": "argentina-unlpam-galectin1-canine-mammary-research",
+      "name": "Universidad Nacional de La Pampa — Galectin-1 canine mammary research",
+      "country": "Argentina",
+      "source_type": "investigator_lab",
+      "master_url": "https://www.vet.unlpam.edu.ar/investigacion",
+      "required_cadence": "daily",
+      "last_checked": "2026-12-29",
+      "last_checked_at": "2026-12-29T03:49:57.650370-05:00",
+      "last_result": "partial",
+      "content_fingerprint": "sha256:112d44196f324513575007bc6be29c2e1607c9798763f06f78e93acabf0e2d1f",
+      "notes": "Official clinical or investigational research discovery source, not care directory; no matching status inferred.",
+      "last_attempts": [
+        {
+          "url": "https://www.vet.unlpam.edu.ar/investigacion",
+          "started_at": "2026-12-29T08:49:51.804171+00:00",
+          "completed_at": "2026-12-29T08:49:57.650370+00:00",
+          "method": "shell_curl",
+          "http_status": 200,
+          "bytes": 251107,
+          "sha256": "3ce6f1a0ea2595a55f8687e1be0cd1a7387f07b7b5c632690c61dbcc92ab687c",
+          "sha256_matches": null,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-04.json"
+        }
+      ],
+      "last_audit_run_id": "daily-20261229T030403-0500-6695aecb",
+      "content_sufficient": false,
+      "processing_complete": false,
+      "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
+      "last_http_status": 200,
+      "last_audit_decision_evidence": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/segment-05-discovery-calendar/discovery-capture-04.json"
+      ],
+      "last_run_source_finding": "Actual official research project 024-25 evaluates monoclonal anti-Gal-1 in dogs with mammary tumors; investigator Pablo Guillermo Vaquero. Separate Gal-1 prognostic project is diagnostic, distinct. No patient-level enrollment dates/site/eligibility/funding in the project entry. Focused current query found only the same source.",
+      "last_route_used": "https://www.vet.unlpam.edu.ar/investigacion",
+      "last_check_time_basis": "latest recorded direct request in receipt, America/New_York",
+      "prior_audit_date_at_start": null,
+      "prior_audit_timestamp_at_start": null,
+      "last_withheld_routes": [],
+      "fingerprint_routes": {
+        "https://www.vet.unlpam.edu.ar/investigacion": "afbec6a55135673cd382c1aeda9662062349932ab16132c6b85d6a09e4296984"
       }
     }
   ],
