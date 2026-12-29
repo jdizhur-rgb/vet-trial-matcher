@@ -430,7 +430,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
             errors.append("missing linked source gap review")
         else:
             gap = read(root / gap_ref)
-            gap_errors, _ = validate_gap(gap, receipt)
+            gap_errors, _ = validate_gap(gap, receipt, root)
             errors.extend(gap_errors)
             gap_rows = {r["source_id"]: r for r in gap["rows"]}
     sufficient = 0

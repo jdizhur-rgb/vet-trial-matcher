@@ -5,6 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 from audit_source_routes import actual_request
+from audit_workspace import artifact_exists
 
 CATEGORIES = {
     "source_unavailable", "roster_unestablished", "freshness_uncertain",
@@ -13,7 +14,25 @@ CATEGORIES = {
 ASSESSMENTS = {"external_blocker", "executor_unfinished", "not_established"}
 
 
-def validate(review, receipt):
+def documented_undated_hold(entry, sid, root):
+    """Only the ledger can establish an inherited prohibition with unknown original time."""
+    ledger = root / "data/source_access_restrictions.json"
+    if entry.get("observed_at") is not None or not ledger.is_file():
+        return False
+    for rule in json.loads(ledger.read_text(encoding="utf-8")).get("routes", []):
+        scope = rule.get("confirmed_historical_exact_scope_ref")
+        historical = rule.get("historical_scope")
+        owner = rule.get("source_id", historical.get("source_id") if isinstance(historical, dict) else None)
+        if (sid and rule.get("do_not_retry") is True and owner == sid
+                and rule.get("url") == entry["url"] == entry["restriction_url"]
+                and rule.get("origin") == entry["origin"]
+                and rule.get("observed_at") is None and rule.get("observed_at_note")
+                and scope and artifact_exists(root / rule["origin"]) and artifact_exists(root / scope)):
+            return True
+    return False
+
+
+def validate(review, receipt, root=Path(__file__).resolve().parents[1]):
     errors = []
     gaps = {r["source_id"]: r for r in receipt["sources"] if not r.get("content_sufficient")}
     rows = review.get("rows", [])
@@ -43,7 +62,8 @@ def validate(review, receipt):
                     if a.get("url") and (not a.get("method") or actual_request(a))}
         urls = evidence.get("attempted_urls")
         withheld = {a.get("url") for a in source.get("withheld_routes", [])
-                    if a.get("url") and a.get("origin") and a.get("restriction_url") and a.get("observed_at")}
+                    if a.get("url") and a.get("origin") and a.get("restriction_url")
+                    and (a.get("observed_at") or documented_undated_hold(a, sid, root))}
         withheld_urls = evidence.get("withheld_urls", [])
         # Exact restrictions are separately verified against the persisted ledger by
         # the execution gate; this review must not call them direct visits.

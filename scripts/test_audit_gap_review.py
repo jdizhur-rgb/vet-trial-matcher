@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Regression gates for blanket external-blocker claims and missing diagnoses."""
 import copy
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from validate_audit_gap_review import validate
 
@@ -18,6 +21,34 @@ class GapReviewTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(summary["processing_completion"], "NOT_VERIFIED")
         self.assertEqual(summary["strict_coverage_status"], "INCOMPLETE")
+
+    def test_undated_hold_requires_exact_ledger_and_both_archival_records(self):
+        url = "https://example.org/private"
+        hold = dict(url=url, restriction_url=url, origin="old.json", observed_at=None)
+        self.receipt["sources"][0].update(withheld_routes=[hold], opened_this_run=True)
+        row = self.review["rows"][0]
+        row["evidence"]["withheld_urls"] = [url]
+        row.update(processing_assessment="external_blocker", completion_decision=dict(
+            remaining_fact="Restricted roster", routes_exhausted_evidence="Public list read",
+            available_reconciliation_done_evidence="The public lymphoma listing closed; private protocol withheld."))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            rule = dict(source_id="s", url=url, do_not_retry=True, origin="old.json",
+                        observed_at_note="unknown original time", confirmed_historical_exact_scope_ref="scope.json")
+            (root / "data/source_access_restrictions.json").write_text(json.dumps({"routes": [rule]}))
+            (root / "old.json").write_text(json.dumps([url]))
+            self.assertTrue(validate(self.review, self.receipt, root)[0])
+            (root / "scope.json").write_text(json.dumps([url]))
+            errors, summary = validate(self.review, self.receipt, root)
+            self.assertEqual(errors, [])
+            self.assertEqual(summary["strict_coverage_status"], "INCOMPLETE")
+            rule["historical_scope"] = {"source_id": rule.pop("source_id")}
+            (root / "data/source_access_restrictions.json").write_text(json.dumps({"routes": [rule]}))
+            self.assertEqual(validate(self.review, self.receipt, root)[0], [])
+            hold["url"] = url + "/other"
+            row["evidence"]["withheld_urls"] = [hold["url"]]
+            self.assertTrue(validate(self.review, self.receipt, root)[0])
 
     def test_blanket_external_label_is_rejected(self):
         review = copy.deepcopy(self.review)
