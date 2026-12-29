@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "run_id": "daily-20261229T030403-0500-6695aecb",
+  "ended_at": null,
+  "source_reviews": [
+    {
+      "source_id": "registry-avma-veterinary-clinical-trials",
+      "reviewed_at": "2026-12-29T08:29:13.160716+00:00",
+      "finding": "Прочитаны обе визуальные выдачи AVMA: 451 уникальный VCT и 58 в фильтре recruiting. В полном списке 59 recruiting, расхождение только VCT26005953 (UW PTCL); индивидуальный VCT26005998 FAM-010 активен, VCT26005953 не показывает active badge. Перечень индивидуальных протоколов и точное сопоставление со всем каталогом ещё не завершены. API не дал пригодного списка.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/avma-views.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/avma-native-captures.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json"
+      ],
+      "remaining_available_steps": [
+        "Сопоставить все текущие recruiting VCT с exact canonical IDs и проверить остальные индивидуальные протоколы/сроки.",
+        "Разобрать противоречивый статус UW PTCL без обхода отказа официального master."
+      ],
+      "completion_basis": null,
+      "current_official_content": true,
+      "roster_complete": false,
+      "protocols": [
+        "VCT26005998",
+        "VCT26005953"
+      ],
+      "catalog_comparison": "FAM-010: exact ID VCT26005998, canonical ID illinois-fam010-splenic-hemangiosarcoma; UW PTCL unresolved status; no other identities asserted",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/avma-views.json"
+      ],
+      "change_reviews": []
+    },
+    {
+      "source_id": "usa-familiar-therapeutics-pipeline",
+      "reviewed_at": "2026-12-29T08:29:13.160716+00:00",
+      "finding": "Текущие шесть отдельных официальных документов рассмотрены. FAM-010 — единственный открытый клинический протокол, точное соответствие illinois-fam010-splenic-hemangiosarcoma / VCT26005998. Обновление Now Enrolling опубликовано после проверки; конфликт funding между PDF и спонсором сохраняется отдельным вопросом, места не гарантированы.",
+      "evidence_refs": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-data-decision.json"
+      ],
+      "remaining_available_steps": [],
+      "completion_basis": "Six current separate sponsor documents and exact current treatment identity",
+      "current_official_content": true,
+      "roster_complete": true,
+      "protocols": [
+        "illinois-fam010-splenic-hemangiosarcoma"
+      ],
+      "catalog_comparison": "FAM-010 exactly one current trial, matched canonical ID; other sponsor pipeline entries not clinical enrollment",
+      "roster_evidence_refs": [
+        "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json"
+      ],
+      "change_reviews": [
+        {
+          "document": "https://familiartx.com/",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "Home: Now Enrolling, clinical invitation FAM-010 only.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        },
+        {
+          "document": "https://familiartx.com/pipeline",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "Pipeline: FAM-010 in clinical study; FAM-003 and other pipeline entries are not recruiting trials.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        },
+        {
+          "document": "https://familiartx.com/studies/fam-010",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "FAM-010 study: enrollment invitation and institution, splenic HSA, no history of chemotherapy, postoperative time limit, dose-group screening.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        },
+        {
+          "document": "https://familiartx.com/for-vets",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "For vets: now enrolling and University Illinois contact / referral.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        },
+        {
+          "document": "https://familiartx.com/news/familiar-launches",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "Launch press release: earlier company/pipeline description, no additional open treatment study.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        },
+        {
+          "document": "https://familiartx.com/news/fam-010-hemangiosarcoma-study-enrollment",
+          "current_evidence": "research/audit-runs/daily-20261229T030403-0500-6695aecb/fam010-ptcl-current-evidence.json",
+          "whole_text_equal": false,
+          "finding": "Nov23 news: enrollment opened, same clinical protocol/program, no separate trial.",
+          "catalog_impact": "FAM-010 current status updated; no new protocol identity"
+        }
+      ]
+    }
+  ],
+  "issue_updates": [],
+  "discovery_queries": [],
+  "discovered_urls": [],
+  "leads": [],
+  "deadline_review_ref": null,
+  "stop": {
+    "reason": null,
+    "detail": null,
+    "evidence_refs": []
+  }
+}
