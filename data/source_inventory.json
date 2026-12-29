@@ -17,10 +17,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-28",
-      "last_checked_at": "2026-12-28T19:42:07.281000-05:00",
+      "last_checked_at": "2026-12-28T20:00:30.545000-05:00",
       "last_result": "partial",
       "last_http_status": null,
-      "content_fingerprint": "sha256:fc899ba8e675f48d7095a1253f3847ccd4203222386b69ed25a708eb78bd0759",
+      "content_fingerprint": "sha256:d2b17d9ca840540b8ed70bc5c89e02d9a9f8f31552d70bd8b5210e82b56b06e9",
       "fingerprint_method": "normalized current visible text per URL; SHA256 compact sorted JSON of route digests",
       "last_attempts": [
         {
@@ -100,9 +100,33 @@
           "error": "URL https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500 is not accessible via this tool.",
           "evidence_file": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-69.json",
           "capture_key": "webm0x2"
+        },
+        {
+          "method": "direct_public_web_open",
+          "web_result": "usable_primary_content",
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1",
+          "started_at": "2026-12-29T00:55:26.149Z",
+          "completed_at": "2026-12-29T00:59:24.927Z",
+          "http_status": null,
+          "sha256": "8208592ca2708d57aa962a40f314e5057a7a7e7512a4ab07535031423d802612",
+          "digest_scope": "Normalized VCT:status pairs sorted joined by |. Transcript reconstructed from matching earlier pairs after fresh UI extraction, counts, FNV-1a32 and bidirectional set difference. Not HTTP body.",
+          "capture_key": "dual-all",
+          "evidence_file": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-74.json"
+        },
+        {
+          "method": "direct_public_web_open",
+          "web_result": "usable_primary_content",
+          "url": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R",
+          "started_at": "2026-12-29T00:59:29.467Z",
+          "completed_at": "2026-12-29T01:00:30.545Z",
+          "http_status": null,
+          "sha256": "c57fab037de81bb4a491cb24a2129c3589a92b0a646134bfc7b8744b5eec58fe",
+          "digest_scope": "Normalized VCT:status pairs sorted joined by |. Transcript reconstructed from matching earlier pairs after fresh UI extraction, counts, FNV-1a32 and bidirectional set difference. Not HTTP body.",
+          "capture_key": "dual-recruiting",
+          "evidence_file": "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-74.json"
         }
       ],
-      "last_route_used": "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
+      "last_route_used": "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R",
       "notes": "AVMA Veterinary Clinical Trials Registry: reviewed 4 configured current routes; readable=4, exact restrictions preserved=0. The two live registry JSON pages contain 859 unique records and 54 Recruiting oncology records; every oncology row received an exact protocol disposition. Original clinical evidence dates preserved.",
       "last_audit_run_id": "manual-20261228T172840-0500-3f4f8ed7",
       "content_sufficient": false,
@@ -110,15 +134,18 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: AVMA Veterinary Clinical Trials Registry: 6 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=2. Current excerpt: {\"studies\": [{\"id\": 15978, \"is_similar\": false, \"description\": \"The goal of oral cancer surgery is to remove all cancer cells to prevent local recurrence and distant spread to other organs. However, there is currently no 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://veterinaryclinicaltrials.org/": "605aedf8fd117af4d02796e02210feccea535eb8ba69abb4bac47cf197a5df7e",
-        "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1": "f82038990f98f3052aa0f6a4b55479c15105731ced7081e40639d0ac047f5fc0"
+        "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1": "f82038990f98f3052aa0f6a4b55479c15105731ced7081e40639d0ac047f5fc0",
+        "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1": "8208592ca2708d57aa962a40f314e5057a7a7e7512a4ab07535031423d802612",
+        "https://veterinaryclinicaltrials.org/studies/?term~sc_paths=primary-field-19_oncology-1&term~studypage_status=R": "c57fab037de81bb4a491cb24a2129c3589a92b0a646134bfc7b8744b5eec58fe"
       },
-      "last_run_source_finding": "Exact AVMA 451614 VCT26005953 UW Madison PTCL 90Y-NM600: April 17 2026–April 24 2028, Rubi Hayim, biopsy-accessible flow/IHC-confirmed PTCL, >1 year, ≥10kg, VCOG ≤1. RPT costs and up to $1000 for side effects. Pregnant/lactating excluded: added prescreen flag. is_active=false and is_finished_rec=false; UW human registry not a substitute. Retain owner status question; not clearance of registry.",
+      "last_run_source_finding": "Exact AVMA 451614 VCT26005953 UW Madison PTCL 90Y-NM600: April 17 2026–April 24 2028, Rubi Hayim, biopsy-accessible flow/IHC-confirmed PTCL, >1 year, ≥10kg, VCOG ≤1. RPT costs and up to $1000 for side effects. Pregnant/lactating excluded: added prescreen flag. is_active=false and is_finished_rec=false; UW human registry not a substitute. Retain owner status question; not clearance of registry. Manual live browser reconciliation: 451/451 codes (59 Recruiting), dedicated 58/58. Only VCT26005953 missing in dedicated; inverse empty. No changed VCT/status pairs vs morning. Registry scope remains partial due to unresolved conflicting intake status.",
       "last_audit_decision_evidence": [
         "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-34.json",
         "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-35.json",
         "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-36.json",
         "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-37.json",
-        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-6.json"
+        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-6.json",
+        "research/audit-runs/manual-20261228T172840-0500-3f4f8ed7/captures-74.json"
       ],
       "last_sufficient_audit_at": "2026-12-25T11:13:14.604267+00:00",
       "last_check_time_basis": "latest recorded direct request in receipt, America/New_York",
