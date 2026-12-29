@@ -56,7 +56,7 @@ function patient(overrides = {}) {
 
 const matches = p => rows.map(row => matcher.matchTrial(row, p)).filter(Boolean);
 const mct = matches(patient());
-const expectedMctIds = ['msu-mct-steroids', 'tamu-mct-acid-suppressant',
+const expectedMctIds = ['msu-mct-steroids',
   'barc-gold-nanoparticle-photothermal-2026',
   'utsw-vroc-compassionate-advanced-unresectable',
   'utsw-vroc-vct26006001-mct-sonodynamic',
@@ -68,6 +68,10 @@ if (rows.some(row => row.id === 'mizzou-cotc027-hypomethylating')) {
   throw new Error('COTC027 dose/PK research without a standard-treatment backbone must remain outside treatment matching');
 }
 
+// Exact TAMU StudyPages 524857 (IACUC 2019-0407 CA) reports finished recruitment.
+if (rows.some(row => row.id === 'tamu-mct-acid-suppressant')) {
+  throw new Error('Closed TAMU acid-suppressant protocol must stay outside public matching');
+}
 if (rows.some(row => row.id === 'uf-mct')) {
   throw new Error('UF toceranib biomarker study must remain outside treatment matching');
 }
