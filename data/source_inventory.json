@@ -720,10 +720,10 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T04:27:47.100321-05:00",
+      "last_checked_at": "2026-12-30T05:16:14.359691-05:00",
       "last_result": "partial",
-      "last_http_status": 301,
-      "content_fingerprint": "sha256:392c49632314b25bd7f676d3ef010014017a01f78c2fe2139dd3963cee5dcd7b",
+      "last_http_status": 200,
+      "content_fingerprint": "sha256:a093bf0a8173234e85d4f7a4f8f6c31b7a645d0ed5ee4bcb6ca40083c30ddafd",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -738,6 +738,44 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trials-research/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:16:05.872492+00:00",
+          "capture_key": "ad0001-1",
+          "completed_at": "2026-12-30T10:16:10.882925+00:00",
+          "http_status": null,
+          "bytes": 0,
+          "error": "curl: (28) Connection timed out after 5000 milliseconds",
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json"
+        },
+        {
+          "url": "https://www.csuanimalcancercenter.org/clinical-trials-research/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:16:10.883039+00:00",
+          "capture_key": "ad0001-2",
+          "completed_at": "2026-12-30T10:16:14.359691+00:00",
+          "http_status": 200,
+          "bytes": 100711,
+          "sha256": "efc56cfc48edd7c24494c8bc953dc593757dd5f17e41a9042e6ee8814ac0167e",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json"
+        },
+        {
+          "url": "https://petcureoncology.com/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:16:05.881194+00:00",
+          "capture_key": "ad0002-1",
+          "completed_at": "2026-12-30T10:16:10.863498+00:00",
+          "http_status": 200,
+          "bytes": 83405,
+          "sha256": "0ad06d9fca9f054e80b1fc105f38b89228e0e5ee371a2a6b24aee83333d66c5f",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json"
         },
         {
           "url": "http://www.csuanimalcancercenter.org/clinical-trials",
@@ -850,11 +888,14 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Cancer Society clinical-trial resources: 2 current route decisions; HTTP statuses ['none']; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vetcancersociety.org/resources/clinical-trials/": "27caeac9363fbedf0e73d2b94fe4ba2381ff8a03d724b4de29fad915dc420abd",
+        "https://www.csuanimalcancercenter.org/clinical-trials-research/": "cb8af5d531da35ecb2f02e520c233f8dd64704c7490e6564891aa327dba727fc",
+        "https://petcureoncology.com/clinical-trials/": "e1622bf80c59b119bc69ba87ee11a151db729fe9503d3866aead5f7c006a0b92",
         "http://www.petcancerinformation.com/": "fe9b1afad138499a6add91a10a1c9c1ae2e0e2c569375951c7ab66e10a4b66a1"
       },
-      "last_run_source_finding": "VCS provides AVMA, university and private center resource links including NCI, PetCure and VSSO, not individual current protocol roster. Reconcile linked source identities against inventory and separate trial vs service directories.",
+      "last_run_source_finding": "VCS provides AVMA, university and private center resource links including NCI, PetCure and VSSO, not individual current protocol roster. Reconcile linked source identities against inventory and separate trial vs service directories. Actual VCS directory lists named teaching hospitals and separate other links, includes existing institution/master inventory, historical/redirected links and nontrial resources. Targeted Guardian/Gulf Coast/Hope/Malvern/PolicyLab queries locate no separate exact current protocol; BluePearl, VSSO, NCI, VRCCO, PetCure, Red Bank and veterinary cancer care existing master sources. No hospital-care roster counted as clinical evidence.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ],
@@ -865,6 +906,7 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:08:20.125974-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ]
     },
@@ -951,10 +993,10 @@
         "https://veterinaryclinicaltrials.org/s/radiation-treatment-for-cats-with-small-cell-gi-lymphoma-674332/"
       ],
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:46:30.201553-05:00",
+      "last_checked_at": "2026-12-30T05:16:08.776939-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:04e31f81dbe98dcce89156ee78d8469d8281cd9c5991552234a12685d56098a5",
+      "content_fingerprint": "sha256:5844623a967668bf54e9b91f16e571c11f96ed8eb4faec85fae8d66d341255c1",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -1127,6 +1169,19 @@
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-a-000-010.json"
         },
         {
+          "url": "https://clinicaltrials.csuveterinaryhealth.org/s/dual-energy-ct-to-assess-bone-mineral-density-in-dogs-with-osteosarcoma-undergoing-stereotactic-body-radiation-therapy-204408/?ref=gallery",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:16:05.870050+00:00",
+          "capture_key": "ad0000-1",
+          "completed_at": "2026-12-30T10:16:08.776939+00:00",
+          "http_status": 200,
+          "bytes": 39272,
+          "sha256": "8013f06cb363a5f758d40fd1e3218b287ddb8c9de51a3840be6b6d51c1a8b099",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json"
+        },
+        {
           "url": "https://www.csuanimalcancercenter.org/research/",
           "method": "shell_curl",
           "started_at": "2026-12-30T08:36:31.275076+00:00",
@@ -1275,18 +1330,22 @@
         "https://clinicaltrials.csuveterinaryhealth.org/s/minimally-invasive-sentinel-lymph-node-mapping-for-dogs-with-anal-sac-adenocarcinoma-agasaca-722225/?ref=gallery": "43eb027be6664c1b9aaaaa8abb2adb19e43fb8cd82b49d64636483f54c2f633d",
         "https://clinicaltrials.csuveterinaryhealth.org/s/oncolytic-virus-therapy-to-prevent-recurrence-of-canine-soft-tissue-sarcomas-865033/?ref=gallery": "3b91b973b55d8e1e079231f7680969e2a0d71d3854f3d41eb0c0981826f8be6d",
         "https://clinicaltrials.csuveterinaryhealth.org/s/biorepository-and-advanced-research-in-brain-cancer-barc-754438/?ref=gallery": "475e3c019692e847604a881c8e2d30bc1dfd5fe8fe6cb14415ab36ef4b23d241",
+        "https://clinicaltrials.csuveterinaryhealth.org/s/dual-energy-ct-to-assess-bone-mineral-density-in-dogs-with-osteosarcoma-undergoing-stereotactic-body-radiation-therapy-204408/?ref=gallery": "4f1a6895cdfb14924f390dfd59b9d367b1c8ae33d132885a44a0b63f57b64d2b",
         "https://www.csuanimalcancercenter.org/research/": "0b5ae1bd1f071ae33afdcc4c7be03601e0fc79f7636054641c19bb3c9f2ce5c4",
         "https://www.csuanimalcancercenter.org/feline-cancer-research-initiative/": "1febd6a8dbf267b484786bd557df43e6f0c6cd1695085cdf40ab948290c1063a"
       },
-      "last_run_source_finding": "Current official API returned 40/40 roster entries, individually classified in institutional-roster-decisions.json, including 16 mapped canine/feline cancer study IDs or probable exact cohorts. All non-oncology/equine rows individually classified. Oncolytic STS 865033 versus VCT26006000 and BARC linkage remain exact protocol reconciliation tasks. CSU 865033 IACUC7696 and AVMA VCT26006000 exact same Dec 7 start, Fort Collins, randomized postoperative poxvirus vs placebo, repeated wound injections; confirms one canonical protocol. AML study-end conflict (Dec 2027 AVMA / March 2028 local) pending.",
+      "last_run_source_finding": "Current official API returned 40/40 roster entries, individually classified in institutional-roster-decisions.json, including 16 mapped canine/feline cancer study IDs or probable exact cohorts. All non-oncology/equine rows individually classified. Oncolytic STS 865033 versus VCT26006000 and BARC linkage remain exact protocol reconciliation tasks. CSU 865033 IACUC7696 and AVMA VCT26006000 exact same Dec 7 start, Fort Collins, randomized postoperative poxvirus vs placebo, repeated wound injections; confirms one canonical protocol. AML study-end conflict (Dec 2027 AVMA / March 2028 local) pending. Nine historical institution aliases separately mapped by returned redirect/public ID to actual current protocol bodies. Dual-energy CT exact separate local and registry pages reconcile same IACUC5431 and partial funding; keep nonmatching diagnostic study, no new trial. Current Flint research overviews are not study rosters.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-180-216.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-a-000-010.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0188.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0190.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0191.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0192.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0192.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-072-108.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T05:29:54.418000-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -1297,6 +1356,7 @@
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-180-216.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0188.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-a-000-010.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ad-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
       ]
     },
@@ -1878,10 +1938,10 @@
         "https://cvm.ncsu.edu/research/clinical-trials/oncology/"
       ],
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:15.777264-05:00",
+      "last_checked_at": "2026-12-30T05:17:32.756941-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:6a900ca2695176fcfb08c87c4ae0114d042ec119b7dfda8940db0539ef882f33",
+      "content_fingerprint": "sha256:b9b2506dae295bcaa7c519a0029280e5cb13e8d0512beeb9e3d76632638e80f6",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -1909,6 +1969,19 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-216-252.json"
+        },
+        {
+          "url": "https://www.v.org/grants/michael-nolan-dvm-phd/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:17:28.862351+00:00",
+          "capture_key": "ae0002-1",
+          "completed_at": "2026-12-30T10:17:32.756941+00:00",
+          "http_status": 200,
+          "bytes": 119149,
+          "sha256": "5eb4a70bde96d2484b2a9ef738eeeb5ffa38f457b2890f60f4a6e0b337cd8d3b",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json"
         },
         {
           "url": "https://cvm.ncsu.edu/research/clinical-trials/dogs/",
@@ -2024,6 +2097,7 @@
       "fingerprint_routes": {
         "https://cvm.ncsu.edu/research/clinical-trials/": "2e78a57b9cfaa7a8b4431b3dc5c8969ae8f3c9236c8f6a8ca5b364939fe37c69",
         "https://cvm.ncsu.edu/research/clinical-trials/oncology/": "618c0b09137be8e3845ef702dbac580e8bcb8727bc58192991a920f62dd6bb4d",
+        "https://www.v.org/grants/michael-nolan-dvm-phd/": "92ebaf77b61ea6920e813ba942285062369fb32168d535bb5e4e675781f3afdb",
         "https://cvm.ncsu.edu/research/clinical-trials/dogs/": "8637cc0d06efb17567789f4f7a9689e7ae3beaa8eed8ebcafbd598f4c19b4964",
         "https://theharrislab.wordpress.ncsu.edu/clinical-trials/": "d5fa7f344b2474556d4a5c7e633eaece75d76ddd9e89f35f47becb8be8369fbb",
         "https://cvm.ncsu.edu/research/labs/clinical-sciences/k9feline-oncology-diagnostic/": "dfc8add05eca252efac0315400f228f96d191cdd2516ba26570f18079b60cf6c",
@@ -2033,12 +2107,15 @@
         "https://cvm.ncsu.edu/clinical-trial/become-a-canine-cancer-hero/": "4e0bd0681903ebc4856ca4334df15643f48d6b5bb3822b47af87a9ef4a8d6ae1",
         "https://cvm.ncsu.edu/clinical-trial/trap-paclitaxel-for-equine-eyelid-squamous-cell-carcinoma/": "38a5c0bc5ec375ca960b422689e09b083a6224b95a41aa6596b00c470992d71b"
       },
-      "last_run_source_finding": "Current NC State oncology roster includes canine STS and feline PIVOT-C, canine/feline legacy tissue donation (nontherapeutic), two equine trials outside scope. Need current exact treatment details and status of other existing cohorts.",
+      "last_run_source_finding": "Current NC State oncology roster includes canine STS and feline PIVOT-C, canine/feline legacy tissue donation (nontherapeutic), two equine trials outside scope. Need current exact treatment details and status of other existing cohorts. Current separate oncology and canine pages identify same STS XCS gel, PIVOT-C, UCC IL12, liver INSPIRE and mammary INSPIRE. Exact STS/PIVOT/mammary routes held, targeted current query finds no independent exact alternative; do not re-open. Current UCC IL12 local cutoff elapsed; liver definite 2027-07-01. Canine/feline legacy tissue donation nontherapeutic, CKD and diagnostic lab not tumor treatment.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-216-252.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-108-134.json",
-        "research/audit-runs/selection-restart-20261016/source-attempts.json"
+        "research/audit-runs/selection-restart-20261016/source-attempts.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-072-108.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T08:28:45.773343-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -2054,6 +2131,7 @@
       "prior_audit_timestamp_at_start": "2026-12-29T08:28:45.773343-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-216-252.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-108-134.json"
       ]
@@ -3937,7 +4015,7 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:42:57.254000-05:00",
+      "last_checked_at": "2026-12-30T05:10:32.360000-05:00",
       "last_result": "partial",
       "last_http_status": null,
       "content_fingerprint": "sha256:c3bf4bfb8292c3a369e09c3667fdeedff81b086db8f66e2a4c6432708bcb3b27",
@@ -3972,12 +4050,12 @@
         {
           "url": "https://anivivelifesciences.com/trials",
           "method": "web_open",
-          "started_at": "2026-12-30T08:42:56.746Z",
-          "completed_at": "2026-12-30T08:42:57.254Z",
+          "started_at": "2026-12-30T10:10:31.778Z",
+          "completed_at": "2026-12-30T10:10:32.360Z",
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0181.json",
           "capture_key": "n0181-web",
-          "sha256": "766a7095624ee637f9511dbc33f3dc5041d0c73a88006d78504e5f372d1e76b1",
-          "error": "direct Web open inaccessible: Internal Error ()\n【turn417846821view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://anivivelifesciences.com/trials\",\"lineno\":null}); \nURL https://anivivelifesciences.com/trials is not accessible via this tool."
+          "sha256": "1dbd9d5a8faf9896583ab0cb1cface7a561f51456f90ef0c86165650d7b15908",
+          "error": "direct Web open inaccessible: Internal Error ()\n【turn577689099view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://anivivelifesciences.com/trials\",\"lineno\":null}); \nURL https://anivivelifesciences.com/trials is not accessible via this tool."
         },
         {
           "url": "https://anivivelifesciences.com/treatments",
@@ -3995,12 +4073,12 @@
         {
           "url": "https://anivivelifesciences.com/treatments",
           "method": "web_open",
-          "started_at": "2026-12-30T08:42:56.746Z",
-          "completed_at": "2026-12-30T08:42:57.226Z",
+          "started_at": "2026-12-30T10:10:31.779Z",
+          "completed_at": "2026-12-30T10:10:32.149Z",
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0182.json",
           "capture_key": "n0182-web",
-          "sha256": "ce7fae7f40b66188a05fb07cd18c9a415f6f474c29550eb0834c3e7721b9893c",
-          "error": "direct Web open inaccessible: Internal Error ()\n【turn773325683view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://anivivelifesciences.com/treatments\",\"lineno\":null}); \nURL https://anivivelifesciences.com/treatments is not accessible via this tool."
+          "sha256": "cdf514dea225aae402f84e6bf7011fd20fc88dcd252a3ae7169396fa74a39bd1",
+          "error": "direct Web open inaccessible: Internal Error ()\n【turn315965646view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://anivivelifesciences.com/treatments\",\"lineno\":null}); \nURL https://anivivelifesciences.com/treatments is not accessible via this tool."
         }
       ],
       "last_route_used": "https://anivivelifesciences.com/treatments",
@@ -16462,7 +16540,7 @@
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json"
         }
       ],
-      "last_run_source_finding": "Current master names LyRA3, ORBIT, COED1/2 and LyRA1. Individual LyRA3 healthy >=5 blood collection open, individual LyRA1 ongoing enrollment closed, both COED1/2 exact primary institutional pages explicitly enrollment closed and sample-based; no therapeutic opportunity. ORBIT is therapeutic VSV plus PD-1; lab lists B-cell, Tufts exact current source broad/aggressive lymphoma; Minnesota exact leaf held, resolve cohort scope with permitted alternate primary source.",
+      "last_run_source_finding": "Current master names LyRA3, ORBIT, COED1/2 and LyRA1. Individual LyRA3 healthy >=5 blood collection open, individual LyRA1 ongoing enrollment closed, both COED1/2 exact primary institutional pages explicitly enrollment closed and sample-based; no therapeutic opportunity. ORBIT is therapeutic VSV plus PD-1; lab lists B-cell, Tufts exact current source broad/aggressive lymphoma; Minnesota exact leaf held, resolve cohort scope with permitted alternate primary source. Three remaining linked documents individually assessed: exact Gilvetmab project withheld; general lab research and institutional cancer research overviews do not establish new therapeutic enrolment.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
@@ -16498,7 +16576,7 @@
       "fallback_urls": [],
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T05:11:35.685557-05:00",
+      "last_checked_at": "2026-12-30T05:17:32.061059-05:00",
       "last_result": "partial",
       "notes": "Official San Marcos study index, separate from oncology services and network department directories. Exact case-level boundaries preserved.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
@@ -16528,6 +16606,19 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ac-000-003.json"
+        },
+        {
+          "url": "https://assets.ctfassets.net/rt5zmd3ipxai/4cqVogdVNGzvFz2o047tYy/063d8492a098faf1aa7aeddf44e0135e/Metro_Vet_Hospital_-_Carcinoma_Study_flyer__Cleveland_East_.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T10:17:28.857525+00:00",
+          "capture_key": "ae0000-1",
+          "completed_at": "2026-12-30T10:17:32.061059+00:00",
+          "http_status": 200,
+          "bytes": 666371,
+          "sha256": "4b779b6e626c134b23858979a0721d79bf6b427896edeac01b137f60703843d8",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json"
         },
         {
           "url": "https://www.vshnorthcounty.com/clinical-studies/minimally-invasive-metastasectomy-in-canines-mimic",
@@ -16677,21 +16768,25 @@
       "last_http_status": 200,
       "content_sufficient": false,
       "processing_complete": false,
-      "last_run_source_finding": "Exact local MIMIC open VATS for OSA pulmonary metastases after primary treatment, specific local funding fully covered vs revised sponsor MIMIC2 scope partially funded. Current registry lists four sites, study end July1 2028; same study name and identity, other sites scope not transferred. North County exact local invitation current.",
+      "last_run_source_finding": "Full actual local current 18-study roster plus separately read ten oncology-related exact leaves. Local UCC immunotherapy OPEN, exact Metro old flyer histologically confirmed UCC 5–35kg, accessible cystoscopy, survival >=8w, q2wk visits, fully funded; current sponsor VGS-002 Ethos and BARC Closed and AVMA VCT23005729 Completed, discrepancy persists; no reopening without exact independent evidence. MIMIC OPEN VATS, local funding vs held MIMIC2 sponsor unresolved. ePUSH OPEN, 5–45kg and ruptured splenic mass no metastasis. KABOOM tissue and blood, lung fluid dynamics ex vivo, DEL-TACO Lite stool sample not treatment. Verdinexor+doxo and oral paclitaxel tolerability CLOSED; two biobanking cohorts CLOSED. Rapamycin PK OPEN nonmatchable. ORBITS sepsis unrelated. TOS Richmond distinct intravesical one-time contract research CLOSED; no new eligible trial.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ac-000-003.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-d-000-012.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-d-000-012.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-216-252.json"
       ],
-      "content_fingerprint": "sha256:61e1f900b1b58335ee6fefa48bb3f9c670ca770483b85d6d9cf343c88289a69d",
+      "content_fingerprint": "sha256:a8d21a45156e3f0a1db795c81d8acddf766810a67c75ea2b68bd130be0d27549",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "fingerprint_routes": {
         "https://www.vshnorthcounty.com/clinical-studies": "31b1a09c7dd10f9dfc036e3eb2aecee4d4a91e0b2e71366513e7f85c86893084",
         "https://www.vshnorthcounty.com/clinical-studies/orbits-clinical-study": "6f9172fa9438f02a42f18a4d95552ee2c4cfdf79858cfbf62c198d72f976bb0e",
+        "https://assets.ctfassets.net/rt5zmd3ipxai/4cqVogdVNGzvFz2o047tYy/063d8492a098faf1aa7aeddf44e0135e/Metro_Vet_Hospital_-_Carcinoma_Study_flyer__Cleveland_East_.pdf": "f731c74103e1a11e35ad098b74b9fcbb036c3be6c522884a08d6872d5517e505",
         "https://www.vshnorthcounty.com/clinical-studies/minimally-invasive-metastasectomy-in-canines-mimic": "bbc601b8493f3a62c9b723e17ab18d31dfa5712a21343e2d3df4793bd6236285",
         "https://www.vshnorthcounty.com/clinical-studies/immunotherapy-for-urothelial-carcinoma-in-dogs": "4b2d96bed309c829eda4af04393af965109fbeb63a9c0050bacb089cc1b202cd",
         "https://www.vshnorthcounty.com/clinical-studies/lung-tumor-fluid-dynamics-study": "8417fb2fa111d2ee2f157d089e1a1ce89d71fb1c80b33f3ecf56f892a9746fbd",
@@ -16712,6 +16807,7 @@
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ac-000-003.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-ae-000-003.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
@@ -18061,5 +18157,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-  "last_audit_at": "2026-12-30T05:13:46.287088-05:00"
+  "last_audit_at": "2026-12-30T05:25:10.691775-05:00"
 }

@@ -1,0 +1,644 @@
+{
+  "run_id": "daily-20261230T030102-0500-d0920eb0",
+  "reviewed_at": "2026-12-30T10:23:04.085949+00:00",
+  "scope": "Nine actual source-derived clinical case groups; record-specific eligibility is screening, not enrollment confirmation. Current primary extraction artifact includes CSU study details.",
+  "reviews": [
+    {
+      "trial_id": "csu-feline-oscc-immunotherapy",
+      "capture_key": "p0008",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/novel-immunotherapy-for-cats-with-oral-squamous-cell-carcinoma-126320/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:06.497140+00:00",
+      "criteria": "Exact CSU 126320 local feline oral SCC four intratumoral injections q3wk, CT/biopsies; lesion required for injection. Additional criteria must be confirmed by center.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "No known metastases",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "No known metastases",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "No known metastases",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-feline-scgl-radiotherapy-iacuc8528",
+      "capture_key": "p0009",
+      "source_url": "https://studypages.com/s/radiation-therapy-for-small-cell-gi-lymphoma-in-cats-710678/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:06.769113+00:00",
+      "criteria": "Exact CSU 710678 small cell gastrointestinal lymphoma in cats three daily RT totaling 6Gy; requires clinic screening; no need to assume oral pill eligibility.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Lymphoma — other",
+            "chemo": "Never",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Lymphoma — other",
+            "chemo": "Never",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Lymphoma — other",
+            "chemo": "Never",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-osa-3d-limb-spare",
+      "capture_key": "p0011",
+      "source_url": "https://studypages.com/s/a-limb-sparing-option-for-bone-cancer-in-dogs-558225/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:06.596859+00:00",
+      "criteria": "Exact CSU 558225 primary bone cancer canine distal limb surgery custom 3D implant, chemotherapy and follow-up; site-specific selection needed.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 110.23113109,
+            "surgery": "No",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "weight_known": true,
+            "weight_lb": 110.23113109,
+            "surgery": "No",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "weight_known": true,
+            "weight_lb": 110.23113109,
+            "surgery": "No",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-osa-car-t-met",
+      "capture_key": "p0013",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/car-t-cell-immunotherapy-for-metastatic-osteosarcoma-in-dogs-888207/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:09.803732+00:00",
+      "criteria": "Exact CSU 888207 canine osteosarcoma spread to lungs, leukocyte collection, preconditioning chemo and CAR-T infusion, followup.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "Confirmed metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "weight_known": true,
+            "weight_lb": 70.5479238976,
+            "immunosuppressive": "No",
+            "steroids": "Never",
+            "prefs": [
+              "Immunotherapy",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "No known metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "weight_known": true,
+            "weight_lb": 70.5479238976,
+            "immunosuppressive": "No",
+            "steroids": "Never",
+            "prefs": [
+              "Immunotherapy",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "metastasis": "I don't know",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "weight_known": true,
+            "weight_lb": 70.5479238976,
+            "immunosuppressive": "No",
+            "steroids": "Never",
+            "prefs": [
+              "Immunotherapy",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-osa-expedited-carboplatin",
+      "capture_key": "p0015",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/expedited-carboplatin-for-treatment-of-osteosarcoma-in-dogs-969849/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:09.953093+00:00",
+      "criteria": "Exact CSU 969849 limb OSA amputation and first carboplatin within 24h, requires owner intent for amputation and chemo.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Appendicular — limb bone",
+            "surgery": "No",
+            "chemo": "Never",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "Axial — skull, spine, rib, or pelvis",
+            "surgery": "No",
+            "chemo": "Never",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "osa_location": "I don't know",
+            "surgery": "No",
+            "chemo": "Never",
+            "prefs": [
+              "Surgery",
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-tvt-single-radiation-2026",
+      "capture_key": "p0019",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/single-radiation-treatment-for-dogs-with-transmissible-venereal-tumor-709721/?ref=gallery",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:13.250273+00:00",
+      "criteria": "Exact CSU 709721 canine transmissible venereal tumor, one radiation treatment and day7/28 recheck; persistent tumor standard chemotherapy credit.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Transmissible venereal tumor",
+            "surgery": "No",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Transmissible venereal tumor",
+            "surgery": "No",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Transmissible venereal tumor",
+            "surgery": "No",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "csu-ucc-lapatinib-rt",
+      "capture_key": "p0021",
+      "source_url": "https://clinicaltrials.csuveterinaryhealth.org/s/combination-of-lapatinib-and-fractionated-radiation-therapy-for-dogs-with-transitional-cell-carcinoma-598674/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json",
+      "source_observed_at": "2026-12-30T08:24:16.441151+00:00",
+      "criteria": "Exact CSU 598674 canine bladder TCC, lapatinib plus NSAID and 15 radiation fractions; site screening and monitoring.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 33.069339327,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": true,
+            "weight_lb": 33.069339327,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "age_known": true,
+            "age": 6,
+            "weight_known": false,
+            "weight_lb": 33.069339327,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "midwestern-glendale-canine-cancer-chemotherapy",
+      "capture_key": "n0346",
+      "source_url": "https://www.midwestern.edu/research/CRS/clinical-studies-animals/canine-cancer-chemotherapy-study",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json",
+      "source_observed_at": "2026-12-30T08:21:24.180942+00:00",
+      "criteria": "Exact local >=12 months, validated malignant melanoma/HSA/mammary/STS/spindle cell carcinoma, no prior steroids/chemotherapy/immunotherapy/radiation, free study chemotherapy and labs.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "age_known": true,
+            "age": 4,
+            "chemo": "Never",
+            "radiation": "Never",
+            "steroids": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "age_known": true,
+            "age": 4,
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "steroids": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "age_known": true,
+            "age": 4,
+            "chemo": "I don't know",
+            "radiation": "Never",
+            "steroids": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Age below 12 months",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "age_known": true,
+            "age": 0.8,
+            "chemo": "Never",
+            "radiation": "Never",
+            "steroids": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior RT excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "age_known": true,
+            "age": 4,
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "steroids": "Never",
+            "immunotherapy_history": "Never",
+            "prefs": [
+              "Chemotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "leah-bcell-cart-2026",
+      "capture_key": "n0278",
+      "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+      "source_observed_at": "2026-12-30T08:17:44.361085+00:00",
+      "criteria": "Actual Missouri xenogeneic CAR-T for large cell CD20+ B-cell lymphoma, newly diagnosed or relapsed, >10kg, off prednisone ≥72h, institution-specific clinical screening and costs.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Previously received",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "T-cell lymphoma",
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Previously received",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Previously received",
+            "steroids": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Chemotherapy",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        }
+      ]
+    }
+  ]
+}
