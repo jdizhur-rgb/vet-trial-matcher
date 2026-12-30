@@ -638,7 +638,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T04:07:58.835494-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:094d5bdb2feb44b8a179c0353a57e0d34d598b8264661ab3b9c667b2c3bc6f53",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -686,21 +686,21 @@
       "last_route_used": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
       "notes": "Official VCSR browse lists exactly four public study rows. The only oncology row is explicitly labeled both AI-generated sample and not a real recruiting study on its exact detailed primary page. Two equine records and one feline kidney condition are out of oncology scope; samples not counted as trials. No current treatment cohort at this roster.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The current registry roster contains four entries: one real equine-allergy study outside oncology and three entries explicitly labelled AI-generated samples; the lymphoma sample is not a real trial. No real current oncology-treatment protocol remains after the registry's own sample labels are applied; no catalog change. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.veterinarystudiesregistry.co.uk/studies": "a6d85c9dddf9cc8809aeac07e9437e313e31aceac30c987b84ad37ad122da5cc",
         "https://www.veterinarystudiesregistry.co.uk/": "d2c07d383dbd88f8d4b564cdb29175a18b993b80040caf064e12861459443fa1",
         "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001": "18ca4c2212a0b66e4decbc869765dc61b1110e14decdd430f57be66740f780f3"
       },
-      "last_run_source_finding": "Registry master includes sample AI-generated study and novel canine lymphoma immunotherapy; sample status not clinical study. Need direct official registry entry and identity check.",
+      "last_run_source_finding": "Current full browse and home show three sample/demonstration records; directly opened lymphoma entry UK-VCSR-2026-00001 expressly AI-generated sample and not real recruiting. No real oncology trial in this current roster.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:20:02.685653+00:00",
+      "last_sufficient_audit_at": "2026-12-30T04:07:58.835494-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -720,10 +720,10 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:37:03.809674-05:00",
+      "last_checked_at": "2026-12-30T04:27:47.100321-05:00",
       "last_result": "partial",
       "last_http_status": 301,
-      "content_fingerprint": "sha256:7aa65ae8b36bf3af6e2eef5c31f767f96f892969df6517a93af949792f53b87d",
+      "content_fingerprint": "sha256:392c49632314b25bd7f676d3ef010014017a01f78c2fe2139dd3963cee5dcd7b",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -762,21 +762,101 @@
           "barrier": null,
           "redirect_url": "https://petcureoncology.com/clinical-trials/",
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
+        },
+        {
+          "url": "https://cvhs.okstate.edu/clinical-trials",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.487203+00:00",
+          "capture_key": "m0002-1",
+          "completed_at": "2026-12-30T09:27:41.582977+00:00",
+          "http_status": 403,
+          "bytes": 5152,
+          "sha256": "933e00ce0c509477e6831964b8102dda9cc259b0e114f9ae4df9a9e1df2ebebe",
+          "sha256_matches": true,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
+        },
+        {
+          "url": "https://guardianveterinaryspecialists.com/our-advanced-oncology-service-currently-offers-many-cancer-trials-through-the-avma-animal-health-studies-database/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.489355+00:00",
+          "capture_key": "m0003-1",
+          "completed_at": "2026-12-30T09:27:42.287816+00:00",
+          "http_status": 404,
+          "bytes": 83840,
+          "sha256": "f7b96d9b6bea2ed7ca594b098b34d24f8538154dd1917ca8d2d88360ff0b0b53",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
+        },
+        {
+          "url": "http://hopevs.com/specialties/clinical-trials/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.492866+00:00",
+          "capture_key": "m0004-1",
+          "completed_at": "2026-12-30T09:27:47.029751+00:00",
+          "http_status": 301,
+          "bytes": 167,
+          "sha256": "446a6087825fa73eadb045e5a2e9e2adf7df241b571228187728191d961dda1f",
+          "sha256_matches": true,
+          "barrier": null,
+          "redirect_url": "https://bluepearlvet.com/hospital/malvern-pa/",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
+        },
+        {
+          "url": "https://ccr.cancer.gov/comparative-oncology-program",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.494989+00:00",
+          "capture_key": "m0005-1",
+          "completed_at": "2026-12-30T09:27:41.926541+00:00",
+          "http_status": 403,
+          "bytes": 118,
+          "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "sha256_matches": true,
+          "barrier": "explicit_http_denial",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
+        },
+        {
+          "url": "http://www.petcancerinformation.com/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:41.585968+00:00",
+          "capture_key": "m0006-1",
+          "completed_at": "2026-12-30T09:27:45.131515+00:00",
+          "http_status": 200,
+          "bytes": 47459,
+          "sha256": "e300cc2d773e15f7fb2c1680d314b1822c3c2800b795f17aaa4f855db06d2ea4",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
+        },
+        {
+          "url": "http://www.vsso.org/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:41.928489+00:00",
+          "capture_key": "m0007-1",
+          "completed_at": "2026-12-30T09:27:47.100321+00:00",
+          "http_status": 301,
+          "bytes": 0,
+          "barrier": null,
+          "redirect_url": "https://vsso.org/",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
         }
       ],
-      "last_route_used": "https://petcureoncology.com/clinicaltrials/",
+      "last_route_used": "http://www.vsso.org/",
       "notes": "Veterinary Cancer Society clinical-trial resources: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Veterinary Cancer Society clinical-trial resources: 2 current route decisions; HTTP statuses ['none']; exact restrictions respected=0; readable official bodies=0. Current excerpt: No readable current official body was returned. 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
-        "https://vetcancersociety.org/resources/clinical-trials/": "27caeac9363fbedf0e73d2b94fe4ba2381ff8a03d724b4de29fad915dc420abd"
+        "https://vetcancersociety.org/resources/clinical-trials/": "27caeac9363fbedf0e73d2b94fe4ba2381ff8a03d724b4de29fad915dc420abd",
+        "http://www.petcancerinformation.com/": "fe9b1afad138499a6add91a10a1c9c1ae2e0e2c569375951c7ab66e10a4b66a1"
       },
       "last_run_source_finding": "VCS provides AVMA, university and private center resource links including NCI, PetCure and VSSO, not individual current protocol roster. Reconcile linked source identities against inventory and separate trial vs service directories.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ],
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "last_sufficient_audit_at": "2026-12-17T03:08:11.575991-05:00",
@@ -784,7 +864,8 @@
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-29T03:08:20.125974-05:00",
       "last_fingerprint_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ]
     },
     {
@@ -795,10 +876,10 @@
       "master_url": "https://www.vetmed.auburn.edu/research/clinical-trials/",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:17:39.830292-05:00",
+      "last_checked_at": "2026-12-30T04:27:42.065604-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:e5c8ba053f5475a1ef4ef6807436da9e44a3fbaf4cc401bb1b587a03ae432d92",
+      "content_fingerprint": "sha256:63e0510a02df3c5d14a8c347c5ef6f8457235d7d9abb66c7e3bb547036bd5da1",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -813,20 +894,36 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        },
+        {
+          "url": "https://www.vetmed.auburn.edu/wp-content/uploads/2024/10/Canine_Oncology_Clinical-Trial-Flyer.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.482930+00:00",
+          "capture_key": "m0000-1",
+          "completed_at": "2026-12-30T09:27:42.065604+00:00",
+          "http_status": 200,
+          "bytes": 1047953,
+          "sha256": "454e5d57baee38ff92afafa8262157be921408c9f2f7e71ddeca3b1b1da15e85",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
         }
       ],
-      "last_route_used": "https://www.vetmed.auburn.edu/research/clinical-trials/",
+      "last_route_used": "https://www.vetmed.auburn.edu/wp-content/uploads/2024/10/Canine_Oncology_Clinical-Trial-Flyer.pdf",
       "notes": "One therapeutic listing on current Auburn master: exact palbociclib for measurable progressive mammary, SCC, histiocytic sarcoma, AGASACA or melanoma in dogs, first line or previously treated. Initial exam/screening owner-paid; trial-related biopsy, labs, rechecks and drug funded up to two months. Matches existing Auburn VCT24005818; no duplicate.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Auburn University College of Veterinary Medicine: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials | Auburn University College of Veterinary Medicine Skip to main content Directory | Careers | Directions | CVM Community | Emergencies Search Search Menu About Academics Research Clinical Services Departm 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
-        "https://www.vetmed.auburn.edu/research/clinical-trials/": "cf0514ca3585a16245b71cc1beb1c6f5782b9abe9c5ee6604a76bf02ea5c140a"
+        "https://www.vetmed.auburn.edu/research/clinical-trials/": "cf0514ca3585a16245b71cc1beb1c6f5782b9abe9c5ee6604a76bf02ea5c140a",
+        "https://www.vetmed.auburn.edu/wp-content/uploads/2024/10/Canine_Oncology_Clinical-Trial-Flyer.pdf": "88f620276c23549c2b4a00e0633dcf6ce0f74a408861e63580ede17316c31926"
       },
-      "last_run_source_finding": "Current master links palbociclib solid cancer protocol, actual individual institutional and AVMA pages captured separately.",
+      "last_run_source_finding": "Current Auburn roster and exact clinical page plus flyer name palbociclib for progressive measurable mammary carcinoma, SCC, HS, AGASACA, melanoma, screening owner-paid and subsequent study treatment funded up to two months. Exact AVMA VCT24005818 does not include HS and requires at least 3cm; direct local flyer no numeric tumor size. Preserve existing prescreen and avoid applying registry threshold to HS. Distinct owner-policy medical gap remains.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-000-036.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:20:02.685807+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -834,7 +931,8 @@
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-29T03:11:53.586043-05:00",
       "last_fingerprint_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ]
     },
     {
@@ -1211,7 +1309,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:17:40.736952-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:7b015697bf95540b7febe82222db7b912557002a64da8c135c408340d5606d81",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -1233,17 +1331,18 @@
       "last_route_used": "https://www.vet.cornell.edu/hospitals/clinical-trials",
       "notes": "Cornell University College of Veterinary Medicine: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 0 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Cornell University College of Veterinary Medicine: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials | Cornell University College of Veterinary Medicine Skip to main content Search: Submit Search Search Filters Search This Site Search Cornell Menu Search Cornell College of Veterinary Medicine Home Direct 2 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.vet.cornell.edu/hospitals/clinical-trials": "9390b4a8518595871f56043d24979b7ef97e913040896042f6259b5808b153a0"
       },
-      "last_run_source_finding": "Current Cornell roster has novel oral SCC dog therapy and Smart-Start B-cell lymphoma; compare individual exact study pages.",
+      "last_run_source_finding": "Current Cornell roster lists two oncology trials; exact current oral SCC trametinib and Smart-Start B-cell lymphoma both opened. SCC: confirmed dog oral SCC, drug and study visits free, $1000 SOC credit on completion. Smart-Start: no previous lymphoma treatment except prednisolone, standard CHOP willingness; 10% discount and $1000 chemotherapy contribution. Other main-list studies non-oncology.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-108-144.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:20:02.685923+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:17:40.736952-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -1261,7 +1360,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:41:42.452296-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:c765d5e71864ba82addd711855de4d6da09495bb832c396bc06772e1c17457dc",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -1296,19 +1395,19 @@
       "last_route_used": "https://vetmed.iastate.edu/vmc/clinical-trials/cerumen-as-a-biomatrix-for-canine-lymphoma-screening/",
       "notes": "Current visible hospital research roster reviewed: one oncology card, earwax gas chromatography of untreated multicentric canine lymphoma versus healthy controls. Exact study collects ear swabs, performs no anti-cancer treatment; no other oncology treatment in this roster.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Iowa State University Veterinary Medical Center: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials - Lloyd Veterinary Medical Center Skip To Main Content College of Veterinary Medicine Lloyd Veterinary Medical Center ISU CVM News CVM Directory Contacts Give Now Sign Ons Search Close Search Search Submi 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vetmed.iastate.edu/vmc/clinical-trials/": "97b476edeb60f40bf99711054a750413bfca6042a680b62223700e9ac51a6682",
         "https://vetmed.iastate.edu/vmc/clinical-trials/cerumen-as-a-biomatrix-for-canine-lymphoma-screening/": "d16c8906c5e16239d112096eb944f4d2e434c7a589f4089d3aa6c9e8e21c0565"
       },
-      "last_run_source_finding": "Current roster includes cerumen biosampling for canine lymphoma screening; not therapeutic based on named intent.",
+      "last_run_source_finding": "Current active list contains cerumen lymphoma screening and non-oncology studies. Actual diagnostic protocol collects ear swabs in healthy dogs and untreated multicentric lymphoma, GC-MS, no treatment; previous OSA palliative RT not current roster, no new active trial evidence.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:20:02.686248+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:41:42.452296-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -1397,9 +1496,9 @@
       "master_url": "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:14.647487-05:00",
+      "last_checked_at": "2026-12-30T04:23:55.540000-05:00",
       "last_result": "partial",
-      "last_http_status": 503,
+      "last_http_status": null,
       "content_fingerprint": "sha256:8df7ace1cdb197df7bb4b50a61ba12d97a8eced4d3a3e29a2bb596e324031200",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
@@ -1456,6 +1555,16 @@
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
         },
         {
+          "url": "https://uas.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php",
+          "method": "web_open",
+          "started_at": "2026-12-30T09:23:55.171Z",
+          "completed_at": "2026-12-30T09:23:55.540Z",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0011.json",
+          "capture_key": "e0011-web",
+          "sha256": "f1387ac5bfd94a67f2feb5176353ced5358cc23297cfdfbdf3ffaa2f3cbec409",
+          "error": "direct Web open inaccessible: Internal Error ()\n【turn492132584view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://uas.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php\",\"lineno\":null}); \nURL https://uas.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php is not accessible via this tool."
+        },
+        {
           "url": "https://lsu.edu/vetmed/blog/2026/cancer_research.php",
           "method": "shell_curl",
           "started_at": "2026-12-30T08:53:07.960474+00:00",
@@ -1486,7 +1595,7 @@
       "notes": "Current LSU clinical-trials page contains three non-oncology listings; current Center for Clinical Innovation points back to that roster. Previously exact SCC at LSU appears only in May institutional story and an older searchable mirror (native mirror 503); current enrollment still unconfirmed, not exact BARC identity. Keep canonical lsu-scc-intratumoral-chemo inactive; absence is not proof of closure.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "content_sufficient": false,
-      "processing_complete": false,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: LSU Veterinary Teaching Hospital: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials Skip to main content myLSU Apply Visit Give Search Menu Search LSU.edu Close Menu Veterinary Hospital myLSU Apply Visit Give Search Search LSU.edu Close Emergencies Pets Pets Anesthesiology Cardiology Com 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.lsu.edu/vetmed/veterinary_hospital/clinical_trials.php": "b34b35bc2bc6e83ee30b57306805ad4c988e97626dae56dfd82b9d6eb5f7d9c2",
@@ -1494,11 +1603,13 @@
         "https://lsu.edu/vetmed/blog/2026/cancer_research.php": "83feeb25f5eee4e6d1079e4a03f8835d43db210d1861b640c7b40c6014c8d253",
         "https://www.lsu.edu/vetmed/cpccr/index.php": "8fe4ad64cd2ffc3412ffef0f8d47de441c8eaddf965f33b0018606af208e567f"
       },
-      "last_run_source_finding": "Two institutional current master/Center for Clinical Innovation pages, no complete roster established from navigational headings.",
+      "last_run_source_finding": "Current LSU trial roster contains healthy-dog microbiome, atopy/heavy metals, puppies, other non-oncology; no stated current SCC enrollment. CCI overview general; cancer article May2026 names SCC research and CCI, not dated new active invitation. Prior separate owner scope question remains.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0011.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-k-000-090.json"
       ],
       "last_sufficient_audit_at": "2026-12-26T13:22:12.978349+00:00",
       "fallback_urls": [
@@ -1742,9 +1853,10 @@
       "fingerprint_routes": {
         "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/": "539c8129a495a44df8d8dfec3b325cee218e5e7fee8aecb8e2081d83c88534cd"
       },
-      "last_run_source_finding": "Current Missouri clinical trials page lists specific studies including thyroid preoperative scan with $1500 study contribution. Need per-study therapeutic/diagnostic scope and CAR-T exact cohort reconciliation.",
+      "last_run_source_finding": "Current exact embedded Missouri roster has six oncology studies. BI705564 treatment naive B-cell age >1,10–50kg,two nodes ≥2cm vs CASE >2cm, local treatment eligibility; COTC033 local active invitation conflicts with AVMA Completed and CSU finished, no reopening. Feline high grade GI lymphoma WART then COP/Dox, canine pulmonary gilvetmab gross/microscopic, LEAH xCAR-T CD20 lymphoma, thyroid imaging diagnostic. Prior old cutaneous lymphoma, insulinoma, etc. not current roster.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-j-000-070.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:27:26.945634+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -1954,10 +2066,10 @@
       "master_url": "https://vmc.vet.osu.edu/clinical-trials-office/current-trials",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:11.733440-05:00",
-      "last_result": "partial",
+      "last_checked_at": "2026-12-30T04:27:42.059186-05:00",
+      "last_result": "reachable",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:a0d2aadc3fe9bfd18d21a48baa8e72fcd57a6edf1d2213dc2d410c76d9b0a061",
+      "content_fingerprint": "sha256:8bfef97705fe805ea949dc0368a1fee665457b0b9c631b5cf8a063ace7747a62",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -1985,24 +2097,43 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        },
+        {
+          "url": "https://vmc.vet.osu.edu/sites/default/files/documents/rdvm-trial-flyer-12.18.26.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:27:37.484986+00:00",
+          "capture_key": "m0001-1",
+          "completed_at": "2026-12-30T09:27:42.059186+00:00",
+          "http_status": 200,
+          "bytes": 301610,
+          "sha256": "4e046fdb8bc1f7a481fac546742bba025513e1526fc1cf0a233a5857c40cfd5e",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
         }
       ],
-      "last_route_used": "https://vmc.vet.osu.edu/clinical-trials-office/owner-info",
+      "last_route_used": "https://vmc.vet.osu.edu/sites/default/files/documents/rdvm-trial-flyer-12.18.26.pdf",
       "notes": "Current Ohio State HTML and official PDF agree on eight individual oncology rows. Three matching protocols reconciled with their exact institution pages: anti-MIC plus NK, oral melanoma immunotherapy, and appendicular OSA trial assigning conditional stabilization alongside SBRT. Five ancillary records listed separately. July 2026 PDF remained linked on today’s live roster, which does not publish a site-specific LEAH CAR-T card; preserved sponsor-only local statement without importing Minnesota/Missouri finances.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Ohio State Veterinary Medical Center Clinical Trials Office: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Current Clinical Trials | Veterinary Medical Center Skip to main content It looks like you're using an unsupported browser For the best experience please switch to a supported browser Chrome Safari Firefox Edge Ohio Stat 8 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vmc.vet.osu.edu/clinical-trials-office/current-trials": "73a366df04da4e6f11af817d818e8766dec4de64d5ffac590a7df12a9d2e561b",
-        "https://vmc.vet.osu.edu/clinical-trials-office/owner-info": "f9036d444aa7599568589040fe185cda8918483c54fbbebc2bc9056ab7f271a1"
+        "https://vmc.vet.osu.edu/clinical-trials-office/owner-info": "f9036d444aa7599568589040fe185cda8918483c54fbbebc2bc9056ab7f271a1",
+        "https://vmc.vet.osu.edu/sites/default/files/documents/rdvm-trial-flyer-12.18.26.pdf": "9540e8cd0612803b6af7e93654ed3c960f59284950e91b0e9f41172480c8ff41"
       },
-      "last_run_source_finding": "Current OSU roster names mast cell AI pathology, STS immune characterization and microscopic extension, oral melanoma immunotherapy, feline mammary tumors, MIC adoptive NK STS, OSA biomechanical imaging. Need distinguish treatment from observational and actual named active slots.",
+      "last_run_source_finding": "Current live roster plus actual December 18 referral PDF enumerate eight oncology studies. Exact oral melanoma TIL+virus, STS MIC+NK and OSA AI/SBRT stabilization available; five others diagnostics/surgical monitoring (hepatic/adrenal thrombosis, cat mammary PS-OCT, STS immune infiltrate, STS microscopic extension, MCT node AI). PDF contains hepatoadrenal item absent web; exact protocol confirms observational blood/CT monitoring. No generic eligibility extrapolation.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-072-108.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-252-287.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:27:26.983769+00:00",
+      "last_sufficient_audit_at": "2026-12-30T04:27:42.059186-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "fingerprint_current_run_unavailable": true,
@@ -2010,7 +2141,8 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:24:10.794718-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-m-000-040.json"
       ]
     },
     {
@@ -2022,7 +2154,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:17:44.697048-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:8b9d1d96a068989d206d56ebdda76eacb28f0be01042d58d7596af52a170f5d2",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -2044,17 +2176,17 @@
       "last_route_used": "https://vetmed.oregonstate.edu/research/oncology-clinical-trials",
       "notes": "Complete scope of the current official oncology roster: sole study monitors microbiota using swabs around prescribed standard CHOP or doxorubicin. Covers no chemotherapy, diagnostics or ancillary treatment; owner responsible except examination discount. Observational study, no new therapy or qualifying treatment access.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Oregon State University Oncology Clinical Trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Oncology Clinical Trials | Research | Gary R. Carlson, MD, College of Veterinary Medicine | Oregon State University Skip to main content Gary R. Carlson, MD, College of Veterinary Medicine Research Search Search Open Sea 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vetmed.oregonstate.edu/research/oncology-clinical-trials": "627237937109053ac8dbd75a48d2072ee5304e2aa3db7caf3991becfcb7c28a9"
       },
-      "last_run_source_finding": "Current master describes pilot gut microbiome lymphoma study; no therapeutic intervention inferred.",
+      "last_run_source_finding": "Current complete oncology page sole listed study measures microbiota via nasal/oral/rectal swabs in canine naive multicentric lymphoma; all clinical chemotherapy routine CHOP or doxorubicin; discounts on exam, chemotherapy owner cost. Existing nontherapeutic record remains.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:20:02.686294+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:17:44.697048-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "fingerprint_current_run_unavailable": true,
@@ -2179,9 +2311,9 @@
         "https://vet.purdue.edu/wcorc/clinical-trials/canine-melanoma-trial.php"
       ],
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:16.137133-05:00",
+      "last_checked_at": "2026-12-30T04:23:55.573000-05:00",
       "last_result": "partial",
-      "last_http_status": 404,
+      "last_http_status": null,
       "content_fingerprint": "sha256:e3417cb1d344efbd715a8c73ec32f0388f3780193f420f0ab36a9099a1aecd16",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
@@ -2210,6 +2342,16 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        },
+        {
+          "url": "https://vet.purdue.edu/wcorc/documents/Informed-Consent-HIFU.pdf",
+          "method": "web_open",
+          "started_at": "2026-12-30T09:23:55.171Z",
+          "completed_at": "2026-12-30T09:23:55.573Z",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0019.json",
+          "capture_key": "e0019-web",
+          "sha256": "88f5a68943184faa6c56c4cad107a1c5c977e813e6a02c0413e98a9ae424df00",
+          "error": "direct Web open inaccessible: Internal Error ()\n【turn747865014view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://vet.purdue.edu/wcorc/documents/Informed-Consent-HIFU.pdf\",\"lineno\":null}); \nURL https://vet.purdue.edu/wcorc/documents/Informed-Consent-HIFU.pdf is not accessible via this tool."
         },
         {
           "url": "https://vet.purdue.edu/wcorc/",
@@ -2338,6 +2480,7 @@
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-216-252.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-108-134.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0019.json",
         "research/audit-runs/daily-20261203T025830-0500/observed-exact-challenges.json"
       ],
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -2412,7 +2555,7 @@
       "fingerprint_routes": {
         "https://vetmed.tennessee.edu/research/clinical-trials/": "05e848cc68c9771565dc61d31e65f723f9d52fa4212cfe22075e2cfc4abe579a"
       },
-      "last_run_source_finding": "Current institutional clinical trials master points to AVMA registry; specific oncology roster not established by generic text.",
+      "last_run_source_finding": "Current master has thyroid carcinoma prospective thyroid function evaluation, diagnostic thyroid uptake and clinical management; AML genetics not recruiting, no assigned antitumor treatment. Current page also has non-oncology cohorts; multiple Learn More links broken/protected. Old fluorocoxib imaging not present current list.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
       ],
@@ -2491,9 +2634,10 @@
         "https://vet.tufts.edu/clinical-trials/orbit-clinical-trial-dogs-lymphoma": "343b453cac449927ea973c38fa9af2e93c554a2822cce7339aa99f71ba9007f9",
         "https://vet.tufts.edu/clinical-trials/bg34-200-plus-immunotherapy-canine-malignant-melanoma": "5d73929de8e3f49e370ca7fa77eb312c6674d6f6bc63249fbbd3c7124bfe0013"
       },
-      "last_run_source_finding": "Current Tufts master names multiple oncology studies: BG34-200 melanoma, COMET characterization, ORBIT lymphoma, lung SBRT, OSA targets, Z-007, FAP CAR-T STS, metastatic OSA combination, integrated approaches. Individual pages ORBIT and BG34 captured, need exact roster/current statuses.",
+      "last_run_source_finding": "Current Tufts master named eight oncology treatment/access and research entries including BG34, COTC034, ORBIT, primary lung SBRT, metastatic SABR, actionable OSA, Z007, FAP CAR-T and metastatic OSA vaccine; chronic enteropathy RT noncancer. Exact protocol documents all accessed except primary lung SBRT route held. Current ORBIT details T/B cell, untreated or relapse, ≥10kg, ≥2 nodes one ≥3cm, prior immunotherapy excluded; BG34 exact oral melanoma 2–7cm. Separate status and primary lung criteria unresolved.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T08:28:45.362602-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -2809,10 +2953,15 @@
       "fingerprint_routes": {
         "https://research.vetmed.ufl.edu/research-programs/clinical-trials/oncology/": "c8bc211db6a125980ca1d74655d63109fd4baed9077dd4ee238aaba0d825d2bb"
       },
-      "last_run_source_finding": "Current UF roster includes toceranib resistance MCT, appendicular OSA vaccine and separate mRNA OSA vaccine, splenic HSA vaccine, melanoma vaccine, phase II trametinib for HSA/HS as exact page defines. Need protocol-level comparisons.",
+      "last_run_source_finding": "Current UF old oncology master names six specific oncology studies plus surgery pain and cementoplasty Closed Enrollment. Direct exact vaccine HSA conflicts AVMA Completed; retain owner rule closure. MCT resistance sampling not new therapy. OSA conventional vaccine, separate RNA vaccine, melanoma vaccine, HS trametinib each exact reviewed. Cementoplasty direct says enrolling versus explicit master Closed Enrollment, no activation. Redirects each handled; no claim of newly researched studies based on old roster.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-180-216.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-108-144.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-d-000-012.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-252-287.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T03:20:58.217092-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -2832,7 +2981,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:17:46.086321-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:d3c50cd36a2bc5f7eceabdb8e6a175c65e8c7b380edfe48c9994e752d515afc7",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -2867,21 +3016,22 @@
       "last_route_used": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/",
       "notes": "Current UF feline oncology list has two studies: RNA nanoparticle vaccine for feline oral SCC (limited/actively listed; same exact canonical) and low-dose radiation for feline interstitial cystitis (not cancer). Exact oral SCC protocol confirms histopathology, initial owner staging and standard care costs, coverage of listed vaccine-related visits/follow-ups, and no advanced local/metastatic disease.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Florida feline oncology clinical trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Oncology » Veterinary Research and Graduate Studies » College of Veterinary Medicine » University of Florida Skip to main content Skip to main menu UF Health University of Florida Veterinary Research and Graduate Studies 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://research.vetmed.ufl.edu/research-programs/clinical-trials/small-animal/oncology/": "5bcc440e4b43fa4880a41c95b2ce2831124d8a5c96de4912a93b0e01ccfd39eb",
         "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/": "870548771216e6d06adb0db01524ef3be685931b4300090ee12a1a53d11553f4"
       },
-      "last_run_source_finding": "Feline all-study page explicitly lists currently enrolling RNA nanoparticle vaccine for feline oral SCC; oncology master broader roster separate.",
+      "last_run_source_finding": "Both UF current cats/oncology rosters list RNA nanoparticle feline OSCC limited enrollment and radiation for feline idiopathic cystitis (noncancer). Exact feline RNA vaccine current page specifies advanced local/metastatic disease and major systemic illness excluded, naive tumor sample prior to standard care, three vaccine administrations over nine weeks, covered vaccine and rechecks. Existing conservative matcher retains prescreen; limited enrollment not unrestricted.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json"
       ],
       "fallback_urls": [
         "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:27:26.985843+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:17:46.086321-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -2978,7 +3128,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:41:45.905043-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:690c09b155ee0355992aec8ce4abbfe9db499c319a4f8b0ba56420554df4ebd6",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -3026,20 +3176,23 @@
       "last_route_used": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Aldoxo-for-splenic-HSA-Trial-Dec-2026x.pdf",
       "notes": "Current college index lists exactly ten relevant owner trial documents. Each current research PDF was read and differentiated. Nine exact canonical treatment matches and one non-treatment canine glioma imaging protocol. Other index studies are nononcology/cardiac ageing, SCI or epilepsy. No added treatment cohort or dated cutoff identified in the current index.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: University of Illinois College of Veterinary Medicine: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical Trials - Veterinary Medicine at Illinois Skip to content Header Top UNIVERSITY OF ILLINOIS URBANA-CHAMPAIGN Header Main College of Veterinary Medicine News Directory Library Intranet Emergency Search Bar Header  8 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vetmed.illinois.edu/research/clinical-trials/": "8016db98e955adf6b2dbd98dbf8057e0df85e12dc9d27ba1d3a3fbfc3aa920bc",
         "https://vetmed.illinois.edu/wp-content/uploads/2026/08/MRI-Glioma-study.pdf": "a0ead6f31bc26a81994610e1ca0a3937c3c53d07a3f0b349c12233c4fc08234d",
         "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Aldoxo-for-splenic-HSA-Trial-Dec-2026x.pdf": "b3b8cc6a86966523e7ff3ce4ecd165a3a1b083b1decd90310565a6fe20a334f8"
       },
-      "last_run_source_finding": "Current Illinois page names brain tumour, splenic HSA, lymphoma, IL12/15 oral melanoma, feline OSCC, appendicular OSA radiation and SBRT, pulmonary metastatic research. Need exact linked primary details.",
+      "last_run_source_finding": "Current Illinois master has ten exact oncology PDFs reviewed: FAM010 aldoxorubicin, daunomustine, IL12/15 melanoma, SBRT/olaparib/metformin feline SCC, OSA JEN101/RT, OSA SBRT/DC gel, metastatic Z007, STS resectable JEN101+/−hyaluronidase, recurrent STS JEN101, bladder gilvetmab+/−epacadostat. Separate neurology glioma MRI MRS/MRE no treatment assignment. FAM-010 clinic and sponsor cost conflict already retained, date Feb 28 2027 unchanged; no bexa revival.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-108-144.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:27:26.987697+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:41:45.905043-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -3142,7 +3295,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:41:49.832385-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "content_fingerprint": "sha256:bdff757465bccc69ee693de46af49cf5534b522a1509c686a802ba260fa4aee6",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -3203,8 +3356,8 @@
       "last_route_used": "https://research.vetmed.vt.edu/content/research_vetmed_vt_edu/en/tags.html?tag=research_vetmed_vt_edu:clinical-trials/discipline/oncology",
       "notes": "Current master names four existing canine treatment protocols validated directly, one separate January 2027 histotripsy immunotherapy project not yet taking patients, and canine lipoma histotripsy, explicitly benign. Separate historical standard comparison native route returned 404; cached official Web copy describes standard amputation and chemotherapy already chosen, $2000 credit and thoracic x-rays but not current availability. No new matching claim; old controls remain nonmatching.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Virginia-Maryland College of Veterinary Medicine: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Current Studies | Research | Virginia Tech Skip to main content Skip to search Virginia Tech® home Universal Access Toggle Universal Access Close Universal Access dialog Universal Access Options Report a barrier Accessib 7 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://research.vetmed.vt.edu/clinical-trials/current-studies.html": "3c064b939f1bf84b8776fa25e7caeb0f21dfb53e388092c3df31604a7931cc10",
@@ -3212,12 +3365,15 @@
         "https://news.vt.edu/articles/2025/05/vetmed-accrc-success-story-phina.html": "21429a6fe6c6b17c0f30a019d7c0637f199c9c8dd2bc2669c5aa2944e3c6514c",
         "https://research.vetmed.vt.edu/content/research_vetmed_vt_edu/en/tags.html?tag=research_vetmed_vt_edu:clinical-trials/discipline/oncology": "02db59319935072dcbad761ac17661bb8e5235f7021bc38e37c0fc821099525a"
       },
-      "last_run_source_finding": "Current VT roster names noninvasive STS, liver tumor, thyroid tumors, canine brain, bone tumor, glioma targeted chemo, equine outside scope. Need exact status and mapping per study.",
+      "last_run_source_finding": "Current VT roster named six canine oncology items: STS histotripsy before surgery, liver PDT, thyroid histotripsy, glioma verteporfin PDT, planned Jan2027 OSA histotripsy+antiPD1, CED glioma. Equine studies out of dog/cat scope. Exact old OSA URL current new treatment arm; historical controls not reactivated. Historical dog patient story 2025 does not confirm current old protocol.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-180-216.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-252-287.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-072-108.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:27:26.987819+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:41:49.832385-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "prior_audit_date_at_start": "2026-12-29",
       "last_withheld_routes": [],
@@ -4170,9 +4326,9 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:07.431227-05:00",
+      "last_checked_at": "2026-12-30T04:23:49.267000-05:00",
       "last_result": "partial",
-      "last_http_status": 200,
+      "last_http_status": null,
       "content_fingerprint": "sha256:848847915fd896866b394a4c433380e46bc46aeee0a478993305029e3e8d2e25",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
@@ -4215,6 +4371,16 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        },
+        {
+          "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/722afe1e-d222-4a4c-996f-76195b7ce216/content",
+          "method": "web_open",
+          "started_at": "2026-12-30T09:23:48.766Z",
+          "completed_at": "2026-12-30T09:23:49.267Z",
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0002.json",
+          "capture_key": "e0002-web",
+          "sha256": "b1b69238210c29ca89639836d2aea8629c5337da6716f8d783e2702b0c7a70c9",
+          "error": "direct Web open inaccessible: Internal Error ()\n【turn911961811view0】 [wordlim: 200] Source: open({\"ref_id\":\"https://www.research-collection.ethz.ch/server/api/core/bitstreams/722afe1e-d222-4a4c-996f-76195b7ce216/content\",\"lineno\":null}); \nURL https://www.research-collection.ethz.ch/server/api/core/bitstreams/722afe1e-d222-4a4c-996f-76195b7ce216/content is not accessible via thi"
         }
       ],
       "last_route_used": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/722afe1e-d222-4a4c-996f-76195b7ce216/content",
@@ -4230,7 +4396,8 @@
       "last_run_source_finding": "Oncology roster currently names meningioma radiosensitivity, lattice/SBRT large tumors, feline oral SCC FLASH, high-grade glioma chemoradiation. Master is a dynamic directory; independent named studies need exact primary detail.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-144-180.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-e0002.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:29:56.215713+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -4879,11 +5046,13 @@
         "https://veterinary-science.uq.edu.au/node/2498": "220b2db93912d4d62fa2a6cff57a564d0b54e91523a8f9aa31ae7d253fa33cba",
         "https://news.uq.edu.au/2023-07-21-uq-launches-vaccine-trial-dogs-bone-cancer": "a20922b8e1487400e6eb4a6fc2035792900124d2088e9c23b5cd935eba2246ec"
       },
-      "last_run_source_finding": "UQ current clinical-trials roster and Feb 2026 story describe experimental appendicular OSA vaccine, separate clinical protocol available via UQ VETS.",
+      "last_run_source_finding": "Current UQ school roster specifically recruiting appendicular OSA experimental vaccine, no metastasis, proceeding surgery; dated July2023 research story gives treatment free two doses; current UQ vets still lists. Separate 2026 Enzistat press report terminal and preoperative solid tumor research, no current trial master listing or named actual site intake beyond report. Registration survey actual native 503 and direct Web inaccessible.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-j-000-070.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-j0001.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:32:52.533222+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -4905,7 +5074,7 @@
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:20:07.954566-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "last_http_status": 200,
       "last_attempts": [
         {
@@ -4925,14 +5094,17 @@
       "last_route_used": "https://uqvets.com.au/about/clinical-research-trials",
       "notes": "UQ VETS clinical research trials: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 1 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: UQ VETS clinical research trials: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Clinical research trials - UQ VETS - University of Queensland Skip to menu Skip to content Skip to footer Menu Study Research Partners and community About Search UQ VETS Home Small Animal Hospital Small Animal Hospital E 1 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "last_run_source_finding": "UQ VETS currently recruiting dogs with recently diagnosed appendicular OSA to test experimental vaccine, intake link present. Need exact trial comparison.",
+      "last_run_source_finding": "Current specific UQ Vets bone cancer study and current UQ School list match postoperative appendicular OSA vaccine, no metastasis, planned surgery; dated 2023 report gives two free vaccine doses. Current enrollment application route native and Web unavailable; underlying clinical roster still public.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-j-000-070.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-j0001.json"
       ],
-      "last_sufficient_audit_at": "2026-12-29T00:32:52.533361+00:00",
+      "last_sufficient_audit_at": "2026-12-30T03:20:07.954566-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
       "content_fingerprint": "sha256:3e84ac26c4298d1f8bef69a2ea109c8215e912e2f78b60ccf86f15fbf5361f25",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
@@ -4979,9 +5151,10 @@
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Gamgee Australian canine cancer vaccine trial: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: Register Interest in Our Dog Cancer Trial | Gamgee GAMGEE Our mission Our story In the media Partnership Register interest Our mission Our story In the media Partnership Register interest Trial now recruiting · Australia 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
-      "last_run_source_finding": "Current Australia recruitment interest for personalized mRNA mast cell cancer study, team screening and tumor+blood samples. No guaranteed eligibility or place; exact protocol/site/funding comparison required.",
+      "last_run_source_finding": "Current sponsor selects Australian dogs with mast cell cancer; actual application explains USA/rest of world waitlist, other histologies not current trial, fully removed tumor may not qualify, costs discussed at consultation. No specific treatment facility/charges published; no site expansion.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-j-000-070.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:32:52.533402+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -5375,7 +5548,7 @@
       "fingerprint_routes": {
         "https://www.barcseattle.com/clinical-trials-index": "531d732e7edf9cf0a880cf5e77e1a24bc498c3126700cad4f0ce801b2b3a395a"
       },
-      "last_run_source_finding": "BARC roster currently says gold nanoparticles and superficial nonmetastatic SCC intratumoral carboplatin active, EGFR/HER2 active, AT-014 OSA and Immunocidin HSA also listed. Need each current status and exact protocol comparison.",
+      "last_run_source_finding": "BARC actual current detailed master: active gold nanoparticle heat by dog/cat histology/size incl feline oral SCC no bone; active intratumoral carboplatin canine superficial SCC ≥1cm, no metastasis or prior cancer therapy, fully funded; active Palladia + FMT/placebo supportive; TLR789 still Coming Soon despite September target; EGFR active (same peptide platform but local expanded pulmonary/MCT records review) not infer wider approved sponsor scope. Three separate closed items: prior gilvetmab-HSA/EGFR, canine HSA paclitaxel, feline paclitaxel, B-cell immunotherapy closed for data review. Footer labels AT-014/Immunocidin do not identify recruiting protocols.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json"
       ],
@@ -16255,12 +16428,12 @@
       "fallback_urls": [],
       "last_checked": "2026-12-30",
       "last_checked_at": "2026-12-30T03:40:49.003451-05:00",
-      "last_result": "partial",
+      "last_result": "reachable",
       "content_fingerprint": "sha256:923b745badf5ace54994ee8e9d9824c96c462272190ac0d3df44847dd10e49ac",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-      "content_sufficient": false,
-      "processing_complete": false,
+      "content_sufficient": true,
+      "processing_complete": true,
       "last_route_used": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/",
       "last_attempts": [
         {
@@ -16304,7 +16477,7 @@
       ],
       "notes": "Official owner-facing protocol details and screening contact. Registry or funding award dates do not establish the date enrollment opened.",
       "last_http_status": 301,
-      "last_run_source_finding": "Current Penn cancer center actual primary list includes FLASH-RT ± gilvetmab glioma and other exact oncology cohorts with detailed eligibility. Need individual protocol and dates.",
+      "last_run_source_finding": "Current Penn embedded six complete protocol sections: feline bone-invasive OSCC RT/Solensia, canine extremity STS FLASH, canine supratentorial glioma FLASH ± gilvetmab, metastatic appendicular OSA FLASH+gilvetmab, measurable UCC RT ± gilvetmab, STEAP1 HS CAR-T. Each already exact canonical, terms/visits/coverage compared. Penn cancer center landing general and old exact lab held do not imply source unavailable. Separate CAR-iNKT and NIR studies are distinct from this actual six-study list.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
@@ -16313,7 +16486,7 @@
         "research/audit-runs/daily-20261210T030000-0500-dd5c2abe/segment-recovery-ethos-purdue-and-nir-51/recovery-evidence.json"
       ],
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
-      "last_sufficient_audit_at": "2026-12-29T06:46:01.490000-05:00",
+      "last_sufficient_audit_at": "2026-12-30T03:40:49.003451-05:00",
       "fingerprint_routes": {
         "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/": "6c355ec66348451437f06f2b10b0f7f3dedd1b671d37a968bdda40d733a58a9b",
         "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/": "b09c6652bbc0560af7e6a37ceb0dc88a5ebbb06de42ca3601f6afc48255cd841"
@@ -17334,5 +17507,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-  "last_audit_at": "2026-12-30T04:22:09.091808-05:00"
+  "last_audit_at": "2026-12-30T04:32:31.319106-05:00"
 }

@@ -1,0 +1,694 @@
+{
+  "run_id": "daily-20261230T030102-0500-d0920eb0",
+  "reviewed_at": "2026-12-30T09:33:26.428379+00:00",
+  "scope": "Current independently source-derived cases for ten distinct protocols; tests do not confer full clinical review or admission.",
+  "reviews": [
+    {
+      "trial_id": "cornell-smart-start-bcell-lymphoma",
+      "capture_key": "p0131",
+      "source_url": "https://www.vet.cornell.edu/hospitals/clinical-trials/smart-start-therapy-canine-b-cell-lymphoma",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-108-144.json",
+      "source_observed_at": "2026-12-30T08:29:27.776175+00:00",
+      "criteria": "Only diagnosed canine B-cell lymphoma, no prior treatment except prednisolone, willing SOC chemotherapy. No assumption clinical admission.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Never",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Previously received",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "I don't know",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "T-cell different exact diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "T-cell lymphoma",
+            "chemo": "Never",
+            "prefs": [
+              "Chemotherapy",
+              "Targeted therapy",
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "cornell-oscc-trametinib",
+      "capture_key": "p0130",
+      "source_url": "https://www.vet.cornell.edu/hospitals/clinical-trials/new-drug-oral-squamous-cell-carcinoma-dogs",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-108-144.json",
+      "source_observed_at": "2026-12-30T08:29:27.567912+00:00",
+      "criteria": "CUHA canine oral SCC diagnosis; treatment and study procedures covered. Histology/clinical assessment required before acceptance.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Incorrect diagnosis",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "uf-feline-oscc",
+      "capture_key": "p0177",
+      "source_url": "https://research.vetmed.ufl.edu/research-programs/clinical-trials/clinical-trials-for-cats/feline-rna-nanoparticle-vaccine-against-oral-squamous-cell-carcinoma/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+      "source_observed_at": "2026-12-30T08:30:18.213218+00:00",
+      "criteria": "Feline oral SCC without advanced disease or metastasis and without major systemic illness; sample before definitive therapy.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "No known metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Canine outside feline study",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "metastasis": "No known metastases"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "penn-ucc-radiation-gilvetmab-2026",
+      "capture_key": "n0376",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
+      "source_observed_at": "2026-12-30T08:23:35.701680+00:00",
+      "criteria": "Measurable canine bladder/urethral UCC, >10kg, no prior cancer-directed surgery/chemo/RT/immunotherapy; prior NSAID allowed, all receive radiation.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "weight_known": true,
+            "weight_lb": 32,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "weight_known": true,
+            "weight_lb": 32,
+            "surgery": "No",
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "weight_known": false,
+            "weight_lb": null,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Exactly 10kg excluded by published more-than threshold",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "weight_known": true,
+            "weight_lb": 22.046226218,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Radiation declined",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "weight_known": true,
+            "weight_lb": 32,
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "penn-atherton-steap1-car-t-hs",
+      "capture_key": "n0376",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
+      "source_observed_at": "2026-12-30T08:23:35.701680+00:00",
+      "criteria": "Canine localized or widespread histiocytic sarcoma, treatment-naive or after treatment failure, tumor STEAP1 expression tested, hemophagocytic variant excluded. Unmeasurable criteria not inferred.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "chemo": "Previously received",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Hemangiosarcoma",
+            "chemo": "Previously received",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "cancer": "Histiocytic sarcoma",
+            "chemo": "I don't know",
+            "metastasis": "Confirmed metastases"
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "mizzou-bcell-btk-bi705564",
+      "capture_key": "n0278",
+      "source_url": "https://vhc.missouri.edu/small-animal-hospital/oncology/clinical-trials/current-clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+      "source_observed_at": "2026-12-30T08:17:44.361085+00:00",
+      "criteria": "Untreated canine B-cell lymphoma, age strictly >1yr, 10–50kg, two peripheral nodes ≥2cm (site conflict exact node size separate), no prior chemo.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 48.5016976796,
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 1,
+            "weight_known": true,
+            "weight_lb": 48.5016976796,
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": false,
+            "age": 3,
+            "weight_known": false,
+            "weight_lb": 48.5016976796,
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Holds T-cell lymphoma outside cohort",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "T-cell lymphoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 48.5016976796,
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Below published 10kg minimum",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 21.82576395582,
+            "chemo": "Never",
+            "radiation": "Never"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "barc-scc-intratumoral-carboplatin-2026",
+      "capture_key": "n0298",
+      "source_url": "https://www.barcseattle.com/clinical-trials-index",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:07.700864+00:00",
+      "criteria": "Canine superficial SCC ≥1cm, cytology/histology, no metastatic disease, no cancer-directed radiation/immunotherapy/chemotherapy. Size/organ conditions need prescreening.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Squamous cell carcinoma — other",
+            "metastasis": "No known metastases",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Squamous cell carcinoma — other",
+            "metastasis": "Confirmed metastases",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Squamous cell carcinoma — other",
+            "metastasis": "I don't know",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Cat belongs to separate gold trial, not carboplatin study",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Squamous cell carcinoma — other",
+            "metastasis": "No known metastases",
+            "radiation": "Never",
+            "chemo": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "illinois-ucc-gilvetmab-epacadostat",
+      "capture_key": "p0151",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/trial-Gilvetmab-Epacadostatx.pdf",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+      "source_observed_at": "2026-12-30T08:29:58.327292+00:00",
+      "criteria": "Canine cytology/BRAF bladder TCC with visible mass, excludes chemotherapy, radiation or immunotherapy; random gilvetmab alone or combo.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "I don't know",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Prior chemo excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "osu-sts-mic-nk",
+      "capture_key": "p0158",
+      "source_url": "https://vmc.vet.osu.edu/clinical-trials/targeting-mic-augment-adoptive-nk-therapy-using-canine-soft-tissue-sarcoma-model",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+      "source_observed_at": "2026-12-30T08:30:05.735933+00:00",
+      "criteria": "Localized canine confirmed STS; no immunosuppressive medications/immune deficiency, other exclusions require prescreen.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "localized": "Yes",
+            "radiation": "Never",
+            "immunosuppressive": "I don't know"
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "illinois-daunomustine-multicentric-lymphoma",
+      "capture_key": "p0145",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/12/Daunomustine-LSA-3.0-RDVM-Trial-June-2026.pdf",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-p-144-180.json",
+      "source_observed_at": "2026-12-30T08:29:55.082843+00:00",
+      "criteria": "Canine multicentric lymphoma cytology/histology, treatment-naive chemotherapy; clinical staging and other criteria checked at clinic.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "chemo": "I don't know"
+          },
+          "expected": "screen"
+        }
+      ]
+    }
+  ]
+}
