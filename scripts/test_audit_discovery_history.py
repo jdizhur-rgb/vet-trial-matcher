@@ -8,7 +8,8 @@ import tempfile
 import unittest
 
 from audit_discovery_history import (REUSED, archive_candidate, freeze_history,
-                                     load_history, validate_reuse, sha, protected_routes)
+                                     load_history, validate_reuse, sha, protected_routes,
+                                     manual_triage_hints, prepare_manual_reuse)
 
 
 class HistoryTests(unittest.TestCase):
@@ -145,6 +146,79 @@ class HistoryTests(unittest.TestCase):
     def test_missing_prior_evidence_rejected(self):
         (self.root / self.ref).unlink()
         self.assertIn("unavailable", self.check())
+
+    def manual_fixture(self):
+        pending = {**self.old, "disposition": "PENDING_EVIDENCE",
+                   "reason": "Repeated exact search result, no new evaluation",
+                   "unperformed_steps": ["compare document"]}
+        source = self.checkpoint("2026-12-29", [pending])
+        digest = sha((self.root / source).read_bytes())
+        rid = "manual-archive-triage-20261229"
+        ref = f"research/audit-runs/{rid}/archive-review.json"
+        when = "2026-12-29T23:00:00+00:00"
+        row = {"url": self.url, "title": self.old["title"],
+               "triage": "ARCHIVE_PRECHECKED",
+               "historical_reuse": self.lead["historical_reuse"],
+               "source_review_ref": source, "source_review_sha256": digest,
+               "source_row_reason": pending["reason"]}
+        self.write(ref, {"version": 1, "run_id": rid, "captured_at": when,
+                         "scope": "historical_document_only", "source_review_ref": source,
+                         "source_checkpoint": str(Path(source).parent / "checkpoint.json"),
+                         "source_review_sha256": digest, "rows": [row]})
+        self.write("data/audit_discovery_manual_history.json", {"version": 1, "reviews": [
+            {"review_ref": ref, "run_id": rid, "captured_at": when,
+             "sha256": sha((self.root / ref).read_bytes())}]})
+        self.refresh()
+        return ref
+
+    def prepared(self):
+        frozen = self.baseline["discovery_history"]
+        hints = manual_triage_hints(self.root, frozen)
+        history = load_history(self.root, frozen)
+        lead = {**self.lead, "disposition": "PENDING_EVIDENCE"}
+        return prepare_manual_reuse(lead, hints[self.url], history, self.baseline,
+                                    self.review, self.root, protected_routes(self.root, self.baseline))
+
+    def test_manual_comparison_prepares_but_does_not_refresh_original_history(self):
+        self.manual_fixture()
+        prepared = self.prepared()
+        self.assertEqual(prepared["disposition"], REUSED)
+        self.assertEqual(prepared["historical_reuse"]["prior_captured_at"],
+                         "2026-12-28T12:00:00+00:00")
+        self.assertFalse(prepared["historical_reuse"]["current_visit"])
+        self.assertEqual(len(load_history(self.root, self.baseline["discovery_history"])[self.url]), 2)
+
+    def test_manual_precheck_cannot_bypass_new_title_or_signal_or_required_route(self):
+        self.manual_fixture()
+        self.lead["title"] = "New recruitment"
+        self.assertIsNone(self.prepared())
+        self.lead["title"] = self.old["title"]
+        self.lead["new_primary_signal"] = True
+        self.assertIsNone(self.prepared())
+        self.lead["new_primary_signal"] = False
+        self.baseline["source_routes_at_start"]["source"].append(self.url)
+        self.assertIsNone(self.prepared())
+
+    def test_manual_precheck_requires_a_real_current_search_hit(self):
+        self.manual_fixture()
+        self.write(self.current_ref, {"hits": []})
+        self.assertIsNone(self.prepared())
+
+    def test_manual_precheck_cannot_override_updated_checkpoint(self):
+        self.manual_fixture()
+        self.checkpoint("2026-12-29", [{**self.old, "disposition": "PENDING_EVIDENCE",
+                                         "reason": "Different pending decision",
+                                         "unperformed_steps": ["review"]}])
+        self.refresh()
+        self.assertFalse(self.baseline["discovery_history"]["manual_reviews"])
+        self.assertTrue(self.baseline["discovery_history"]["unavailable"])
+
+    def test_corrupted_manual_index_is_visible_and_not_frozen(self):
+        ref = self.manual_fixture()
+        self.write(ref, {"tampered": True})
+        self.refresh()
+        self.assertFalse(self.baseline["discovery_history"]["manual_reviews"])
+        self.assertTrue(self.baseline["discovery_history"]["unavailable"])
 
 
 if __name__ == "__main__":

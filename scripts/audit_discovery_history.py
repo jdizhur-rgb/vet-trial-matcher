@@ -8,6 +8,7 @@ only on its age, hostname, or a search snippet. Old runs are not rewritten.
 from __future__ import annotations
 
 import argparse
+import copy
 from collections import defaultdict
 from datetime import datetime
 import hashlib
@@ -92,7 +93,115 @@ def freeze_history(root, now, run_id):
                             "run_id": record["run_id"], "captured_at": captured.isoformat()})
         except (OSError, ValueError, KeyError, TypeError) as exc:
             gaps.append({"journal": journal.name, "checkpoint": path, "reason": str(exc)})
-    return {"version": 1, "ledgers": ledgers, "unavailable": gaps}
+    frozen = {"version": 1, "ledgers": ledgers, "unavailable": gaps}
+    index = root / "data/audit_discovery_manual_history.json"
+    if index.is_file():
+        try:
+            manual = read(index)
+            if manual.get("version") != 1 or not isinstance(manual.get("reviews"), list):
+                raise ValueError("invalid manual archival index")
+            verified = []
+            seen = set()
+            for item in manual["reviews"]:
+                try:
+                    captured = stamp(item.get("captured_at"))
+                    if not captured or captured >= now:
+                        continue
+                    if item["review_ref"] in seen:
+                        raise ValueError("duplicate manual archive review")
+                    read_manual_triage(root, item)
+                    verified.append(item)
+                    seen.add(item["review_ref"])
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    gaps.append({"manual_review": item.get("review_ref"), "reason": str(exc)})
+            frozen["manual_reviews"] = verified
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            gaps.append({"manual_index": str(index.relative_to(root)), "reason": str(exc)})
+    return frozen
+
+
+def read_manual_triage(root, item):
+    """Read a digest-bound documentary comparison, never a new clinical ledger."""
+    ref = item["review_ref"]
+    if (not safe_ref(ref) or not re.fullmatch(r"manual-archive-triage-[0-9A-Za-z-]+", item["run_id"])
+            or ref != f"research/audit-runs/{item['run_id']}/archive-review.json"):
+        raise ValueError("unsafe manual archive reference")
+    raw = artifact_bytes(root / ref)
+    if sha(raw) != item["sha256"]:
+        raise ValueError("manual archive review digest mismatch")
+    obj = json.loads(raw)
+    if (obj.get("version") != 1 or obj.get("scope") != "historical_document_only"
+            or obj.get("run_id") != item["run_id"] or obj.get("captured_at") != item["captured_at"]
+            or not isinstance(obj.get("rows"), list)):
+        raise ValueError("invalid manual archival review identity")
+    source = obj.get("source_review_ref")
+    checkpoint = obj.get("source_checkpoint")
+    if (not safe_ref(source) or not safe_ref(checkpoint)
+            or Path(checkpoint).name != "checkpoint.json"
+            or source != str(Path(checkpoint).parent / "execution-review.json")):
+        raise ValueError("invalid manual source checkpoint")
+    source_digest = sha(artifact_bytes(root / source))
+    manifest = read(root / checkpoint)
+    if (source_digest != obj["source_review_sha256"]
+            or source_digest != manifest.get("files", {}).get("execution-review.json")):
+        raise ValueError("manual source review digest mismatch")
+    urls = set()
+    for row in obj["rows"]:
+        url = row.get("url")
+        if not isinstance(url, str) or url in urls:
+            raise ValueError("invalid/duplicate manual archival URL")
+        urls.add(url)
+        if row.get("triage") == "ARCHIVE_PRECHECKED":
+            spec = row.get("historical_reuse", {})
+            if (row.get("source_review_ref") != source or row.get("source_review_sha256") != source_digest
+                    or spec.get("document_kind") not in ARCHIVE_KINDS
+                    or spec.get("scope") != "historical_document_only"
+                    or spec.get("current_visit") is not False or spec.get("new_primary_signal") is not False):
+                raise ValueError("invalid prechecked archival comparison")
+    return obj
+
+
+def manual_triage_hints(root, frozen):
+    hints = {}
+    for item in sorted(frozen.get("manual_reviews", []), key=lambda x: stamp(x["captured_at"])):
+        obj = read_manual_triage(root, item)
+        for row in obj["rows"]:
+            hints[row["url"]] = {**row, "manual_review_ref": item["review_ref"],
+                                 "manual_compared_at": item["captured_at"]}
+    return hints
+
+
+def prepare_manual_reuse(lead, hint, history, baseline, review, root, protected):
+    """Construct a ready-to-use row only if the next *current* hit passes the gate.
+
+    Manual comparisons never enter clinical history, change a date, or supersede
+    new decisions. Unseen intervening history forces explicit review.
+    """
+    if hint.get("triage") != "ARCHIVE_PRECHECKED" or lead.get("title") != hint.get("title"):
+        return None
+    if lead.get("disposition") not in (None, "PENDING_EVIDENCE"):
+        return None
+    selected, later = archive_candidate(history.get(lead["url"], []))
+    spec = copy.deepcopy(hint["historical_reuse"])
+    if not selected or selected["review_ref"] != spec["prior_review_ref"]:
+        return None
+    refs = [item["review_ref"] for item in later]
+    known = spec.get("intervening_review_refs", []) + [hint["source_review_ref"]]
+    if refs != known:
+        return None
+    if later[-1]["decision"].get("reason") != hint["source_row_reason"]:
+        return None
+    spec["intervening_review_refs"] = refs
+    spec["intervening_comparison"] = (spec.get("intervening_comparison", "") +
+        " Manual archival review compared the source checkpoint's pending row: " +
+        hint["source_row_reason"] + " No new document/cohort established by that exact hit.")
+    spec["comparison"] += (" Next saved query returns the same exact URL and title; "
+                           "manual documentary comparison: " + hint["manual_review_ref"])
+    prepared = {**lead, "disposition": REUSED, "reason": spec["comparison"],
+                "historical_reuse": spec, "unperformed_steps": []}
+    if validate_reuse(prepared, history, baseline, review, root, protected) is None:
+        return prepared
+    return None
 
 
 def load_history(root, frozen, urls=None):
@@ -267,12 +376,19 @@ def main():
     urls = {r if isinstance(r, str) else r.get("url") for r in rows}
     history = load_history(ROOT, baseline["discovery_history"], urls)
     protected = protected_routes(ROOT, baseline)
+    hints = manual_triage_hints(ROOT, baseline["discovery_history"])
+    current_rows = {r.get("url"): r for r in rows if isinstance(r, dict)}
     comparisons = []
     for url in sorted(history):
         items = history[url]
         last = items[-1]
         candidate, intervening = archive_candidate(items)
+        hint = hints.get(url, {})
+        prepared = (prepare_manual_reuse(current_rows[url], hint, history, baseline, review, ROOT, protected)
+                    if url in current_rows and isinstance(review, dict) else None)
         comparisons.append({"url": url, "latest": last,
+                            "manual_archive_triage": hint or None,
+                            "prepared_historical_reuse": prepared,
                             "settled_archive_candidate": candidate,
                             "later_pending_decisions": intervening,
                             "prior_decision_count": len(items),
@@ -282,6 +398,9 @@ def main():
     report = {"run_id": baseline["run_id"], "selected_urls": len(urls),
               "previously_seen": len(comparisons),
               "archive_candidates_requiring_comparison": sum(x["archival_reuse_candidate"] for x in comparisons),
+              "manual_prechecked_documents": sum(x["manual_archive_triage"] is not None
+                  and x["manual_archive_triage"]["triage"] == "ARCHIVE_PRECHECKED" for x in comparisons),
+              "prepared_historical_reuse_rows": sum(x["prepared_historical_reuse"] is not None for x in comparisons),
               "unavailable_prior_ledgers": baseline["discovery_history"].get("unavailable", []),
               "comparisons": comparisons}
     output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"

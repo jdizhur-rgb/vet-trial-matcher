@@ -287,6 +287,20 @@ python scripts/audit_discovery_history.py <attempt-workspace> --review <current-
 
 Use the output's exact prior identities, decisions, original evidence and
 later pending rows to avoid reopening the same settled archival document.
+A separate manual archival cleanup may pre-compare fixed documents without
+starting a daily audit or editing its frozen checkpoint. The digest-bound
+`data/audit_discovery_manual_history.json` index is frozen as advisory
+`manual_reviews`; original daily ledger decisions/dates remain authoritative.
+The CLI reports `manual_archive_triage` and, only with a complete current
+review (not a URL-only list), an optional `prepared_historical_reuse` row.
+Use that row as-is only after checking the current hit has no changed meaning
+or new signal. It passes the same archival gate, requires the exact URL and
+title, original prior decision, all intervening pending history matching the
+manual comparison, today's saved query evidence and no mandatory route.
+If absent, consult the manual comparison, reconcile any new evidence or
+keep the gap visible. Manual triage never counts as an official visit,
+enrollment decision, a daily run, or a refreshed clinical date.
+
 Prioritize new or changed recruiting signals for immediate primary review and
 independently verified publication, irrespective of geography. Reuse of an
 old decision never establishes current enrollment, updates clinical/source
