@@ -12,8 +12,12 @@
       "required_cadence": "daily",
       "fallback_urls": [
         "https://veterinaryclinicaltrials.org/studies/?term~studypage_status=R&term~sc_paths=primary-field-19_oncology-1",
-        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=500&take=500",
-        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?skip=0&take=500"
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=0&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths",
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=100&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths",
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=200&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths",
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=300&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths",
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=400&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths",
+        "https://veterinaryclinicaltrials.org/avma/studies/search/json/?search=&skip=0&take=100&search_filters%5B0%5D%5Bfilter_kind%5D=term&search_filters%5B0%5D%5Bfilter_value%5D=primary-field-19_oncology-1&search_filters%5B0%5D%5Bfield_name%5D=sc_paths&search_filters%5B1%5D%5Bfilter_kind%5D=term&search_filters%5B1%5D%5Bfilter_value%5D=R&search_filters%5B1%5D%5Bfield_name%5D=studypage_status"
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
@@ -617,7 +621,13 @@
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/web-n0116.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-a-000-010.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-d-000-012.json"
-      ]
+      ],
+      "route_configuration_evidence": [
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-g-000-006.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-f-000-003.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/avma-two-view-reconciliation.json"
+      ],
+      "route_configuration_finding": "The former JSON fallbacks returned HTTP 400 without required search parameter. Actual oncology general pagination and dedicated Recruiting filter-array query returned the complete current views; retain the human-facing roster and use these specific working routes. Pagination extends if the reported total changes."
     },
     {
       "id": "registry-uk-vcsr",
@@ -627,10 +637,10 @@
       "master_url": "https://www.veterinarystudiesregistry.co.uk/studies",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:41:45.907242-05:00",
+      "last_checked_at": "2026-12-30T04:07:58.835494-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:ab37bbbfcfe3f016a41cc90a2ae40c7ede23bea38c12386353d9bad18aa59ec8",
+      "content_fingerprint": "sha256:094d5bdb2feb44b8a179c0353a57e0d34d598b8264661ab3b9c667b2c3bc6f53",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -645,6 +655,19 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json"
+        },
+        {
+          "url": "https://www.veterinarystudiesregistry.co.uk/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:51.792323+00:00",
+          "capture_key": "h0047-1",
+          "completed_at": "2026-12-30T09:07:58.835494+00:00",
+          "http_status": 200,
+          "bytes": 81854,
+          "sha256": "acb130e2e8e19b854b9d8c362098c69bb16c01070a058e9d110c3abdd235b774",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         },
         {
           "url": "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001",
@@ -668,11 +691,13 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: The current registry roster contains four entries: one real equine-allergy study outside oncology and three entries explicitly labelled AI-generated samples; the lymphoma sample is not a real trial. No real current oncology-treatment protocol remains after the registry's own sample labels are applied; no catalog change. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://www.veterinarystudiesregistry.co.uk/studies": "a6d85c9dddf9cc8809aeac07e9437e313e31aceac30c987b84ad37ad122da5cc",
+        "https://www.veterinarystudiesregistry.co.uk/": "d2c07d383dbd88f8d4b564cdb29175a18b993b80040caf064e12861459443fa1",
         "https://www.veterinarystudiesregistry.co.uk/studies/UK-VCSR-2026-00001": "18ca4c2212a0b66e4decbc869765dc61b1110e14decdd430f57be66740f780f3"
       },
       "last_run_source_finding": "Registry master includes sample AI-generated study and novel canine lymphoma immunotherapy; sample status not clinical study. Need direct official registry entry and identity check.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:20:02.685653+00:00",
@@ -682,6 +707,7 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:07:49.984306-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-252-288.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-072-108.json"
       ]
     },
@@ -4782,10 +4808,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:36:55.278768-05:00",
+      "last_checked_at": "2026-12-30T04:07:26.118149-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:3804640cb2abc89dbd2ebc8597808f701dc9e84b885624173dd7508f8b1264a9",
+      "content_fingerprint": "sha256:29cd709757126a0d6c1b9f30d81020ccc978dac2e81812fbf459d83a8cd971b0",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -4815,6 +4841,19 @@
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json"
         },
         {
+          "url": "https://veterinary-science.uq.edu.au/node/2498",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:21.506445+00:00",
+          "capture_key": "h0001-1",
+          "completed_at": "2026-12-30T09:07:26.118149+00:00",
+          "http_status": 200,
+          "bytes": 71126,
+          "sha256": "de0a5398047cf4223d8e8264b36210659a6a09c362d436485292de887498cd2f",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
+        },
+        {
           "url": "https://news.uq.edu.au/2023-07-21-uq-launches-vaccine-trial-dogs-bone-cancer",
           "method": "shell_curl",
           "started_at": "2026-12-30T08:36:50.628959+00:00",
@@ -4837,11 +4876,13 @@
       "fingerprint_routes": {
         "https://veterinary-science.uq.edu.au/community/clinical-trials": "220b2db93912d4d62fa2a6cff57a564d0b54e91523a8f9aa31ae7d253fa33cba",
         "https://news.uq.edu.au/2026-02-dogs-cancer-could-leave-lasting-legacy": "b180db6ebad048ed3f5fa8b2a90f278c961e860fcc955208a3ce094c3c598dd6",
+        "https://veterinary-science.uq.edu.au/node/2498": "220b2db93912d4d62fa2a6cff57a564d0b54e91523a8f9aa31ae7d253fa33cba",
         "https://news.uq.edu.au/2023-07-21-uq-launches-vaccine-trial-dogs-bone-cancer": "a20922b8e1487400e6eb4a6fc2035792900124d2088e9c23b5cd935eba2246ec"
       },
       "last_run_source_finding": "UQ current clinical-trials roster and Feb 2026 story describe experimental appendicular OSA vaccine, separate clinical protocol available via UQ VETS.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:32:52.533222+00:00",
@@ -4851,6 +4892,7 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:20:50.947115-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
       ]
     },
@@ -6383,10 +6425,10 @@
       ],
       "recheck_after": "2026-10-21",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:40:39.331390-05:00",
+      "last_checked_at": "2026-12-30T04:07:37.664097-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:5c530142ca503f6b4dff1a1dda2c9499da538392c702b6cd06dfa5856547453d",
+      "content_fingerprint": "sha256:34e84724b240f41204d5a2b00be68e9ca912e595776f0776bc661132608f2cc4",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -6442,6 +6484,19 @@
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json"
         },
         {
+          "url": "https://vettrials.org/resources/canine-lymphoma-clinical-trials",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:33.556321+00:00",
+          "capture_key": "h0019-1",
+          "completed_at": "2026-12-30T09:07:37.664097+00:00",
+          "http_status": 200,
+          "bytes": 101992,
+          "sha256": "6332c66f47f0e559ca7b4f10cfc8a91e17ca8c6abada23a30a194cacde01d65f",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
+        },
+        {
           "url": "https://vettrials.org/?q=lymphoma",
           "method": "shell_curl",
           "started_at": "2026-12-30T08:40:35.057620+00:00",
@@ -6476,12 +6531,14 @@
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: VetTrials global veterinary clinical-trial directory: 4 current route decisions; HTTP statuses [200, 200, 200, 200]; exact restrictions respected=0; readable official bodies=4. Current excerpt: Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials VetTrials Veterinary Clinical Trials Search Search Alerts Status About Find veterinary clinical trials Search veterinary research listings for dogs, cats, ho 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
         "https://vettrials.org/": "d20709fbf9c8696530137913d8527024fec0cc65d6d215976de3ed8d9df0c89d",
+        "https://vettrials.org/resources/canine-lymphoma-clinical-trials": "b5e28987e9f6042da9a68ef1f23c6a27958d2a67fc92f143a361b44a93a071f7",
         "https://vettrials.org/?q=lymphoma": "d20709fbf9c8696530137913d8527024fec0cc65d6d215976de3ed8d9df0c89d",
         "https://vettrials.org/?species=dog&condition=oncology": "d20709fbf9c8696530137913d8527024fec0cc65d6d215976de3ed8d9df0c89d"
       },
       "last_run_source_finding": "Native API pagination gives total 292 unique records: page1 capped to 100 even limit1000, page2 100, page3 92. 104 tagged oncology. Saved safe roster extract with source URLs and AVMA IDs; secondary lastSeen often Nov 2026, cannot substitute current official primary.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json"
       ],
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -6491,6 +6548,7 @@
       "last_sufficient_audit_at": null,
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-036-072.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json"
       ]
     },
@@ -6502,10 +6560,10 @@
       "master_url": "https://vmc.usask.ca/care/research-requests/list-research-requests-vets.php",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:37:01.041300-05:00",
+      "last_checked_at": "2026-12-30T04:07:48.185545-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:9ed42904864fc4e96978302035d1ab49208b956f63d8789ca7884df7f12454ac",
+      "content_fingerprint": "sha256:05d9a06aa96a092a9a046cfba1644c76dbf2c37428f2009a74a7105246cfe7c4",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -6559,6 +6617,32 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json"
+        },
+        {
+          "url": "https://vmc.usask.ca/documents/vmc-lymphoma-trial-2023.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:21.514397+00:00",
+          "capture_key": "h0003-1",
+          "completed_at": "2026-12-30T09:07:25.854248+00:00",
+          "http_status": 200,
+          "bytes": 343884,
+          "sha256": "8b2042c29d33728267beb9241d7f4be0614a1284fc6ff1127d9d7db0f588e5ca",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
+        },
+        {
+          "url": "https://vmctest.usask.ca/care/research-requests/radiation-oncology-owners.php",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:44.369480+00:00",
+          "capture_key": "h0036-1",
+          "completed_at": "2026-12-30T09:07:48.185545+00:00",
+          "http_status": 200,
+          "bytes": 113075,
+          "sha256": "d0311ba55ae14ce7f5fcb467646f225360d8ef331ada37af859bcc1ee3f49c9d",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         },
         {
           "url": "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php",
@@ -6636,6 +6720,8 @@
         "https://vmc.usask.ca/care/research-requests/radiation-oncology-vets.php": "0acbdba1a60c2d321074fee4622e32e680b0ad81bbd9433953b5ca7a124cb02f",
         "https://vmctest.usask.ca/care/research-requests/list-research-requests-vets.php": "47646aae3f3908063b006b3b97e1191a3a84bf1115343decc7055e052ddcb51a",
         "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-owners.php": "04066907318ccf3ddb5d65f105a0e651e0091b6f934f71910b448fa1e5211afb",
+        "https://vmc.usask.ca/documents/vmc-lymphoma-trial-2023.pdf": "85a44fe9080ba6b2dad2283e5d437883017daa70f97c6f992185b11fafa9f2f5",
+        "https://vmctest.usask.ca/care/research-requests/radiation-oncology-owners.php": "e0a3a0c9a98a3cfe0c8b6f27961871640943d1f925679bbaba7ea8fee5e797c3",
         "https://vmc.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php": "232a5bd34111d721b6141d1a92e7ac2dfb1325a421631a88aec8c2e880698047",
         "https://vmctest.usask.ca/care/research-requests/spreading-cancer-trial-rdvms.php": "232a5bd34111d721b6141d1a92e7ac2dfb1325a421631a88aec8c2e880698047",
         "https://vmctest.usask.ca/care/research-requests/radiation-oncology-vets.php": "0acbdba1a60c2d321074fee4622e32e680b0ad81bbd9433953b5ca7a124cb02f",
@@ -6644,6 +6730,7 @@
       "last_run_source_finding": "WCVM main clinical trials and radiotherapy pages link spreading cancer canine trial, specific current cohort must be reconciled.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:45:15.089457+00:00",
@@ -6658,6 +6745,7 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:08:40.716716-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-000-036.json"
       ]
     },
@@ -7707,10 +7795,10 @@
       "required_cadence": "daily",
       "recheck_after": "2026-10-20",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:11.319343-05:00",
+      "last_checked_at": "2026-12-30T04:07:36.038821-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:b040cc66f2e665117e1c0320d87463bc4759a6d99799a93ba2dde09d9ddf2f6e",
+      "content_fingerprint": "sha256:87c84b750299444746c6af089f588158379e9613e613c33a6eb47c1514c9ea53",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -7763,9 +7851,35 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        },
+        {
+          "url": "https://www.hokudai.ac.jp/introduction/pdf/R3_3_teireishiryo2.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:31.489809+00:00",
+          "capture_key": "h0015-1",
+          "completed_at": "2026-12-30T09:07:36.038821+00:00",
+          "http_status": 200,
+          "bytes": 2428281,
+          "sha256": "b2da563f13e435f468f1b92e91d85c7e128097730445308500a2c6e177fd8433",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
+        },
+        {
+          "url": "https://www.hokudai.ac.jp/news/pdf/210215_pr.pdf",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:31.877102+00:00",
+          "capture_key": "h0016-1",
+          "completed_at": "2026-12-30T09:07:35.940622+00:00",
+          "http_status": 200,
+          "bytes": 1401097,
+          "sha256": "df7802ff23845f6c34f2f9cdaffb84bd5f146f3bb7461ecc74b1774d97eeca9f",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         }
       ],
-      "last_route_used": "https://www.hokudai.ac.jp/news/pdf/231005_pr.pdf",
+      "last_route_used": "https://www.hokudai.ac.jp/news/pdf/210215_pr.pdf",
       "notes": "Hokkaido University veterinary hospital clinical research: reviewed 1 configured current routes; readable=1, exact restrictions preserved=0. Returned content exposed 1 exact canonical protocol URL identities; the saved material does not prove an exhaustive current oncology-treatment roster. Original clinical evidence dates preserved.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "content_sufficient": false,
@@ -7774,12 +7888,15 @@
       "fingerprint_routes": {
         "https://www.vetmed.hokudai.ac.jp/VMTH/aboutus/research/": "d4279d4ed022ffd52c5076d798f73dcd780d12dcd10b5ac87850d67f4523de1b",
         "https://www.hokudai.ac.jp/news/pdf/250520_pr2.pdf": "21d7a482e8fbd1992e1e34eec9232d9ec874559b9e083a0199b3a6ac19569d52",
-        "https://www.hokudai.ac.jp/news/pdf/231005_pr.pdf": "2993bb36f073e488bd8174a3a6f6df4f9f770c1cddcb8d625260d4e3cf10f899"
+        "https://www.hokudai.ac.jp/news/pdf/231005_pr.pdf": "2993bb36f073e488bd8174a3a6f6df4f9f770c1cddcb8d625260d4e3cf10f899",
+        "https://www.hokudai.ac.jp/introduction/pdf/R3_3_teireishiryo2.pdf": "3410af491bbd408ab1b89605ed600cb7ae9d640167bf414630cdfb2330a89721",
+        "https://www.hokudai.ac.jp/news/pdf/210215_pr.pdf": "2e7ce27f5a4e46a7713020fe1e391a0449c1fb18505198d8a07cae451e5436e9"
       },
       "last_run_source_finding": "Hokkaido current clinical research page names anti-PD-L1 immunotherapy, needs exact species/diagnosis current cohort.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:37:46.600529+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -7788,7 +7905,8 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:08:48.931531-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ]
     },
     {
@@ -10550,10 +10668,10 @@
       ],
       "source_role": "Official canine treatment-research project and linked investigator/funder primary sources, not a care directory or proof of owner enrollment",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:41:00.397454-05:00",
+      "last_checked_at": "2026-12-30T04:07:52.374559-05:00",
       "last_result": "partial",
-      "last_http_status": 403,
-      "content_fingerprint": "sha256:5f38f9c077ec90184b188ee1e9bcec0992a4ee6361b93d707f9c3a8f5ddde133",
+      "last_http_status": 200,
+      "content_fingerprint": "sha256:544774843e1cb3619713fd8b0cd6b2540363f6e2aab34171655652b1cb83913f",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -10594,6 +10712,19 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-144-180.json"
+        },
+        {
+          "url": "https://www.slu.se/universitetsdjursjukhuset/om-oss/varden-vi-erbjuder/specialistvard/onkologimottagning/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:47.938375+00:00",
+          "capture_key": "h0040-1",
+          "completed_at": "2026-12-30T09:07:52.374559+00:00",
+          "http_status": 200,
+          "bytes": 52722,
+          "sha256": "cdbaad152bc814298fba1849670c7526e3c020d4a48e6faf580c6b9641fef559",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         },
         {
           "url": "https://research.slu.se/en/publications/the-epidemiology-of-mammary-tumours-in-insured-female-dogs-in-swe/",
@@ -10668,11 +10799,13 @@
       "fingerprint_routes": {
         "https://www.slu.se/forskning/forskningskatalog/projekt/j/jakten-pa-den-magiska-kulan-2.0--ny-precisionsbehandling-mot-cancer-hos-hund": "28a3c70efb6bbf9abec82e54829ecabec566b08119ebc4b616a62a64a660367d",
         "https://www.slu.se/profilsidor/r/henrik-ronnberg/": "27acdcda7440daabf0f9a02a8bdf256ef4ad87685824bf51832f55736664aa9b",
-        "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/": "c9f9588f5b3d8fbcb0bd78f5d54ea2a004a27e3d9d06f4860384822ae38ac875"
+        "https://bv.fapesp.br/pt/bolsas/233375/ensaio-clinico-com-oxc-101-em-caes-com-linfoma-hemangiossarcoma-ou-cancer-de-mama/": "c9f9588f5b3d8fbcb0bd78f5d54ea2a004a27e3d9d06f4860384822ae38ac875",
+        "https://www.slu.se/universitetsdjursjukhuset/om-oss/varden-vi-erbjuder/specialistvard/onkologimottagning/": "bb0325d5ef136c707d0cd9a4729273e2f40f0e9922afe13cdefbbe0e2ef2d51c"
       },
       "last_run_source_finding": "Silver Bullet 2.0 from Sep 2026 includes lymphoma, HSA and mammary tumors, project activity does not establish owner intake. Brazilian FAPESP grant concerns NDV-GFP and OXC-101 research link.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-144-180.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-l-036-072.json"
       ],
       "last_sufficient_audit_at": "2026-12-21T12:16:05.319700+00:00",
@@ -10681,7 +10814,8 @@
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-29T08:43:10.076630-05:00",
       "last_fingerprint_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-144-180.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-144-180.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ]
     },
     {
@@ -13587,10 +13721,10 @@
       "master_url": "https://vth-tottori-u.jp/clinical-research/3571/",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:21:34.100969-05:00",
+      "last_checked_at": "2026-12-30T04:07:48.829140-05:00",
       "last_result": "partial",
       "last_http_status": 200,
-      "content_fingerprint": "sha256:5061f894633ee00329f28efb97400fce9e66148427636c4b0ec25ce51719b962",
+      "content_fingerprint": "sha256:2a4a5fb48c3a9136b652de4970b2bf6348c53c7cc500dd6f0553565622f89aec",
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_attempts": [
         {
@@ -13605,20 +13739,35 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json"
+        },
+        {
+          "url": "https://vth-tottori-u.jp/clinical-research/",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:43.984459+00:00",
+          "capture_key": "h0035-1",
+          "completed_at": "2026-12-30T09:07:48.829140+00:00",
+          "http_status": 200,
+          "bytes": 35216,
+          "sha256": "09e2d770612ad6e7ab37bf701d218ba7871f81cca40d3bf1b3f94719a358f3e5",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         }
       ],
-      "last_route_used": "https://vth-tottori-u.jp/clinical-research/3571/",
+      "last_route_used": "https://vth-tottori-u.jp/clinical-research/",
       "notes": "Tottori public primary scope 3571 is a specific photodynamic protocol for dogs and cats with surface, nasal, or bladder tumors. Published investigator consultation and repeat visits at university; no public fixed recruitment cutoff or coverage terms. Earlier osteosarcoma case is historical, not a separate active arm.",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "content_sufficient": false,
       "processing_complete": false,
       "prior_notes_before_20261128_checkpoint": "2026-11-27 current pass: Tottori University Veterinary Medical Center clinical research: 1 current route decisions; HTTP statuses [200]; exact restrictions respected=0; readable official bodies=1. Current excerpt: 犬猫の腫瘍に対する新規光増感剤を用いた光線力学療法による臨床試験 | 鳥取大学農学部附属動物医療センター TUVMC 鳥取大学農学部附属 動物医療センター Tottori University Veterinary Medical Center 0857-31-5441 ［電話対応］診療日の午前9時〜午後5時 診療スケジュール 交通アクセス お問い合わせ 病院案内 センター長あいさつ 部門・診療科一覧 スタッフ一覧 診療スケジュール 診 0 exact catalog URL identities were found on the returned pages. The returned material did not prove an exhaustive current oncology-treatment roster, so no status/date/catalog change was inferred. Original clinical evidence dates preserved.",
       "fingerprint_routes": {
-        "https://vth-tottori-u.jp/clinical-research/3571/": "6268a85aaef9bf239e6159c62d4c9c6ea776e6df415d8c099c68d84f51adedac"
+        "https://vth-tottori-u.jp/clinical-research/3571/": "6268a85aaef9bf239e6159c62d4c9c6ea776e6df415d8c099c68d84f51adedac",
+        "https://vth-tottori-u.jp/clinical-research/": "876307d25f1201d1a2553193cf364e36c95fc2ef8bc39393128838979e9be929"
       },
       "last_run_source_finding": "Official specific dog/cat novel photosensitizer photodynamic therapy clinical trial; exact eligibility and current intake need comparison.",
       "last_audit_decision_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T00:37:46.600630+00:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -13626,7 +13775,8 @@
       "last_withheld_routes": [],
       "prior_audit_timestamp_at_start": "2026-12-29T03:10:14.207550-05:00",
       "last_fingerprint_evidence": [
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ]
     },
     {
@@ -14868,12 +15018,12 @@
       "master_url": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
       "required_cadence": "daily",
       "last_checked": "2026-12-30",
-      "last_checked_at": "2026-12-30T03:53:07.657265-05:00",
+      "last_checked_at": "2026-12-30T04:07:31.476168-05:00",
       "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
       "last_result": "partial",
       "last_http_status": 200,
-      "last_route_used": "https://www.cvu.uliege.be/cms/c_9997232/en/cvu-urothelial-carcinoma-of-the-dog",
-      "content_fingerprint": "sha256:42ffe31e1062bf2884cdc77d3f1a69be2693e699eec4e1950a9267f6cccd2b8c",
+      "last_route_used": "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien",
+      "content_fingerprint": "sha256:70b5ab5771abb63f5e43dad863d9aebe1e03d5568982be7f8570cfd2a6f4f939",
       "last_attempts": [
         {
           "url": "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs",
@@ -14912,6 +15062,19 @@
           "sha256_matches": true,
           "barrier": null,
           "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        },
+        {
+          "url": "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien",
+          "method": "shell_curl",
+          "started_at": "2026-12-30T09:07:27.110282+00:00",
+          "capture_key": "h0010-1",
+          "completed_at": "2026-12-30T09:07:31.476168+00:00",
+          "http_status": 200,
+          "bytes": 192862,
+          "sha256": "82545a15008fbf3ab32c9cb7cd4e1611b1586e6236c3db7998d5d3e14c45a3d7",
+          "sha256_matches": true,
+          "barrier": null,
+          "evidence_file": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
         }
       ],
       "notes": "Current official Liège roster, evaluating companion animals. The sole oncology item is urothelial carcinoma: confirmation and clinical sampling for cytokine/immune response, no assigned clinical cancer treatment. ResistOmics is non-oncology disease and lab characterization. Extracorporeal program addresses poisoning, renal and immune disease; other names are Westie pulmonary fibrosis, chronic rhinitis and urinary microbiome/continence. No qualifying dog/cat tumor treatment in this named roster.",
@@ -14919,13 +15082,15 @@
       "processing_complete": false,
       "fingerprint_routes": {
         "https://www.cvu.uliege.be/cms/c_7636193/fr/cvu-essais-cliniques-recherches-et-traitements-novateurs": "2f910cbb8eae451a3aa863bf2c38c32cdf593c3b4418bed38bc3ab6c6c68d756",
-        "https://www.cvu.uliege.be/cms/c_9997232/en/cvu-urothelial-carcinoma-of-the-dog": "d2c00e20719e76d5dfc3ea4980174d4672075855ddd9293e440bd27cbd15c1b6"
+        "https://www.cvu.uliege.be/cms/c_9997232/en/cvu-urothelial-carcinoma-of-the-dog": "d2c00e20719e76d5dfc3ea4980174d4672075855ddd9293e440bd27cbd15c1b6",
+        "https://www.cvu.uliege.be/cms/c_9997232/fr/cvu-carcinome-urothelial-du-chien": "52e02940f60c16391603235cf47a8022c896f20f5abbdf43f1074b43375a5aee"
       },
       "fingerprint_method": "SHA256 of compact sorted JSON of current extracted visible-text digests by readable route; partial if routes not readable",
       "last_run_source_finding": "Liège CVU current small-animal clinical-trial index explicitly names canine urothelial carcinoma and two protocol variants. No exact Liège canonical treatment record found; need check whether diagnostic or therapeutic and compare existing urothelial protocols.",
       "last_audit_decision_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-000-036.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ],
       "last_sufficient_audit_at": "2026-12-29T03:10:35.370542-05:00",
       "last_check_time_basis": "Latest actual attempted official URL, America/New_York",
@@ -14934,7 +15099,8 @@
       "prior_audit_timestamp_at_start": "2026-12-29T03:10:35.370542-05:00",
       "last_fingerprint_evidence": [
         "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-000-036.json",
-        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json"
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-e-000-020.json",
+        "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json"
       ]
     },
     {
@@ -17168,5 +17334,5 @@
     }
   ],
   "last_audit_run_id": "daily-20261230T030102-0500-d0920eb0",
-  "last_audit_at": "2026-12-30T04:02:18.790456-05:00"
+  "last_audit_at": "2026-12-30T04:10:43.435825-05:00"
 }
