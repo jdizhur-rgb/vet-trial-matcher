@@ -13707,7 +13707,7 @@
       "trial_id": "medvet-egfr-her2-vaccine-2026",
       "source_url": "https://vetcancerconcierge.com/clinical-trials/",
       "reviewed_at": "2026-12-11T09:31:16+00:00",
-      "criteria": "Current VCCS primary and CCA study-status page were reconciled. Confirmed listed cancers remain available for site screening. The current VCCS page retains site-specific probable-osteosarcoma/right-atrial-HSA/BRAF-positive-UCC exceptions and excludes concurrent immunosuppression, immune-mediated disease and another active cancer; these local rules are not generalized to every site. Boulder is added from the current study roster, while Santa Fe is excluded because its own current-trials page says no trial is enrolling. The matcher remains conservative: confirmed diagnosis proceeds to review; local diagnostic exceptions require direct site screening. On 2026-12-11 the named Treeline clinical trial page identifies the same TheraJan/Yale trial and explicitly lists its canine HSA, OSA and UCC/TCC intake. Boulder contact stays the same. Vail appears only in the site footer. Keep all independent case outcomes; this replaces the Boulder reference only and is not a new complete multi-site review.",
+      "criteria": "Current VCCS primary and CCA study-status page were reconciled. Confirmed listed cancers remain available for site screening. The current VCCS page retains site-specific probable-osteosarcoma/right-atrial-HSA/BRAF-positive-UCC exceptions and excludes concurrent immunosuppression, immune-mediated disease and another active cancer; these local rules are not generalized to every site. Boulder is added from the current study roster, while Santa Fe is excluded because its own current-trials page says no trial is enrolling. The matcher remains conservative: confirmed diagnosis proceeds to review; local diagnostic exceptions require direct site screening. On 2026-12-11 the named Treeline clinical trial page identifies the same TheraJan/Yale trial and explicitly lists its canine HSA, OSA and UCC/TCC intake. Boulder contact stays the same. Vail appears only in the site footer. Keep all independent case outcomes; this replaces the Boulder reference only and is not a new complete multi-site review. Current 2026-12-30 official VCCS full trial page and consent both explicitly quote $995 per vaccine visit; former $695 observation remains historical. Main/mobile consultation fee conflict unchanged. Current TheraJan owner page reconfirms canine histologically confirmed OSA/HSA/TCC, conditional long-bone OSA exception, no concurrent immunotherapy, alternative therapy or other trial, standard therapy allowed. Current Treeline local study verifies three cancers. Cases re-evaluated independently; no full-site review claim.",
       "cases": [
         {
           "name": "suspected appendicular OSA requires direct site screening",
@@ -13755,23 +13755,53 @@
           "unknown_contains": [
             "VCCS in Stamford"
           ]
+        },
+        {
+          "name": "confirmed hemangiosarcoma with site review of anticipated survival and standard care",
+          "patient": {
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "review",
+          "unknown_contains": [
+            "anticipated survival over 3 months"
+          ]
+        },
+        {
+          "name": "unknown diagnosis cannot silently pass shared confirmation criterion",
+          "patient": {
+            "cancer": "Urothelial carcinoma",
+            "diagnosis_status": "I don't know"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "feline hemangiosarcoma is outside canine trial",
+          "patient": {
+            "species": "Cat",
+            "cancer": "Hemangiosarcoma",
+            "diagnosis_status": "Confirmed by pathology/cytology"
+          },
+          "expected": "exclude"
         }
       ],
-      "selection_sha256": "7b9bcc80fb92d5c355440fdf0cf40c345e7ce76fcb76fe45248888ea35f36b8e",
+      "selection_sha256": "830feba0d2123490c6ee820a980fc452cb54b6584f72c8ebed76d6a22417fa23",
       "source_visit_refreshed_this_run": true,
       "primary_evidence_review_run": "daily-20261114T030014-0500",
-      "selection_reconciled_at": "2026-12-17T10:35:51.258842+00:00",
+      "selection_reconciled_at": "2026-12-30T10:12:41.511Z",
       "full_protocol_reverified": false,
-      "funding_review_evidence": "research/audit-runs/manual-20261206T092822-0500/vccs-funding-conflict.json",
+      "funding_review_evidence": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/confirmed-funding-correction-014.json",
       "previous_reviewed_at": "2026-11-14T03:35:00-05:00",
       "source_urls": [
         "https://vetcancerconcierge.com/clinical-trials/",
         "https://www.ccralliance.org/yale-status",
-        "https://www.treelinevet.com/new-page-3"
+        "https://www.treelinevet.com/new-page-3",
+        "https://vetcancerconcierge.com/client-consent-form/",
+        "https://therajan.com/joomla/index.php/for-pet-owners"
       ],
       "source_change_evidence": "research/audit-runs/daily-20261211T030056-0500-74b3fd0f/treeline-local-source-correction-16.json",
       "site_status_evidence": "research/audit-runs/daily-20261217T030609-0500-91da948d/local-site-scope-24.json",
-      "status_only_scope": "Treeline Boulder only: current official study explicitly states enrollment; no changes to eligibility, general funding, or another site."
+      "status_only_scope": "Funding correction at Stamford; current two VCCS documents agree $995 per vaccine visit, separate consultation conflict persists. Shared owner protocol and Treeline reviewed, other local sites not completely reviewed. No roster or eligibility change."
     },
     {
       "trial_id": "eu-ch-large-tumor-lattice-sbrt",
