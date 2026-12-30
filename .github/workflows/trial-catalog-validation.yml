@@ -20,6 +20,8 @@ on:
       - 'scripts/validate_audit_gap_review.py'
       - 'scripts/test_audit_gap_review.py'
       - 'scripts/audit_execution_gate.py'
+      - 'scripts/audit_discovery_history.py'
+      - 'scripts/test_audit_discovery_history.py'
       - 'scripts/test_audit_execution_gate.py'
       - 'scripts/audit_preflight.py'
       - '.github/workflows/trial-catalog-validation.yml'
@@ -42,6 +44,8 @@ on:
       - 'scripts/validate_audit_gap_review.py'
       - 'scripts/test_audit_gap_review.py'
       - 'scripts/audit_execution_gate.py'
+      - 'scripts/audit_discovery_history.py'
+      - 'scripts/test_audit_discovery_history.py'
       - 'scripts/test_audit_execution_gate.py'
       - 'scripts/audit_preflight.py'
       - '.github/workflows/trial-catalog-validation.yml'
@@ -71,4 +75,6 @@ jobs:
       - name: Reject unsupported external-gap completion claims
         run: python scripts/test_audit_gap_review.py
       - name: Check current evidence and durable audit completion
-        run: python scripts/test_audit_execution_gate.py
+        run: |
+          python scripts/test_audit_execution_gate.py
+          python scripts/test_audit_discovery_history.py

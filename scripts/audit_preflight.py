@@ -10,6 +10,7 @@ CORE=[
  ("audit-storage-regressions","scripts/test_audit_storage_report.py"),
  ("evidence-key-regressions","scripts/test_evidence_keys.py"),
  ("audit-execution-regressions","scripts/test_audit_execution_gate.py"),
+ ("audit-discovery-history-regressions","scripts/test_audit_discovery_history.py"),
  ("audit-gap-regressions","scripts/test_audit_gap_review.py"),
  ("audit-route-regressions","scripts/test_audit_route_preflight.py"),
  ("audit-studypage-capture-regressions","scripts/test_audit_studypage_capture.py"),

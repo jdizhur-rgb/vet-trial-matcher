@@ -1,3 +1,19 @@
+## December 30 — persistent discovery decisions (owner-approved)
+
+Keep daily current/undated and recent-seven-day international searches in
+all 12 regions/local languages, AVMA views, institution rosters, configured
+official routes, deadlines and current full protocol reviews unchanged.
+Immediately screen fresh recruiting signals and publish confirmed eligible
+new protocols; do not put a genuinely new lead behind old research noise.
+Before queueing any batch of search URLs run the history comparison described
+in the execution contract. Use the exact immutable previous checkpoint
+decision and current search evidence to settle unchanged archival documents
+as HISTORICAL_REUSED, without counting that as a fresh visit or claiming
+current status. Reopen any changed/current/ambiguous signal with an explicit
+history_recheck_reason; no blanket age filter or exclusion by shared URL.
+Do not erase unresolved leads, later evidence, original dates or access
+restrictions. The frozen legacy run contract remains unchanged on RESUME.
+
 # Daily Veterinary Oncology Trial Audit Algorithm
 
 ## Standing decisions — 2026-12-16

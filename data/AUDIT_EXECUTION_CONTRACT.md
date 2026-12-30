@@ -262,6 +262,72 @@ Persist unresolved AND resolved issue identities; totals derive from actual rows
 
 ## Discovery and deadlines
 
+### Persistent discovery history — owner-approved 2026-12-30
+
+Keep both daily world-wide passes, every official master/fallback visit, the
+registry/roster intake and all independent current-protocol/deadline checks.
+Never discard a result just because its publication is old: an old/undated
+live official page or a new recruitment signal warrants current reconciliation.
+
+New initialization freezes `discovery_history`, an index of exact previous
+daily journal-selected review ledgers with their original capture dates and
+verified ledger digests. The underlying immutable checkpoint ledgers are the
+durable store; no full historical checkout, new clinical visit or new
+publication date is implied. Unavailable/corrupt prior ledgers are explicitly
+reported, not used to justify an exclusion. Earlier incomplete audits may
+contain individually adjudicated documents, but do not become COMPLETE.
+
+After **each** new search batch and before creating a deep-review queue, put
+the selected URLs in the working review (or a separate JSON list of URLs/lead
+rows) and run:
+
+```sh
+python scripts/audit_discovery_history.py <attempt-workspace> --review <current-review-or-urls.json> --out <attempt-workspace>/discovery-history-comparison.json
+```
+
+Use the output's exact prior identities, decisions, original evidence and
+later pending rows to avoid reopening the same settled archival document.
+Prioritize new or changed recruiting signals for immediate primary review and
+independently verified publication, irrespective of geography. Reuse of an
+old decision never establishes current enrollment, updates clinical/source
+verification dates, or bypasses a required configured route or public protocol.
+Never reuse `SOURCE_INDEX_REVIEWED` as today's roster.
+
+The separate `HISTORICAL_REUSED` lead disposition applies only to an exact
+previously adjudicated **archival document**, not a live status claim:
+published paper, dated news, past event, conference abstract or fixed results
+report. The prior decision must be NOT_TREATMENT, CLOSED_CONFIRMED,
+DUPLICATE or VERIFIED_EXISTING, with no unfinished steps, original evidence
+and (for known protocol identities) exact valid canonical IDs. Compare the
+current saved hit against the historical document and its evidence, explicitly
+document no new signal, and preserve the old date. Do not claim a visit.
+Set `reason`, `title` where supplied, `evidence_refs` including today's
+saved query response containing the exact URL, `unperformed_steps: []`,
+and `historical_reuse`:
+
+- `prior_review_ref`, `prior_disposition`, `prior_captured_at` from the
+  frozen comparison;
+- `document_kind`, `document_identity`, `comparison` with concrete
+  publication/cohort/document details; `scope: historical_document_only`,
+  `current_visit: false`, `new_primary_signal: false`;
+- if later generic PENDING_EVIDENCE rows exist, list their exact
+  `intervening_review_refs` and explain `intervening_comparison` using
+  their retained evidence. Never bypass a later blocked or materially new
+  signal. A changed search title or different primary URL requires fresh review.
+
+A repeated URL whose old decision is not safely reusable (such as a live
+institutional index, changed document, new cohort, new primary evidence,
+crossed deadline or unresolved ambiguity) is reviewed with existing rules,
+and a decided row records the specific `history_recheck_reason`. Pending
+work remains visible. No history-based auto-exclusion from age, a search
+snippet, a hostname or a shared URL. In new runs the gate validates
+historical replay against the frozen exact ledger and current query evidence,
+rejects unreasoned repeated settled decisions, protects current required
+routes, and reports `historical_discovery_reused` separately from current
+visits and new/updated records. Old frozen baselines keep their original
+validation behavior; do not retrofit an in-progress or historical run.
+
+
 `discovery_queries`: `{region, pass, country, language, query, evidence_refs}`.
 Use the 12 region keys and `current_undated` / `recent_seven_days` in the script.
 Separate country/language searches instead of concatenating many languages into
@@ -275,7 +341,7 @@ Every URL gets exactly one `leads` row with `url`, `disposition`, `reason`,
 `evidence_refs`. Treatment candidates identify `primary_url`; if unavailable,
 PENDING_EVIDENCE/BLOCKED must state `missing_primary_reason`. Use:
 ADDED / VERIFIED_EXISTING / DUPLICATE / CLOSED_CONFIRMED / NOT_TREATMENT /
-PENDING_EVIDENCE / BLOCKED / SOURCE_INDEX_REVIEWED. Existing-source-only labels
+PENDING_EVIDENCE / BLOCKED / SOURCE_INDEX_REVIEWED / HISTORICAL_REUSED (only under the constraints above). Existing-source-only labels
 are rejected. ADDED/VERIFIED_EXISTING/DUPLICATE require exact `canonical_ids`
 and `identity_comparison` by protocol/cohort/intervention/disease/sites, not
 hostname. SOURCE_INDEX_REVIEWED requires actual `protocol_links_examined`;

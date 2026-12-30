@@ -78,6 +78,8 @@ def policy_resolution_valid(item, previous, root):
 
 from audit_workspace import artifact_bytes, artifact_exists
 from audit_source_routes import actual_request, configured_routes, route_coverage, attempt_errors
+from audit_discovery_history import (REUSED, archive_candidate, freeze_history, load_history,
+                                     protected_routes, validate_reuse)
 
 def read(path):
     return json.loads(artifact_bytes(path))
@@ -357,6 +359,7 @@ def initialize(directory, root, now, scheduled=False):
         "input_hashes": {name: hashlib.sha256((root / "data" / name).read_bytes()).hexdigest()
                          for name in ["trials_base.json", "source_inventory.json", "audit_state.json",
                                       "protocol_selection_cases.json"]}}
+    baseline["discovery_history"] = freeze_history(root, now, directory.name)
     policy = issue_policy(root)
     if policy:
         baseline["issue_triage"] = policy
@@ -555,9 +558,41 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     elif missing_passes:
         errors.append("discovery missing country/language-specific saved queries in required region/pass")
     lead_ids = []
+    reused = [lead for lead in review.get("leads", []) if lead.get("disposition") == REUSED]
+    history = {}
+    protected = set()
+    valid_reuse = 0
+    if baseline.get("discovery_history") and review.get("leads"):
+        try:
+            history = load_history(root, baseline["discovery_history"],
+                                   {lead.get("url") for lead in review["leads"]})
+            protected = protected_routes(root, baseline)
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            errors.append(f"historical discovery evidence unavailable: {exc}")
     for lead in review.get("leads", []):
         lead_ids.append(lead.get("url"))
         state = lead.get("disposition")
+        if state == REUSED:
+            if not baseline.get("discovery_history"):
+                errors.append(f"lead {lead.get('url')}: historical reuse not enabled in frozen baseline")
+                continue
+            try:
+                error = validate_reuse(lead, history, baseline, review, root, protected)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                error = str(exc)
+            if error:
+                errors.append(f"lead {lead.get('url')}: {error}")
+            else:
+                valid_reuse += 1
+            continue
+        # A completed repeat decision must say why it was actually worth
+        # opening again. Unfinished pending rows remain visible and are not
+        # silently resolved by a historic classification.
+        candidate, _ = archive_candidate(history.get(lead.get("url"), []))
+        if (candidate and state != "PENDING_EVIDENCE"
+                and not (isinstance(lead.get("history_recheck_reason"), str)
+                         and lead["history_recheck_reason"].strip())):
+            errors.append(f"lead {lead.get('url')}: prior settled discovery decision; explain current recheck or use validated archival reuse")
         if state not in LEAD_STATES or not lead.get("reason") or not exists_refs(lead.get("evidence_refs"), root):
             errors.append(f"lead {lead.get('url')}: missing decision/evidence; known source is not a protocol identity")
         if state in {"ADDED", "VERIFIED_EXISTING", "DUPLICATE"}:
@@ -606,6 +641,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "issue_states": dict(Counter(x.get("state") for x in updates.values())),
         "blocked_by_gap": dict(Counter(x.get("gap_type", "unclassified") for x in updates.values()
                                        if x.get("state") == "BLOCKED")),
+        "historical_discovery_reused": valid_reuse,
         "owner_questions": [{"issue_id": x["issue_id"], "question": x.get("question"),
                              "choice": x.get("owner_choice")} for x in updates.values()
                             if x.get("state") == "OWNER_DECISION"],

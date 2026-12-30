@@ -1158,3 +1158,30 @@ shallow clone with sparse checkout; no daily audit is started. No source file
 is removed, no ref history rewritten, and a release asset alone is not
 permission to migrate or prune original paths. See
 [release storage notes](docs/audit-release-storage.md).
+
+
+## Persistent repeat-discovery decisions — 2026-12-30
+
+The December 30 incident found that 430 of 1104 selected URLs exactly repeated
+earlier December 24–29 selected URLs; 321 were pending again and 136 had a
+prior terminal decision (including mutable indexes, not all safe to skip).
+The owner authorized eliminating repeat deep research of settled archival
+documents, not reducing current world-wide discovery. New audit initialization
+freezes a digest-checked history of journal-selected review ledgers; compare
+each search batch with `scripts/audit_discovery_history.py`. Historical
+document reuse requires exact prior evidence, current search comparison and no
+new signal; a changed/current route or new study must still be reviewed.
+The execution gate separates historical reuse from real visits and rejects
+unexplained repeat decisions. The current frozen December 30 run is not
+retroactively changed. No catalog, source-date, access, editorial, UI or
+deployment configuration change is authorized by this technical correction.
+
+Read-only regression against the December 30 segment-027 snapshot: 22 earlier
+journal-selected review ledgers digest-verified; December 18 segment-62
+excluded because the review digest differs from its manifest. Of 1104
+selected URLs, 535 had earlier exact URL history. 114 pending URLs had a
+settled archival-reuse candidate (67 prior negative/closure dispositions);
+these are candidates, not automatic exclusions. Four concrete saved examples
+passed archival-reuse validation in memory (2022 UWA news, completed feline
+Paccal Vet release PDF, NDSR past webinar, retrospective toceranib paper).
+No historical snapshot or current audit decision was modified.

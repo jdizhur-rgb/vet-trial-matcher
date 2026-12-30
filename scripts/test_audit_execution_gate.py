@@ -56,6 +56,53 @@ class ExecutionTests(unittest.TestCase):
     def check(self):
         return validate(self.baseline, self.review, self.receipt, self.root)
 
+    def test_frozen_discovery_history_replay_accepted_but_unexplained_repeat_rejected(self):
+        from audit_discovery_history import freeze_history, sha, REUSED
+        url = "https://example.org/news/2021/archive"
+        rid = "daily-20261101-test"
+        segment = f"research/audit-runs/{rid}/segment-01"
+        prior_ref = segment + "/execution-review.json"
+        evidence = f"research/audit-runs/{rid}/paper.json"
+        current_ref = "research/audit-runs/run/search.json"
+        write(self.root / evidence, {"historical": "paper published in 2021"})
+        prior = {"url": url, "disposition": "NOT_TREATMENT",
+                 "reason": "Retrospective paper", "unperformed_steps": [],
+                 "evidence_refs": [evidence]}
+        write(self.root / prior_ref, {"run_id": rid, "leads": [prior]})
+        write(self.root / (segment + "/checkpoint.json"), {
+            "run_id": rid, "segment": "segment-01", "status": "INCOMPLETE",
+            "accounting": "CHECKPOINT_ONLY", "queue_updated": False,
+            "captured_at": "2026-11-01T12:00:00+00:00",
+            "files": {"execution-review.json": sha((self.root / prior_ref).read_bytes())}})
+        write(self.root / "research/audit-control/2026-11-01.json",
+              {"run_id": rid, "checkpoint": segment + "/checkpoint.json"})
+        write(self.root / current_ref, {"hit": {"url": url}})
+        self.baseline["discovery_history"] = freeze_history(self.root, self.start, "run")
+        self.review["discovery_queries"][0]["evidence_refs"].append(current_ref)
+        lead = {"url": url, "disposition": REUSED, "reason": "Same old paper",
+                "unperformed_steps": [], "evidence_refs": [current_ref],
+                "historical_reuse": {"prior_review_ref": prior_ref,
+                    "prior_disposition": "NOT_TREATMENT",
+                    "prior_captured_at": "2026-11-01T12:00:00+00:00",
+                    "document_kind": "published_paper", "document_identity": "2021 paper",
+                    "comparison": "exact archival paper URL/title; no new enrollment evidence",
+                    "scope": "historical_document_only", "current_visit": False,
+                    "new_primary_signal": False}}
+        self.review["discovered_urls"] = [url]
+        self.review["leads"] = [lead]
+        errors, summary, _ = self.check()
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["historical_discovery_reused"], 1)
+        self.assertEqual(summary["execution"], "PASS")
+        lead["disposition"] = "NOT_TREATMENT"
+        self.assertTrue(any("explain current recheck" in e for e in self.check()[0]))
+        lead["history_recheck_reason"] = "Different new document detail in indexed result"
+        self.assertEqual(self.check()[0], [])
+        # Pre-change frozen runs must not be retroactively challenged.
+        del self.baseline["discovery_history"]
+        del lead["history_recheck_reason"]
+        self.assertEqual(self.check()[0], [])
+
     def test_complete_current_accounting_passes(self):
         self.assertEqual(self.check()[0], [])
 
