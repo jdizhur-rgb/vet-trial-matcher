@@ -1,0 +1,937 @@
+{
+  "run_id": "daily-20261230T030102-0500-d0920eb0",
+  "reviewed_at": "2026-12-30T09:45:53.195935+00:00",
+  "scope": "Current source-derived independent hard constraints and unknown prescreen for 11 actual distinct protocols. Not clinical admission.",
+  "reviews": [
+    {
+      "trial_id": "jp-vsec-ucc-mogamulizumab-radiation",
+      "capture_key": "n0359",
+      "source_url": "https://vsec.jp/hospital/clinical-research/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-324-360.json",
+      "source_observed_at": "2026-12-30T08:21:36.560610+00:00",
+      "criteria": "Actual randomized 3:2 antiCCR4/placebo all receive radiation and firocoxib; no prior chemo/RT/surgery, obstruction or IRIS 3–4 CKD; unknown comorbidity requires detailed screening.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "surgery": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "surgery": "Yes",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "surgery": "I don't know",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Prior radiotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "surgery": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior chemotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "surgery": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "No willingness for protocol RT",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma",
+            "chemo": "Never",
+            "radiation": "Never",
+            "surgery": "No",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-tokyo-histiocytic-sarcoma-anti-pd1-2026",
+      "capture_key": "n0303",
+      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:16.274599+00:00",
+      "criteria": "Canine HS proven by biopsy at center, lesion remaining, no immunosuppressants or prior immunotherapy, q2wk IV; large dog may not qualify.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "immunosuppressive": "No",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "immunosuppressive": "No",
+            "immunotherapy_history": "Previously received"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "immunosuppressive": "I don't know",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Current immunosuppression excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "immunosuppressive": "Yes",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Cat outside canine HS trial",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Histiocytic sarcoma",
+            "immunosuppressive": "No",
+            "immunotherapy_history": "Never"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-tokyo-organoid-guided-targeted-therapy-2026",
+      "capture_key": "n0303",
+      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:16.274599+00:00",
+      "criteria": "Dogs/cats with measurable solid tumor lacking curative standard and organoid-identified drug; explicitly excludes lymphoma/leukemia, clinical prescreen for additional conditions.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "No measurable tumor",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor completely removed / no measurable tumor",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-tokyo-canine-bladder-ido1-inhibitor",
+      "capture_key": "n0303",
+      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:16.274599+00:00",
+      "criteria": "Canine bladder cancer/suspected cases assessed in center, oral IDO1 BID, week1/3/5 sampling; not urethral/prostate old closed trial.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "I don't know",
+            "cancer": "Urothelial carcinoma"
+          },
+          "expected": "screen"
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-tokyo-macromolecular-pirarubicin-solid-tumors",
+      "capture_key": "n0303",
+      "source_url": "https://www.vm.a.u-tokyo.ac.jp/vmc/aboutus/research/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:16.274599+00:00",
+      "criteria": "Advanced unresectable/metastatic solid dog tumors with no effective SOC, IV polymer-conjugated pirarubicin q2wk; reserve for refractory/unresectable.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "B-cell lymphoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "I don't know"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Cat excluded from canine study",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "standard_therapy_unavailable": "Yes"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "jp-gifu-feline-oscc-radiotherapy-lavurchin",
+      "capture_key": "n0320",
+      "source_url": "https://www.animalhospital.gifu-u.ac.jp/cancer/clinical_trial/202508.html",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-288-324.json",
+      "source_observed_at": "2026-12-30T08:20:26.078255+00:00",
+      "criteria": "Feline oral SCC, 5-day RT with lavurchin, 1/3/6mo visits. Drug free, owner usual treatment fees.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "prefs": [
+              "Radiation",
+              "Experimental drug"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "prefs": [
+              "Radiation",
+              "Experimental drug"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "prefs": [
+              "Radiation",
+              "Experimental drug"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "No RT preference excludes study",
+          "patient": {
+            "species": "Cat",
+            "country": "Japan",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "prefs": [
+              "Targeted therapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "illinois-oral-melanoma-il12-il15",
+      "capture_key": "h0007",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-IL12-IL15-fusion-with-RT-Oral-Melanoma.pdf",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
+      "source_observed_at": "2026-12-30T09:07:29.346737+00:00",
+      "criteria": "Canine oral melanoma confirmed, 1–5cm, age≥1, ≥8kg, no prior RT/chemo/immunotherapy, no immune-suppressant; one RT plus four injections.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 17.41651871222,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": false,
+            "weight_lb": 44.092452436,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Age less than one excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 0.8,
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior chemotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Previously received",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior RT excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral melanoma",
+            "age_known": true,
+            "age": 3,
+            "weight_known": true,
+            "weight_lb": 44.092452436,
+            "chemo": "Never",
+            "radiation": "Previously received",
+            "immunotherapy_history": "Never",
+            "immunosuppressive": "No",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "illinois-sts-treatment",
+      "capture_key": "h0008",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/05/trial-JEN-101-STS.pdf",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
+      "source_observed_at": "2026-12-30T09:07:29.461010+00:00",
+      "criteria": "Previously excised and recurrent STS >2cm; no chemo/RT within six weeks, no prior immunotherapy/checkpoint blockers/steroids; four intratumoral JEN101 doses.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "surgery": "Yes",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "surgery": "No",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "surgery": "I don't know",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Prior immunotherapy excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "surgery": "Yes",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Previously received",
+            "steroids": "Never",
+            "immunosuppressive": "No"
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Prior steroids excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "surgery": "Yes",
+            "chemo": "Never",
+            "radiation": "Never",
+            "immunotherapy_history": "Never",
+            "steroids": "Previously took",
+            "immunosuppressive": "No"
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "illinois-feline-oscc-sbrt-olaparib-metformin-2026",
+      "capture_key": "h0013",
+      "source_url": "https://vetmed.illinois.edu/wp-content/uploads/2026/11/OSCC-RT-Olap-and-Metformin-Trial.pdf",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-extra-h-000-080.json",
+      "source_observed_at": "2026-12-30T09:07:32.359952+00:00",
+      "criteria": "Confirmed feline OSCC, age strictly >1, amenable to biopsy and RT, excludes diabetes, untreated comorbidity, poor anesthesia and IRIS≥III.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 5,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 1,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": false,
+            "age": 5,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Canine excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 5,
+            "prefs": [
+              "Radiation",
+              "Targeted therapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "No RT willingness excluded",
+          "patient": {
+            "species": "Cat",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Oral squamous cell carcinoma",
+            "age_known": true,
+            "age": 5,
+            "prefs": [
+              "Targeted therapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "penn-flash-rt-extremity-sts",
+      "capture_key": "n0376",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
+      "source_observed_at": "2026-12-30T08:23:35.701680+00:00",
+      "criteria": "Canine extremity STS with no pulmonary or regional nodal metastasis, RT suitable; max tumor diameter <10cm. No unverified size guarantee.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "No known metastases",
+            "node_status": "Negative",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "Confirmed metastases",
+            "node_status": "Negative",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "I don't know",
+            "node_status": "Negative",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "Positive regional node excluded",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Soft tissue sarcoma",
+            "metastasis": "No known metastases",
+            "node_status": "Positive",
+            "prefs": [
+              "Radiation"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    },
+    {
+      "trial_id": "penn-flash-metastatic-osa-gilvetmab-2026",
+      "capture_key": "n0376",
+      "source_url": "https://www.vet.upenn.edu/research/research-centers-and-institute/penn-vet-cancer-center/clinical-trials/",
+      "evidence_ref": "research/audit-runs/daily-20261230T030102-0500-d0920eb0/captures-native-360-382.json",
+      "source_observed_at": "2026-12-30T08:23:35.701680+00:00",
+      "criteria": "Post-amputation appendicular OSA with measurable lung metastasis; biological criteria and washout checked by center, no bone metastases.",
+      "cases": [
+        {
+          "name": "Primary criteria supported, screening required",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "review"
+        },
+        {
+          "name": "Primary criteria known contradiction",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "No known metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "Missing patient facts require screening",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "I don't know",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "I don't know",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "screen"
+        },
+        {
+          "name": "No amputation excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "surgery": "No",
+            "prior_procedure": "Amputation",
+            "prefs": [
+              "Radiation",
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        },
+        {
+          "name": "No RT willingness excludes",
+          "patient": {
+            "species": "Dog",
+            "country": "USA",
+            "diagnosis_status": "Confirmed by pathology/cytology",
+            "tumor_status": "Tumor still present / measurable",
+            "cancer": "Osteosarcoma",
+            "metastasis": "Confirmed metastases",
+            "surgery": "Yes",
+            "prior_procedure": "Amputation",
+            "prefs": [
+              "Immunotherapy"
+            ]
+          },
+          "expected": "exclude"
+        }
+      ]
+    }
+  ]
+}
