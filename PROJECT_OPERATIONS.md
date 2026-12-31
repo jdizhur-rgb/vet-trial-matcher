@@ -1185,3 +1185,19 @@ these are candidates, not automatic exclusions. Four concrete saved examples
 passed archival-reuse validation in memory (2022 UWA news, completed feline
 Paccal Vet release PDF, NDSR past webinar, retrospective toceranib paper).
 No historical snapshot or current audit decision was modified.
+
+
+## Verified partial-clone startup and preclaim readiness — 2026-12-31
+
+The recovery failed before snapshot restore with the default Git TLS trust
+error. On the managed executor, verified Git access worked using the existing
+trusted `/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem` (no TLS bypass).
+A shallow no-checkout clone still transfers archive blobs. Adding
+`--filter=blob:none` and selecting the contract's sparse paths before checkout
+succeeded; the initial Git object store was approximately 23 MB. Persist the
+trusted CA repository-locally for lazy fetches; check actual fresh remote HEAD.
+Before consuming a recovery attempt, verify the selected snapshot via the
+sparse-aware checkpoint validator. Do not delete historical evidence or
+claim a recovery before the environment is ready. The contract governs both
+scheduled and recovery tasks; all clinical scope and completion gates remain
+unchanged.

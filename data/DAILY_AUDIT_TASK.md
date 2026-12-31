@@ -25,8 +25,10 @@ Persistent discovery history контракта; используй уже пр�
 
 ## Автоматическое восстановление утреннего аудита
 
-До полного checkout проверь свободное место. Используй shallow/no-checkout
-и sparse checkout из раздела «Disk-safe startup» контракта. Не распаковывай
+До checkout проверь свободное место. Используй shallow/partial/no-checkout
+(`--depth=1 --filter=blob:none --no-checkout`), доверенный CA среды и sparse
+checkout из раздела «Disk-safe startup» контракта. При RESUME до claim проверь
+снимок по точным sparse-исключённым blob, чтобы не расходовать попытку на сбой старта. Не распаковывай
 все исторические daily-* и manual-* архивы. Не удаляй доказательства.
 При завершении источника с пробелом preview обязан учитывать все
 master/fallback URLs, реальные запросы и точные подтверждённые запреты;

@@ -395,20 +395,48 @@ actual start. At most three owned attempts are recorded for a day.
 ### Disk-safe startup (before any clinical request)
 
 A full checkout of historical daily audit snapshots is not necessary and may
-exhaust the executor disk. Check the actual shell, Python, Git and free disk
-space. For a new checkout use a shallow, no-checkout clone, then:
+exhaust the executor disk. A shallow clone alone still downloads all current
+tree blobs, including archives. Check actual shell, Python, Git and free disk
+space before any checkout. TLS must remain verified. First test normal Git
+access; if the executor's normal trust store fails with a certificate error,
+use the readable executor-provided trusted CA bundle (in the managed Work
+executor, `/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem` when present).
+Respect an explicitly configured trusted CA; do not disable TLS verification,
+download an untrusted certificate, or change global Git configuration.
+
+For a new checkout, use a shallow **partial** no-checkout clone. Example for
+the managed executor after a confirmed default-CA error:
 
 ```sh
-git clone --depth=1 --no-checkout https://github.com/jdizhur-rgb/vet-trial-matcher.git repo
-cd repo
+pwd; git --version; python --version; df -h .
+url=https://github.com/jdizhur-rgb/vet-trial-matcher.git
+ca=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem
+test -r "$ca" || exit 1
+git -c http.sslCAInfo="$ca" ls-remote "$url" refs/heads/main || exit 1
+git -c http.sslCAInfo="$ca" clone --depth=1 --filter=blob:none --no-checkout "$url" repo || exit 1
+cd repo || exit 1
+git config --local http.sslCAInfo "$ca"
 git sparse-checkout set --cone scripts data docs seo pages .github .streamlit .devcontainer research/audit-control
 git checkout main
 ```
 
-For an existing clean checkout, fetch fresh main and select the same sparse
-directories instead of creating another full clone. Never delete a different
-executor's workspace or rewrite Git history. Check remote HEAD and read the
-required project instructions. After an owned claim, add the exact logical
+When normal verified Git access works, omit the custom CA options. Persist the
+chosen trusted CA locally before any lazy blob fetch. Verify the clone is
+partial (`git config --get remote.origin.promisor` and
+`git config --get remote.origin.partialclonefilter`); if filtering is not
+supported, stop rather than silently download the archive. In an existing
+clean checkout without unpublished work, use the same sparse directories, fetch
+fresh main with `git fetch --depth=1 --filter=blob:none origin main`, and
+safely synchronize with the fetched head. If a previous clone is incomplete
+or locked, use a fresh unique directory instead of deleting the old workspace.
+Never delete a different executor's workspace or rewrite Git history. Compare
+local HEAD with `git ls-remote origin refs/heads/main` and read the required
+project instructions. Run `python scripts/audit_recovery.py status`. On RESUME,
+verify the exact referenced checkpoint with `python scripts/audit_checkpoint.py
+verify <checkpoint-directory>` before claim; the sparse reader can retrieve
+only the necessary blobs without expanding the audit archive. If startup or
+snapshot verification fails before claim, report the actual failure and
+last remote checkpoint; do not consume an owned attempt. After an owned claim, add the exact logical
 run directory with `git sparse-checkout add research/audit-runs/<run_id>`.
 Historical committed files needed by checkpoint/queue/evidence validation can
 be read directly from their tracked HEAD blobs when excluded by sparse checkout;

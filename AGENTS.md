@@ -4,9 +4,12 @@ Read `PROJECT_OPERATIONS.md` in full before changing code, catalog data, source 
 
 For trial audits, avoid full archive checkout; use the disk-safe startup in
 `data/AUDIT_EXECUTION_CONTRACT.md` (Daily recovery journal). A fresh clone
-starts with `git clone --depth=1 --no-checkout` and sparse checkout of scripts,
+starts with a TLS-verified `git clone --depth=1 --filter=blob:none --no-checkout`
+and sparse checkout of scripts,
 data, docs, seo, pages, configuration and research/audit-control before checkout.
-Preserve all historical evidence.
+Preserve all historical evidence. Use the executor-provided trusted CA when
+needed and persist it in Git repository-local configuration for lazy blob reads;
+verify a resume checkpoint before claiming the remaining attempt.
 
 ## Project purpose
 
