@@ -1201,3 +1201,25 @@ sparse-aware checkpoint validator. Do not delete historical evidence or
 claim a recovery before the environment is ready. The contract governs both
 scheduled and recovery tasks; all clinical scope and completion gates remain
 unchanged.
+
+
+## Own-lease continuation and early discovery — 2026-12-31
+
+At 08:07 ET segment-025 was safely published. At about 08:08 the same running
+executor processed another monitoring instruction, got ordinary status ACTIVE
+and ended the turn rather than continuing its own confirmed claim. At 08:59
+the third attempt's 08:42 lease had expired. This is an observed executor
+decision error, not evidence of a new TLS or GitHub outage. Earlier attempts
+had distinct time/startup failures. Do not add a fourth claim or rewrite the
+exhausted journal. Owner-aware status now distinguishes own CONTINUE from
+monitor ACTIVE and LOST_OWNERSHIP. The recovery claim CLI validates the exact
+restore inputs before consuming a claim.
+
+The final verified December 31 snapshot had 761 pending discovery leads, of
+which 549 explicitly inherited unresolved candidates (not automatically old
+or irrelevant). The preview now separates these from current/uncategorized
+pending leads as an ordering hint. Begin both world passes early and
+interleave required current clinical/official/expiry work, screen even
+inherited URLs for changed/current signals, then process the remaining
+archival workload. No current evidence, clinical gate, required source,
+archive or unresolved candidate is removed. No catalog change in this fix.

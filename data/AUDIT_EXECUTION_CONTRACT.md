@@ -456,8 +456,21 @@ remove old evidence files to save local disk.
    owner with `python -c 'from uuid import uuid4; print(uuid4().hex)'`. From that
    snapshot run `python scripts/audit_recovery.py claim scheduled OWNER` in the
    primary or `claim recovery OWNER` in the recovery task. `status` is read-only.
-   An active lease or completed audit suppresses duplicate work. On
-   `EXHAUSTED`, report the attempts, latest verification and remaining work.
+   An active lease or completed audit suppresses duplicate work only for a
+   separate monitoring invocation. Retain the UUID of a claim confirmed
+   remotely in private local execution state (outside the committed tree).
+   An executor already holding that claim must use
+   `status --owner OWN_RETAINED_UUID` on fresh main, including when a repeated
+   schedule/status message arrives in the same execution. `CONTINUE` means
+   keep doing available work and renew/checkpoint; it is never a reason to
+   return a silent monitoring result. `LOST_OWNERSHIP` means stop that executor
+   without publication or reclaim; only an independent recovery invocation
+   may evaluate a new claim. Never copy an owner from the remote journal or
+   use it to impersonate another worker. A blank/unknown local owner uses
+   ordinary read-only status. On `EXHAUSTED`, report the attempts, latest
+   verification and remaining work. The claim CLI independently validates
+   the exact RESUME snapshot and restore inputs before mutating the journal;
+   an unreadable/corrupt snapshot must not consume an attempt.
 2. Publish the generated journal by using the exact main head you read as the
    sole parent of the commit, then updating main with a non-force fast-forward
    compare-and-swap. Never rebase a stale journal or reuse an earlier claim.
@@ -522,3 +535,24 @@ remove old evidence files to save local disk.
    before this write, the last lease and stage remain durable. A missing
    journal at the first recovery check means the primary left no verified
    start. It does not establish an infrastructure root cause.
+
+
+## Fresh discovery priority (2026-12-31; ordering only)
+
+Do not serialize global discovery after the entire source inventory or inherited
+unresolved backlog. Immediately after initialization/restore and checkpoint,
+interleave both daily global passes (all 12 regions and languages), exact
+current recruiting signals, mandatory official routes/rosters, deadline checks
+and due current protocol reviews. Screen each fresh search batch for exact new,
+changed or undated current signals before processing accumulated archival leads;
+apply the frozen history rules before repeating a settled archival decision.
+The preview's `discovery_work_priority` separates explicitly inherited
+unreviewed pending leads from current/uncategorized pending leads. It is only
+an ordering aid: screen inherited URLs too for new or changed signals, and
+promote them with the actual evidence. Neither a search hit nor this grouping
+establishes a visit or a clinical decision. Retain all outstanding actions,
+including inherited leads, missing_official_routes and deadline work. Do not
+alter frozen evidence, reduce scope or mark any work completed because it was
+deprioritized. If the deadline arrives, report both pending groups and the
+other exact outstanding work. The completion gate and terminal CAS are
+unchanged.

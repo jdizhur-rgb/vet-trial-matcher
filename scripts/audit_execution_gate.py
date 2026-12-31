@@ -35,6 +35,35 @@ ISSUE_STATES = RESOLVED_STATES | {"OPEN_AVAILABLE", "BLOCKED", "DEFERRED", "OWNE
 ISSUE_KINDS = {"full_protocol", "independent_selection", "protocol_identity"}
 
 
+
+def discovery_work_priority(leads):
+    """Ordering hint only; never settles a lead or changes gate accounting.
+
+    Only explicitly inherited, still-unreviewed candidates are put in the
+    backlog bucket. An explicit new/recheck signal takes precedence. All
+    current search results must be screened, including exact repeat URLs.
+    """
+    current, inherited = [], []
+    for lead in leads:
+        if lead.get("disposition") != "PENDING_EVIDENCE":
+            continue
+        entry = {"url": lead.get("url"), "next_steps": lead.get("unperformed_steps", [])}
+        if (str(lead.get("reason", "")).startswith("Inherited unresolved candidate;")
+                and not lead.get("history_recheck_reason")):
+            inherited.append(entry)
+        else:
+            current.append(entry)
+    return {
+        "current_or_uncategorized": current,
+        "inherited_unreviewed": inherited,
+        "current_count": len(current), "inherited_count": len(inherited),
+        "ordering_only": True,
+        "instruction": ("Screen all current search signals first, including inherited URLs. "
+                        "Promote changed/new/ambiguous evidence immediately; do not use "
+                        "this grouping to skip mandatory official routes, dates, due reviews, "
+                        "or unresolved leads. No visit or disposition is inferred."),
+    }
+
 def policy_resolution_valid(item, previous, root):
     """Owner-approved status/date decisions are not five-fact clinical reviews."""
     resolution = item.get("policy_resolution", {})
@@ -652,6 +681,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                         "source_sufficient": sufficient, "source_total": len(sources),
                         "issues_before": len(old), "current_issue_decisions": len(updates),
                         "pending": pending, "available_remaining": available,
+                        "discovery_work_priority": discovery_work_priority(review.get("leads", [])),
                         "missing_official_routes": missing_routes,
                         "deadline_available_remaining": deadline_remaining}, []
 

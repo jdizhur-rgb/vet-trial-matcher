@@ -9,10 +9,27 @@ import unittest
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from audit_execution_gate import current_source_sufficient, initialize, validate, REGIONS, PASSES, seed_queue, write
+from audit_execution_gate import current_source_sufficient, discovery_work_priority, initialize, validate, REGIONS, PASSES, seed_queue, write
 
 
 class ExecutionTests(unittest.TestCase):
+    def test_discovery_order_does_not_settle_inherited_or_promoted_leads(self):
+        pending = {"disposition": "PENDING_EVIDENCE", "unperformed_steps": ["review"]}
+        inherited = {"reason": "Inherited unresolved candidate; actual old evidence"}
+        leads = [
+            {**pending, **inherited, "url": "old"},
+            {**pending, **inherited, "url": "changed", "history_recheck_reason": "new recruiting signal"},
+            {**pending, "url": "new"},
+            {"disposition": "BLOCKED", "url": "blocked"},
+            {"disposition": "NOT_TREATMENT", "url": "settled"},
+        ]
+        original = copy.deepcopy(leads)
+        priority = discovery_work_priority(leads)
+        self.assertEqual(["changed", "new"], [x["url"] for x in priority["current_or_uncategorized"]])
+        self.assertEqual(["old"], [x["url"] for x in priority["inherited_unreviewed"]])
+        self.assertTrue(priority["ordering_only"])
+        self.assertEqual(original, leads)
+
     def test_interrupted_queue_replace_leaves_old_bytes(self):
         queue = self.root / "queue.json"
         original = b'{"last_run_id":"previous"}\n'

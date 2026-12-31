@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 import json
+import copy
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ import unittest
 
 from audit_checkpoint import save
 from audit_execution_gate import PASSES, REGIONS, validate, write
-from audit_recovery import claim, decide, journal_path, read_journal, record_progress, restore
+from audit_recovery import claim, claim_ready, decide, owner_status, journal_path, read_journal, record_progress, restore
 
 
 class AuditRecoveryTest(unittest.TestCase):
@@ -36,6 +37,18 @@ class AuditRecoveryTest(unittest.TestCase):
         record_progress(self.root, self.record, self.backup, later, "stopped", None, "lost shell", None)
         self.assertEqual("RESTART", claim(self.record, self.retry, "recovery", later))
         self.assertEqual("EXHAUSTED", decide(self.record, later + timedelta(hours=4)))
+
+    def test_repeated_check_does_not_stop_its_own_running_executor(self):
+        claim(self.record, self.primary, "scheduled", self.now)
+        self.assertEqual("ACTIVE", owner_status(self.record, self.now))
+        self.assertEqual("CONTINUE", owner_status(self.record, self.now, self.primary))
+        self.assertEqual("LOST_OWNERSHIP", owner_status(self.record, self.now, self.backup))
+        later = self.now + timedelta(minutes=36)
+        self.assertEqual("RESTART", owner_status(self.record, later))
+        self.assertEqual("LOST_OWNERSHIP", owner_status(self.record, later, self.primary))
+        self.assertEqual("RESTART", claim(self.record, self.backup, "recovery", later))
+        self.assertEqual("CONTINUE", owner_status(self.record, later, self.backup))
+        self.assertEqual("LOST_OWNERSHIP", owner_status(self.record, later, self.primary))
 
     def test_stopped_report_survives_delivery_without_marking_audit_complete(self):
         self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
@@ -117,7 +130,15 @@ os._exit(79)
         self.assertTrue((fresh / segment / "execution-review.json").is_file())
         record = read_journal(fresh, self.day)
         later = self.now + timedelta(minutes=41)
-        self.assertEqual("RESUME", claim(record, self.backup, "recovery", later))
+        before = copy.deepcopy(record)
+        damaged = fresh / segment / "report.md"
+        original = damaged.read_bytes()
+        damaged.write_bytes(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            claim_ready(fresh, record, self.backup, "recovery", later)
+        self.assertEqual(before, record)
+        damaged.write_bytes(original)
+        self.assertEqual("RESUME", claim_ready(fresh, record, self.backup, "recovery", later))
         self.assertEqual(rid, record["run_id"])
         restored = restore(fresh, record, self.backup, later)
         workspace = fresh / restored["workdir"]
@@ -182,6 +203,8 @@ os._exit(79)
         record_progress(fresh, record, self.backup, final_at, "complete",
                         str(final_path / "checkpoint.json"), None, str(final_path / "report.md"))
         self.assertEqual("COMPLETE", claim(record, self.retry, "recovery", later))
+        self.assertEqual("COMPLETE", owner_status(record, final_at))
+        self.assertEqual("LOST_OWNERSHIP", owner_status(record, final_at, self.backup))
 
 
 if __name__ == "__main__":

@@ -46,6 +46,20 @@ def decide(record, now):
     return "RESUME" if record["checkpoint"] else "RESTART"
 
 
+def owner_status(record, now, owner=None):
+    """A monitoring check and a check by the running executor are different."""
+    action = decide(record, now)
+    if owner is None:
+        return action
+    if not re.fullmatch(r"[a-f0-9]{32}", owner):
+        raise ValueError("supply the executor's own retained attempt UUID")
+    if action == "ACTIVE" and record["attempts"][-1]["owner"] == owner:
+        return "CONTINUE"
+    # An existing executor must never use a monitor's RESUME/RESTART action
+    # as permission to reclaim or publish after losing its own lease.
+    return "LOST_OWNERSHIP"
+
+
 def claim(record, owner, role, now):
     action = decide(record, now)
     if action in {"ACTIVE", "COMPLETE", "EXHAUSTED"}:
@@ -147,12 +161,9 @@ def record_progress(root, record, owner, now, stage, checkpoint, reason, report)
     attempt.update(stage=stage, updated_at=now.isoformat())
 
 
-def restore(root, record, owner, now):
-    attempt = active_attempt(record, owner, now)
-    if attempt["role"] != "recovery" or not record["checkpoint"]:
-        raise ValueError("restoration requires a claimed recovery and a verified checkpoint")
+def recovery_snapshot(root, record):
+    """Read and validate the exact recoverable snapshot without claiming."""
     segment, manifest = checked_checkpoint(root, record, record["checkpoint"])
-    run = segment.parent
     recovered = {}
     for name in REQUIRED:
         recovered[name] = load_json(read_input(segment, name))
@@ -170,6 +181,24 @@ def restore(root, record, owner, now):
             raise ValueError("receipt belongs to another audit")
     elif manifest["phase"] != "initialized":
         raise ValueError("working receipt missing from the checkpoint")
+    return segment, manifest, recovered, receipt
+
+
+def claim_ready(root, record, owner, role, now):
+    # Fail before changing the journal or consuming an attempt when a
+    # snapshot is unavailable, corrupt or cannot be restored.
+    if role == "recovery" and decide(record, now) == "RESUME":
+        recovery_snapshot(root, record)
+    return claim(record, owner, role, now)
+
+
+def restore(root, record, owner, now):
+    attempt = active_attempt(record, owner, now)
+    if attempt["role"] != "recovery" or not record["checkpoint"]:
+        raise ValueError("restoration requires a claimed recovery and a verified checkpoint")
+    segment, manifest, recovered, receipt = recovery_snapshot(root, record)
+    run = segment.parent
+    baseline = recovered[REQUIRED[0]]
     baseline.setdefault("original_execution_deadline", baseline["execution_deadline"])
     baseline["execution_deadline"] = attempt["deadline"]
     # Every destination is attempt-specific. An older executor cannot overwrite it.
@@ -188,7 +217,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("status")
+    status = sub.add_parser("status")
+    status.add_argument("--owner", help="own locally retained attempt UUID; never obtain it from the journal")
     start = sub.add_parser("claim")
     start.add_argument("role", choices=("scheduled", "recovery"))
     start.add_argument("owner")
@@ -209,9 +239,9 @@ def main():
         record = read_journal(root, day)
         result = {}
         if args.command == "status":
-            result = {"action": decide(record, now), **record}
+            result = {"action": owner_status(record, now, args.owner), **record}
         elif args.command == "claim":
-            action = claim(record, args.owner, args.role, now)
+            action = claim_ready(root, record, args.owner, args.role, now)
             if action in {"START", "RESUME", "RESTART"}:
                 write(root / path, record)
             result = {"action": action, **record}
