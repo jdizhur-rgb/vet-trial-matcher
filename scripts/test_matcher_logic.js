@@ -345,9 +345,18 @@ if (!metroCleveland || !metroAkron || (osaVaccine && (
     (metroCleveland.lat != null && metroCleveland.lat === metroAkron.lat && metroCleveland.lon === metroAkron.lon)))) {
   throw new Error('Same-name Metropolitan trial branches must keep distinct Cleveland East/Akron addresses and avoid a shared legacy coordinate cache');
 }
-const pushHawaii = rows.find(row => row.id === 'ethos-epush-hsa')?.sites?.find(site => site.city === 'Honolulu');
-if (!pushHawaii?.address?.includes('345 N Nimitz Highway') || /Pensacola|FL 32503/.test(pushHawaii.address)) {
+const push = rows.find(row => row.id === 'ethos-epush-hsa');
+const archivedPush = JSON.parse(fs.readFileSync(path.join(root, 'data/trials_base.json'), 'utf8'))
+  .find(row => row.id === 'ethos-epush-hsa');
+if (!archivedPush || Boolean(push) !== (archivedPush.available_for_matching !== false)) {
+  throw new Error('The public ePUSH row must follow its canonical availability');
+}
+const pushHawaii = (push || archivedPush).sites?.find(site => site.city === 'Honolulu');
+if (pushHawaii?.state !== 'HI' || (push && (!pushHawaii.address?.includes('345 N Nimitz Highway') || /Pensacola|FL 32503/.test(pushHawaii.address)))) {
   throw new Error('The Honolulu trial site must use the Hawaii hospital address, not the same-name Pensacola hospital');
+}
+if (archivedPush.registry_status === 'Completed' && (push || matcher.matchTrial(archivedPush, patient({cancer:'Hemangiosarcoma', hsa_site:'Spleen'})))) {
+  throw new Error('Completed ePUSH must be excluded from matching, including former eligible cases');
 }
 // October 16 current Missouri protocol supersedes its older ON HOLD page.
 // Site-specific Missouri criteria must not become universal Ohio restrictions.

@@ -20,6 +20,10 @@ assert '776' in address_for('沃可動物醫院', 'Taichung')
 assert '498' in address_for('中興梅西動物醫院', 'Kaohsiung')
 assert not address_for('不存在的獸醫院')
 assert not address_for('')
+# Keep the address regression even when ePUSH is archived and no longer built.
+push_hawaii = next(site for site in by_id['ethos-epush-hsa']['sites'] if site['city'] == 'Honolulu')
+push_addr = address_for(push_hawaii.get('name') or push_hawaii['hospital'], push_hawaii['city'])
+assert '345 N Nimitz Highway' in push_addr and 'Pensacola' not in push_addr and 'FL 32503' not in push_addr
 matrix = json.loads(subprocess.check_output(['node', 'scripts/test_matcher_selection.js', '--matrix'], cwd=ROOT, text=True))
 checks = 0
 for entry in matrix:
