@@ -1,0 +1,36 @@
+{
+  "checked_at": "2027-01-02T05:51:33.714350-05:00",
+  "head": "32f811b7db2dde323ccc8e92d283dbabbfe138f2",
+  "confirmed_checkpoint": "research/audit-runs/daily-20270102T030024-0500-0d18ba14/segment-015-publication/checkpoint.json",
+  "lease_until": "2027-01-02T06:00:00-05:00",
+  "execution_deadline": "2027-01-02T06:00:00-05:00",
+  "new_research_cutoff": "2027-01-02T05:40:00-05:00",
+  "gate_rule": "audit_execution_gate.py validate time_limit: actual end >= frozen deadline",
+  "ownership_rule": "audit_recovery.py owner_status: owner must be RUNNING and time < lease_until; user forbids publication after LOST_OWNERSHIP",
+  "available_remaining": 1728,
+  "deadline_available_remaining": 129,
+  "pending": {
+    "source_decisions": [],
+    "inherited_issue_decisions": [],
+    "discovery_region_passes": []
+  },
+  "missing_official_routes": {},
+  "queue_before_sha256": "911423b5d4e4adccf691e13bcc0bfaf2807c59ddfed2491ed637231f27de6af4",
+  "queue_before_git_blob": "b9e61e813c5d185bfc3f9604d31b4d979c93ab3a",
+  "actual_stop_explanation": "Mandatory 20 minute finalization reserve reached; work remains. Final gate must run before the exact coincident lease/deadline to allow non-force terminal CAS. A pre-boundary time_limit cannot PASS. Do not falsify end time, bypass lease, or overwrite durable queue after failure.",
+  "final_gate_exit": 2,
+  "strict_receipt_exit": 1,
+  "gap_validator_exit": 0,
+  "final_gate_status": "FAIL",
+  "final_execution_status": "INCOMPLETE",
+  "final_gate_errors": [
+    "time limit not reached"
+  ],
+  "strict_receipt": "INCOMPLETE",
+  "strict_integrity_errors": [],
+  "strict_coverage_gaps": 172,
+  "gap_review_validation": "PASS",
+  "queue_after_sha256": "911423b5d4e4adccf691e13bcc0bfaf2807c59ddfed2491ed637231f27de6af4",
+  "queue_after_git_blob": "b9e61e813c5d185bfc3f9604d31b4d979c93ab3a",
+  "queue_preserved": true
+}
