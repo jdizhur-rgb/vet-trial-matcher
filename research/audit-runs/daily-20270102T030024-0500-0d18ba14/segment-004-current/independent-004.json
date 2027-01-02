@@ -1,0 +1,230 @@
+[
+  {
+    "trial_id": "csu-sarcoma-engineered-tcells",
+    "source": "Current exact public IACUC5269, skin STS diagnosed, tumor still present, 150-mile prescreen, oral chemo and biopsy; prior accepted weight guard retained.",
+    "refs": [
+      "studypage-extract-011.json",
+      "prescreen-extract-011.json"
+    ],
+    "cases": [
+      {
+        "type": "positive",
+        "patient": {
+          "cancer": "Soft tissue sarcoma",
+          "diagnosis_status": "Confirmed",
+          "tumor_status": "Tumor still present / measurable",
+          "weight_known": true,
+          "weight_lb": 44,
+          "prefs": [
+            "Chemotherapy",
+            "Immunotherapy",
+            "Surgery"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Possible match",
+          "unknown": [
+            "required chemo washout days: 14",
+            "required study chemotherapy",
+            "required radiation washout days: 14",
+            "whether prior immunotherapy is excluded",
+            "whether current chemotherapy is excluded",
+            "pretreatment biopsy requirement"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "type": "negative",
+        "patient": {
+          "cancer": "Osteosarcoma",
+          "diagnosis_status": "Confirmed",
+          "tumor_status": "Tumor still present / measurable",
+          "weight_known": true,
+          "weight_lb": 44,
+          "prefs": [
+            "Chemotherapy",
+            "Immunotherapy"
+          ]
+        },
+        "expected": "exclude",
+        "result": null,
+        "pass": true
+      },
+      {
+        "type": "unknown",
+        "patient": {
+          "cancer": "Soft tissue sarcoma",
+          "prefs": [
+            "Chemotherapy",
+            "Immunotherapy"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Possible match",
+          "unknown": [
+            "required chemo washout days: 14",
+            "required study chemotherapy",
+            "required radiation washout days: 14",
+            "pathology/cytology confirmation of the diagnosis",
+            "whether an active treatment target is present",
+            "whether prior immunotherapy is excluded",
+            "whether current chemotherapy is excluded",
+            "minimum weight of 24.3 lb",
+            "pretreatment biopsy requirement"
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "tested_at": "2027-01-02T08:47:27.300Z"
+  },
+  {
+    "trial_id": "utsw-vroc-glioma-ferumoxytol-rt",
+    "source": "Exact brochure #7 and registry 294689 primary/recurrent suspected by MRI glioma, RT required, no earlier radiation for tumor; unknown antioxidant/washout must screen.",
+    "refs": [
+      "utsw-ocr-007.json",
+      "studypage-extract-009.json"
+    ],
+    "cases": [
+      {
+        "type": "positive",
+        "patient": {
+          "cancer": "Brain tumor",
+          "species": "Dog",
+          "radiation": "Never",
+          "prefs": [
+            "Radiation",
+            "Immunotherapy"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Possible match",
+          "unknown": [
+            "required ability to receive prednisone with a six-week taper",
+            "required study-team-defined washout or stopping other anticancer treatment",
+            "required chemo washout days: 14",
+            "exclusion: severe systemic disease",
+            "exclusion: antioxidant supplements that cannot be stopped",
+            "whether an active treatment target is present",
+            "required study radiation has not yet been confirmed",
+            "For prescreening, canine glioma can be confirmed at biopsy or surgery, or suspected on an MRI reviewed by a board-certified specialist. Prior radiation for this tumor excludes enrollment. Allow at least 14 days after prior chemotherapy. The study team checks other anticancer therapies, prednisone eligibility, antioxidant supplements and anesthesia risk."
+          ]
+        },
+        "pass": true
+      },
+      {
+        "type": "negative",
+        "patient": {
+          "cancer": "Brain tumor",
+          "species": "Dog",
+          "radiation": "Previously received",
+          "prefs": [
+            "Radiation",
+            "Immunotherapy"
+          ]
+        },
+        "expected": "exclude",
+        "result": null,
+        "pass": true
+      },
+      {
+        "type": "unknown",
+        "patient": {
+          "cancer": "Brain tumor",
+          "species": "Dog",
+          "prefs": [
+            "Radiation",
+            "Immunotherapy"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Possible match",
+          "unknown": [
+            "required ability to receive prednisone with a six-week taper",
+            "required study-team-defined washout or stopping other anticancer treatment",
+            "required chemo washout days: 14",
+            "exclusion: severe systemic disease",
+            "exclusion: antioxidant supplements that cannot be stopped",
+            "whether an active treatment target is present",
+            "whether prior local radiation is excluded",
+            "required study radiation has not yet been confirmed",
+            "For prescreening, canine glioma can be confirmed at biopsy or surgery, or suspected on an MRI reviewed by a board-certified specialist. Prior radiation for this tumor excludes enrollment. Allow at least 14 days after prior chemotherapy. The study team checks other anticancer therapies, prednisone eligibility, antioxidant supplements and anesthesia risk."
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "tested_at": "2027-01-02T08:47:27.305Z"
+  },
+  {
+    "trial_id": "jp-nvlu-survivin-peptide-vaccine-2026",
+    "source": "Exact NVLU 05 canine survivin expression or consent condition; remission or post-surgery/RT or recurrent; no other species described.",
+    "refs": [
+      "captures-009.json",
+      "captures-011.json"
+    ],
+    "cases": [
+      {
+        "type": "positive",
+        "patient": {
+          "species": "Dog",
+          "country": "Japan",
+          "cancer": "Soft tissue sarcoma",
+          "diagnosis_status": "Confirmed",
+          "prefs": [
+            "Immunotherapy"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Potential broad-treatment trial — prescreening required",
+          "unknown": [
+            "required survivin expression or the specified postmortem-consent pathway",
+            "investigator must confirm diagnosis-specific eligibility"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "type": "negative",
+        "patient": {
+          "species": "Cat",
+          "country": "Japan",
+          "cancer": "Soft tissue sarcoma",
+          "prefs": [
+            "Immunotherapy"
+          ]
+        },
+        "expected": "exclude",
+        "result": null,
+        "pass": true
+      },
+      {
+        "type": "unknown",
+        "patient": {
+          "species": "Dog",
+          "country": "Japan",
+          "cancer": "Mammary carcinoma",
+          "prefs": [
+            "Immunotherapy"
+          ]
+        },
+        "expected": "review",
+        "result": {
+          "confidence": "Potential broad-treatment trial — prescreening required",
+          "unknown": [
+            "required survivin expression or the specified postmortem-consent pathway",
+            "investigator must confirm diagnosis-specific eligibility"
+          ]
+        },
+        "pass": true
+      }
+    ],
+    "tested_at": "2027-01-02T08:47:27.307Z"
+  }
+]
