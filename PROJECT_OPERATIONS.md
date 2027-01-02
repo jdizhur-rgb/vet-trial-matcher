@@ -1223,3 +1223,32 @@ interleave required current clinical/official/expiry work, screen even
 inherited URLs for changed/current signals, then process the remaining
 archival workload. No current evidence, clinical gate, required source,
 archive or unresolved candidate is removed. No catalog change in this fix.
+
+
+## Research cutoff, recovery efficiency and shared-work accounting — 2027-01-02
+
+The January 1 and 2 primary final gates rejected premature time_limit: the
+06:00 research cutoff was also the absolute lease cap, even though the older
+instructions reserved 05:30–06:00 for finalization. January 2 recovery spent
+12 minutes on restore/technical validation without new clinical requests;
+its final journal linked an absent attempt report even though a verified
+segment report existed. The January 1 remote checkpoint actually contained
+1,517 available actions + 80 separate deadline checks, not the reported 91
++ 80. January 2 had 1,451 pending leads (1,251 exact URLs also pending on
+January 1), of which 131 exactly matched an inventory URL after trailing-slash
+comparison; these are not 1,451 new trials. Do not mutate these historical
+records or manufacture completion.
+
+The contract now separates the new claim's frozen research cutoff from up to
+30 minutes of finalization under continuous lease; the clinical gate still
+rejects evidence outside research time and time_limit is never COMPLETE.
+Expired owners cannot publish even STOPPED. Initialize owned starts with
+--owner to bind boundaries; restore once then preview --compact and do real
+work first. Keep all 12 regions and both passes, exact primary routes,
+deadlines, independent clinical checks and all unfinished candidates. Group
+permitted evidence acquisition by exact shared source/lead URL, never infer
+a decision or reduce the accounting gate. The verified snapshot generates
+and checks report counts from hashed input ledgers; terminal/stopped reports
+refer to the verified actual segment and CAS readback validates the file
+blobs and remote head. An independent invocation must not reuse a terminated
+executor's locally retained UUID. No changes to trials, dates, UI or archives.

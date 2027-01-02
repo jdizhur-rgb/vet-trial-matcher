@@ -221,5 +221,17 @@ class HistoryTests(unittest.TestCase):
         self.assertTrue(self.baseline["discovery_history"]["unavailable"])
 
 
+class SharedRouteIntakeTest(unittest.TestCase):
+    def test_exact_source_matches_not_hostname_or_other_cohort(self):
+        from audit_discovery_history import exact_source_matches
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            u = "https://example.org/trials"
+            baseline = {"source_routes_at_start": {"a": [u], "b": [u]}}
+            self.assertEqual([{"url": u, "source_ids": ["a", "b"]}],
+                exact_source_matches(baseline, {u, u + "?cohort=2"}, root))
+
+
 if __name__ == "__main__":
     unittest.main()

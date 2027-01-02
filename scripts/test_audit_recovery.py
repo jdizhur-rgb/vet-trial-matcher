@@ -11,8 +11,8 @@ import tempfile
 import unittest
 
 from audit_checkpoint import save
-from audit_execution_gate import PASSES, REGIONS, validate, write
-from audit_recovery import claim, claim_ready, decide, owner_status, journal_path, read_journal, record_progress, restore
+from audit_execution_gate import PASSES, REGIONS, validate, write, ledger_hashes
+from audit_recovery import claim, claim_ready, decide, owner_status, journal_path, read_journal, record_progress, restore, work_phase, verify_publication
 
 
 class AuditRecoveryTest(unittest.TestCase):
@@ -25,6 +25,12 @@ class AuditRecoveryTest(unittest.TestCase):
         self.primary, self.backup, self.retry = ("1" * 32, "2" * 32, "3" * 32)
         self.record = read_journal(self.root, self.day)
 
+    def failure_fixture(self, record, owner):
+        path = Path("research/audit-runs") / record["run_id"] / f"attempt-{owner}" / "failure.log"
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / path).write_text("Fixture: actual subprocess exited with error 79")
+        return str(path)
+
     def test_delayed_duplicate_and_bounded_retries(self):
         self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
         self.assertEqual("ACTIVE", claim(self.record, self.backup, "recovery", self.now))
@@ -34,7 +40,8 @@ class AuditRecoveryTest(unittest.TestCase):
         self.assertEqual("INTERRUPTED", self.record["attempts"][0]["status"])
         with self.assertRaisesRegex(ValueError, "no longer owns"):
             record_progress(self.root, self.record, self.primary, later, "sources", None, None, None)
-        record_progress(self.root, self.record, self.backup, later, "stopped", None, "lost shell", None)
+        record_progress(self.root, self.record, self.backup, later, "stopped", None, "lost shell", None,
+                        self.failure_fixture(self.record, self.backup))
         self.assertEqual("RESTART", claim(self.record, self.retry, "recovery", later))
         self.assertEqual("EXHAUSTED", decide(self.record, later + timedelta(hours=4)))
 
@@ -55,6 +62,10 @@ class AuditRecoveryTest(unittest.TestCase):
         rid = self.record["run_id"]
         run = Path("research/audit-runs") / rid
         ended = datetime.fromisoformat(self.record["attempts"][0]["deadline"])
+        # Reach the real cutoff with a continuously valid lease.
+        for minutes in range(25, 180, 25):
+            record_progress(self.root, self.record, self.primary,
+                            self.now + timedelta(minutes=minutes), "validation", None, None, None)
         own_report = run / f"attempt-{self.primary}" / "report.md"
         wrong_attempt = run / f"attempt-{self.backup}" / "report.md"
         for path in (own_report, wrong_attempt):
@@ -73,6 +84,89 @@ class AuditRecoveryTest(unittest.TestCase):
         self.assertEqual("time limit", attempt["reason"])
         self.assertEqual(str(own_report), attempt["report"])
         self.assertEqual("RESTART", decide(self.record, ended))
+
+    def test_cutoff_keeps_lease_for_publication_but_not_research(self):
+        claim(self.record, self.primary, "scheduled", self.now)
+        attempt = self.record["attempts"][0]
+        cutoff = datetime.fromisoformat(attempt["deadline"])
+        terminal = datetime.fromisoformat(attempt["finalization_deadline"])
+        self.assertEqual(timedelta(minutes=30), terminal - cutoff)
+        for minutes in range(25, 180, 25):
+            record_progress(self.root, self.record, self.primary,
+                            self.now + timedelta(minutes=minutes), "discovery", None, None, None)
+        self.assertEqual("CONTINUE", owner_status(self.record, cutoff, self.primary))
+        self.assertEqual("FINALIZATION_ONLY", work_phase(attempt, cutoff))
+        self.assertEqual("ACTIVE", claim(self.record, self.backup, "recovery", cutoff))
+        with self.assertRaisesRegex(ValueError, "finalization only"):
+            record_progress(self.root, self.record, self.primary, cutoff, "discovery", None, None, None)
+        record_progress(self.root, self.record, self.primary, cutoff, "validation", None, None, None)
+        self.assertEqual(terminal, datetime.fromisoformat(attempt["lease_until"]))
+        with self.assertRaisesRegex(ValueError, "no longer owns"):
+            record_progress(self.root, self.record, self.primary, terminal, "stopped", None, "late", None)
+        self.assertEqual("LOST_OWNERSHIP", owner_status(self.record, terminal, self.primary))
+        self.assertEqual("RESTART", decide(self.record, terminal))
+        self.assertEqual("RESTART", claim(self.record, self.backup, "recovery", terminal))
+        self.assertEqual("CONTINUE", owner_status(self.record, terminal, self.backup))
+
+    def test_stopped_executor_token_never_reclaims_but_independent_invocation_can(self):
+        claim(self.record, self.primary, "scheduled", self.now)
+        with self.assertRaisesRegex(ValueError, "early STOPPED requires"):
+            record_progress(self.root, self.record, self.primary, self.now, "stopped", None, "preflight done", None)
+        record_progress(self.root, self.record, self.primary, self.now, "stopped", None, "actual failure", None,
+                        self.failure_fixture(self.record, self.primary))
+        self.assertEqual("LOST_OWNERSHIP", owner_status(self.record, self.now, self.primary))
+        self.assertEqual("RESTART", owner_status(self.record, self.now))
+        with self.assertRaisesRegex(ValueError, "cannot be reused"):
+            claim(self.record, self.primary, "recovery", self.now)
+        self.assertEqual("RESTART", claim(self.record, self.backup, "recovery", self.now))
+
+    def test_publication_readback_rejects_missing_report_and_wrong_parent(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.root), *args],
+                                           stderr=subprocess.STDOUT, text=True).strip()
+        remote = self.root.parent / (self.root.name + "-remote.git")
+        self.addCleanup(shutil.rmtree, remote, True)
+        git("init", "--initial-branch=main")
+        git("config", "user.email", "fixture@example.invalid")
+        git("config", "user.name", "Fixture")
+        git("init", "--bare", str(remote))
+        git("remote", "add", "origin", str(remote))
+        git("commit", "--allow-empty", "-m", "parent")
+        parent = git("rev-parse", "HEAD")
+        claim(self.record, self.primary, "scheduled", self.now)
+        rid = self.record["run_id"]
+        path = Path("research/audit-runs") / rid
+        attempt = self.record["attempts"][0]
+        write(self.root / path / "execution-baseline.json", {
+            "run_id": rid, "started_at": self.now.isoformat(),
+            "execution_deadline": attempt["deadline"], "finalization_deadline": attempt["finalization_deadline"],
+            "source_ids": [], "catalog_ids": [], "public_ids": [], "issues": []})
+        write(self.root / path / "execution-review.json", {
+            "run_id": rid, "source_reviews": [], "issue_updates": [],
+            "leads": [], "discovery_queries": []})
+        save(self.root / path, "segment-initial", "initialized", f"INCOMPLETE {rid}", now=self.now)
+        segment = path / "segment-initial"
+        record_progress(self.root, self.record, self.primary, self.now, "stopped",
+                        str(segment / "checkpoint.json"), "fixture", str(segment / "report.md"),
+                        self.failure_fixture(self.record, self.primary))
+        write(self.root / journal_path(self.day), self.record)
+        git("add", ".")
+        git("commit", "-m", "atomic checkpoint and journal")
+        commit = git("rev-parse", "HEAD")
+        git("push", "origin", "main")
+        result = verify_publication(self.root, self.record, self.primary, commit, parent)
+        self.assertEqual("VERIFIED_REMOTE", result["status"])
+        self.assertEqual(str(segment / "report.md"), result["report"])
+        with self.assertRaisesRegex(ValueError, "sole parent"):
+            verify_publication(self.root, self.record, self.primary, commit, commit)
+        self.record["attempts"][0]["report"] = str(path / f"attempt-{self.primary}/missing.md")
+        write(self.root / journal_path(self.day), self.record)
+        git("add", ".")
+        git("commit", "-m", "broken report pointer")
+        broken = git("rev-parse", "HEAD")
+        git("push", "origin", "main")
+        with self.assertRaises((OSError, ValueError, subprocess.CalledProcessError)):
+            verify_publication(self.root, self.record, self.primary, broken, commit)
 
     def test_abrupt_worker_exit_and_same_run_restore(self):
         self.assertEqual("START", claim(self.record, self.primary, "scheduled", self.now))
@@ -166,8 +260,13 @@ os._exit(79)
         for row in receipt["sources"]:
             row["content_sufficient"] = False
         write(workspace / "receipt-working.json", receipt)
+        errors, preview, _ = validate(current, review, receipt, fresh, checkpoint_at=later)
+        preview.update(run_id=rid, errors=errors, input_sha256=ledger_hashes(
+            workspace / "execution-baseline.json", workspace / "execution-review.json",
+            workspace / "receipt-working.json"))
+        write(workspace / "execution-preview.json", preview)
         save(fresh / rel_run, "segment-after-recovery", "validation", f"INCOMPLETE {rid}",
-             receipt="receipt-working.json", now=later, workdir=workspace)
+             artifacts=["execution-preview.json"], receipt="receipt-working.json", now=later, workdir=workspace)
         record_progress(fresh, record, self.backup, later, "validation",
                         str(rel_run / "segment-after-recovery/checkpoint.json"), None, None)
         report = workspace / "report.md"
@@ -193,9 +292,11 @@ os._exit(79)
         errors, summary, _ = validate(current, review, receipt, fresh)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["execution"])
-        write(workspace / "execution-validation.json", {**validation, **summary})
         final_at = later + timedelta(seconds=1)
         write(workspace / "execution-review.json", review)
+        write(workspace / "execution-validation.json", {**validation, **summary, "errors": [],
+            "input_sha256": ledger_hashes(workspace / "execution-baseline.json",
+                workspace / "execution-review.json", workspace / "receipt-working.json")})
         save(fresh / rel_run, "segment-final", "validation", f"INCOMPLETE {rid}",
              artifacts=["execution-validation.json"], receipt="receipt-working.json",
              now=final_at, workdir=workspace)

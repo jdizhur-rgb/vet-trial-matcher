@@ -41,6 +41,29 @@ class CheckpointTest(unittest.TestCase):
     def write(self, name, value):
         (self.run / name).write_text(json.dumps(value))
 
+    def test_report_counts_bound_to_exact_snapshot(self):
+        from audit_execution_gate import ledger_hashes
+        self.baseline["finalization_deadline"] = (self.now + timedelta(hours=3, minutes=30)).isoformat()
+        self.write("execution-baseline.json", self.baseline)
+        self.write("receipt-working.json", {"run_id": self.run.name, "sources": []})
+        summary = {"run_id": self.run.name, "status": "CHECKPOINT_INCOMPLETE",
+                   "available_remaining": ["keep"] * 17, "deadline_available_remaining": ["one"],
+                   "missing_official_routes": {"a": ["x", "y"]}, "errors": [],
+                   "input_sha256": ledger_hashes(self.run / "execution-baseline.json",
+                       self.run / "execution-review.json", self.run / "receipt-working.json")}
+        self.write("execution-preview.json", summary)
+        result = save(self.run, "segment-counts", "clinical", self.report,
+                      artifacts=["execution-preview.json"], receipt="receipt-working.json", now=self.now)
+        self.assertEqual(17, result["report_accounting"]["available_remaining"])
+        self.assertEqual(2, result["report_accounting"]["missing_official_routes"])
+        self.assertIn("Невыполненные действия: 17", (self.run / "segment-counts/report.md").read_text())
+        self.assertEqual(result, verify(self.run / "segment-counts"))
+        self.review["leads"] = [{"url": "new", "disposition": "PENDING_EVIDENCE"}]
+        self.write("execution-review.json", self.review)
+        with self.assertRaisesRegex(ValueError, "exact checkpoint inputs"):
+            save(self.run, "segment-stale", "clinical", self.report,
+                 artifacts=["execution-preview.json"], receipt="receipt-working.json", now=self.now)
+
     def test_start_and_recovered_checkpoint_leave_queue_unchanged(self):
         segment = self.run / "segment-start"
         result = save(self.run, segment.name, "initialized", self.report, now=self.now)

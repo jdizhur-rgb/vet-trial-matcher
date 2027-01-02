@@ -364,6 +364,24 @@ def validate_reuse(lead, history, baseline, review, root, protected):
     return None
 
 
+def exact_source_matches(baseline, urls, root):
+    """List exact route/lead links before a batch creates a work queue."""
+    from audit_source_routes import configured_routes
+    routes = defaultdict(set)
+    for sid, links in baseline.get("source_routes_at_start", {}).items():
+        for url in links:
+            if url in urls:
+                routes[url].add(sid)
+    inventory = root / "data/source_inventory.json"
+    if inventory.is_file():
+        for source in read(inventory)["sources"]:
+            for url in configured_routes(source):
+                if url in urls:
+                    routes[url].add(source["id"])
+    return [{"url": url, "source_ids": sorted(ids)} for url, ids in sorted(routes.items())]
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path)
@@ -395,7 +413,9 @@ def main():
                             "archival_reuse_candidate": candidate is not None
                             and route_key(url) not in protected,
                             "required_current_route": route_key(url) in protected})
+    matches = exact_source_matches(baseline, urls, ROOT)
     report = {"run_id": baseline["run_id"], "selected_urls": len(urls),
+              "shared_exact_route_count": len(matches), "shared_exact_routes": matches,
               "previously_seen": len(comparisons),
               "archive_candidates_requiring_comparison": sum(x["archival_reuse_candidate"] for x in comparisons),
               "manual_prechecked_documents": sum(x["manual_archive_triage"] is not None
@@ -406,7 +426,7 @@ def main():
     output = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         args.out.write_text(output)
-        print(json.dumps({k: v for k, v in report.items() if k != "comparisons"}, ensure_ascii=False, indent=2))
+        print(json.dumps({k: v for k, v in report.items() if k not in {"comparisons", "shared_exact_routes"}}, ensure_ascii=False, indent=2))
     else:
         print(output, end="")
 

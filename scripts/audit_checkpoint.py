@@ -15,7 +15,7 @@ import tempfile
 from zoneinfo import ZoneInfo
 
 
-from audit_execution_gate import PASSES, REGIONS
+from audit_execution_gate import PASSES, REGIONS, compact_accounting
 from audit_workspace import artifact_bytes
 from audit_snapshot_storage import deduplicate, restore as restore_reference, FORMAT, LEDGERS
 from audit_workspace import raw_artifact_bytes
@@ -144,6 +144,58 @@ def committed_predecessor(run):
     return previous
 
 
+REPORT_MARKER = "## Автоматическая сверка checkpoint"
+
+
+def checkpoint_accounting(data, receipt_name, metrics):
+    """Only report counts derived from the same hashed snapshot as the gate."""
+    baseline = load_json(data[REQUIRED[0]])
+    if not baseline.get("finalization_deadline") or not receipt_name:
+        return None   # Historical manifests and initialized checkpoints.
+    gate_name = ("execution-validation.json" if "execution-validation.json" in data
+                 else "execution-preview.json")
+    if gate_name not in data:
+        raise ValueError("new owned checkpoint with receipt requires current preview or final gate")
+    gate = load_json(data[gate_name])
+    expected = {name: digest(data[name]) for name in REQUIRED}
+    expected["receipt"] = digest(data[receipt_name])
+    if gate.get("run_id") != baseline["run_id"] or gate.get("input_sha256") != expected:
+        raise ValueError("preview/gate was not computed from these exact checkpoint inputs")
+    return {"artifact": gate_name, **compact_accounting(gate),
+            "sources_with_actual_request": metrics["sources_with_actual_request"],
+            "source_decisions_recorded": metrics["source_decisions_recorded"],
+            "discovery_queries_recorded": metrics["discovery_queries_recorded"],
+            "lead_decisions_recorded": metrics["lead_decisions_recorded"]}
+
+
+def accounting_section(counts):
+    labels = {
+        "artifact": "Основание",
+        "gate_status": "Статус проверки",
+        "execution": "Выполнение",
+        "available_remaining": "Невыполненные действия",
+        "deadline_available_remaining": "Отдельные проверки сроков",
+        "missing_official_route_sources": "Источники с неучтёнными обязательными маршрутами",
+        "missing_official_routes": "Неучтённые обязательные маршруты",
+        "source_sufficient": "Достаточно проверенные источники",
+        "source_total": "Всего источников",
+        "current_pending_leads": "Текущие/неясные непроверенные leads",
+        "inherited_pending_leads": "Унаследованные непроверенные leads",
+        "historical_discovery_reused": "Обоснованно использованные архивные решения",
+        "shared_exact_routes": "Совпадающие URL источников и leads (не закрытые решения)",
+        "issues_remaining": "Открытые вопросы",
+        "error_count": "Ошибки проверки",
+        "sources_with_actual_request": "Источники с фактическим запросом (по receipt)",
+        "source_decisions_recorded": "Записанные решения по источникам",
+        "discovery_queries_recorded": "Записанные поисковые запросы",
+        "lead_decisions_recorded": "Записанные решения по leads",
+    }
+    return REPORT_MARKER + "\n\n" + "\n".join(
+        f"- {labels[key]}: {value if value is not None else 'нет подтверждённого числа'}"
+        for key, value in counts.items()) + "\n"
+
+
+
 def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, workdir=None,
          compact_payload=True):
     run = run.resolve()
@@ -182,6 +234,14 @@ def save(run, segment, stage, report, artifacts=(), receipt=None, *, now=None, w
     }
     if receipt:
         manifest["receipt"] = receipt
+    counts = checkpoint_accounting(data, receipt, manifest["metrics"])
+    if counts is not None:
+        # Do not carry a stale auto-generated block forward from a prior report.
+        report = report.split(REPORT_MARKER, 1)[0].strip()
+        if run.name not in report or "INCOMPLETE" not in report:
+            raise ValueError("checkpoint report must identify the audit")
+        manifest["report_accounting"] = counts
+        report += "\n\n" + accounting_section(counts).rstrip()
     data["report.md"] = (report + "\n").encode()
     manifest["files"] = {name: digest(payload) for name, payload in data.items()}
     # Keep terminal validation/report/receipts independently readable.
@@ -229,6 +289,9 @@ def verify(directory):
         if (storage.get("format") != FORMAT or not isinstance(referenced, dict)
                 or not referenced or not set(referenced) <= set(files) or "report.md" in referenced):
             raise ValueError("invalid deduplicated checkpoint storage index")
+    accounting_inputs = {}
+    needed = {*REQUIRED, "report.md", "execution-preview.json", "execution-validation.json",
+              manifest.get("receipt")}
     for name, expected in files.items():
         # Even if someone materialized an extra logical ledger, verify the
         # immutable referenced representation independently before publication.
@@ -238,13 +301,23 @@ def verify(directory):
             payload = read_input(directory, name)
         if digest(payload) != expected:
             raise ValueError(f"checkpoint digest mismatch: {name}")
+        if name in needed:
+            accounting_inputs[name] = payload
+    baseline, review = (load_json(accounting_inputs[n]) for n in REQUIRED)
+    if baseline.get("finalization_deadline") and manifest.get("receipt"):
+        receipt = load_json(accounting_inputs[manifest["receipt"]])
+        metrics = statistics(baseline, review, receipt)
+        counts = checkpoint_accounting(accounting_inputs, manifest["receipt"], metrics)
+        if (manifest.get("metrics") != metrics or manifest.get("report_accounting") != counts
+                or not accounting_inputs["report.md"].decode().endswith(accounting_section(counts))):
+            raise ValueError("checkpoint report accounting differs from its verified inputs")
     return manifest
 
 
-def publication_plan(directory, root):
+def publication_plan(directory, root, *, verified_manifest=None):
     """List exact physical blobs and committed file dependencies, not logical paths."""
     directory, root = directory.resolve(), root.resolve()
-    manifest = verify(directory)
+    manifest = verified_manifest if verified_manifest is not None else verify(directory)
     storage = manifest.get("storage", {}).get("files", {})
     physical = {"checkpoint.json", *(name for name in manifest["files"] if name not in storage)}
     def entry(path):

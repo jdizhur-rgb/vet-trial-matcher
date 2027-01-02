@@ -23,6 +23,9 @@ clinical dates are claimed by initialization. Preserve independently resolved
 issues in the handoff so an obsolete historical pending list cannot reopen them;
 an actually due/new issue still requires a new review.
 Omit `--scheduled` for an off-schedule run (180 minutes from actual start).
+For a journal-owned START/RESTART supply `--owner OWN_RETAINED_UUID` to init as
+well; this binds the baseline to the actual confirmed claim's deadline rather
+than restarting the clock after initialization.
 Initialization freezes the real execution deadline; finalization cannot replace
 it with an arbitrary earlier cutoff. The three hours are elapsed time across
 clock changes. The final gate checks the reported end against the actual clock.
@@ -376,8 +379,13 @@ Record `ended_at` and `stop: {reason, detail, evidence_refs}`. Allowed reasons:
 - `time_limit`: record `deadline`; actual end must reach the real planned limit.
 - `runtime_failure`: save actual failure evidence; list the unperformed work.
 
-The morning limit is 06:00 America/New_York; an off-schedule run has 180 minutes
-from actual start. A declared arbitrary earlier deadline cannot shorten it.
+The morning research limit is 06:00 America/New_York; an off-schedule run has
+180 minutes from actual start. A declared arbitrary earlier deadline cannot
+shorten it. New owned attempts have a separate 30-minute validation/publication
+window after the research cutoff. The gate validates clinical request/review
+timestamps against the research cutoff, never the publication deadline.
+`time_limit` still requires the actual cutoff to be reached and never gives
+execution PASS. No new clinical requests during finalization.
 Nothing requires idle waiting when only documented external gaps remain. A
 failure/time boundary is honest INCOMPLETE, not clinical completion. Record
 source sufficient/total, issue before/resolved/remaining and available work,
@@ -389,8 +397,12 @@ does not prove exhaustive world coverage or medically correct adjudication.
 The scheduled primary and its recovery task use the same per-day journal on
 `main` at `research/audit-control/YYYY-MM-DD.json` (America/New_York). Manual
 audits and the oncology care audit do not update this journal. The primary role
-uses the existing 06:00 deadline. A recovery attempt has 180 minutes from its
-actual start. At most three owned attempts are recorded for a day.
+uses the existing 06:00 research deadline. A recovery attempt has 180 minutes
+from its actual confirmed claim. The 30-minute finalization window for newly
+claimed attempts ends at 06:30 or claim + 210 minutes, respectively.
+Lease renewal remains 35 minutes, capped at the finalization deadline, and
+must remain continuous. Existing historical claims and snapshots retain
+their original boundaries. At most three owned attempts are recorded for a day.
 
 ### Disk-safe startup (before any clinical request)
 
@@ -512,7 +524,9 @@ remove old evidence files to save local disk.
    `python scripts/audit_recovery.py record OWNER STAGE --checkpoint PATH`.
    The stages are initialized, sources, discovery, clinical, validation and
    publication. Renew the 35-minute lease with `record OWNER STAGE` if a block
-   takes longer. A heartbeat never advances a checkpoint. Before publishing
+   takes longer. A heartbeat never advances a checkpoint. After the research
+   cutoff the owned status reports `FINALIZATION_ONLY`; renew via validation
+   or publication, never sources/discovery/clinical. Before publishing
    catalog or queue changes, verify current ownership and commit against
    the same head. Lease expiry allows a recovery to claim the audit and
    records the predecessor as interrupted, with the last observed stage.
@@ -528,10 +542,20 @@ remove old evidence files to save local disk.
    PASS. Keep external gaps visible. For a real failure or exhausted time
    use `record OWNER stopped --reason "actual error or time limit"`, preserving
    the latest resumable pre-final checkpoint. If a final incomplete report is
-   available, save it under this run’s `attempt-<owner>/` directory, add
-   `--report PATH` to the stopped record, and publish both so delivery can
-   find the report for that attempt. This does not mark the audit
-   complete. If the executor disappears
+   available, include the final incomplete gate as separate supporting
+   evidence and preserve the resumable working review/preview. For new claims,
+   the STOPPED journal links the verified resumable segment's report
+   (`--checkpoint SEGMENT/checkpoint.json --report SEGMENT/report.md` in the
+   same CAS), or defaults to the existing verified segment report when no new
+   snapshot exists. A separate attempt report is allowed only if no checkpoint
+   exists. Never publish a finalized review as the resumable pointer. Even
+   STOPPED requires a still-valid lease; otherwise stop without publication.
+   Before the research cutoff, a new claim's STOPPED requires
+   `--failure-evidence research/audit-runs/RUN/attempt-OWNER/failure.log` (or
+   other actual saved runtime/validation evidence in that workspace). Publish
+   the exact failure bytes in the same CAS and verify the journal digest. A
+   successful preflight/preview or elapsed arbitrary local budget is not an error.
+   This does not mark the audit complete. If the executor disappears
    before this write, the last lease and stage remain durable. A missing
    journal at the first recovery check means the primary left no verified
    start. It does not establish an infrastructure root cause.
@@ -556,3 +580,71 @@ alter frozen evidence, reduce scope or mark any work completed because it was
 deprioritized. If the deadline arrives, report both pending groups and the
 other exact outstanding work. The completion gate and terminal CAS are
 unchanged.
+
+
+## Research cutoff, recovery efficiency and shared-work accounting (2027-01-02)
+
+This section supersedes older finalization reserves and repeated startup
+routines. No clinical requirement or access restriction is relaxed.
+
+- Use the research window for actual available work. In an owned recovery,
+  verify the exact snapshot before claim. After remote claim confirmation,
+  restore once, run the current preview with `--compact`, and promptly
+  continue the first outstanding permitted clinical/discovery block. A new
+  independent invocation has no live owner token from the preceding stopped
+  invocation: start with ordinary status. Repeated messages *within* the
+  still-running owned invocation use its own retained UUID. Retire that local
+  token after confirmed terminal CAS or LOST_OWNERSHIP; never use it for a new
+  claim. No restart/reclaim by the losing executor. A separate invocation may
+  still evaluate RESUME under the three-attempt limit.
+- Do not spend a recovery window repeating full matcher builds, all regression
+  tests, or restore/preview cycles against unchanged input. Initial shell,
+  sparse checkout, exact snapshot verification and current preview remain
+  mandatory. Diagnose any concrete startup failure; run full preflight and
+  mandatory historical regression fixtures for final validation or when making
+  verified changes that need them. A technical-only heartbeat does not warrant
+  a new large checkpoint if the working evidence is unchanged. Save actual
+  progress and renew at least every 15 minutes; do not stop early merely after
+  a technical preflight. A real executor/runtime failure requires its evidence.
+- Keep all 24 region/pass combinations and country/language expansion. Before
+  issuing another broad query, screen the prior batch, prioritize new/changed
+  recruitment signals, link exact repeat URLs to their existing lead/issue,
+  append their evidence, and distinguish source-roster pages from individual
+  treatment protocols. Do not enqueue an additional request simply because the
+  same URL appeared in another search. The per-batch history comparison's
+  `shared_exact_routes` links exact inventory URLs before building the queue;
+  consult it even when there is no historical decision. Preserve complete search responses and
+  all selected lead decisions. Check publications for new clinical/access
+  signals; own-site pages direct you to original evidence rather than providing
+  primary confirmation. Neither hostname nor publication age settles a lead.
+- The preview's `shared_discovery_work.shared_exact_routes` explicitly links
+  pending lead URLs to configured source identities; use any listed saved
+  current attempts only after inspecting their actual content and adequacy.
+  Where permitted, acquire/review the same exact URL once and use the saved
+  evidence in both independent source and lead reconciliation. Do not count a
+  search hit, redirect, host match or prior day's receipt as today's visit.
+  Unperformed steps remain in the gate until each independent decision is
+  supported. The shared count is an ordering/work-planning metric, not a
+  reduction in the number of clinical obligations. Always inspect
+  `missing_official_routes` and `deadline_available_remaining`.
+- For new owned attempts every checkpoint with a receipt includes the exact
+  current `execution-preview.json` or terminal `execution-validation.json`
+  as an artifact. The CLI binds this output to the SHA-256 of the baseline,
+  review and receipt. Use `--compact` to print counts plus the artifact path,
+  not the huge ledgers. Save with `--artifact execution-preview.json` (or
+  `--artifact execution-validation.json` for verified COMPLETE). Checkpoint
+  save generates the Russian accounting section automatically and verification
+  rejects mismatched input hashes, metrics or report. Do not hand-copy numeric
+  totals into prose; use the generated numbers, distinguish evidence gaps from
+  executor-unfinished work, and describe findings, blockers and next decisions.
+  The full exact queues remain saved. If preview fails retain errors; never
+  claim completion. Historical checkpoint bytes are not changed.
+- Before publishing use the segment's publish-plan and the fresh sole parent;
+  after non-force CAS, synchronize a separate clean readback checkout to the
+  actual accepted remote head (do not overwrite unpublished work). Run
+  `python scripts/audit_recovery.py verify-publication OWNER --commit COMMIT --parent PARENT`.
+  It validates journal, sole parent, every planned physical blob and parent
+  dependency, actual report and current remote main. A moved head requires
+  fresh inspection, not another stale write. Use the verified report path in
+  delivery, ideally pinned to the accepted commit. The prior resumable
+  checkpoint remains authoritative if terminal CAS is not confirmed.

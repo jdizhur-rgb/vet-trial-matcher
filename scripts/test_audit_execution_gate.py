@@ -30,6 +30,37 @@ class ExecutionTests(unittest.TestCase):
         self.assertTrue(priority["ordering_only"])
         self.assertEqual(original, leads)
 
+    def test_shared_route_plan_keeps_pending_decision_and_requires_actual_attempt(self):
+        from audit_execution_gate import shared_discovery_work
+        u = "https://example.org/trials"
+        lead = {"url": u, "disposition": "PENDING_EVIDENCE", "unperformed_steps": ["inspect protocol"]}
+        routes = {"s": [u], "t": [u]}
+        self.source["attempted_urls"][0]["url"] = u
+        self.source["attempted_urls"].append({"url": u, "method": "search", "evidence_file": "evidence.json"})
+        before = copy.deepcopy(lead)
+        plan = shared_discovery_work([lead], routes, {"s": self.source}, self.root, self.start, self.end)
+        self.assertEqual(1, plan["shared_exact_route_count"])
+        row = plan["shared_exact_routes"][0]
+        self.assertEqual(["s", "t"], row["source_ids"])
+        self.assertEqual(1, len(row["saved_current_attempts"]))
+        self.assertEqual(before, lead)
+        self.assertEqual(0, shared_discovery_work(
+            [{**lead, "url": u + "?cohort=2"}], routes, {"s": self.source},
+            self.root, self.start, self.end)["shared_exact_route_count"])
+
+    def test_finalization_does_not_extend_clinical_evidence_window(self):
+        cutoff = self.end
+        self.baseline["execution_deadline"] = cutoff.isoformat()
+        self.baseline["finalization_deadline"] = (cutoff + timedelta(minutes=30)).isoformat()
+        self.review["ended_at"] = (cutoff + timedelta(minutes=5)).isoformat()
+        self.review["stop"] = {"reason": "time_limit", "detail": "actual limit", "deadline": cutoff.isoformat()}
+        errors, summary, _ = self.check()
+        self.assertEqual([], errors)
+        self.assertEqual("INCOMPLETE", summary["execution"])
+        self.source["attempted_urls"][0]["completed_at"] = self.review["ended_at"]
+        errors, _, _ = self.check()
+        self.assertTrue(any("outside execution window" in x for x in errors), errors)
+
     def test_interrupted_queue_replace_leaves_old_bytes(self):
         queue = self.root / "queue.json"
         original = b'{"last_run_id":"previous"}\n'

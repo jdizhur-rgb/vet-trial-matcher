@@ -9,7 +9,7 @@ validated unresolved handoff. PASS validates the accounting, not medical truth.
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
@@ -19,6 +19,7 @@ import re
 import sys
 import tempfile
 from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -64,6 +65,82 @@ def discovery_work_priority(leads):
                         "or unresolved leads. No visit or disposition is inferred."),
     }
 
+def shared_discovery_work(leads, routes_by_source, sources, root, start, end):
+    """One evidence-acquisition plan, independent clinical decisions.
+
+    Exact URL only; neither a shared host, search hit, redirect nor older
+    request qualifies. The gate still accounts for every original obligation.
+    """
+    owners = defaultdict(set)
+    for sid, routes in routes_by_source.items():
+        for url in routes:
+            owners[url].add(sid)
+    observed = defaultdict(list)
+    for sid, source in sources.items():
+        for attempt in source.get("attempted_urls", []):
+            url = attempt.get("url")
+            evidence = attempt.get("evidence_file")
+            if (url in owners and actual_request(attempt) and recorded_result(attempt)
+                    and in_window(attempt, start, end) and evidence
+                    and artifact_exists(root / evidence)):
+                observed[url].append({"source_id": sid, "evidence_file": evidence,
+                                      "completed_at": attempt["completed_at"],
+                                      "method": attempt["method"]})
+    shared, secondary = [], []
+    for lead in leads:
+        if lead.get("disposition") != "PENDING_EVIDENCE":
+            continue
+        url = lead.get("url")
+        if url in owners:
+            shared.append({"url": url, "source_ids": sorted(owners[url]),
+                           "lead_next_steps": lead.get("unperformed_steps", []),
+                           "saved_current_attempts": observed[url]})
+        try:
+            host = urlsplit(url if isinstance(url, str) else "").hostname or ""
+        except ValueError:
+            host = ""
+        if host in {"vettrialfinder.com", "www.vettrialfinder.com"}:
+            secondary.append({"url": url, "hint": "own_site_follow_original_primary"})
+        elif host in {"pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}:
+            secondary.append({"url": url, "hint": "screen_publication_for_new_access_signal"})
+    return {"ordering_only": True, "shared_exact_route_count": len(shared),
+            "shared_exact_routes": shared, "secondary_screening": secondary,
+            "instruction": ("Review a shared exact route once per needed evidence acquisition, "
+                            "subject to access restrictions. Reconcile its actual evidence against "
+                            "both source and lead independently; do not infer a roster or close a "
+                            "lead from the URL alone. A failed or inadequate attempt is not sufficient. "
+                            "Screen secondary results for new access signals; retain unfinished work.")}
+
+
+def ledger_hashes(baseline_path, review_path, receipt_path):
+    """Bind the saved gate/preview to the exact bytes used for validation."""
+    return {name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+            for name, path in (("execution-baseline.json", baseline_path),
+                               ("execution-review.json", review_path), ("receipt", receipt_path))}
+
+
+def compact_accounting(summary):
+    """Authoritative count view for reports; no guess when a gate is invalid."""
+    def count(name):
+        value = summary.get(name)
+        return len(value) if isinstance(value, (list, dict)) else None
+    priority = summary.get("discovery_work_priority", {})
+    return {"gate_status": summary.get("status"),
+            "execution": summary.get("execution", "NOT_FINALIZED"),
+            "available_remaining": count("available_remaining"),
+            "deadline_available_remaining": count("deadline_available_remaining"),
+            "missing_official_route_sources": count("missing_official_routes"),
+            "missing_official_routes": (sum(map(len, summary["missing_official_routes"].values()))
+                                        if isinstance(summary.get("missing_official_routes"), dict) else None),
+            "source_sufficient": summary.get("source_sufficient"),
+            "source_total": summary.get("source_total"),
+            "current_pending_leads": priority.get("current_count"),
+            "inherited_pending_leads": priority.get("inherited_count"),
+            "historical_discovery_reused": summary.get("historical_discovery_reused"),
+            "shared_exact_routes": summary.get("shared_discovery_work", {}).get("shared_exact_route_count"),
+            "issues_remaining": summary.get("issues_remaining"),
+            "error_count": len(summary.get("errors", []))}
+
 def policy_resolution_valid(item, previous, root):
     """Owner-approved status/date decisions are not five-fact clinical reviews."""
     resolution = item.get("policy_resolution", {})
@@ -106,7 +183,7 @@ def policy_resolution_valid(item, previous, root):
 
 
 from audit_workspace import artifact_bytes, artifact_exists
-from audit_source_routes import actual_request, configured_routes, route_coverage, attempt_errors
+from audit_source_routes import actual_request, configured_routes, route_coverage, attempt_errors, recorded_result, in_window
 from audit_discovery_history import (REUSED, archive_candidate, freeze_history, load_history,
                                      protected_routes, validate_reuse)
 
@@ -363,7 +440,7 @@ def triage_issues(baseline, rows, root):
     return result, errors
 
 
-def initialize(directory, root, now, scheduled=False):
+def initialize(directory, root, now, scheduled=False, *, claim_deadline=None, finalization_deadline=None):
     baseline_path = directory / "execution-baseline.json"
     if baseline_path.exists() or (directory / "execution-review.json").exists():
         raise ValueError("refusing to overwrite an existing execution snapshot")
@@ -375,8 +452,10 @@ def initialize(directory, root, now, scheduled=False):
         deadline = now.replace(hour=6, minute=0, second=0, microsecond=0)
     else:
         deadline = (now.astimezone(timezone.utc) + timedelta(minutes=180)).astimezone(now.tzinfo)
+    if claim_deadline is not None:
+        deadline = timestamp(claim_deadline)
     if deadline <= now:
-        raise ValueError("scheduled initialization must precede the morning 06:00 boundary")
+        raise ValueError("initialization must precede the actual research deadline")
     baseline = {"schema_version": 1, "run_id": directory.name, "started_at": now.isoformat(),
         "execution_deadline": deadline.isoformat(), "scheduled": scheduled,
         "source_ids": [s["id"] for s in inventory],
@@ -388,6 +467,8 @@ def initialize(directory, root, now, scheduled=False):
         "input_hashes": {name: hashlib.sha256((root / "data" / name).read_bytes()).hexdigest()
                          for name in ["trials_base.json", "source_inventory.json", "audit_state.json",
                                       "protocol_selection_cases.json"]}}
+    if finalization_deadline is not None:
+        baseline["finalization_deadline"] = finalization_deadline
     baseline["discovery_history"] = freeze_history(root, now, directory.name)
     policy = issue_policy(root)
     if policy:
@@ -410,6 +491,15 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         return ["valid timezone-aware start/end required"], {"status": "FAIL"}, []
     if not interim and end > datetime.now(timezone.utc):
         return ["execution end is later than the current time"], {"status": "FAIL"}, []
+    actual_end = end
+    if baseline.get("finalization_deadline"):
+        planned = timestamp(baseline.get("execution_deadline"))
+        publication = timestamp(baseline["finalization_deadline"])
+        if not planned or not publication or publication <= planned or actual_end > publication:
+            return ["invalid research/finalization window"], {"status": "FAIL"}, []
+        # New attempts cannot count any request or review after research cutoff,
+        # even while validation and publication continue under the lease.
+        end = min(end, planned)
     if baseline.get("run_id") != review.get("run_id") or receipt.get("run_id") != baseline.get("run_id"):
         errors.append("run IDs must match")
     def keyed(rows, key, label):
@@ -468,6 +558,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     sufficient = 0
     available = []
     missing_routes = {}
+    routes_by_source = {}
     for sid, source in sources.items():
         decision = source_reviews.get(sid, {})
         if frozen_dates is not None:
@@ -482,6 +573,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
             source, start, end, root, strict=strict_routes))
         routes = list(dict.fromkeys([*(frozen_routes or {}).get(sid, []),
                                     *configured_routes(inventory.get(sid, {}))]))
+        routes_by_source[sid] = routes
         if not derived and routes:
             missing = route_coverage(routes, source, restrictions, root, start, end)
             if missing:
@@ -675,13 +767,17 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
                              "choice": x.get("owner_choice")} for x in updates.values()
                             if x.get("state") == "OWNER_DECISION"],
     }
+    discovery_plan = {
+        "discovery_work_priority": discovery_work_priority(review.get("leads", [])),
+        "shared_discovery_work": shared_discovery_work(
+            review.get("leads", []), routes_by_source, sources, root, start, end),
+    }
     if interim:
-        return errors, {**routing, "status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
+        return errors, {**routing, **discovery_plan, "status": "FAIL" if errors else "CHECKPOINT_INCOMPLETE",
                         "finalized": False, "queue_updated": False, "checked_at": end.isoformat(),
                         "source_sufficient": sufficient, "source_total": len(sources),
                         "issues_before": len(old), "current_issue_decisions": len(updates),
                         "pending": pending, "available_remaining": available,
-                        "discovery_work_priority": discovery_work_priority(review.get("leads", [])),
                         "missing_official_routes": missing_routes,
                         "deadline_available_remaining": deadline_remaining}, []
 
@@ -697,7 +793,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
     if reason == "time_limit":
         limit = timestamp(stop.get("deadline"))
         planned = timestamp(baseline.get("execution_deadline"))
-        if not limit or not planned or limit != planned or end < planned:
+        if not limit or not planned or limit != planned or actual_end < planned:
             errors.append("time limit not reached")
     if reason == "runtime_failure" and not exists_refs(stop.get("evidence_refs"), root):
         errors.append("runtime failure needs saved error evidence")
@@ -706,7 +802,7 @@ def validate(baseline, review, receipt, root, *, checkpoint_at=None):
         "sources_added": len(added_sources), "issues_before": len(old),
         "issues_resolved": sum(x.get("state") in RESOLVED_STATES for x in updates.values()),
         "policy_questions_resolved": sum(x.get("state") == "POLICY_RESOLVED" for x in updates.values()),
-        **routing, "available_remaining": available,
+        **routing, **discovery_plan, "available_remaining": available,
         "missing_official_routes": missing_routes,
         "deadline_available_remaining": deadline_remaining,
         "stop_reason": reason,
@@ -729,11 +825,27 @@ def main():
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--queue-out", type=Path)
     parser.add_argument("--scheduled", action="store_true", help="freeze the morning 06:00 local boundary")
+    parser.add_argument("--owner", help="own confirmed journal claim, for init only")
+    parser.add_argument("--compact", action="store_true", help="print counts and artifact path, not the full ledger")
     args = parser.parse_args()
     if args.action == "init":
-        baseline = initialize(args.run_dir, ROOT, datetime.now(ZoneInfo("America/New_York")), args.scheduled)
+        now = datetime.now(ZoneInfo("America/New_York"))
+        timing = {}
+        if args.owner:
+            from audit_recovery import active_attempt, read_journal, work_phase
+            journal = read_journal(ROOT, now.date())
+            attempt = active_attempt(journal, args.owner, now)
+            if (args.run_dir.name != journal["run_id"] or journal["checkpoint"]
+                    or args.scheduled != (attempt["role"] == "scheduled")
+                    or work_phase(attempt, now) != "RESEARCH"):
+                parser.error("init must match the owned fresh claim, not a resume")
+            timing = {"claim_deadline": attempt["deadline"],
+                      "finalization_deadline": attempt.get("finalization_deadline")}
+        baseline = initialize(args.run_dir, ROOT, now, args.scheduled, **timing)
         print(json.dumps({"status": "INITIALIZED_NOT_REVIEWED", "issues": len(baseline["issues"])}))
         return
+    if args.owner:
+        parser.error("--owner is for init only")
     if not args.receipt:
         parser.error(f"{args.action} requires --receipt")
     interim = args.action == "preview"
@@ -745,14 +857,19 @@ def main():
     errors, summary, queue = validate(baseline, review, read(args.receipt), ROOT,
                                      checkpoint_at=checkpoint_at)
     report = {**summary, "run_id": baseline["run_id"], "ended_at": review.get("ended_at"),
-              "errors": errors}
-    write(args.run_dir / ("execution-preview.json" if interim else "execution-validation.json"), report)
+              "errors": errors,
+              "input_sha256": ledger_hashes(args.run_dir / "execution-baseline.json",
+                                             args.run_dir / "execution-review.json", args.receipt)}
+    output = args.run_dir / ("execution-preview.json" if interim else "execution-validation.json")
+    write(output, report)
+    display = ({"artifact": str(output), **compact_accounting(report), "errors": errors}
+               if args.compact else report)
     if args.queue_out:
         if errors:
-            print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
+            print(json.dumps(display, ensure_ascii=False, indent=2), flush=True)
             parser.error("invalid accounting cannot replace durable queue; save incomplete checkpoint separately")
         write(args.queue_out, {"schema_version": 1, "last_run_id": baseline["run_id"], "issues": queue})
-    print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
+    print(json.dumps(display, ensure_ascii=False, indent=2), flush=True)
     raise SystemExit(bool(errors))
 
 
