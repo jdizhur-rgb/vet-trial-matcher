@@ -1,0 +1,38 @@
+RUN /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/build_matcher_data.py
+MATCHER_TAXONOMY_SYNC_OK
+MATCHER_DATA_OK total=176 treatment=168 access=8
+RUN node scripts/test_matcher_catalog_loading.js
+Japan: 14 results after delayed load
+USA: 114 results after delayed load
+Catalog-loading regression PASS
+RUN node scripts/test_matcher_selection.js
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Changed/new public selection needs an independent source review: ethos-mimic-osa-lung
++ actual - expected
+
++ '4180f3de6876f2ebaa51fd0cab91400bd64499d02b4dfa5ac92492e39e7a802f'
+- '4095231e47187b3cf199ebfdfab4b587074194be9dfb4f383456479eec24d4db'
+
+    at Object.<anonymous> (/workspace/scratch/c780d2d5b96d/repo/scripts/test_matcher_protocol_sources.js:23:53)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/c780d2d5b96d/repo/scripts/test_matcher_selection.js:127:1)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '4180f3de6876f2ebaa51fd0cab91400bd64499d02b4dfa5ac92492e39e7a802f',
+  expected: '4095231e47187b3cf199ebfdfab4b587074194be9dfb4f383456479eec24d4db',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+FAIL node scripts/test_matcher_selection.js: exit 1
